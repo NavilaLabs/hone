@@ -4,7 +4,7 @@ use dioxus::prelude::*;
 
 use super::assistant::AssistantPanel;
 use super::code::{CodeTarget, CodeView};
-use super::common::FailureAlert;
+use super::common::{FailureAlert, keyed};
 use super::explorer::Explorer;
 use super::{Session, Tab};
 use crate::hone::Failure;
@@ -36,7 +36,7 @@ pub(crate) fn Workspace() -> Element {
                     }
                 }
                 main { class: "flex-1 min-h-0 overflow-y-auto px-10 pt-8 pb-12 flex flex-col gap-8", role: "tabpanel",
-                    TabContent { key: "{ticket}-{tabs.active:?}", ticket: ticket.clone(), tab: tabs.active.clone() }
+                    {keyed(format!("{ticket}-{:?}", tabs.active), rsx! { TabContent { ticket: ticket.clone(), tab: tabs.active.clone() } })}
                 }
             }
             if assistant() {
@@ -177,7 +177,7 @@ fn TabContent(ticket: String, tab: Tab) -> Element {
     match tab {
         Tab::Overview => rsx! { super::overview::Overview { ticket } },
         Tab::Journal => rsx! { super::journal::Journal { ticket } },
-        Tab::Artifact(id) => rsx! { ArtifactInTicket { key: "{id}", id } },
+        Tab::Artifact(id) => rsx! { ArtifactInTicket { id } },
         Tab::Code(target) => rsx! { CodeView { target } },
         Tab::Check => rsx! { super::check::NoRun { ticket } },
         Tab::Run(id) => rsx! { super::check::RunView { ticket, id } },

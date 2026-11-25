@@ -7,7 +7,7 @@ use super::artifact_tab::ArtifactTab;
 use super::code::{CodePanel, CodeTarget, open_code};
 use super::common::{
     Empty, FailureAlert, Field, Loading, Mark, PageHeader, ProblemAlert, SectionLabel, StatusMark,
-    open_file,
+    keyed, open_file,
 };
 use super::{Project, Screen, Session};
 use crate::hone::{ArtifactSource, CatalogEntry, Failure, ReviewState, Write};
@@ -94,7 +94,7 @@ pub(crate) fn ArtifactDetail(id: String) -> Element {
     let code = use_signal(|| None::<CodeTarget>);
     rsx! {
         if let Some(target) = code() {
-            CodePanel { key: "{target.path}#{target.symbol:?}", target, panel: code }
+            {keyed(format!("{}#{:?}", target.path, target.symbol), rsx! { CodePanel { target, panel: code } })}
         }
         PageHeader {
             context: entry.kind.clone(),

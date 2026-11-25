@@ -114,11 +114,9 @@ fn run_entry(run: &Run) -> Entry {
     }
 }
 
-/// The time of an entry, `HH:MM` UTC.
+/// The time of an entry, `YYYY-MM-DD HH:MM` UTC.
 pub(crate) fn clock(id: &str) -> String {
-    event_time(id)
-        .and_then(|time| time.split_once(' ').map(|(_, clock)| clock.to_owned()))
-        .unwrap_or_default()
+    event_time(id).unwrap_or_default()
 }
 
 /// The newest `limit` entries as a table, every entry without a limit.
@@ -149,7 +147,7 @@ pub(crate) fn JournalTable(ticket: String, #[props(optional)] limit: Option<usiz
         ol { class: "m-0 p-0 list-none border border-line",
             for entry in all {
                 li { key: "{entry.id}", class: "flex items-baseline gap-6 px-5 py-3 border-b border-line last:border-b-0",
-                    span { class: "font-mono text-[13px] text-ink-muted w-12 shrink-0", {clock(&entry.id)} }
+                    span { class: "font-mono text-[13px] text-ink-muted w-36 shrink-0", {clock(&entry.id)} }
                     span { class: "flex-1 min-w-0",
                         if let Some(who) = &entry.who {
                             strong { "{who} " }
@@ -271,6 +269,9 @@ mod tests {
     #[test]
     fn a_run_id_has_a_time_like_an_event_id() {
         // 0x019a9da53000 ms = 2025-11-19 19:44 UTC, as in the test of `event_time`.
-        assert_eq!(clock("run-019a9da5-3000-7000-8000-000000000000"), "19:44");
+        assert_eq!(
+            clock("run-019a9da5-3000-7000-8000-000000000000"),
+            "2025-11-19 19:44"
+        );
     }
 }

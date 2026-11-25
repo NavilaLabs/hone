@@ -232,9 +232,9 @@ fn Item(
     let session = use_context::<Session>();
     let active = session.ticket_tabs().active == tab;
     let class = if active {
-        "w-full min-h-10 px-5 flex items-baseline gap-2 text-left bg-ink text-bg"
+        "w-full min-h-10 px-5 flex items-center gap-2 text-left bg-ink text-bg"
     } else {
-        "w-full min-h-10 px-5 flex items-baseline gap-2 text-left hover:bg-surface-2"
+        "w-full min-h-10 px-5 flex items-center gap-2 text-left hover:bg-surface-2"
     };
     let mark_class = if bad {
         "font-mono text-[12px] text-bad"
@@ -272,7 +272,7 @@ fn ThreadItem(ticket: String, thread: String, kind: String, blocking: bool) -> E
     rsx! {
         li { class: "group relative",
             button {
-                class: "w-full min-h-10 px-5 flex items-baseline gap-2 text-left hover:bg-surface-2",
+                class: "w-full min-h-10 px-5 flex items-center gap-2 text-left hover:bg-surface-2",
                 onclick: move |_| session.open_thread(ticket.clone(), thread.clone(), artifact.clone()),
                 span { class: "shrink-0", "{kind}" }
                 span { class: "font-mono text-[12px] text-ink-muted truncate", title: "{shown}", "{shown}" }
@@ -318,10 +318,15 @@ fn Steps(summary: TicketSummary) -> Element {
                     rsx! {
                         li { key: "{step.step}", class: "group relative",
                             button {
-                                class: "w-full min-h-10 px-5 flex items-baseline gap-2 text-left hover:bg-surface-2",
-                                onclick: move |_| {
-                                    let session = use_context::<Session>();
-                                    session.open_tab(Tab::Overview);
+                                class: "w-full min-h-10 px-5 flex items-center gap-2 text-left hover:bg-surface-2",
+                                onclick: {
+                                    let step = step.step.clone();
+                                    move |_| {
+                                        let session = use_context::<Session>();
+                                        let mut request = session.step;
+                                        request.set(Some(step.clone()));
+                                        session.open_tab(Tab::Overview);
+                                    }
                                 },
                                 span { class: label_class, "{step.step}" }
                                 if current {

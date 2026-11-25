@@ -9,7 +9,7 @@ pub(crate) mod assistant;
 mod attributes;
 pub(crate) mod check;
 pub(crate) mod code;
-mod common;
+pub(crate) mod common;
 pub(crate) mod configuration;
 pub(crate) mod editor;
 pub(crate) mod events;
@@ -179,7 +179,7 @@ pub(crate) struct Session {
     pub(crate) tabs: Signal<std::collections::BTreeMap<String, TicketTabs>>,
     pub(crate) explorer_open: Signal<bool>,
     pub(crate) assistant_open: Signal<bool>,
-    /// When this window last synced, `HH:MM` UTC.
+    /// When this window last synced, `YYYY-MM-DD HH:MM` UTC.
     pub(crate) last_sync: Signal<Option<String>>,
     /// The ticket the New ticket dialog starts, `None` while it is closed.
     pub(crate) new_ticket: Signal<Option<new_ticket::Seed>>,
@@ -191,6 +191,8 @@ pub(crate) struct Session {
     pub(crate) closing: Signal<Option<Tab>>,
     /// The artifact whose tab is to show its review, until the tab has done so.
     pub(crate) review: Signal<Option<String>>,
+    /// The step whose panel the Overview is to show, until it has done so.
+    pub(crate) step: Signal<Option<String>>,
 }
 
 impl Session {
@@ -218,6 +220,7 @@ impl Session {
             drafts: Signal::new(std::collections::BTreeMap::new()),
             closing: Signal::new(None),
             review: Signal::new(None),
+            step: Signal::new(None),
         }
     }
 

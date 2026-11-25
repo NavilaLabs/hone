@@ -143,6 +143,20 @@ pub(crate) fn Header() -> Element {
                     span { class: "ml-auto font-mono text-[11px] border border-line px-1", "Ctrl K" }
                 }
                 WriterPicker {}
+                button {
+                    class: if current == Screen::Settings { "size-10 flex items-center justify-center bg-ink text-bg" } else { "size-10 flex items-center justify-center border border-line text-ink-muted hover:bg-surface-2 hover:text-ink" },
+                    title: "Project settings: IDE, packages, tracker",
+                    "aria-label": "Project settings",
+                    "aria-current": if current == Screen::Settings { "page" } else { "false" },
+                    onclick: move |_| {
+                        let mut screen = session.screen;
+                        screen.set(Screen::Settings);
+                    },
+                    svg { class: "size-5", view_box: "0 0 24 24", fill: "none", stroke: "currentColor", stroke_width: "1.75", stroke_linecap: "round", stroke_linejoin: "round", "aria-hidden": "true",
+                        circle { cx: "12", cy: "12", r: "3" }
+                        path { d: "M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" }
+                    }
+                }
             }
         }
     }

@@ -5,7 +5,7 @@ use serde_json::Value;
 
 use super::Project;
 use super::common::{
-    Empty, FailureAlert, Field, Loading, PageHeader, SectionLabel, event_time, now_time, short_hash,
+    Empty, FailureAlert, Field, Loading, PageHeader, SectionLabel, event_time, short_hash,
 };
 use crate::hone::{Event, InvalidEvent};
 use crate::ui::{
@@ -73,16 +73,9 @@ fn ticket_choices(events: &[Event]) -> Vec<Choice> {
         .collect()
 }
 
-/// The time of a row: the UTC clock for an event of `today` (`YYYY-MM-DD`), otherwise its date.
-fn row_time(id: &str, today: &str) -> String {
-    match event_time(id)
-        .as_deref()
-        .and_then(|time| time.split_once(' '))
-    {
-        Some((date, clock)) if date == today => clock.to_owned(),
-        Some((date, _)) => date.to_owned(),
-        None => "—".to_owned(),
-    }
+/// The time of a row, `YYYY-MM-DD HH:MM` UTC.
+fn row_time(id: &str) -> String {
+    event_time(id).unwrap_or_else(|| "—".to_owned())
 }
 
 /// `count` and `noun`, plural unless `count` is 1.
@@ -228,10 +221,6 @@ pub(crate) fn EventLog(#[props(optional)] ticket: Option<String>) -> Element {
         }
         _ => ("process store".to_owned(), Vec::new(), Vec::new()),
     };
-    let today = now_time()
-        .split_once(' ')
-        .map(|(date, _)| date.to_owned())
-        .unwrap_or_default();
     rsx! {
         PageHeader {
             context,
@@ -291,7 +280,7 @@ pub(crate) fn EventLog(#[props(optional)] ticket: Option<String>) -> Element {
                                         EventRow {
                                             key: "{event.id}",
                                             selected: selected().as_deref() == Some(event.id.as_str()),
-                                            time: row_time(&event.id, &today),
+                                            time: row_time(&event.id),
                                             onselect: move |id: String| selected.set(Some(id)),
                                             event,
                                         }
@@ -474,12 +463,13 @@ mod tests {
     }
 
     #[test]
-    fn a_row_shows_the_clock_today_and_the_date_before() {
+    fn a_row_shows_the_date_and_the_clock() {
         // 0x019a9da53000 ms = 2025-11-19 19:44 UTC.
-        let id = "ev-019a9da5-3000-7000-8000-000000000000";
-        assert_eq!(row_time(id, "2025-11-19"), "19:44");
-        assert_eq!(row_time(id, "2025-11-20"), "2025-11-19");
-        assert_eq!(row_time("ev-not-a-uuid", "2025-11-19"), "—");
+        assert_eq!(
+            row_time("ev-019a9da5-3000-7000-8000-000000000000"),
+            "2025-11-19 19:44"
+        );
+        assert_eq!(row_time("ev-not-a-uuid"), "—");
     }
 
     #[test]

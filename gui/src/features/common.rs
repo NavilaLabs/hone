@@ -1,7 +1,7 @@
 use dioxus::prelude::*;
 
 use crate::hone::{Failure, Finding};
-use crate::ui::{Alert, AlertDescription, AlertTitle, Skeleton};
+use crate::ui::{Alert, AlertDescription, AlertTitle, Button, ButtonSize, ButtonVariant, Skeleton};
 
 /// The head of a screen: a context line, the title, and the actions on the right.
 #[component]
@@ -103,6 +103,27 @@ pub(crate) fn FailureAlert(failure: Failure) -> Element {
         ProblemAlert {
             title: failure_title(&failure.status),
             message: failure.message,
+        }
+        if failure.status == "package-missing" {
+            PackagesHint {}
+        }
+    }
+}
+
+/// Points a missing package to the packages directory of the project settings.
+#[component]
+pub(crate) fn PackagesHint() -> Element {
+    let session = use_context::<super::Session>();
+    rsx! {
+        div { class: "flex items-center gap-3 text-[13px]",
+            span { "hone looks for packages in the packages directory of the project settings." }
+            Button { variant: ButtonVariant::Outline, size: ButtonSize::Sm,
+                onclick: move |_| {
+                    let mut screen = session.screen;
+                    screen.set(super::Screen::Settings);
+                },
+                "Open project settings"
+            }
         }
     }
 }
@@ -238,6 +259,18 @@ pub(crate) fn open_file(root: &std::path::Path, path: &str) {
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
         .spawn();
+}
+
+/// `node`, mounted anew with fresh hooks whenever `key` changes.
+pub(crate) fn keyed(key: impl std::fmt::Display, node: Element) -> Element {
+    // Dioxus compares keys only between the siblings of a list; a single node with a key is
+    // diffed by its template and keeps the hooks of the previous one.
+    let key = key.to_string();
+    rsx! {
+        for node in std::iter::once(node) {
+            Fragment { key: "{key}", {node} }
+        }
+    }
 }
 
 /// A labelled field.

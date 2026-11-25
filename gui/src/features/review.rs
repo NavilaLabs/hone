@@ -7,7 +7,7 @@ use serde_json::{Map, Value};
 
 use super::artifact::{LinksPanel, ReviewPanel, SourcePanel, links_of};
 use super::code::CodeTarget;
-use super::common::{FailureAlert, Field, Tag};
+use super::common::{FailureAlert, Field, Tag, keyed};
 use super::threads::{Entry, conversation, kind_choices};
 use super::{Project, Session, Tab};
 use crate::hone::{Anchor, ArtifactNew, ArtifactSource, Event, Failure, Write};
@@ -213,7 +213,7 @@ pub(crate) fn ReviewLayout(
                     ticket: thread_ticket,
                 }
                 if let Some(ticket) = review_ticket {
-                    ReviewPanel { key: "{ticket}-{id}", ticket, artifact: id.clone(), state: review_state }
+                    {keyed(format!("{ticket}-{id}"), rsx! { ReviewPanel { ticket, artifact: id.clone(), state: review_state } })}
                 }
             }
         }

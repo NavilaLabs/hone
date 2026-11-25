@@ -9,7 +9,7 @@ use serde_json::{Map, Value};
 
 use super::artifact_form::FieldsForm;
 use super::code::CodeTarget;
-use super::common::{FailureAlert, Loading, Tag, WarningNote};
+use super::common::{FailureAlert, Loading, Tag, WarningNote, keyed};
 use super::editor::CodeEditor;
 use super::review::{BindingBar, ResolveThread, ReviewLayout, chosen_thread, inline_threads};
 use super::{Draft, Project, Session};
@@ -104,7 +104,7 @@ pub(crate) fn ArtifactTab(id: String, code: Signal<Option<CodeTarget>>) -> Eleme
         None => rsx! { Loading {} },
         Some((_, Err(failure))) => rsx! { FailureAlert { failure: failure.clone() } },
         Some((loaded, Ok(source))) => rsx! {
-            Workbench { key: "{loaded}", id: id.clone(), source: source.clone(), generation, code }
+            {keyed(loaded, rsx! { Workbench { id: id.clone(), source: source.clone(), generation, code } })}
         },
     }
 }
@@ -374,11 +374,11 @@ fn Workbench(
                     }
                 },
                 Mode::Source => rsx! {
-                    SourceEditor { key: "{editor_key}", text: text.clone(), markdown, read_only: locked, jump, set_text, class: "h-[48vh]" }
+                    {keyed(editor_key, rsx! { SourceEditor { text: text.clone(), markdown, read_only: locked, jump, set_text, class: "h-[48vh]" } })}
                 },
                 Mode::Split => rsx! {
                     div { class: "grid grid-cols-2 gap-4 items-stretch",
-                        SourceEditor { key: "{editor_key}", text: text.clone(), markdown, read_only: locked, jump, set_text, class: "h-[48vh]" }
+                        {keyed(editor_key, rsx! { SourceEditor { text: text.clone(), markdown, read_only: locked, jump, set_text, class: "h-[48vh]" } })}
                         div { class: "border border-line p-5 h-[48vh] overflow-y-auto",
                             ArtifactPreview { data: data.clone(), body: body.clone() }
                         }

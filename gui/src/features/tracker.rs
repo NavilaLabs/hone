@@ -1,6 +1,6 @@
 use dioxus::prelude::*;
 
-use super::common::{Empty, Field, PageHeader, ProblemAlert, SectionLabel, open_in_browser};
+use super::common::{Empty, Field, PageHeader, ProblemAlert, SectionLabel, keyed, open_in_browser};
 use super::{Project, Session};
 use crate::hone::CatalogEntry;
 use crate::settings::Settings;
@@ -45,7 +45,7 @@ pub(crate) fn TrackerScreen() -> Element {
             },
             Some(Ok(None)) => rsx! { TrackerForm { current: None } },
             Some(Ok(Some(tracker))) => rsx! {
-                TrackerBrowser { key: "{tracker.describe()}", tracker: tracker.clone() }
+                {keyed(tracker.describe(), rsx! { TrackerBrowser { tracker: tracker.clone() } })}
                 details { class: "border border-line",
                     summary { class: "px-5 h-11 flex items-center cursor-pointer font-mono text-[11px] tracking-[0.08em] uppercase", "Setting and token · {tracker.describe()}" }
                     div { class: "p-5 border-t border-line flex flex-col gap-6",

@@ -5,8 +5,8 @@ use dioxus::prelude::*;
 use serde_json::Value;
 
 use super::common::{
-    Empty, FailureAlert, Loading, PageHeader, ProblemAlert, SectionLabel, Tag, WarningNote,
-    short_hash,
+    Empty, FailureAlert, Loading, PackagesHint, PageHeader, ProblemAlert, SectionLabel, Tag,
+    WarningNote, short_hash,
 };
 use super::{Project, Session};
 use crate::hone::{ConfigView, ShownConfig};
@@ -199,6 +199,9 @@ fn FileState(shown: ShownConfig) -> Element {
 /// The problems of a failed resolution, framed in `bad`.
 #[component]
 fn ResolveProblems(problems: Vec<Value>) -> Element {
+    let missing = problems
+        .iter()
+        .any(|problem| problem["category"] == "package-missing");
     rsx! {
         div { class: "flex flex-col gap-2",
             for problem in problems {
@@ -206,6 +209,9 @@ fn ResolveProblems(problems: Vec<Value>) -> Element {
                     title: format!("resolve failed ({})", problem["category"].as_str().unwrap_or("problem")),
                     message: problem["message"].as_str().map_or_else(|| problem.to_string(), str::to_owned),
                 }
+            }
+            if missing {
+                PackagesHint {}
             }
         }
     }

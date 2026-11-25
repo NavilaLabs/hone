@@ -2,7 +2,7 @@
 
 use dioxus::prelude::*;
 
-use super::common::{FailureAlert, Loading, Tag, event_time};
+use super::common::{FailureAlert, Loading, Tag, event_time, keyed};
 use super::journal::JournalTable;
 use super::progress::{StepPanel, needs_changed_paths, step_gates};
 use super::ticket_settings::{ExternalLink, TicketSettings};
@@ -113,6 +113,13 @@ pub(crate) fn Overview(ticket: String) -> Element {
     let session = use_context::<Session>();
     let project = use_context::<Project>();
     let mut chosen = use_signal(|| None::<String>);
+    let mut step_request = session.step;
+    use_effect(move || {
+        if let Some(step) = step_request() {
+            chosen.set(Some(step));
+            step_request.set(None);
+        }
+    });
     let summary = project.summary(&ticket);
     let tracker = project.tracker();
     // The title lives in the tracker when the record has none.
@@ -220,7 +227,7 @@ pub(crate) fn Overview(ticket: String) -> Element {
             }
         }
         if let Some(step) = chosen().and_then(|chosen| summary.steps.iter().find(|step| step.step == chosen).cloned()) {
-            StepPanel { key: "{step.step}", ticket: ticket.clone(), step, gates: run.as_ref().map(|run| run.gates.clone()).unwrap_or_default() }
+            {keyed(step.step.clone(), rsx! { StepPanel { ticket: ticket.clone(), step, gates: run.as_ref().map(|run| run.gates.clone()).unwrap_or_default() } })}
         }
         section {
             div { class: "flex items-baseline justify-between pb-3",
