@@ -42,4 +42,4 @@ A sync after such a write puts your device's log into `shared/`; `git checkout e
 cd ../../gui && HONE_BIN=../target/debug/hone cargo run -- ../examples/payments
 ```
 
-with the same `HONE_DATA_DIR` and `HONE_CONFIG_DIR`. On the Settings screen, set the packages directory to the absolute path of `examples/payments/packages`, so that Profiles, Plugins, and New ticket can resolve. Sync takes `shared` as the folder.
+with the same `HONE_DATA_DIR` and `HONE_CONFIG_DIR`. In the project settings (the gear in the header), set the packages directory to the absolute path of `examples/payments/packages`, so that Profiles, Plugins, and New ticket can resolve. Sync takes `shared` as the folder.
