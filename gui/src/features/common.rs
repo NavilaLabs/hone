@@ -333,7 +333,48 @@ fn utc_time(millis: u64) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{event_time, failure_title};
+    use super::{event_time, failure_title, keyed};
+    use dioxus::prelude::*;
+    use std::cell::RefCell;
+
+    thread_local! {
+        static MOUNTS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+    }
+
+    #[component]
+    fn Mounted(id: String) -> Element {
+        use_hook(|| MOUNTS.with(|mounts| mounts.borrow_mut().push(id.clone())));
+        rsx! { "{id}" }
+    }
+
+    #[test]
+    fn a_keyed_node_mounts_anew_when_its_key_changes() {
+        #[component]
+        fn Switch() -> Element {
+            let mut id = use_signal(|| "dec-1".to_owned());
+            use_hook(move || {
+                spawn(async move { id.set("spec-1".to_owned()) });
+            });
+            keyed(id(), rsx! { Mounted { id: id() } })
+        }
+        MOUNTS.with(|mounts| mounts.borrow_mut().clear());
+        let mut dom = VirtualDom::new(Switch);
+        dom.rebuild_in_place();
+        let runtime = tokio::runtime::Builder::new_current_thread()
+            .enable_time()
+            .build()
+            .unwrap();
+        runtime.block_on(async {
+            tokio::time::timeout(std::time::Duration::from_millis(100), dom.wait_for_work())
+                .await
+                .ok();
+        });
+        dom.render_immediate_to_vec();
+        assert_eq!(
+            MOUNTS.with(|mounts| mounts.borrow().clone()),
+            ["dec-1", "spec-1"]
+        );
+    }
 
     #[test]
     fn a_refusal_is_not_called_a_failure_to_run() {
