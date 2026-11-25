@@ -119,7 +119,8 @@ fn a_ticket_without_a_store_lists_its_record_only() {
     let (code, value) = project.json(&["ticket", "list"]);
     assert_eq!(code, Some(0));
     // The example's profile `standard` requires four steps; `specify` comes first because
-    // `decision` and `implementation` require it, and `interfaces` requires `decision`.
+    // `decision` requires it, `interfaces` requires `decision`, and `implementation` requires
+    // `interfaces`.
     assert_eq!(
         value,
         json!({ "tickets": [{
@@ -137,8 +138,8 @@ fn a_ticket_without_a_store_lists_its_record_only() {
             "steps": [
                 { "step": "specify", "requirement": "required", "status": "open", "reason": null },
                 { "step": "decision", "requirement": "required", "status": "waiting", "reason": null },
-                { "step": "implementation", "requirement": "required", "status": "waiting", "reason": null },
                 { "step": "interfaces", "requirement": "required", "status": "waiting", "reason": null },
+                { "step": "implementation", "requirement": "required", "status": "waiting", "reason": null },
             ],
             "current": "specify",
             "complete": false,
@@ -221,8 +222,8 @@ fn a_check_stores_its_run_and_the_list_reads_it() {
         [
             ("specify", "done"),
             ("decision", "open"),
-            ("implementation", "open"),
             ("interfaces", "waiting"),
+            ("implementation", "waiting"),
         ]
     );
     let (_, events) = project.json(&["events", "--ticket", TICKET]);
