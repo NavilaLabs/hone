@@ -393,3 +393,15 @@ These rules came up while building the assistant and are reported for confirmati
 ## Decisions (maintainer, 2026-11-25, assistant role)
 
 268. **The default role stays `agent`** (concept Section 12, "Assistant"), so an agent set up without thought only reads. When the open ticket's configuration has no role of the assistant's name, the setup and the panel say so: "The open ticket's configuration has no role `agent`, so the agent can read but not write." Without an open ticket nothing is known and the general hint stays. Whether `actors` grants the role is not checked here.
+
+## Decisions (maintainer, 2026-11-25, GUI chats and panel widths)
+
+269. **A ticket keeps all of its chats** (concept Section 12, "Assistant"; replaces "New chat forgets it" of items 251 and 257). New chat starts a new chat and keeps the shown one; **Chats** in the panel's head lists the ticket's kept chats newest first, each with the time it started and the first line of its first message, to show one or to forget it. Opening a ticket shows its newest chat.
+270. **The explorer and the assistant are resizable** (concept Section 12, "Desktop GUI") by dragging their inner edge, and `gui.json` keeps both widths for every project.
+
+## GUI chats and panel widths (build-time rules)
+
+271. **A kept chat** in `assistant.json` carries `started` (`YYYY-MM-DD HH:MM` UTC) and `title` (the first line of the first message that is not blank, cut to 80 characters with `…`), both required. A chat is saved once, when its session opens; later messages do not move it. Showing a kept chat whose command changed starts a new chat with a note, like opening a ticket. Forgetting the shown chat starts a new one. The list says when the file cannot be read.
+272. **Widths.** Explorer 200 to 560 px (default 300), assistant 280 to 800 px (default 360); a width outside its bounds in `gui.json` is moved into them, and the default is left out of the file. The handle is an 8 px separator over the panel's border; the arrow keys move it by 16 px, and a double click restores the default. A width that cannot be written to `gui.json` still applies in the window. Below 440 px the assistant's head hides "via hone mcp".
+273. **Closing a tab.** The × is a 28 px target, and a middle click on a tab closes it, except the Overview.
+274. **Not covered by tests:** the drag, the chat list, and the middle click. The kept chats, the widths in `gui.json`, and the resize arithmetic are tested.
