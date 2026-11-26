@@ -409,4 +409,45 @@ mod tests {
         );
         std::fs::remove_dir_all(&directory).expect("removable");
     }
+
+    #[test]
+    fn the_layout_is_kept_within_its_bounds_and_left_out_at_its_default() {
+        let directory =
+            std::env::temp_dir().join(format!("hone-gui-layout-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&directory);
+        std::fs::create_dir_all(&directory).expect("creatable");
+        let settings = Settings::at(directory.join("gui.json"));
+        assert_eq!(settings.layout(), Ok(Layout::default()));
+        settings
+            .set_layout(Layout {
+                explorer: 120,
+                assistant: 480,
+            })
+            .expect("written");
+        let written: Value =
+            serde_json::from_slice(&std::fs::read(settings.path()).expect("readable"))
+                .expect("JSON");
+        assert_eq!(
+            written,
+            json!({ "layout": { "explorer": 200, "assistant": 480 }, "projects": [] })
+        );
+        std::fs::write(
+            settings.path(),
+            r#"{ "layout": { "explorer": 9000, "assistant": 10 } }"#,
+        )
+        .expect("writable");
+        assert_eq!(
+            settings.layout(),
+            Ok(Layout {
+                explorer: 560,
+                assistant: 280
+            })
+        );
+        settings.set_layout(Layout::default()).expect("written");
+        let written: Value =
+            serde_json::from_slice(&std::fs::read(settings.path()).expect("readable"))
+                .expect("JSON");
+        assert_eq!(written, json!({ "projects": [] }));
+        std::fs::remove_dir_all(&directory).expect("removable");
+    }
 }

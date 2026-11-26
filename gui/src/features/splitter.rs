@@ -155,3 +155,55 @@ pub(crate) fn Splitter(side: Side) -> Element {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Side;
+    use crate::settings::Layout;
+
+    #[test]
+    fn a_drag_widens_the_panel_on_its_side_and_stops_at_its_bounds() {
+        let layout = Layout {
+            explorer: 300,
+            assistant: 360,
+        };
+        assert_eq!(
+            Side::Explorer.resized(layout, 300, 40),
+            Layout {
+                explorer: 340,
+                assistant: 360
+            }
+        );
+        assert_eq!(
+            Side::Assistant.resized(layout, 360, 40),
+            Layout {
+                explorer: 300,
+                assistant: 320
+            }
+        );
+        assert_eq!(
+            Side::Assistant.resized(layout, 360, -900),
+            Layout {
+                explorer: 300,
+                assistant: 800
+            }
+        );
+        assert_eq!(
+            Side::Explorer.resized(layout, 300, -900),
+            Layout {
+                explorer: 200,
+                assistant: 360
+            }
+        );
+        assert_eq!(
+            Side::Assistant.reset(Layout {
+                explorer: 420,
+                assistant: 700
+            }),
+            Layout {
+                explorer: 420,
+                assistant: 360
+            }
+        );
+    }
+}
