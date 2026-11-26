@@ -1,5 +1,6 @@
 //! The chats the assistant can resume: `assistant.json` in hone's data directory. It is state,
-//! not a setting, so it does not live in `gui.json`.
+//! not a setting, so it does not live in `gui.json`. A ticket keeps every chat until it is
+//! forgotten.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -29,6 +30,19 @@ struct File {
     chats: Vec<Saved>,
 }
 
+/// One kept chat of a ticket.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct SavedChat {
+    /// The agent's ACP session ID.
+    pub(crate) session: String,
+    /// The command that started the agent of the session.
+    pub(crate) command: AgentCommand,
+    /// When the chat started, `YYYY-MM-DD HH:MM` UTC.
+    pub(crate) started: String,
+    /// The first line of the person's first message.
+    pub(crate) title: String,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 struct Saved {
     project: String,
@@ -38,6 +52,8 @@ struct Saved {
     argv: Vec<String>,
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     env: BTreeMap<String, String>,
+    started: String,
+    title: String,
 }
 
 impl Saved {
@@ -61,49 +77,50 @@ impl ChatStore {
         Self { path }
     }
 
-    /// The session of `key`'s chat and the command that started it.
-    pub(crate) fn find(&self, key: &ChatKey) -> Result<Option<(String, AgentCommand)>, String> {
+    /// `key`'s chats, newest first.
+    pub(crate) fn list(&self, key: &ChatKey) -> Result<Vec<SavedChat>, String> {
         Ok(self
             .read()?
             .chats
             .into_iter()
-            .find(|saved| saved.belongs_to(key))
-            .map(|saved| {
-                (
-                    saved.session,
-                    AgentCommand {
-                        argv: saved.argv,
-                        env: saved.env,
-                    },
-                )
-            }))
+            .rev()
+            .filter(|saved| saved.belongs_to(key))
+            .map(|saved| SavedChat {
+                session: saved.session,
+                command: AgentCommand {
+                    argv: saved.argv,
+                    env: saved.env,
+                },
+                started: saved.started,
+                title: saved.title,
+            })
+            .collect())
     }
 
-    /// Keeps `session`, started by `command`, as `key`'s chat in place of an earlier one.
-    pub(crate) fn save(
-        &self,
-        key: &ChatKey,
-        session: &str,
-        command: &AgentCommand,
-    ) -> Result<(), String> {
+    /// Keeps `chat` as the newest of `key`'s chats, in place of a kept one with its session.
+    pub(crate) fn save(&self, key: &ChatKey, chat: &SavedChat) -> Result<(), String> {
         let mut file = self.read()?;
-        file.chats.retain(|saved| !saved.belongs_to(key));
+        file.chats
+            .retain(|saved| !(saved.belongs_to(key) && saved.session == chat.session));
         file.chats.push(Saved {
             project: key.project.clone(),
             root: key.root.clone(),
             ticket: key.ticket.clone(),
-            session: session.to_owned(),
-            argv: command.argv.clone(),
-            env: command.env.clone(),
+            session: chat.session.clone(),
+            argv: chat.command.argv.clone(),
+            env: chat.command.env.clone(),
+            started: chat.started.clone(),
+            title: chat.title.clone(),
         });
         self.write(&file)
     }
 
-    /// Forgets `key`'s chat.
-    pub(crate) fn forget(&self, key: &ChatKey) -> Result<(), String> {
+    /// Forgets `key`'s chat with the session `session`.
+    pub(crate) fn forget(&self, key: &ChatKey, session: &str) -> Result<(), String> {
         let mut file = self.read()?;
         let before = file.chats.len();
-        file.chats.retain(|saved| !saved.belongs_to(key));
+        file.chats
+            .retain(|saved| !(saved.belongs_to(key) && saved.session == session));
         if file.chats.len() == before {
             return Ok(());
         }
@@ -169,7 +186,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_chat_is_kept_per_project_root_and_ticket_with_its_command() {
+    fn a_ticket_keeps_its_chats_newest_first_until_one_is_forgotten() {
         let directory = std::env::temp_dir().join(format!("hone-gui-chats-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&directory);
         std::fs::create_dir_all(&directory).expect("creatable");
@@ -191,19 +208,27 @@ mod tests {
             argv: vec!["uvx".into(), "fast-agent-acp==0.10.66".into()],
             env: BTreeMap::from([("FAST_AGENT_MODEL".into(), "codexplan".into())]),
         };
-        assert_eq!(store.find(&key("tk-9f2x4a8m")), Ok(None));
-        store
-            .save(&key("tk-9f2x4a8m"), "sess-1", &gemini)
-            .expect("written");
-        store
-            .save(&key("tk-y4075sb1"), "sess-2", &gemini)
-            .expect("written");
-        store
-            .save(&key("tk-9f2x4a8m"), "sess-3", &fast)
-            .expect("written");
+        let chat = |session: &str, command: &AgentCommand, started: &str, title: &str| SavedChat {
+            session: session.into(),
+            command: command.clone(),
+            started: started.into(),
+            title: title.into(),
+        };
+        let first = chat(
+            "sess-1",
+            &gemini,
+            "2026-11-25 21:02",
+            "Why does the gate fail?",
+        );
+        let other = chat("sess-2", &gemini, "2026-11-25 21:10", "Draft the decision");
+        let second = chat("sess-3", &fast, "2026-11-25 22:10", "Review the spec");
+        assert_eq!(store.list(&key("tk-9f2x4a8m")), Ok(Vec::new()));
+        store.save(&key("tk-9f2x4a8m"), &first).expect("written");
+        store.save(&key("tk-y4075sb1"), &other).expect("written");
+        store.save(&key("tk-9f2x4a8m"), &second).expect("written");
         assert_eq!(
-            store.find(&key("tk-9f2x4a8m")),
-            Ok(Some(("sess-3".into(), fast)))
+            store.list(&key("tk-9f2x4a8m")),
+            Ok(vec![second.clone(), first.clone()])
         );
         let written: Value = serde_json::from_slice(
             &std::fs::read(directory.join("data/assistant.json")).expect("readable"),
@@ -215,9 +240,20 @@ mod tests {
                 {
                     "project": "prj-8m2k4d7q",
                     "root": "/home/alice/payments",
+                    "ticket": "tk-9f2x4a8m",
+                    "session": "sess-1",
+                    "argv": ["npx", "-y", "@google/gemini-cli@0.71.1"],
+                    "started": "2026-11-25 21:02",
+                    "title": "Why does the gate fail?"
+                },
+                {
+                    "project": "prj-8m2k4d7q",
+                    "root": "/home/alice/payments",
                     "ticket": "tk-y4075sb1",
                     "session": "sess-2",
-                    "argv": ["npx", "-y", "@google/gemini-cli@0.71.1"]
+                    "argv": ["npx", "-y", "@google/gemini-cli@0.71.1"],
+                    "started": "2026-11-25 21:10",
+                    "title": "Draft the decision"
                 },
                 {
                     "project": "prj-8m2k4d7q",
@@ -225,16 +261,20 @@ mod tests {
                     "ticket": "tk-9f2x4a8m",
                     "session": "sess-3",
                     "argv": ["uvx", "fast-agent-acp==0.10.66"],
-                    "env": { "FAST_AGENT_MODEL": "codexplan" }
+                    "env": { "FAST_AGENT_MODEL": "codexplan" },
+                    "started": "2026-11-25 22:10",
+                    "title": "Review the spec"
                 }
             ] })
         );
-        store.forget(&key("tk-9f2x4a8m")).expect("written");
-        assert_eq!(store.find(&key("tk-9f2x4a8m")), Ok(None));
-        assert_eq!(
-            store.find(&key("tk-y4075sb1")),
-            Ok(Some(("sess-2".into(), gemini)))
-        );
+        store
+            .forget(&key("tk-y4075sb1"), "sess-1")
+            .expect("written");
+        store
+            .forget(&key("tk-9f2x4a8m"), "sess-3")
+            .expect("written");
+        assert_eq!(store.list(&key("tk-9f2x4a8m")), Ok(vec![first]));
+        assert_eq!(store.list(&key("tk-y4075sb1")), Ok(vec![other]));
         std::fs::remove_dir_all(&directory).expect("removable");
     }
 }

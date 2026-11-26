@@ -37,6 +37,7 @@ pub(crate) fn Explorer() -> Element {
         return rsx! { Rail {} };
     }
     let project = use_context::<Project>();
+    let width = (session.layout)().explorer;
     let ticket = (session.ticket)().unwrap_or_default();
     let summary = project.summary(&ticket);
     let catalog = match &*project.catalog.read() {
@@ -77,7 +78,7 @@ pub(crate) fn Explorer() -> Element {
         .as_ref()
         .map_or(0, |summary| summary.threads.blocking);
     rsx! {
-        nav { class: "w-[300px] shrink-0 border-r border-line flex flex-col min-h-0", "aria-label": "Ticket explorer",
+        nav { class: "shrink-0 border-r border-line flex flex-col min-h-0", style: "width: {width}px", "aria-label": "Ticket explorer",
             div { class: "px-5 py-4 border-b border-line flex items-start gap-3",
                 div { class: "flex-1 min-w-0 flex flex-col gap-1",
                     span { class: "font-mono text-[11px] tracking-[0.08em] uppercase text-ink-muted", "Ticket · {ticket}" }

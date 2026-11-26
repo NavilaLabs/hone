@@ -25,6 +25,7 @@ mod review;
 pub(crate) mod search;
 pub(crate) mod server;
 pub(crate) mod settings;
+mod splitter;
 pub(crate) mod status;
 pub(crate) mod sync;
 pub(crate) mod tabs;
@@ -179,6 +180,8 @@ pub(crate) struct Session {
     pub(crate) tabs: Signal<std::collections::BTreeMap<String, TicketTabs>>,
     pub(crate) explorer_open: Signal<bool>,
     pub(crate) assistant_open: Signal<bool>,
+    /// The widths of the explorer and the assistant.
+    pub(crate) layout: Signal<crate::settings::Layout>,
     /// When this window last synced, `YYYY-MM-DD HH:MM` UTC.
     pub(crate) last_sync: Signal<Option<String>>,
     /// The ticket the New ticket dialog starts, `None` while it is closed.
@@ -214,6 +217,11 @@ impl Session {
             tabs: Signal::new(std::collections::BTreeMap::new()),
             explorer_open: Signal::new(true),
             assistant_open: Signal::new(true),
+            layout: Signal::new(
+                crate::settings::Settings::locate()
+                    .and_then(|settings| settings.layout().ok())
+                    .unwrap_or_default(),
+            ),
             last_sync: Signal::new(None),
             new_ticket: Signal::new(None),
             new_artifact: Signal::new(false),

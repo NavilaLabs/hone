@@ -66,10 +66,46 @@ fn default_role() -> String {
     "agent".to_owned()
 }
 
+/// The widths of a ticket workspace's side panels in pixels, the same for every project.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Layout {
+    /// The explorer at the left edge.
+    pub explorer: u32,
+    /// The assistant at the right edge.
+    pub assistant: u32,
+}
+
+impl Layout {
+    /// The narrowest and widest explorer.
+    pub const EXPLORER: (u32, u32) = (200, 560);
+    /// The narrowest and widest assistant.
+    pub const ASSISTANT: (u32, u32) = (280, 800);
+
+    /// The layout with both widths moved into their bounds.
+    #[must_use]
+    pub fn bounded(self) -> Self {
+        Self {
+            explorer: self.explorer.clamp(Self::EXPLORER.0, Self::EXPLORER.1),
+            assistant: self.assistant.clamp(Self::ASSISTANT.0, Self::ASSISTANT.1),
+        }
+    }
+}
+
+impl Default for Layout {
+    fn default() -> Self {
+        Self {
+            explorer: 300,
+            assistant: 360,
+        }
+    }
+}
+
 #[derive(Debug, Default, Serialize, Deserialize)]
 struct File {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     assistant: Option<AssistantSettings>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    layout: Option<Layout>,
     #[serde(default)]
     projects: Vec<Binding>,
 }
@@ -176,6 +212,27 @@ impl Settings {
     pub fn set_assistant(&self, assistant: Option<AssistantSettings>) -> Result<(), String> {
         let mut file = self.read()?;
         file.assistant = assistant;
+        self.write(&file)
+    }
+
+    /// The widths of the side panels, within their bounds; the default while none are kept.
+    ///
+    /// # Errors
+    ///
+    /// Returns a message when the file exists but cannot be read.
+    pub fn layout(&self) -> Result<Layout, String> {
+        Ok(self.read()?.layout.unwrap_or_default().bounded())
+    }
+
+    /// Keeps the widths of the side panels; the default removes them from the file.
+    ///
+    /// # Errors
+    ///
+    /// Returns a message when the file cannot be read or written.
+    pub fn set_layout(&self, layout: Layout) -> Result<(), String> {
+        let mut file = self.read()?;
+        let layout = layout.bounded();
+        file.layout = (layout != Layout::default()).then_some(layout);
         self.write(&file)
     }
 

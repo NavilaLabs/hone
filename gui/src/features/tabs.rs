@@ -6,6 +6,7 @@ use super::assistant::AssistantPanel;
 use super::code::{CodeTarget, CodeView};
 use super::common::{FailureAlert, keyed};
 use super::explorer::Explorer;
+use super::splitter::{Side, Splitter};
 use super::{Session, Tab};
 use crate::hone::Failure;
 use crate::ui::{Button, ButtonVariant};
@@ -22,6 +23,9 @@ pub(crate) fn Workspace() -> Element {
     rsx! {
         div { class: "flex-1 min-h-0 flex",
             Explorer {}
+            if (session.explorer_open)() {
+                Splitter { side: Side::Explorer }
+            }
             div { class: "flex-1 min-w-0 flex flex-col min-h-0",
                 div { class: "h-12 shrink-0 border-b border-line flex items-stretch bg-surface", role: "tablist",
                     for tab in tabs.open.clone() {
@@ -40,6 +44,7 @@ pub(crate) fn Workspace() -> Element {
                 }
             }
             if assistant() {
+                Splitter { side: Side::Assistant }
                 AssistantPanel {}
             }
         }
@@ -143,25 +148,32 @@ fn CloseDialog(tab: Tab) -> Element {
 fn TabButton(tab: Tab, active: bool) -> Element {
     let session = use_context::<Session>();
     let class = if active {
-        "h-full px-4 flex items-center gap-3 border-r border-line bg-bg font-semibold shadow-[inset_0_2px_0_var(--hone-ink)]"
+        "h-full pl-4 pr-1.5 flex items-center gap-1 border-r border-line bg-bg font-semibold shadow-[inset_0_2px_0_var(--hone-ink)]"
     } else {
-        "h-full px-4 flex items-center gap-3 border-r border-line text-ink-muted hover:text-ink"
+        "h-full pl-4 pr-1.5 flex items-center gap-1 border-r border-line text-ink-muted hover:text-ink"
     };
     let shown = tab.clone();
     let closed = tab.clone();
     let unsaved = matches!(&tab, Tab::Artifact(id) if session.drafts.read().contains_key(id));
+    let middle = tab.clone();
+    let closable = tab != Tab::Overview;
     rsx! {
         div { class,
-            button { role: "tab", "aria-selected": "{active}", class: "h-full",
+            onauxclick: move |event: PointerEvent| {
+                if closable && event.trigger_button() == Some(dioxus::html::input_data::MouseButton::Auxiliary) {
+                    close(session, &middle);
+                }
+            },
+            button { role: "tab", "aria-selected": "{active}", class: if closable { "h-full pr-1.5" } else { "h-full pr-2.5" },
                 onclick: move |_| session.open_tab(shown.clone()),
                 {tab.title()}
                 if unsaved {
                     span { class: "ml-2 text-signal", title: "Unsaved changes", "●" }
                 }
             }
-            if tab != Tab::Overview {
+            if closable {
                 button {
-                    class: "text-ink-muted hover:text-ink",
+                    class: "h-7 w-7 inline-flex items-center justify-center text-[16px] leading-none text-ink-muted hover:text-ink hover:bg-surface-2",
                     title: "Close",
                     "aria-label": "Close {tab.title()}",
                     onclick: move |_| close(session, &closed),

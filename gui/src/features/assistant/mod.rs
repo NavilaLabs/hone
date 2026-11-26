@@ -1,7 +1,7 @@
 //! The assistant panel (concept Section 12, "Assistant"): an agent of the person's choice over
 //! the Agent Client Protocol, handed `hone mcp` with the assistant's own author. One agent runs
-//! per window; every ticket has a chat of its own, resumed from `assistant.json` where the agent
-//! can load it.
+//! per window; every ticket keeps its chats in `assistant.json` and shows one of them, resumed
+//! where the agent can load it.
 
 mod chat;
 mod context;
@@ -17,8 +17,8 @@ use dioxus::prelude::*;
 
 use self::chat::{Answer, Chat, Entry, diff_lines};
 pub(crate) use self::context::{Chip, ChipKind};
-use self::store::{ChatKey, ChatStore};
-use super::common::ProblemAlert;
+use self::store::{ChatKey, ChatStore, SavedChat};
+use super::common::{ProblemAlert, now_time};
 use super::explorer::reached_modules;
 use super::{Project, Session};
 use crate::acp::{
@@ -248,27 +248,37 @@ impl Assistant {
         }
     }
 
-    /// Opens `ticket`'s chat once per agent: resumed with `session/load` when `assistant.json`
-    /// keeps one, the agent can load it, and its command is unchanged.
-    fn open_chat(mut self, ticket: &str, place: Place) {
+    /// Opens `ticket`'s newest kept chat once per agent.
+    fn open_chat(self, ticket: &str, place: Place) {
         if self.chats.peek().contains_key(ticket) {
             return;
         }
+        let newest = ChatStore::locate()
+            .map_or(Ok(Vec::new()), |store| store.list(&place.key))
+            .map(|chats| chats.into_iter().next());
+        self.show(ticket, place, newest);
+    }
+
+    /// Shows the kept chat `saved` as `ticket`'s chat instead of the one shown.
+    fn switch(self, ticket: &str, place: Place, saved: SavedChat) {
+        self.stop_if_busy(ticket);
+        self.show(ticket, place, Ok(Some(saved)));
+    }
+
+    /// Shows `saved` as `ticket`'s chat: resumed with `session/load` when the agent can load it
+    /// and its command is unchanged, otherwise a new chat with a note why.
+    fn show(mut self, ticket: &str, place: Place, saved: Result<Option<SavedChat>, String>) {
         let (Some(agent), Some((command, _))) = (self.agent.peek().clone(), self.command()) else {
             return;
         };
         let mut chat = TicketChat::default();
-        let saved = ChatStore::locate()
-            .map(|store| store.find(&place.key))
-            .unwrap_or(Ok(None));
         let resumable = match saved {
-            Ok(Some((session, used))) if used == command && agent.info().load_session => {
-                Some(session)
+            Ok(Some(saved)) if saved.command == command && agent.info().load_session => {
+                Some(saved.session)
             }
             Ok(Some(_)) => {
                 chat.chat.entries.push(Entry::Note(
-                    "The agent cannot resume the earlier chat of this ticket, so this is a new chat."
-                        .into(),
+                    "The agent cannot resume this chat, so this is a new chat.".into(),
                 ));
                 None
             }
@@ -294,13 +304,15 @@ impl Assistant {
             if *self.generation.peek() != generation {
                 return;
             }
-            if let Some(chat) = self.chats.write().get_mut(&ticket) {
+            if let Some(chat) = self.chats.write().get_mut(&ticket)
+                && chat.session.as_deref() == Some(session.as_str())
+            {
                 chat.busy = false;
                 chat.replaying = false;
                 if let Err(error) = loaded {
                     chat.session = None;
                     chat.chat.entries.push(Entry::Note(format!(
-                        "The earlier chat cannot be resumed ({error}), so this is a new chat."
+                        "The chat cannot be resumed ({error}), so this is a new chat."
                     )));
                 }
             }
@@ -321,6 +333,7 @@ impl Assistant {
             return;
         }
         let prompt = context::prompt(&text, &chips);
+        let title = title(&text);
         let session = {
             let mut chats = self.chats.write();
             let chat = chats.entry(ticket.clone()).or_default();
@@ -337,6 +350,7 @@ impl Assistant {
         self.composers.write().remove(&ticket);
         let generation = *self.generation.peek();
         spawn_forever(async move {
+            let created = session.is_none();
             let session = match session {
                 Some(session) => Ok(session),
                 None => agent.new_session(&place.key.root, &place.mcp).await,
@@ -367,8 +381,15 @@ impl Assistant {
             if let Some(chat) = self.chats.write().get_mut(&ticket) {
                 chat.session = Some(session.clone());
             }
-            if let Some(Err(message)) =
-                ChatStore::locate().map(|store| store.save(&place.key, &session, &command))
+            let kept = SavedChat {
+                session: session.clone(),
+                command,
+                started: now_time(),
+                title,
+            };
+            if created
+                && let Some(Err(message)) =
+                    ChatStore::locate().map(|store| store.save(&place.key, &kept))
             {
                 self.note(
                     &ticket,
@@ -419,8 +440,8 @@ impl Assistant {
         }
     }
 
-    /// Starts a new chat for `ticket`, cancelling the turn of the old one.
-    fn new_chat(mut self, ticket: &str, key: Option<ChatKey>) {
+    /// Stops the turn of `ticket`'s chat while it runs or waits for a permission.
+    fn stop_if_busy(self, ticket: &str) {
         let busy = self
             .chats
             .peek()
@@ -429,12 +450,28 @@ impl Assistant {
         if busy {
             self.stop(ticket);
         }
+    }
+
+    /// Starts a new chat for `ticket`, cancelling the turn of the shown one, which stays kept.
+    fn new_chat(mut self, ticket: &str) {
+        self.stop_if_busy(ticket);
         self.chats
             .write()
             .insert(ticket.to_owned(), TicketChat::default());
-        if let (Some(store), Some(key)) = (ChatStore::locate(), key)
-            && let Err(message) = store.forget(&key)
-        {
+    }
+
+    /// Forgets the kept chat `session` of `ticket`; a new chat replaces it when it is shown.
+    fn forget(self, ticket: &str, key: &ChatKey, session: &str) {
+        let forgotten = ChatStore::locate().map_or(Ok(()), |store| store.forget(key, session));
+        let shown = self
+            .chats
+            .peek()
+            .get(ticket)
+            .is_some_and(|chat| chat.session.as_deref() == Some(session));
+        if shown {
+            self.new_chat(ticket);
+        }
+        if let Err(message) = forgotten {
             self.note(ticket, message);
         }
     }
@@ -467,6 +504,19 @@ impl Assistant {
                 },
             });
         });
+    }
+}
+
+/// The first line of `text` that is not blank, cut to 80 characters.
+fn title(text: &str) -> String {
+    let line = text
+        .lines()
+        .map(str::trim)
+        .find(|line| !line.is_empty())
+        .unwrap_or_default();
+    match line.char_indices().nth(80) {
+        Some((end, _)) => format!("{}…", &line[..end]),
+        None => line.to_owned(),
     }
 }
 
@@ -507,6 +557,7 @@ pub(crate) fn AssistantPanel() -> Element {
     let assistant = use_context::<Assistant>();
     let mut open = session.assistant_open;
     let mut setup_open = assistant.setup_open;
+    let mut chats_open = use_signal(|| false);
     let ticket = (session.ticket)().unwrap_or_default();
     let phase = (assistant.phase)();
     let settings = assistant.settings.read().clone();
@@ -514,6 +565,7 @@ pub(crate) fn AssistantPanel() -> Element {
     let place = command
         .as_ref()
         .map(|(_, settings)| place(session, &project, settings));
+    let width = (session.layout)().assistant;
     let cwd = (session.hone)().root().to_path_buf();
     use_effect(move || {
         if (assistant.phase)() == Phase::Off && assistant.configured() && !(assistant.setup_open)()
@@ -544,15 +596,15 @@ pub(crate) fn AssistantPanel() -> Element {
         .get(&ticket)
         .cloned()
         .unwrap_or_default();
-    let key = place.clone().and_then(Result::ok).map(|place| place.key);
+    let ready_place = place.clone().and_then(Result::ok);
     let read_only = command
         .as_ref()
         .and_then(|(_, settings)| setup::read_only_note(&settings.role, &project.role_choices()));
     rsx! {
-        aside { class: "w-[360px] shrink-0 border-l border-line flex flex-col min-h-0", "aria-label": "Assistant",
+        aside { class: "@container shrink-0 border-l border-line flex flex-col min-h-0", style: "width: {width}px", "aria-label": "Assistant",
             div { class: "h-12 shrink-0 pl-4 pr-2 border-b border-line flex items-center gap-2",
                 span { class: "font-mono text-[11px] font-semibold tracking-[0.08em] uppercase", "Assistant" }
-                span { class: "font-mono text-[11px] text-ink-muted whitespace-nowrap", "via hone mcp" }
+                span { class: "hidden @[440px]:inline font-mono text-[11px] text-ink-muted whitespace-nowrap", "via hone mcp" }
                 span { class: "ml-auto" }
                 if command.is_some() && !showing_setup {
                     Button { variant: ButtonVariant::Ghost, class: "h-8 px-2 text-[12px]",
@@ -560,11 +612,19 @@ pub(crate) fn AssistantPanel() -> Element {
                         onclick: move |_| setup_open.set(true),
                         "Agent"
                     }
+                    Button { variant: ButtonVariant::Ghost, class: if chats_open() { "h-8 px-2 text-[12px] bg-surface-2" } else { "h-8 px-2 text-[12px]" },
+                        title: "The kept chats of this ticket",
+                        disabled: ready_place.is_none(),
+                        onclick: move |_| chats_open.toggle(),
+                        "Chats"
+                    }
                     Button { variant: ButtonVariant::Outline, class: "h-8 px-2 text-[12px]",
                         onclick: {
                             let ticket = ticket.clone();
-                            let key = key.clone();
-                            move |_| assistant.new_chat(&ticket, key.clone())
+                            move |_| {
+                                chats_open.set(false);
+                                assistant.new_chat(&ticket);
+                            }
                         },
                         "New chat"
                     }
@@ -580,6 +640,8 @@ pub(crate) fn AssistantPanel() -> Element {
                     ProblemAlert { title: "The assistant's settings cannot be read", message }
                 } else if showing_setup {
                     setup::Setup { current: settings.clone().ok().flatten() }
+                } else if let (true, Some(place)) = (chats_open(), ready_place.clone()) {
+                    ChatList { ticket: ticket.clone(), place, shown: chat.session.clone(), open: chats_open }
                 } else {
                     if let Some(note) = read_only {
                         p { class: "m-0 text-[13px] text-warn", "{note}" }
@@ -637,6 +699,62 @@ pub(crate) fn AssistantPanel() -> Element {
             if command.is_some() && !showing_setup {
                 Composer { ticket: ticket.clone(), busy: chat.busy, ready: phase == Phase::Ready && matches!(place, Some(Ok(_))) }
             }
+        }
+    }
+}
+
+/// The kept chats of `ticket`, newest first: a click shows one, Forget removes it.
+#[component]
+fn ChatList(ticket: String, place: Place, shown: Option<String>, open: Signal<bool>) -> Element {
+    let assistant = use_context::<Assistant>();
+    let mut revision = use_signal(|| 0_u64);
+    let _ = revision();
+    let kept = ChatStore::locate().map_or(Ok(Vec::new()), |store| store.list(&place.key));
+    rsx! {
+        match kept {
+            Err(message) => rsx! { ProblemAlert { title: "The kept chats cannot be read", message } },
+            Ok(chats) if chats.is_empty() => rsx! {
+                p { class: "m-0 text-ink-muted", "No chat of this ticket is kept yet. A chat is kept from its first message." }
+            },
+            Ok(chats) => rsx! {
+                ul { class: "m-0 p-0 list-none flex flex-col border-t border-line", "aria-label": "Kept chats",
+                    for saved in chats {
+                        li { key: "{saved.session}", class: "border-b border-line flex items-stretch",
+                            button {
+                                class: if shown.as_deref() == Some(saved.session.as_str()) { "flex-1 min-w-0 px-2 py-2 text-left flex flex-col gap-0.5 bg-surface-2" } else { "flex-1 min-w-0 px-2 py-2 text-left flex flex-col gap-0.5 hover:bg-surface-2" },
+                                "aria-current": shown.as_deref() == Some(saved.session.as_str()),
+                                onclick: {
+                                    let ticket = ticket.clone();
+                                    let place = place.clone();
+                                    let saved = saved.clone();
+                                    let shown = shown.clone();
+                                    move |_| {
+                                        if shown.as_deref() != Some(saved.session.as_str()) {
+                                            assistant.switch(&ticket, place.clone(), saved.clone());
+                                        }
+                                        open.set(false);
+                                    }
+                                },
+                                span { class: "font-mono text-[11px] text-ink-muted", "{saved.started} UTC" }
+                                span { class: "truncate", "{saved.title}" }
+                            }
+                            Button { variant: ButtonVariant::Ghost, class: "h-auto px-3 text-[12px]",
+                                title: "Remove this chat from the kept chats",
+                                onclick: {
+                                    let ticket = ticket.clone();
+                                    let key = place.key.clone();
+                                    let session = saved.session.clone();
+                                    move |_| {
+                                        assistant.forget(&ticket, &key, &session);
+                                        revision += 1;
+                                    }
+                                },
+                                "Forget"
+                            }
+                        }
+                    }
+                }
+            },
         }
     }
 }
