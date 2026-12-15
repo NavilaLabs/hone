@@ -2,12 +2,18 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/events/device.certified.schema.json",
   "title": "Payload of device.certified",
-  "description": "The certificate of a requested device, signed by the authority key. Of weight.",
+  "description": "The certificate of a requested device, signed by the authority key. Names the device's account and key, which must equal those of its device.requested. Of weight.",
   "type": "object",
-  "required": ["device"],
+  "required": ["device", "account", "key"],
   "properties": {
     "device": {
       "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "account": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "key": {
+      "$ref": "../common.schema.json#/$defs/Ed25519Key"
     }
   },
   "patternProperties": {

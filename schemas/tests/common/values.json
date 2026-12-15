@@ -92,7 +92,7 @@
   },
   "Base64": {
     "valid": ["", "aGk=", "aGVsbG8="],
-    "invalid": ["aGk", "a-b_", "aGVsbG8=="]
+    "invalid": ["aGk", "a-b_", "aGVsbG8==", "aGl=", "aGVsbG9=", "aGk==="]
   },
   "Ed25519Key": {
     "valid": ["APoeFvhOkzmr2pIk1HnZNYhzoHux9Q5IPgwXG4xpW6s="],
@@ -112,7 +112,8 @@
       "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCd9SxUVnZQcJNa1M4AFRed3BzzaXOxVcy964X0FkbIyU9kzbwj9NoWnTU7pT7KqZyyEUkZU9R0qnu0qzQLXSTE=",
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur anna@laptop",
       "ssh-dss AAAAB3NzaC1kc3M=",
-      "ssh-ed25519"
+      "ssh-ed25519",
+      "ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTl="
     ]
   },
   "Agent": {
