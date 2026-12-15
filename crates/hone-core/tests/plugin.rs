@@ -9,12 +9,12 @@ use serde_json::Value;
 
 fn case(name: &str) -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../schemas/tests/check")
+        .join("../../schemas/design-1/tests/check")
         .join(name)
 }
 
 fn schemas() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas/design-1")
 }
 
 fn interfaces() -> CheckRequest {

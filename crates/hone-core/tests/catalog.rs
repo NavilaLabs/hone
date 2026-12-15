@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 const TICKET: &str = "tk-9f2x4a8m";
 
 fn schemas() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas/design-1")
 }
 
 fn copy_directory(from: &Path, to: &Path) {

@@ -8,8 +8,8 @@ use serde_json::{Map, Value};
 use crate::error::{Category, Problem, pointer_problem};
 use crate::pointer::Pointer;
 
-const COMMON_SCHEMA: &str = include_str!("../../../schemas/common.schema.json");
-const CONFIG_SCHEMA: &str = include_str!("../../../schemas/config.schema.json");
+const COMMON_SCHEMA: &str = include_str!("../../../schemas/design-1/common.schema.json");
+const CONFIG_SCHEMA: &str = include_str!("../../../schemas/design-1/config.schema.json");
 
 pub(crate) const STANDARD_GATES: [&str; 12] = [
     "artifact-exists",

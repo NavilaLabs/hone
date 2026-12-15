@@ -1,5 +1,5 @@
 //! The replication contract (concept Section 4, "Replication"): the read and sync test cases
-//! under `schemas/tests/read/` and `schemas/tests/sync/`, convergence of two devices through a
+//! under `schemas/design-1/tests/read/` and `schemas/design-1/tests/sync/`, convergence of two devices through a
 //! shared folder, and the untrusted paths of a folder.
 
 use std::path::{Path, PathBuf};
@@ -13,7 +13,7 @@ const PROJECT: &str = "prj-8m2k4d7q";
 const TICKET: &str = "tk-9f2x4a8m";
 
 fn schemas() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas/design-1")
 }
 
 // A temporary directory with a project that names the scope of the test cases, removed on drop.

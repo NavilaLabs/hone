@@ -288,9 +288,10 @@ mod tests {
 
     #[test]
     fn canonical_form_is_stable() {
-        let document: Value =
-            serde_json::from_str(&repository_file("schemas/tests/config/valid/base.json"))
-                .expect("fixture is JSON");
+        let document: Value = serde_json::from_str(&repository_file(
+            "schemas/design-1/tests/config/valid/base.json",
+        ))
+        .expect("fixture is JSON");
         let resolved = Resolved::from_document(document).expect("valid");
         let bytes = resolved.file_contents();
         assert!(bytes.ends_with(b"}\n") && !bytes[..bytes.len() - 1].contains(&b'\n'));

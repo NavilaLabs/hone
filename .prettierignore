@@ -8,16 +8,16 @@ package-lock.json
 
 # Artifact fixtures: the YAML profile and the content hash are tested on their exact bytes,
 # and some of them are deliberately malformed.
-/schemas/tests/valid/
-/schemas/tests/invalid/
-/schemas/tests/profile/
-/schemas/tests/hash/
+/schemas/design-1/tests/valid/
+/schemas/design-1/tests/invalid/
+/schemas/design-1/tests/profile/
+/schemas/design-1/tests/hash/
 # Gate test cases: approvals in the review blocks carry content hashes, some files are malformed.
-/schemas/tests/check/
+/schemas/design-1/tests/check/
 # Resolution test cases: package hashes in lock.yaml cover the exact bytes. expected.json is formatted.
-/schemas/tests/resolve/**/*.yaml
-/schemas/tests/resolve/**/*.json
-!/schemas/tests/resolve/*/expected.json
+/schemas/design-1/tests/resolve/**/*.yaml
+/schemas/design-1/tests/resolve/**/*.json
+!/schemas/design-1/tests/resolve/*/expected.json
 
 # The resolved configuration and snapshots are the canonical form (RFC 8785) plus a newline.
 **/.hone/resolved.json

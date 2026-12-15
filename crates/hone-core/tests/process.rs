@@ -1,4 +1,4 @@
-//! The process store (concept Section 4): the event fixtures under `schemas/tests/events/`,
+//! The process store (concept Section 4): the event fixtures under `schemas/design-1/tests/events/`,
 //! appending, the reading rules, and the order.
 
 use std::collections::BTreeMap;
@@ -16,7 +16,7 @@ const DEVICE_A: &str = "dev-3k9a5h2t";
 const DEVICE_B: &str = "dev-7q2m8x4c";
 
 fn schemas() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas/design-1")
 }
 
 // A copy of a gate test project and an empty data directory, removed on drop.

@@ -18,7 +18,7 @@ const BOB: &str = "1ccf8933062b5a156c5f57ad39314916ec1cbf46db164a70721323b8523c7
 const CAROL: &str = "aafedddf5ce7c92b4d5172ecc41ddcff2d4a3bfe1a8a7970fa55b69870663c4c";
 
 fn schemas() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas/design-1")
 }
 
 // A temporary directory with a server configuration, removed on drop.

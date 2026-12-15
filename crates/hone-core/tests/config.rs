@@ -1,4 +1,4 @@
-//! The configuration fixtures under `schemas/tests/config/`: resolved documents that must pass,
+//! The configuration fixtures under `schemas/design-1/tests/config/`: resolved documents that must pass,
 //! fail the shape check, or fail the reference check.
 
 use std::path::{Path, PathBuf};
@@ -7,7 +7,7 @@ use hone_core::{Category, Resolved};
 
 fn fixtures(group: &str) -> Vec<PathBuf> {
     let directory = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../schemas/tests/config")
+        .join("../../schemas/design-1/tests/config")
         .join(group);
     let mut paths: Vec<PathBuf> = std::fs::read_dir(&directory)
         .unwrap_or_else(|error| panic!("{}: {error}", directory.display()))

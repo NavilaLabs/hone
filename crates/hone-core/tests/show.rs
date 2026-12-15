@@ -1,6 +1,6 @@
 //! Showing the resolved configuration with the layers of every definition and the lockfile
 //! (concept Section 12, "Showing the resolved configuration"), over the resolution test cases
-//! under `schemas/tests/resolve/`.
+//! under `schemas/design-1/tests/resolve/`.
 
 use std::path::{Path, PathBuf};
 
@@ -16,7 +16,7 @@ const NULL_REMOVAL_HASH: &str =
 
 fn case(name: &str) -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../schemas/tests/resolve")
+        .join("../../schemas/design-1/tests/resolve")
         .join(name)
 }
 

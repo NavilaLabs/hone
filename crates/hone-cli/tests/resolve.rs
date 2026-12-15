@@ -7,7 +7,7 @@ use serde_json::{Value, json};
 
 fn case(name: &str) -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../schemas/tests/resolve")
+        .join("../../schemas/design-1/tests/resolve")
         .join(name)
 }
 

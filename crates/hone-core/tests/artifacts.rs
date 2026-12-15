@@ -1,4 +1,4 @@
-//! The artifact test cases under `schemas/tests/` (concept Section 14): single files checked by
+//! The artifact test cases under `schemas/design-1/tests/` (concept Section 14): single files checked by
 //! their content, and the content hash.
 
 use std::path::{Path, PathBuf};
@@ -8,7 +8,7 @@ use serde_json::Value;
 use unicode_normalization::UnicodeNormalization;
 
 fn schemas() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas/design-1")
 }
 
 fn read(path: &Path) -> Vec<u8> {
@@ -20,7 +20,7 @@ fn json(path: &Path) -> Value {
         .unwrap_or_else(|error| panic!("{}: {error}", path.display()))
 }
 
-// The kinds of the standard package and of the project layer `schemas/tests/kinds/`, embedded
+// The kinds of the standard package and of the project layer `schemas/design-1/tests/kinds/`, embedded
 // as `resolve` would, in a valid resolved configuration.
 fn config() -> Resolved {
     let mut document = json(&schemas().join("tests/config/valid/base.json"));

@@ -14,9 +14,9 @@ use crate::exec;
 use crate::finding::{Code, Finding, Level};
 use crate::manifest::Lock;
 
-const COMMON_SCHEMA: &str = include_str!("../../../schemas/common.schema.json");
-const CONFIG_SCHEMA: &str = include_str!("../../../schemas/config.schema.json");
-const PLUGIN_SCHEMA: &str = include_str!("../../../schemas/plugin.schema.json");
+const COMMON_SCHEMA: &str = include_str!("../../../schemas/design-1/common.schema.json");
+const CONFIG_SCHEMA: &str = include_str!("../../../schemas/design-1/config.schema.json");
+const PLUGIN_SCHEMA: &str = include_str!("../../../schemas/design-1/plugin.schema.json");
 static OUTPUT_VALIDATOR: LazyLock<Validator> =
     LazyLock::new(|| plugin_validator("#/$defs/CheckOutput"));
 static RESOLVE_VALIDATOR: LazyLock<Validator> =

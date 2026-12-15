@@ -4,8 +4,8 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use jsonschema::{Registry, Validator};
 use serde_json::Value;
 
-const COMMON_SCHEMA: &str = include_str!("../../../schemas/common.schema.json");
-const EVENT_SCHEMA: &str = include_str!("../../../schemas/event.schema.json");
+const COMMON_SCHEMA: &str = include_str!("../../../schemas/design-1/common.schema.json");
+const EVENT_SCHEMA: &str = include_str!("../../../schemas/design-1/event.schema.json");
 const CROCKFORD: &[u8; 32] = b"0123456789abcdefghjkmnpqrstvwxyz";
 
 pub(crate) const THREAD_OPENED: &str = "thread.opened";

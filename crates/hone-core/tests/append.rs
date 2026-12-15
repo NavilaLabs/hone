@@ -1,5 +1,5 @@
 //! `append` on a server's store (concept Section 4, "Error codes"): the test cases under
-//! `schemas/tests/append/`, and a rejected call that leaves no trace.
+//! `schemas/design-1/tests/append/`, and a rejected call that leaves no trace.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -11,7 +11,7 @@ const WORKSPACE: &str = "local";
 const PROJECT: &str = "prj-8m2k4d7q";
 
 fn schemas() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas/design-1")
 }
 
 // A temporary data directory, removed on drop.

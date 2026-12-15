@@ -10,8 +10,8 @@ use crate::directory::{Artifact, Directory, Place};
 use crate::finding::{Code, Finding};
 use crate::pointer::Pointer;
 
-const COMMON_SCHEMA: &str = include_str!("../../../schemas/common.schema.json");
-const ARTIFACT_SCHEMA: &str = include_str!("../../../schemas/artifact.schema.json");
+const COMMON_SCHEMA: &str = include_str!("../../../schemas/design-1/common.schema.json");
+const ARTIFACT_SCHEMA: &str = include_str!("../../../schemas/design-1/artifact.schema.json");
 
 static COMMON: LazyLock<Value> =
     LazyLock::new(|| serde_json::from_str(COMMON_SCHEMA).expect("common.schema.json is JSON"));

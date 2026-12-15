@@ -1,4 +1,4 @@
-//! The resolution test cases under `schemas/tests/resolve/` (concept Section 14).
+//! The resolution test cases under `schemas/design-1/tests/resolve/` (concept Section 14).
 
 use std::path::{Path, PathBuf};
 
@@ -6,7 +6,8 @@ use hone_core::{Location, Origin, PackageDirectory, Problem, Resolved, resolve};
 use serde_json::Value;
 
 fn cases() -> Vec<PathBuf> {
-    let directory = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas/tests/resolve");
+    let directory =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas/design-1/tests/resolve");
     let mut cases: Vec<PathBuf> = std::fs::read_dir(&directory)
         .unwrap_or_else(|error| panic!("{}: {error}", directory.display()))
         .map(|entry| entry.expect("readable entry").path())

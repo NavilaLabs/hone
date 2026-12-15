@@ -6,7 +6,7 @@ use std::process::Command;
 
 use serde_json::{Value, json};
 
-const CASE: &str = "schemas/tests/check/no-open-blocking-threads-open/project";
+const CASE: &str = "schemas/design-1/tests/check/no-open-blocking-threads-open/project";
 
 fn project() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))

@@ -12,7 +12,7 @@ use crate::{Project, Server, SyncPeer};
 const TICKET: &str = "tk-9f2x4a8m";
 
 fn schemas() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas/design-1")
 }
 
 fn check_case(name: &str) -> PathBuf {

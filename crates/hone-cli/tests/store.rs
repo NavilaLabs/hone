@@ -5,7 +5,7 @@ use std::process::{Command, Output};
 
 use serde_json::{Value, json};
 
-const CASE: &str = "schemas/tests/check/no-open-blocking-threads-open";
+const CASE: &str = "schemas/design-1/tests/check/no-open-blocking-threads-open";
 const PROJECT: &str = "prj-8m2k4d7q";
 const SEEDED_DEVICE: &str = "dev-3k9a5h2t";
 

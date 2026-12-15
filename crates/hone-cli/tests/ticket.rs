@@ -6,7 +6,7 @@ use std::process::{Command, Output};
 
 use serde_json::{Value, json};
 
-const CASE: &str = "schemas/tests/resolve/defaults/project";
+const CASE: &str = "schemas/design-1/tests/resolve/defaults/project";
 
 // A copy of a resolve test case with a second profile, a selection rule, and a step that runs
 // `steps-complete`, plus a data and a configuration directory, removed on drop.

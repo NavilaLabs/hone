@@ -6,7 +6,7 @@ use std::process::{Command, Output};
 
 use serde_json::{Value, json};
 
-const CASE: &str = "schemas/tests/check/no-open-blocking-threads-open";
+const CASE: &str = "schemas/design-1/tests/check/no-open-blocking-threads-open";
 
 fn repository() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")

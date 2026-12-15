@@ -46,13 +46,13 @@ impl Scratch {
         if root.exists() {
             std::fs::remove_dir_all(&root).expect("removable");
         }
-        let case = repository().join("schemas/tests/check/no-open-blocking-threads-open");
+        let case = repository().join("schemas/design-1/tests/check/no-open-blocking-threads-open");
         copy(&case.join("project"), &root.join("project"));
         Self { root }
     }
 
     fn with_store(self) -> Self {
-        let case = repository().join("schemas/tests/check/no-open-blocking-threads-open");
+        let case = repository().join("schemas/design-1/tests/check/no-open-blocking-threads-open");
         copy(&case.join("data"), &self.root.join("data"));
         self
     }
@@ -504,7 +504,7 @@ async fn a_ticket_starts_changes_and_refuses_a_stale_configuration() {
     let root = std::env::temp_dir().join(format!("hone-gui-{}-start", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     copy(
-        &repository().join("schemas/tests/resolve/defaults/project"),
+        &repository().join("schemas/design-1/tests/resolve/defaults/project"),
         &root.join("project"),
     );
     let hone = Hone::with_binary(binary(), root.join("project"))
@@ -702,7 +702,7 @@ async fn an_artifact_is_shown_saved_checked_and_created_through_the_command_line
 
 #[tokio::test]
 async fn a_file_is_shown_at_the_line_of_a_symbol() {
-    let root = repository().join("schemas/tests/check/module-anchors-resolve-resolved/project");
+    let root = repository().join("schemas/design-1/tests/check/module-anchors-resolve-resolved/project");
     let hone = Hone::with_binary(binary(), root);
     let found = hone
         .file("src/payments/fee.rs", Some("Fee::total"))
@@ -732,7 +732,7 @@ async fn a_file_is_shown_at_the_line_of_a_symbol() {
 
 #[tokio::test]
 async fn show_config_gives_the_layers_and_the_lockfile() {
-    let case = repository().join("schemas/tests/resolve/null-removal");
+    let case = repository().join("schemas/design-1/tests/resolve/null-removal");
     let hone = Hone::with_binary(binary(), case.join("project"))
         .with_packages(Some(case.join("packages")));
     let ConfigView::Shown(shown) = hone.show_config().await.expect("hone runs") else {
@@ -750,7 +750,7 @@ async fn show_config_gives_the_layers_and_the_lockfile() {
     assert_eq!(shown.lock["packages"]["acme/base"]["version"], "1.0.0");
     assert!(!case.join("project/.hone/resolved.json").exists());
 
-    let case = repository().join("schemas/tests/resolve/error-plugin-hash");
+    let case = repository().join("schemas/design-1/tests/resolve/error-plugin-hash");
     let hone = Hone::with_binary(binary(), case.join("project"))
         .with_packages(Some(case.join("packages")));
     let ConfigView::Failed { problems, lock } = hone.show_config().await.expect("hone runs") else {

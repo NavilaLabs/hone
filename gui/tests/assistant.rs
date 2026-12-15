@@ -60,7 +60,7 @@ impl Scratch {
         if root.exists() {
             std::fs::remove_dir_all(&root).expect("removable");
         }
-        let case = repository().join("schemas/tests/check/no-open-blocking-threads-open");
+        let case = repository().join("schemas/design-1/tests/check/no-open-blocking-threads-open");
         copy(&case.join("project"), &root.join("project"));
         copy(&case.join("data"), &root.join("data"));
         Self { root }

@@ -7,7 +7,7 @@ use std::process::{Command, Output, Stdio};
 
 use serde_json::{Value, json};
 
-const CASE: &str = "schemas/tests/check/no-open-blocking-threads-open/project";
+const CASE: &str = "schemas/design-1/tests/check/no-open-blocking-threads-open/project";
 const DECISION: &str = "design/decisions/dec-7k3m2q8p-payment-async.md";
 
 fn repository() -> PathBuf {
@@ -581,7 +581,8 @@ fn file_show_reads_regular_files_below_the_root() {
 
 #[test]
 fn file_show_asks_the_language_plugin_for_a_symbol() {
-    let root = repository().join("schemas/tests/check/module-anchors-resolve-resolved/project");
+    let root =
+        repository().join("schemas/design-1/tests/check/module-anchors-resolve-resolved/project");
     let show = |symbol: &str| -> Value {
         let output = Command::new(env!("CARGO_BIN_EXE_hone"))
             .args([

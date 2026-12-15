@@ -1,4 +1,4 @@
-//! The gate test cases under `schemas/tests/check/` (concept Section 14).
+//! The gate test cases under `schemas/design-1/tests/check/` (concept Section 14).
 
 use std::path::{Path, PathBuf};
 
@@ -6,7 +6,7 @@ use hone_core::{CheckReport, CheckRequest, GateClass, Level, check, check_edit, 
 use serde_json::Value;
 
 fn cases_directory() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas/tests/check")
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas/design-1/tests/check")
 }
 
 fn case(name: &str) -> PathBuf {
