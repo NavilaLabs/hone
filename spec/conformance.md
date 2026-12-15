@@ -10,6 +10,8 @@ An implementation proves its level ([README](README.md#conformance-levels)) with
 | `canonical/` | Reader | The canonical form ([data](data.md))           |
 | `common/`    | Reader | The common definitions of `common.schema.json` |
 | `payloads/`  | Reader | The payloads of the event types                |
+| `events/`    | Reader | The envelope of an event                       |
+| `state/`     | Reader | The state of objects computed from events      |
 
 An implementation of a level MUST pass every suite of that level and of the levels below it.
 
@@ -35,3 +37,7 @@ An implementation of a level MUST pass every suite of that level and of the leve
 ## Events
 
 `schemas/tests/events/valid/<case>.json` is an event that MUST pass the checks of [history](history.md), rule 3. `schemas/tests/events/invalid/<case>.json` MUST fail them; `invalid/expected.txt` has one line per file, sorted: the file name, a space, and the code of the first failing check. Signatures in these cases are well-formed but not real; they are verified by the test cases of the Node level.
+
+## State
+
+`schemas/tests/state/<case>.json` holds an object with a `description`, a list `events`, and the expected states. Each entry of `events` is a positioned event ([history](history.md), rule 7) with its `verdict`, `accepted` or `rejected`, and for a rejected one its `code`; positions count from 1 without gaps. A reader takes the verdicts as given. `tickets` maps the ID of every ticket the events name to its state after the last event, which MUST equal the state the implementation computes ([tickets](tickets.md)), compared as data, and matches `schemas/state/ticket.schema.json`.

@@ -89,7 +89,7 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 
 29. `project.read` on a project allows reading its scope and every scope below it ([history](history.md)). There is no visibility below a project: work that only some may see belongs to a project of its own.
 30. Every member of a layer or project MAY read the scopes of the layers of its path, because judging an event needs their members, groups, and roles. Reading the scope of any other layer needs `layer.read` there.
-31. A project MAY name one other project of the tenant whose scope its rules read ([configuration](configuration.md)). Every member of the naming project needs `project.read` on the named project; a node that cannot read it cannot judge the naming project's events.
+31. A project MAY name other projects of the tenant whose scopes its rules read ([configuration](configuration.md)). Every member of the naming project needs `project.read` on each named project; a node that cannot read one of them cannot judge the naming project's events.
 32. Revoking a right to read stops new content, never content already delivered.
 
 ## Exceptions

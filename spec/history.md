@@ -54,7 +54,7 @@ Everything that happens in hone is an event. This chapter defines the envelope o
     | --------------------------------------- | -------------------------------------------------------------------------- |
     | `tenant`                                | The tenant, accounts, keys, devices, the authority, the protocol version   |
     | `layer/<layer>`                         | A layer's configuration, members, groups, and roles                        |
-    | `project/<project>`                     | The project itself and the creation records of its numbered objects        |
+    | `project/<project>`                     | The project itself, its drafts' creation, and the number records           |
     | `project/<project>/ticket/<ticket>`     | A ticket with its steps, exceptions, comments, sessions, changes, and time |
     | `project/<project>/document/<document>` | A document with its edits, approvals, and comment threads                  |
     | `project/<project>/question/<question>` | A question with its answers and its thread                                 |
@@ -65,14 +65,14 @@ Everything that happens in hone is an event. This chapter defines the envelope o
 16. A rule judging an event reads, up to the position before the event:
     - for an event in `tenant`: the scope `tenant`;
     - for an event in a layer's scope: `tenant` and the scopes of the layers of its path ([tenancy](tenancy.md));
-    - for an event in a project or below it: `tenant`, the scopes of the layers of the project's path, the project's scope and every scope below it, and the same of the one project it names to read ([configuration](configuration.md)).
+    - for an event in a project or below it: `tenant`, the scopes of the layers of the project's path, the project's scope and every scope below it, and the same of each project it names to read ([configuration](configuration.md)).
 
     It reads nothing else. A reference to anything outside is shown, never checked.
 
 ## Numbers
 
-17. A ticket, a question, and a document are created by an event in the project's scope, the **creation record**, that names the object's ID and, for a document, its kind. Everything else about the object is written in the object's own scope.
-18. The number of an object is 1 plus the number of accepted creation records of the same counter before its record's position: tickets and questions per project, documents per project and document kind ([data](data.md)). A record that is rejected gets no number and takes none. A number is never given again, also after the object is deleted or moved.
+17. A ticket, a question, and a document begin as a **draft**: an event in the project's scope that names the object's ID creates its scope, without a number. Everything else about the object is written in the object's own scope. **Submitting** it writes the **number record**, an event in the project's scope that names the object's ID and, for a document, its kind; each chapter names the events that are number records of its objects. A draft is never judged by the configuration of its object; submitting it is.
+18. The number of an object is 1 plus the number of accepted number records of the same counter before its record's position: tickets and questions per project, documents per project and document kind ([data](data.md)). A record that is rejected gets no number and takes none. A number is never given again, also after the object is deleted or moved. An object that arrives from another project gets a number of the target's counter by its arrival record ([tickets](tickets.md)).
 
 ## Deleting
 
@@ -80,14 +80,18 @@ Everything that happens in hone is an event. This chapter defines the envelope o
 20. From the position of `scope.deleted` on, every node MUST remove the payloads of the events of the deleted scope and of every scope below it; their positions, IDs, and verdicts remain. A later event in a deleted scope MUST be rejected (`scope-deleted`). The deletion event itself is never deleted.
 21. A node that joins after a deletion cannot judge the events before it again. It starts from a **checkpoint**: the state of the objects and the verdicts of every position up to a position after the deletion, provided by a node whose account holds `checkpoint.provide` on the top layer. The joining node MUST check the checkpoint against the hashes the store keeps of the deleted records, and judges every later event itself. The format of a checkpoint belongs to the wire between nodes and is defined with it.
 
+## Moving scopes
+
+22. Moving a ticket to another project ([tickets](tickets.md)) moves the events of its scope, and of the scopes of the questions that arose in it, to scopes of the target project. From the position at which the move completes, the store MUST deliver these events to the readers of the target scope and MUST remove them at the old place as rule 20 removes a deleted scope. An event is not rewritten by moving: its `scope` member still names the old scope, and its signatures stay valid. A node judges an event that names the old scope of a moved scope as an event of the new scope. A node that cannot read the old project MUST NOT judge the moved events again; it takes their verdicts from the store, as from a checkpoint (rule 21).
+
 ## Protocol version
 
-22. `tenant.created` states the tenant's protocol version ([tenancy](tenancy.md)). `protocol.changed` raises it, in the scope `tenant`; it needs `layer.configure` on the top layer and is an event of weight. A version lower than or equal to the current one is rejected (`protocol-not-raised`).
-23. Every event is judged by the rules of the version in force at its position. A node that does not implement that version MUST NOT judge events from that position on and MUST show that it stopped.
+23. `tenant.created` states the tenant's protocol version ([tenancy](tenancy.md)). `protocol.changed` raises it, in the scope `tenant`; it needs `layer.configure` on the top layer and is an event of weight. A version lower than or equal to the current one is rejected (`protocol-not-raised`).
+24. Every event is judged by the rules of the version in force at its position. A node that does not implement that version MUST NOT judge events from that position on and MUST show that it stopped.
 
 ## What hone needs from the store below
 
-24. hone defines no store and no wire. Until the wire of es-dcb is stable, the wire between nodes and the server belongs to the implementation. The store below MUST provide:
+25. hone defines no store and no wire. Until the wire of es-dcb is stable, the wire between nodes and the server belongs to the implementation. The store below MUST provide:
     1. one order per tenant, with a position and a non-decreasing time for every event (rule 5);
     2. the order of submission for the events of one device (rule 8);
     3. appending with a condition: only if nothing matching a query was added since a position;
@@ -95,4 +99,5 @@ Everything that happens in hone is an event. This chapter defines the envelope o
     5. reading and subscribing from a position, per scope;
     6. scopes with rights to read and to write, enforced by the store (rules 14 to 16 and [tenancy](tenancy.md));
     7. deleting a scope at a position, keeping a hash of every deleted record (rules 19 to 21);
-    8. for each rule, reading the scopes of rule 16.
+    8. for each rule, reading the scopes of rule 16;
+    9. moving the events of named scopes, and of every scope below them, to other scopes at a position, unchanged and with their positions and verdicts, and removing them at the old place (rule 22).

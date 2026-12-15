@@ -15,9 +15,9 @@ This chapter defines the configuration a layer carries, the settings that count 
 4. Settings count as they are at an event's position, like rights, and are never frozen with a ticket. For a layer or project X at a position:
    - the event types of weight are those of [identity](identity.md) and every entry of the `weight` lists of the layers of the path of X;
    - the allowed SSH key types are `signatures.ssh` of the top layer ([identity](identity.md));
-   - the project X reads the project its `reads` names ([tenancy](tenancy.md)).
+   - the project X reads the projects its `reads` names ([tenancy](tenancy.md)).
 5. `reads` MAY be set only in a project's configuration, `signatures` only in the top layer's; a personal layer holds no settings. A configuration that sets a setting elsewhere MUST be rejected with the code `setting-misplaced`.
-6. `reads` MUST name another project of the tenant that exists at the event's position (`reads-invalid`). Reading is not transitive: the project that the named project reads is not read.
+6. Each entry of `reads` MUST name another project of the tenant that exists at the event's position (`reads-invalid`). Reading is not transitive: a project that a named project reads is not read.
 
 ## Directions
 

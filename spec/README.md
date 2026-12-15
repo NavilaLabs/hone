@@ -30,7 +30,7 @@ An implementation claims one level and proves it with the test cases of that lev
 | [Tenancy](tenancy.md)             | Tenant, layers, projects, members, groups, roles, rights, seeing, exceptions   | 4       | Written                 |
 | [History](history.md)             | Events, order, judging at a position, numbers, scopes, deleting, the store     | 5       | Written                 |
 | [Configuration](configuration.md) | Layer configuration, settings, packages, tightening, resolving, snapshots      | 6       | Written                 |
-| Tickets                           | Fields, statuses, relations, moving, time, observed context                    | 7       | Planned                 |
+| [Tickets](tickets.md)             | Drafts, fields, statuses, priorities, links, moving, time, observed context    | 3, 7    | Written                 |
 | Workflow                          | Steps, profiles, selection, order, outcomes, rounds, skipping, variants, facts | 8       | Planned                 |
 | [Plugins](plugins.md)             | Slots, rules and checks, the query, capabilities, manifest, runtime            | 9       | Planned (design-1 text) |
 | Standard plugins                  | The plugins of `hone/core`: parameters, behaviour, codes                       | 8, 9    | Planned                 |

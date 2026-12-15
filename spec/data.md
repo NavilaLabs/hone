@@ -40,7 +40,7 @@ This chapter defines the building blocks every other format uses: the data model
 
 ## Numbers
 
-15. Tickets, questions, and documents have a **number** besides their ID: a positive integer, counted from 1 without gaps in the order of creation. Tickets and questions are counted per project; documents per project and document kind. How a number is assigned is defined in [history](history.md).
+15. Tickets, questions, and documents have a **number** besides their ID: a positive integer, counted from 1 without gaps in the order of submission; a draft has none. Tickets and questions are counted per project; documents per project and document kind. How a number is assigned is defined in [history](history.md).
 16. A number is a display key for people, never a reference. Display forms are informative: `#42` and `webshop#42` for tickets, `Q 7` and `webshop Q 7` for questions, `ADR 12` for documents, with the label of the document kind.
 
 ## Names
