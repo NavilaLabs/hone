@@ -2,13 +2,13 @@
 
 hone's own WebAssembly plugins (concept Section 9). They form a Cargo workspace of their own, because they build for the target `wasm32-wasip1` and the main workspace builds for the host.
 
-| Plugin                                                    | Purpose                                                                                                                                                                                                                                                                    |
-| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `lang-rust`                                               | A language plugin (concept Section 9, "Language plugins"): resolves Rust symbols and computes the public API of `.rs` files for the standard gates `module-anchors-resolve` and `public-api-has-decision`. Shipped as the package `hone/lang-rust` (`schemas/lang-rust/`). |
-| `lang-tree`                                               | The shared engine of the tree-sitter language plugins: parses a file, collects its nested declarations, and answers `resolve` and `public_api`. One module of rules per language.                                                                                          |
-| `lang-typescript`, `lang-python`, `lang-php`, `lang-dart` | Language plugins on `lang-tree` for TypeScript and JavaScript, Python, PHP, and Dart, each shipped as the package `hone/lang-<language>` (`schemas/lang-<language>/`).                                                                                                     |
-| `token-form`                                              | The token form of the types in a public API entry (`spec/plugins.md`, item 32), shared by `lang-tree` and `lang-rust`.                                                                                                                                                     |
-| `probe`                                                   | A test plugin for the gate test cases. The parameter `mode` selects its behaviour (findings, echo, read, write, trap, timeout, memory, invalid output). As a language plugin, the first symbol or file name selects it (`trap`, `extra` for one result too many).          |
+| Plugin                                                    | Purpose                                                                                                                                                                                                                                                                             |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lang-rust`                                               | A language plugin (concept Section 9, "Language plugins"): resolves Rust symbols and computes the public API of `.rs` files for the standard gates `module-anchors-resolve` and `public-api-has-decision`. Shipped as the package `hone/lang-rust` (`schemas/design-1/lang-rust/`). |
+| `lang-tree`                                               | The shared engine of the tree-sitter language plugins: parses a file, collects its nested declarations, and answers `resolve` and `public_api`. One module of rules per language.                                                                                                   |
+| `lang-typescript`, `lang-python`, `lang-php`, `lang-dart` | Language plugins on `lang-tree` for TypeScript and JavaScript, Python, PHP, and Dart, each shipped as the package `hone/lang-<language>` (`schemas/design-1/lang-<language>/`).                                                                                                     |
+| `token-form`                                              | The token form of the types in a public API entry (`spec/plugins.md`, item 32), shared by `lang-tree` and `lang-rust`.                                                                                                                                                              |
+| `probe`                                                   | A test plugin for the gate test cases. The parameter `mode` selects its behaviour (findings, echo, read, write, trap, timeout, memory, invalid output). As a language plugin, the first symbol or file name selects it (`trap`, `extra` for one result too many).                   |
 
 ## Building
 
@@ -22,13 +22,13 @@ cargo clippy --release --target wasm32-wasip1 -- -D warnings
 cargo fmt --check
 ```
 
-The modules land in `plugins/target/wasm32-wasip1/release/`. `cargo test` of the main workspace needs neither this target nor network: the gate test cases under `schemas/tests/check/` contain the built `.wasm` files, and their configurations and lockfiles name the hashes of exactly these bytes.
+The modules land in `plugins/target/wasm32-wasip1/release/`. `cargo test` of the main workspace needs neither this target nor network: the gate test cases under `schemas/design-1/tests/check/` contain the built `.wasm` files, and their configurations and lockfiles name the hashes of exactly these bytes.
 
 After a change to a plugin, rebuild it, copy the new module into every test case that uses it (`.hone/plugins/<name>.wasm`), and update the hash in the case's `resolved.json`, snapshot, ticket record, and lockfiles. A compiler update alone can change the bytes, so only rebuild when the source changes.
 
 ## Using `lang-rust`
 
-The package `hone/lang-rust` holds the plugin file; copy `schemas/lang-rust/plugins/lang-rust.wasm` to `.hone/plugins/lang-rust.wasm` and approve it in `.hone/lock.yaml`:
+The package `hone/lang-rust` holds the plugin file; copy `schemas/design-1/lang-rust/plugins/lang-rust.wasm` to `.hone/plugins/lang-rust.wasm` and approve it in `.hone/lock.yaml`:
 
 ```yaml
 # schemas/lang-rust/plugins/lang-rust.yaml
@@ -48,7 +48,7 @@ public-api:
   params: { anchored: module, binding: decision }
 ```
 
-`module-anchors-resolve` needs neither changed paths nor a base state; a symbol in a file that no language plugin handles is the warning `symbol-unchecked`. `public-api-has-decision` needs `--changed` and `--base <dir>`; a hit file that no language plugin handles is the warning `api-unchecked`. After a rebuild of a language plugin, also copy its module into `schemas/lang-<language>/plugins/`; a test checks that the package and its test case carry the same bytes. A rebuilt `lang-rust`, or any change under `schemas/standard/`, also changes the example `examples/payments` (its lock entries, `resolved.json`, and the ticket's snapshot); the test `example` of `hone-cli` turns red until it is updated.
+`module-anchors-resolve` needs neither changed paths nor a base state; a symbol in a file that no language plugin handles is the warning `symbol-unchecked`. `public-api-has-decision` needs `--changed` and `--base <dir>`; a hit file that no language plugin handles is the warning `api-unchecked`. After a rebuild of a language plugin, also copy its module into `schemas/design-1/lang-<language>/plugins/`; a test checks that the package and its test case carry the same bytes. A rebuilt `lang-rust`, or any change under `schemas/design-1/standard/`, also changes the example `examples/payments` (its lock entries, `resolved.json`, and the ticket's snapshot); the test `example` of `hone-cli` turns red until it is updated.
 
 ## Symbols per language
 

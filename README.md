@@ -21,16 +21,16 @@ hone is an open protocol and a reference implementation for recording design art
 
 ## Repository layout
 
-| Path                  | Content                                                    |
-| --------------------- | ---------------------------------------------------------- |
-| `docs/`               | The protocol concept, the source for the specification     |
-| `schemas/`            | JSON Schemas and conformance test cases (`schemas/tests/`) |
-| `schemas/standard/`   | The presets of the package `hone/standard`                 |
-| `spec/`               | The normative protocol specification, chapter by chapter   |
-| `crates/hone-core/`   | The Rust reference implementation as a library             |
-| `crates/hone-cli/`    | The CLI (binary `hone`), the base for a later GUI          |
-| `crates/hone-mcp/`    | The MCP server over stdio, started by `hone mcp`           |
-| `crates/hone-server/` | The reference replication server, started by `hone serve`  |
+| Path                         | Content                                                             |
+| ---------------------------- | ------------------------------------------------------------------- |
+| `docs/`                      | The protocol concept, the source for the specification              |
+| `schemas/design-1/`          | JSON Schemas and conformance test cases (`schemas/design-1/tests/`) |
+| `schemas/design-1/standard/` | The presets of the package `hone/standard`                          |
+| `spec/`                      | The normative protocol specification, chapter by chapter            |
+| `crates/hone-core/`          | The Rust reference implementation as a library                      |
+| `crates/hone-cli/`           | The CLI (binary `hone`), the base for a later GUI                   |
+| `crates/hone-mcp/`           | The MCP server over stdio, started by `hone mcp`                    |
+| `crates/hone-server/`        | The reference replication server, started by `hone serve`           |
 
 Run the tests:
 
@@ -38,7 +38,7 @@ Run the tests:
 cargo test
 ```
 
-`cargo test` covers the resolved configuration, the resolution test cases, the artifact fixtures, the content hash, the gate test cases (`schemas/tests/check/`, including plugin and `exec` gates), the plugin input, the event fixtures and the process store (`schemas/tests/events/`), the replication test cases (`schemas/tests/read/`, `schemas/tests/sync/`, `schemas/tests/append/`), the replication server over HTTP, and every MCP tool.
+`cargo test` covers the resolved configuration, the resolution test cases, the artifact fixtures, the content hash, the gate test cases (`schemas/design-1/tests/check/`, including plugin and `exec` gates), the plugin input, the event fixtures and the process store (`schemas/design-1/tests/events/`), the replication test cases (`schemas/design-1/tests/read/`, `schemas/design-1/tests/sync/`, `schemas/design-1/tests/append/`), the replication server over HTTP, and every MCP tool.
 
 ## Checking
 

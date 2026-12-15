@@ -2,14 +2,14 @@
 
 A small project to look at hone as it stands: a Rust library, its design artifacts, one ticket in progress, and the events of that ticket.
 
-| What                                                                                         | Where                                                                      |
-| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Configuration: roles, steps, two profiles, selection                                         | `.hone/`, on top of the packages `hone/standard` and `hone/lang-rust`      |
-| Packages                                                                                     | `packages/hone/` links to `schemas/`, so they are the repository's presets |
-| Code                                                                                         | `src/payments/fee.rs`; `base/` is the state before `Fee::cents` was added  |
-| Module, spec, decision                                                                       | `design/`; the decision is accepted, approved by alice, and condensed      |
-| Ticket `tk-y4075sb1` (`risk: high`, profile `standard`)                                      | `design/tickets/tk-y4075sb1/`, snapshot in `.hone/snapshots/`              |
-| Events: start, approvals, a resolved question, an open blocking concern, step `specify` done | `shared/`, a shared folder with the log of one device                      |
+| What                                                                                         | Where                                                                               |
+| -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Configuration: roles, steps, two profiles, selection                                         | `.hone/`, on top of the packages `hone/standard` and `hone/lang-rust`               |
+| Packages                                                                                     | `packages/hone/` links to `schemas/design-1/`, so they are the repository's presets |
+| Code                                                                                         | `src/payments/fee.rs`; `base/` is the state before `Fee::cents` was added           |
+| Module, spec, decision                                                                       | `design/`; the decision is accepted, approved by alice, and condensed               |
+| Ticket `tk-y4075sb1` (`risk: high`, profile `standard`)                                      | `design/tickets/tk-y4075sb1/`, snapshot in `.hone/snapshots/`                       |
+| Events: start, approvals, a resolved question, an open blocking concern, step `specify` done | `shared/`, a shared folder with the log of one device                               |
 
 The kind `decision` comes from `hone/standard` and gets one more status from the project, so the configuration shows a definition with two layers.
 
