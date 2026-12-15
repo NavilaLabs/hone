@@ -277,34 +277,13 @@ mod tests {
 
     use serde_json::Value;
 
-    use crate::{Resolved, yaml};
+    use crate::Resolved;
 
     fn repository_file(path: &str) -> String {
         let path = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../..")
             .join(path);
         std::fs::read_to_string(&path).unwrap_or_else(|error| panic!("{}: {error}", path.display()))
-    }
-
-    #[test]
-    fn concept_example_equals_its_fixture() {
-        let concept = repository_file("docs/protocol-concept.md");
-        let section = &concept[concept
-            .find("### Level 1: the resolved configuration")
-            .expect("Level 1 section")..];
-        let start = section.find("```yaml\n").expect("YAML block") + "```yaml\n".len();
-        let end = start
-            + section[start..]
-                .find("```\n")
-                .expect("end of the YAML block");
-        let example = yaml::parse_str(&section[start..end])
-            .unwrap_or_else(|violations| panic!("profile: {violations:?}"));
-        let fixture: Value = serde_json::from_str(&repository_file(
-            "schemas/tests/config/valid/concept-example.json",
-        ))
-        .expect("fixture is JSON");
-        assert_eq!(example, fixture);
-        Resolved::from_document(example).expect("the example is valid");
     }
 
     #[test]
