@@ -117,6 +117,10 @@ A layer may add event types to this list, never remove any. Signing every event 
 
 **Agents.** An agent always acts on behalf of a person. Every event names the person and, where an agent acted, the agent: its product and, if known, its model ("Claude Code for Ben"). An agent works through the device of its person and never holds the person's SSH key. So it can write only events that need no direct SSH signature, and it may at most do what its person may. Two rules narrow that further: an agent never grants or uses an exception, and an agent completes a step alone only where the step allows it (Section 8); such a completion carries the device's signature and names the agent.
 
+**Algorithms.** Every signature names its algorithm. Version 1 allows these SSH key types: `ssh-mldsa44-ed25519` (hybrid, safe against quantum computers, recommended), `ssh-ed25519`, `sk-ssh-ed25519@openssh.com`, `ecdsa-sha2-nistp384`, and RSA with at least 3072 bits (`rsa-sha2-512`). NIST P-256 is not allowed: it is suspected to be weaker than assumed, and browsers stop trusting it in 2027. Device keys and the authority key are Ed25519, like the node keys of es-dcb. The top layer may tighten the list by removing algorithms, for example to hybrid keys only; when an algorithm is broken, it is removed without changing the protocol. Limit: until device keys can be switched, a break of Ed25519 would make device signatures forgeable; events of weight still carry the account's SSH signature.
+
+**Managing accounts.** An account with `account.create` creates accounts; an account with `account.manage` registers and revokes keys and devices of other accounts and deactivates accounts, for example when a key is lost or a person leaves. Every account manages its own keys and devices.
+
 Logging in with a company identity (SSO) can be added by the product as an extension; it ends in the same keys and certificates.
 
 ### Members and groups
@@ -133,6 +137,8 @@ Whoever creates a tenant holds every right on the top layer, including naming wh
 
 | Right                         | Allows                                                                                |
 | ----------------------------- | ------------------------------------------------------------------------------------- |
+| `account.create`              | Creating an account                                                                   |
+| `account.manage`              | Registering and revoking other accounts' keys and devices, deactivating accounts      |
 | `layer.read`                  | Reading a layer's configuration, members, groups, and roles                           |
 | `layer.create`                | Creating a layer below                                                                |
 | `layer.configure`             | Changing a layer's configuration (Section 6)                                          |
@@ -166,7 +172,7 @@ Custom rights live in the namespace `x-<name>` (for example `x-deploy`). The cor
 
 A **role** bundles rights (for example "architect": `project.read`, `document.edit`, `document.approve`). A layer defines roles and assigns them to accounts or groups for itself and everything below it. A lower layer may take rights away from a role defined above, never add any. It may assign roles to its own members for its own subtree, with `layer.manage-members`: if Acme says "only architects approve", team A may still decide that Ben is an architect in team A, and Acme's rule holds unchanged. `exception.grant` is the one right a lower layer can never assign: only the layer whose rule it concerns names who holds it.
 
-**Default.** Without any rule, every member has every right except `exception.grant`, which always needs someone named for it. That is what "loose by default" means for permissions.
+**Default.** The package `hone/core` (Section 6) ships the role `member` with every right except `exception.grant`, which always needs someone named for it, and every member holds it. That is what "loose by default" means for permissions. The top layer adopting `hone/core` may change `member` or replace it with roles of its own; below, layers may only take rights away from it. Without `member`, a member holds only the roles assigned to them.
 
 ### Seeing
 
@@ -291,7 +297,7 @@ A layer **adopts** a package by name, version, and hash. It may change anything 
 
 hone defines two packages:
 
-- **`hone/core`** holds the standard plugins of every slot (Section 9): how hone decides when a step is done, what follows it, and so on. Without it nothing can be decided, so a new tenant's top layer adopts it when the tenant is created. A layer may replace any of its plugins like any other configuration.
+- **`hone/core`** holds the standard plugins of every slot (Section 9): how hone decides when a step is done, what follows it, and so on; and the role `member` (Section 4). Without it nothing can be decided, so a new tenant's top layer adopts it when the tenant is created. A layer may replace any of its plugins like any other configuration.
 - **`hone/standard`** holds the presets a team works with: the document kinds spec, decision, test plan, and module, and steps and profiles that use them. Nothing in it is required, so adopting it changes nothing that is enforced. The product offers it when a tenant is created; adopting it is a choice.
 
 This separates how hone decides from what a team works with.
