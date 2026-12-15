@@ -1,0 +1,99 @@
+# Tenancy
+
+Level: Reader for the formats and the state, Node for judging rights. Schemas: `schemas/events/tenant.*`, `layer.*`, `project.*`, `member.*`, `group.*`, `role.*`, and `exception.*` (`.schema.json`). Test cases: `schemas/tests/payloads/` ([conformance](conformance.md)).
+
+This chapter defines the tree of layers and projects, membership, groups, roles, rights, seeing, and exceptions. Accounts and signatures are defined in [identity](identity.md), scopes and positions in [history](history.md), the configuration a layer carries in [configuration](configuration.md).
+
+## Tenant
+
+1. A **tenant** is one isolated world. No reference, configuration, or event crosses tenants.
+2. `tenant.created` is the first event of a tenant's history, in the scope `tenant`. Its payload names the tenant's ID and name, the protocol version, the authority key, the creating account (as `account.created` does), and its first device (as `device.requested` does). It carries the signatures `device`, `account`, and `authority`; it is the only event that is valid without a certified device ([identity](identity.md)).
+3. The tenant is the **top layer**; its layer ID is the tenant's ID. `tenant.created` defines the role `owner` on the top layer with every right of rule 24, `exception.grant` included, and assigns it to the creating account. `owner` is afterwards an ordinary role.
+4. An event that would leave the top layer without any account holding `layer.manage-members` there MUST be rejected with the code `last-manager`.
+
+## Layers and projects
+
+5. Layers form a tree below the top layer. `layer.created` creates a layer below a parent layer, with an ID and a name; it needs `layer.create` on the parent. `layer.renamed` changes the name and needs `layer.configure` on the layer.
+6. A **project** is a leaf of the tree: no layer or project hangs below it. `project.created` creates a project at a layer, with an ID, a name, and a **key**; it needs `project.create` on that layer. The key is a name ([data](data.md)) and MUST be unique among the projects of the tenant, otherwise the event MUST be rejected with the code `project-key-taken`. `project.renamed` changes name or key and needs `layer.configure` on the project. A key that a project gave up stays reserved for it until a later `project.renamed` of the same project.
+7. A project has configuration, members, groups, and roles like a layer, and it is the only node of the tree that owns data: tickets, documents, questions, and their history.
+8. `layer.moved` moves a layer or a project to another parent. It needs `layer.configure` on the moved layer and `layer.create` (for a layer) or `project.create` (for a project) on the new parent. A layer MUST NOT move below itself (`layer-cycle`). Moving changes which layers apply to new tickets; running tickets keep their snapshot ([configuration](configuration.md)). It is an event of weight.
+9. The **path** of a layer or project is the sequence of layers from the top layer down to it, itself included.
+
+## Personal layers
+
+10. Every account has a **personal layer**. Its layer ID is the account's ID. It holds configuration only, no members, groups, roles, or data, and it hangs nowhere in the tree.
+11. Only its account changes the configuration of its personal layer; that needs no right and is an event of weight like every configuration change.
+12. A personal layer applies to the tickets its account starts and nowhere else ([configuration](configuration.md)).
+
+## Members
+
+13. `member.added` makes an account a member of a layer or project; `member.removed` ends that membership. Both need `layer.manage-members` there and are events of weight.
+14. Membership covers the subtree: an account is a **member** of a layer or project when it was added there or at any layer of its path and not removed there since. `member.removed` ends only the membership added at the same layer; a membership from above cannot be removed below.
+
+## Groups
+
+15. `group.set` defines a group at a layer or project, or replaces its accounts: a name and a list of account IDs. `group.removed` removes a group the same layer defined. Both need `layer.manage-members` and are events of weight.
+16. A group applies to the layer that defines it and everything below. A lower layer MUST NOT define a group with the name of a group of its path (`group-defined-above`).
+17. A group grants nothing by itself. An account in a group holds the group's roles only where it is a member (rule 14).
+
+## Roles and rights
+
+18. A **right** is a qualified name `<object>.<action>` of the list in rule 24, or an extension `x-<name>` ([data](data.md)). The core judges the rights of rule 24; it never interprets an extension right, which rule plugins MAY read.
+19. `role.defined` defines a role at a layer or project: a name and a list of rights. It replaces the rights of a role the same layer defined earlier. `role.removed` removes it. A lower layer MUST NOT define a role with the name of a role of its path (`role-defined-above`).
+20. `role.restricted` takes rights away from a role defined above, for the layer that writes it and everything below. It never adds a right.
+21. `role.assigned` assigns a role of the path to an account or a group of the path; `role.unassigned` takes back an assignment the same layer made. Both need `layer.manage-members`.
+22. The events of rules 19 to 21 need `layer.manage-members` at the layer that writes them and are events of weight.
+23. **Holding a right.** At a position, an account holds right R on a layer or project X when it is a member of X (rule 14) and a layer Y of the path of X assigns it, directly or through a group it belongs to, a role whose rights include R after every `role.restricted` written for that role at the layers from the role's defining layer down to X. Every account that is a member of X also holds the role named `member` if a layer of the path defines it. Rights always count as they are at the event's position; they are never frozen with a ticket.
+24. The rights the core judges:
+
+| Right                         | Allows                                                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------------------- |
+| `account.create`              | Creating an account                                                                               |
+| `account.manage`              | Registering and revoking other accounts' keys and devices, deactivating and reactivating accounts |
+| `layer.read`                  | Reading a layer that is not on one's own path                                                     |
+| `layer.create`                | Creating a layer below                                                                            |
+| `layer.configure`             | Changing a layer's configuration, renaming and moving it                                          |
+| `layer.manage-members`        | Managing members, groups, roles, and role assignments                                             |
+| `plugin.approve`              | Approving a plugin package and its capabilities                                                   |
+| `exception.grant`             | Granting an exception to the rules of a layer                                                     |
+| `project.create`              | Creating a project at a layer                                                                     |
+| `project.read`                | Reading a project                                                                                 |
+| `ticket.create`               | Starting a ticket                                                                                 |
+| `ticket.edit`                 | Changing a ticket's title, description, fields, status, and relations                             |
+| `ticket.move`                 | Moving a ticket to another project                                                                |
+| `ticket.extend`               | Adding steps, checks, or required fields to a single ticket                                       |
+| `ticket.switch-profile`       | Switching a running ticket to another profile                                                     |
+| `ticket.update-configuration` | Switching a running ticket to the current configuration                                           |
+| `time.record`                 | Recording time                                                                                    |
+| `step.complete`               | Stating that a step is done                                                                       |
+| `step.skip`                   | Skipping a step                                                                                   |
+| `variant.approve`             | Approving or rejecting a variant                                                                  |
+| `document.create`             | Creating a document                                                                               |
+| `document.edit`               | Editing a document                                                                                |
+| `document.approve`            | Approving a document or requesting changes                                                        |
+| `comment.write`               | Opening, answering, resolving, and reopening comment threads                                      |
+| `question.ask`                | Asking and answering questions                                                                    |
+| `question.move`               | Moving a question to another holder                                                               |
+| `session.write`               | Storing and continuing a ticket's sessions                                                        |
+| `change.record`               | Recording changes and their reasons                                                               |
+| `check.record`                | Recording the result of a check over a working copy                                               |
+| `scope.delete`                | Deleting a scope                                                                                  |
+
+25. `account.create` and `account.manage` count only on the top layer.
+26. `exception.grant` counts only where it is assigned: an account holds it for the rules a layer L set when a role containing it is assigned to the account (directly or through a group) by L itself. An assignment at a lower layer never gives it, and the role `member` MUST NOT contain it (`member-grants-exceptions`).
+27. An event that needs a right the account does not hold at the event's position MUST be rejected with the code `right-missing`, naming the right.
+28. **Default.** The package `hone/core` ships the role `member` with every right of rule 24 except `exception.grant`; adopted by the top layer, it is defined there ([configuration](configuration.md)). The top layer MAY change or remove it; lower layers only restrict it (rule 20).
+
+## Seeing
+
+29. `project.read` on a project allows reading its scope and every scope below it ([history](history.md)). There is no visibility below a project: work that only some may see belongs to a project of its own.
+30. Every member of a layer or project MAY read the scopes of the layers of its path, because judging an event needs their members, groups, and roles. Reading the scope of any other layer needs `layer.read` there.
+31. A project MAY name one other project of the tenant whose scope its rules read ([configuration](configuration.md)). Every member of the naming project needs `project.read` on the named project; a node that cannot read it cannot judge the naming project's events.
+32. Revoking a right to read stops new content, never content already delivered.
+
+## Exceptions
+
+33. An **exception** loosens a value of one ticket's configuration for that ticket or one of its steps: a value of the ticket's snapshot or of an addition to it ([configuration](configuration.md)). It never grants a right.
+34. `exception.granted` names the ticket, OPTIONALLY the step, the value as a JSON Pointer (RFC 6901) into the ticket's resolved configuration with its new value, the account that may use it, and a reason. It needs `exception.grant` for the layer that set the value, as the origin of the value in the snapshot states ([configuration](configuration.md)). A value that no layer set cannot be loosened (`exception-without-origin`).
+35. `exception.used` names a granted exception. Only the account named in the grant writes it, and only once (`exception-used`). From its position, the new value counts for the named ticket, or only for the named step.
+36. Granting and using are events of weight. An event that names an agent MUST NOT grant or use an exception ([identity](identity.md)).

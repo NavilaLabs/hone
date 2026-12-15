@@ -4,12 +4,12 @@ An implementation proves its level ([README](README.md#conformance-levels)) with
 
 ## Test suites
 
-| Suite        | Level  | Checks                                                    |
-| ------------ | ------ | --------------------------------------------------------- |
-| `profile/`   | Reader | The strict YAML profile ([data](data.md))                 |
-| `canonical/` | Reader | The canonical form ([data](data.md))                      |
-| `common/`    | Reader | The common definitions of `common.schema.json`            |
-| `payloads/`  | Reader | The payloads of the event types ([identity](identity.md)) |
+| Suite        | Level  | Checks                                         |
+| ------------ | ------ | ---------------------------------------------- |
+| `profile/`   | Reader | The strict YAML profile ([data](data.md))      |
+| `canonical/` | Reader | The canonical form ([data](data.md))           |
+| `common/`    | Reader | The common definitions of `common.schema.json` |
+| `payloads/`  | Reader | The payloads of the event types                |
 
 An implementation of a level MUST pass every suite of that level and of the levels below it.
 
