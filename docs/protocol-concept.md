@@ -110,7 +110,7 @@ Every **device** has a device key of its own. On the first login on a device, th
 - completing a step,
 - changing roles, role assignments, members, or groups,
 - changing a layer's configuration,
-- deleting,
+- deleting, and moving a ticket to another project,
 - registering or revoking a key or a device.
 
 A layer may add event types to this list, never remove any. Signing every event with the SSH key directly, as Git signs a commit, was rejected: editing a document live writes many events, and a hardware key that needs a touch per signature would become unusable.
@@ -131,36 +131,36 @@ Whoever creates a tenant holds every right on the top layer, including naming wh
 
 **Rights** say what an account may do and see. Each right names the object it acts on (Section 3) and the action, as `<object>.<action>`, so a tenant can be as fine-grained as it wants; roles bundle rights. The protocol defines a fixed list, checked by the core:
 
-| Right                         | Allows                                                                                                                                                                  |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `layer.read`                  | Reading a layer's configuration, members, groups, and roles                                                                                                             |
-| `layer.create`                | Creating a layer below                                                                                                                                                  |
-| `layer.configure`             | Changing a layer's configuration (Section 6)                                                                                                                            |
-| `layer.manage-members`        | Managing a layer's members and groups and assigning roles in it                                                                                                         |
-| `plugin.approve`              | Approving a plugin package and its capabilities (Section 9)                                                                                                             |
-| `exception.grant`             | Granting an exception to the rules of a layer                                                                                                                           |
-| `project.create`              | Creating a project at a layer                                                                                                                                           |
-| `project.read`                | Reading the open part of a project: its tickets, documents, comments, questions, sessions, and changes. A restricted ticket needs, in addition, membership in its group |
-| `ticket.create`               | Starting a ticket                                                                                                                                                       |
-| `ticket.edit`                 | Changing a ticket's title, description, fields, status, and relations                                                                                                   |
-| `ticket.restrict`             | Restricting a ticket to a group or lifting the restriction                                                                                                              |
-| `ticket.extend`               | Adding steps, checks, or required fields to a single ticket (Section 6)                                                                                                 |
-| `ticket.switch-profile`       | Switching a running ticket to another profile (Section 8)                                                                                                               |
-| `ticket.update-configuration` | Switching a running ticket to the current configuration (Section 6)                                                                                                     |
-| `time.record`                 | Recording time                                                                                                                                                          |
-| `step.complete`               | Completing a step                                                                                                                                                       |
-| `step.skip`                   | Skipping a step                                                                                                                                                         |
-| `variant.approve`             | Approving or rejecting a variant (Section 8)                                                                                                                            |
-| `document.create`             | Creating a document                                                                                                                                                     |
-| `document.edit`               | Editing a document                                                                                                                                                      |
-| `document.approve`            | Approving a document or requesting changes (Section 11)                                                                                                                 |
-| `comment.write`               | Opening, answering, resolving, and reopening comment threads                                                                                                            |
-| `question.ask`                | Asking and answering questions                                                                                                                                          |
-| `question.move`               | Moving a question to another holder (Section 11)                                                                                                                        |
-| `session.write`               | Storing and continuing a ticket's sessions (Section 13)                                                                                                                 |
-| `change.record`               | Recording changes and their reasons (Section 14)                                                                                                                        |
-| `check.record`                | Recording the result of a check over a working copy (Section 9)                                                                                                         |
-| `scope.delete`                | Deleting a scope explicitly (Section 5)                                                                                                                                 |
+| Right                         | Allows                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------- |
+| `layer.read`                  | Reading a layer's configuration, members, groups, and roles                           |
+| `layer.create`                | Creating a layer below                                                                |
+| `layer.configure`             | Changing a layer's configuration (Section 6)                                          |
+| `layer.manage-members`        | Managing a layer's members and groups and assigning roles in it                       |
+| `plugin.approve`              | Approving a plugin package and its capabilities (Section 9)                           |
+| `exception.grant`             | Granting an exception to the rules of a layer                                         |
+| `project.create`              | Creating a project at a layer                                                         |
+| `project.read`                | Reading a project: its tickets, documents, comments, questions, sessions, and changes |
+| `ticket.create`               | Starting a ticket                                                                     |
+| `ticket.edit`                 | Changing a ticket's title, description, fields, status, and relations                 |
+| `ticket.move`                 | Moving a ticket to another project (Section 7)                                        |
+| `ticket.extend`               | Adding steps, checks, or required fields to a single ticket (Section 6)               |
+| `ticket.switch-profile`       | Switching a running ticket to another profile (Section 8)                             |
+| `ticket.update-configuration` | Switching a running ticket to the current configuration (Section 6)                   |
+| `time.record`                 | Recording time                                                                        |
+| `step.complete`               | Completing a step                                                                     |
+| `step.skip`                   | Skipping a step                                                                       |
+| `variant.approve`             | Approving or rejecting a variant (Section 8)                                          |
+| `document.create`             | Creating a document                                                                   |
+| `document.edit`               | Editing a document                                                                    |
+| `document.approve`            | Approving a document or requesting changes (Section 11)                               |
+| `comment.write`               | Opening, answering, resolving, and reopening comment threads                          |
+| `question.ask`                | Asking and answering questions                                                        |
+| `question.move`               | Moving a question to another holder (Section 11)                                      |
+| `session.write`               | Storing and continuing a ticket's sessions (Section 13)                               |
+| `change.record`               | Recording changes and their reasons (Section 14)                                      |
+| `check.record`                | Recording the result of a check over a working copy (Section 9)                       |
+| `scope.delete`                | Deleting a scope explicitly (Section 5)                                               |
 
 Custom rights live in the namespace `x-<name>` (for example `x-deploy`). The core does not interpret them; rule plugins read them (Section 9).
 
@@ -170,7 +170,7 @@ A **role** bundles rights (for example "architect": `project.read`, `document.ed
 
 ### Seeing
 
-Seeing works through scopes (Section 5): `project.read` on a scope means holding what is needed to read it. By default a ticket with its sessions, comments, and documents is visible to everyone who may see its project. A ticket can be **restricted** to a group, for example a security ticket visible only to the security team; it then lives in a scope of its own (Section 5). Restricting a ticket later moves it there: hone copies it into the restricted scope and deletes it at the old place, and shows who could see it until then. Those accounts keep what they already received, but see nothing new.
+Seeing works through scopes (Section 5): `project.read` on a project means holding what is needed to read it. A ticket with its sessions, comments, and questions is visible to everyone who may read its project. There is no visibility below a project. Work that only some may see, for example security tickets visible only to the security team, belongs to a **project of its own** with its own members; there may be as many such projects as needed. Such a project may name the project it works on, so that its rules read that project's decisions and modules (Section 7). A ticket that turns confidential later is moved there (Section 7), and hone shows who could see it until then. Those accounts keep what they already received, but see nothing new.
 
 Revoking `project.read` stops new content, never content already delivered. hone's engine deletes what a device holds of a scope once it loses the right to read it. That is a courtesy of a cooperating engine, not a guarantee: a modified client or a copy keeps the data.
 
@@ -217,23 +217,20 @@ While one person was offline, another may have sent the step back or completed i
 
 Two people editing the same document offline is no special case: their edits are events, merged in the order of their positions. Where both changed the same passage, hone keeps both versions and asks (Section 10).
 
-**Numbers** follow from the order: a rule assigns each new ticket, question, or document the next number of its counter at its position, so the number is unique (Section 3). Until then, an offline object has no number.
+**Numbers** follow from the order: a rule assigns each new ticket, question, or document the next number of its counter at its position, so the number is unique (Section 3). Creating a numbered object writes a record of its ID and kind into the project's scope, and the number follows from the records before it; so every node counts the same, and the number of a deleted or moved object is never given again. Until then, an offline object has no number.
 
 ### Scopes
 
 Every event belongs to exactly one **scope**, a hierarchical name. A scope decides who may see an event and what a rule may read. The specification fixes the names; their shape is:
 
-| Scope                                                  | Holds                                                    |
-| ------------------------------------------------------ | -------------------------------------------------------- |
-| `tenant`                                               | Accounts, devices, the protocol version                  |
-| `layer/<layer>`                                        | A layer's configuration, members, groups, roles, plugins |
-| `project/<project>/open`                               | The project's documents, its questions, and its tickets  |
-| `project/<project>/open/ticket/<ticket>`               | A ticket with its steps, comments, sessions, and changes |
-| `project/<project>/restricted/<group>/ticket/<ticket>` | A restricted ticket, visible only to its group           |
+| Scope                               | Holds                                                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------- |
+| `tenant`                            | Accounts, devices, the protocol version                                         |
+| `layer/<layer>`                     | A layer's configuration, members, groups, roles, plugins                        |
+| `project/<project>`                 | The project's documents, its questions, and the records of its numbered objects |
+| `project/<project>/ticket/<ticket>` | A ticket with its steps, comments, sessions, and changes                        |
 
-Restricted tickets live beside the open part, not below it, because the encryption groups of the store below may not overlap (see What hone needs from below).
-
-A **rule reads** the scope of the event it judges, the scopes below it, and the project's open scope above it, for example the accepted decisions of the project when judging a step of a ticket. It never reads another project: references across projects are shown, never checked (Section 7). The configuration a rule applies is written into the ticket's scope as a frozen snapshot (Section 6), so no rule has to read a layer.
+A **rule reads** the scope of the event it judges, the scopes below it, and the project's scope above it, for example the accepted decisions of the project when judging a step of a ticket. It reads another project only where its project names that project to read (Section 7); every other reference across projects is shown, never checked. The configuration a rule applies is written into the ticket's scope as a frozen snapshot (Section 6), so no rule has to read a layer.
 
 ### Deleting
 
@@ -264,7 +261,7 @@ hone's target for this layer is es-dcb, whose wire format becomes the protocol's
 What es-dcb does not offer yet, and hone has asked for (not normative here):
 
 - a trusted-server mode as the default, with end-to-end encryption as a tightening,
-- rules that read declared scopes beyond their own subtree (the project's open scope above a ticket),
+- rules that read declared scopes beyond their own subtree (the project's scope above a ticket, and the one project a project names to read),
 - a time for every position,
 - moving a log from a single person's machine to a server,
 - an engine that deletes the data and keys of a scope once its node loses the right to see it.
@@ -283,7 +280,8 @@ A layer's configuration holds:
 - the plugins filling slots and the packages adopted (Section 9),
 - groups, roles, and their assignment (Section 4),
 - agent documents (see below),
-- additions to the list of events of weight (Section 4).
+- additions to the list of events of weight (Section 4),
+- for a project, the one other project whose scope its rules read (Section 7).
 
 ### Packages
 
@@ -389,7 +387,13 @@ Layers configure the statuses. Each status has a **rank**, an integer used only 
 
 Relations between tickets use the link mechanism of documents (Section 10): only the forward direction is stored, the reverse ("blocked by", "child of") is computed. Ready types are `parent`, `blocks`, `duplicates`, and `relates`; custom types live in the namespace `x-<name>`. A relation is data: whether `blocks` prevents anything is a check that a layer switches on.
 
-**Across projects.** Any object may refer to an object of another project of the same tenant, never across tenants. `parent` may point into another project, so a feature ticket in one project can have its parts in others (for example `app#17` and `webshop#42` as children of `product#5`). Whoever may not read the target sees only its key (`app#17`), no title; the reverse reference is shown only to those who may read the source. References across projects are shown, never checked: no rule reads another project.
+**Across projects.** Any object may refer to an object of another project of the same tenant, never across tenants. `parent` may point into another project, so a feature ticket in one project can have its parts in others (for example `app#17` and `webshop#42` as children of `product#5`). Whoever may not read the target sees only its key (`app#17`), no title; the reverse reference is shown only to those who may read the source. References across projects are shown, never checked, except into the one project a project names to read (see below).
+
+**Reading another project.** A project may name one other project of the tenant whose scope its rules read, read-only, for example a project for security work that reads the project whose code it fixes. Its checks then see that project's binding decisions and modules, and nothing flows back. Naming is not transitive: a project that the named project names in turn is not read. A node that cannot read the named project cannot judge the naming project's events, so every member of the naming project needs `project.read` on the named one; hone shows members who lack it.
+
+### Moving a ticket
+
+An account with `ticket.move` on its project and `ticket.create` on the target moves a ticket to another project of the tenant, with a reason. hone copies the ticket with its steps, comments, sessions, changes, and the questions that arose in it into the target and deletes it at the old place, as deleting a scope does (Section 5). In the target the ticket keeps its ID and its frozen configuration (Section 6) and gets a new number; its questions get new numbers too. The old numbers are never given again: they show where the ticket went to whoever may read the target, and "moved" to anyone else. Documents belong to the project, not to the ticket, and stay.
 
 ### Time
 
@@ -612,7 +616,7 @@ A document stores only **forward links**; the reverse ("superseded by", "verifie
 | `code`                           | Code as `path#symbol`, with several repositories `repo:path#symbol`  |
 | `parent`, `blocks`, `duplicates` | Ticket relations (Section 7)                                         |
 
-Custom link types live in the namespace `x-<name>`. A link may point to any object of the same project or, shown but never checked, of another project of the tenant (Section 7).
+Custom link types live in the namespace `x-<name>`. A link may point to any object of the same project or of another project of the tenant; links into another project are shown, never checked, except into the project a project names to read (Section 7).
 
 **Anchors** locate code: a path, a glob, or a symbol. Any kind may have anchors; a language plugin resolves symbols (Section 9). Which repository location belongs to a repository name is bound on the device (product).
 
@@ -768,7 +772,7 @@ The specification includes JSON Schemas for every format (objects, events, the r
 ### Open questions
 
 1. **A shared session format** across agent products, so one product can continue a session another started (Section 13).
-2. **Checks across projects**: results recorded by a node that may read both projects, allowed by the target's side, counted by a rule, like checks over a working copy (Section 7).
+2. **Checks across projects** beyond the one project a project names to read: results recorded by a node that may read both projects, allowed by the target's side, counted by a rule, like checks over a working copy (Section 7).
 3. **The wire** between nodes and server, once es-dcb's is stable (Section 5).
 4. **Requests to es-dcb** (Section 5): a trusted-server mode as default, rules reading declared scopes, a time per position, moving a log from a local machine to a server, engines deleting data whose right to read is lost.
 
