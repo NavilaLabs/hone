@@ -245,9 +245,9 @@
       "additionalProperties": false
     },
     "RepositoryPath": {
-      "description": "A path relative to a repository's root, with `/` between its parts and no part `.` or `..`.",
+      "description": "A path relative to a repository's root: parts joined by `/`, none empty, `.`, or `..`, without a backslash or a control character, and not starting with a drive letter.",
       "type": "string",
-      "pattern": "^(?!/)(?!.*//)(?!(.*/)?\\.\\.?(/|$))[^\\\\]+(?<!/)$"
+      "pattern": "^(?![A-Za-z]:)(?!\\.{1,2}(/|$))[^/\\\\\\u0000-\\u001f\\u007f]+(/(?!\\.{1,2}(/|$))[^/\\\\\\u0000-\\u001f\\u007f]+)*$"
     }
   }
 }

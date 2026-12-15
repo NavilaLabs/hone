@@ -136,7 +136,7 @@
     ]
   },
   "Line": {
-    "valid": ["Login fails on Safari", "\u00e4"],
+    "valid": ["Login fails on Safari", "ä"],
     "invalid": ["", "two\nlines", "carriage\rreturn", 1]
   },
   "Minutes": {
@@ -198,7 +198,14 @@
       "src\\a.rs",
       "",
       ".",
-      "src/.."
+      "src/..",
+      "src\n/../../secret",
+      "a\n//b",
+      "C:/Windows/x",
+      "c:x",
+      "src/a\u0000.rs",
+      "..",
+      "a/../b"
     ]
   },
   "Right": {
