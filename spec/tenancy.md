@@ -1,6 +1,6 @@
 # Tenancy
 
-Level: Reader for the formats and the state, Node for judging rights. Schemas: `schemas/events/tenant.*`, `layer.*`, `project.*`, `member.*`, `group.*`, `role.*`, and `exception.*` (`.schema.json`). Test cases: `schemas/tests/payloads/` ([conformance](conformance.md)).
+Level: Reader for the formats and the state, Node for judging rights. Schemas: `schemas/events/tenant.*`, `layer.created`, `layer.renamed`, `layer.moved`, `project.*`, `member.*`, `group.*`, `role.*`, and `exception.*` (`.schema.json`). Test cases: `schemas/tests/payloads/` ([conformance](conformance.md)).
 
 This chapter defines the tree of layers and projects, membership, groups, roles, rights, seeing, and exceptions. Accounts and signatures are defined in [identity](identity.md), scopes and positions in [history](history.md), the configuration a layer carries in [configuration](configuration.md).
 
@@ -83,7 +83,7 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 25. `account.create`, `account.manage`, and `checkpoint.provide` count only on the top layer.
 26. `exception.grant` counts only where it is assigned: an account holds it for the rules a layer L set when a role containing it is assigned to the account (directly or through a group) by L itself. An assignment at a lower layer never gives it, and the role `member` MUST NOT contain it (`member-grants-exceptions`).
 27. An event that needs a right the account does not hold at the event's position MUST be rejected with the code `right-missing`, naming the right.
-28. **Default.** The package `hone/core` ships the role `member` with every right of rule 24 except `exception.grant`; adopted by the top layer, it is defined there ([configuration](configuration.md)). The top layer MAY change or remove it; lower layers only restrict it (rule 20).
+28. **Default.** The package `hone/core` suggests the role `member` with every right of rule 24 except `exception.grant`. When a tenant is created, the top layer adopts `hone/core` and defines `member` with `role.defined`, in the events after `tenant.created` ([configuration](configuration.md)). The top layer MAY change or remove it; lower layers only restrict it (rule 20).
 
 ## Seeing
 
@@ -95,6 +95,6 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 ## Exceptions
 
 33. An **exception** loosens a value of one ticket's configuration for that ticket or one of its steps: a value of the ticket's snapshot or of an addition to it ([configuration](configuration.md)). It never grants a right.
-34. `exception.granted`, in the ticket's scope, names the ticket, OPTIONALLY the step, the value as a JSON Pointer (RFC 6901) into the ticket's resolved configuration with its new value, the account that may use it, and a reason. It needs `exception.grant` for the layer that set the value, as the origin of the value in the snapshot states ([configuration](configuration.md)). A value that no layer set cannot be loosened (`exception-without-origin`).
-35. `exception.used` names a granted exception. Only the account named in the grant writes it, and only once (`exception-used`). From its position, the new value counts for the named ticket, or only for the named step.
+34. `exception.granted`, in the ticket's scope, names the ticket, OPTIONALLY the step, the value as a JSON Pointer (RFC 6901) into the ticket's configuration with its new value, a layer, the account that may use it, and a reason. The layer MUST be the origin of the value or a layer of the origin's `above` ([configuration](configuration.md)); a value without an origin cannot be loosened (`exception-without-origin`). The grant needs `exception.grant` for that layer (rule 26); for a personal layer, its account holds it.
+35. `exception.used` names one or more granted exceptions, which MUST name the same ticket, step, pointer, value, and account (`exception-mismatch`). Only that account writes it, and each grant is used only once (`exception-used`). Together the grants MUST name the origin's layer and every layer of its `above` whose value is stricter than the new value under the value's direction (`exception-incomplete`). Example: Acme sets two approvals, team A three; going down to two needs a grant for team A, going down to one grants for team A and Acme. From its position until the ticket's next snapshot, the new value counts for the named ticket, or only for the named step; a later snapshot ends it ([configuration](configuration.md)).
 36. Granting and using are events of weight. An event that names an agent MUST NOT grant or use an exception ([identity](identity.md)).
