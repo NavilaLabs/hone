@@ -135,38 +135,38 @@ Whoever creates a tenant holds every right on the top layer, including naming wh
 
 **Rights** say what an account may do and see. Each right names the object it acts on (Section 3) and the action, as `<object>.<action>`, so a tenant can be as fine-grained as it wants; roles bundle rights. The protocol defines a fixed list, checked by the core:
 
-| Right                         | Allows                                                                                |
-| ----------------------------- | ------------------------------------------------------------------------------------- |
-| `account.create`              | Creating an account                                                                   |
-| `account.manage`              | Registering and revoking other accounts' keys and devices, deactivating accounts      |
-| `layer.read`                  | Reading a layer's configuration, members, groups, and roles                           |
-| `layer.create`                | Creating a layer below                                                                |
-| `layer.configure`             | Changing a layer's configuration (Section 6)                                          |
-| `layer.manage-members`        | Managing a layer's members and groups and assigning roles in it                       |
-| `plugin.approve`              | Approving a plugin package and its capabilities (Section 9)                           |
-| `exception.grant`             | Granting an exception to the rules of a layer                                         |
-| `project.create`              | Creating a project at a layer                                                         |
-| `project.read`                | Reading a project: its tickets, documents, comments, questions, sessions, and changes |
-| `ticket.create`               | Starting a ticket                                                                     |
-| `ticket.edit`                 | Changing a ticket's title, description, fields, status, and relations                 |
-| `ticket.move`                 | Moving a ticket to another project (Section 7)                                        |
-| `ticket.extend`               | Adding steps, checks, or required fields to a single ticket (Section 6)               |
-| `ticket.switch-profile`       | Switching a running ticket to another profile (Section 8)                             |
-| `ticket.update-configuration` | Switching a running ticket to the current configuration (Section 6)                   |
-| `time.record`                 | Recording time                                                                        |
-| `step.complete`               | Completing a step                                                                     |
-| `step.skip`                   | Skipping a step                                                                       |
-| `variant.approve`             | Approving or rejecting a variant (Section 8)                                          |
-| `document.create`             | Creating a document                                                                   |
-| `document.edit`               | Editing a document                                                                    |
-| `document.approve`            | Approving a document or requesting changes (Section 11)                               |
-| `comment.write`               | Opening, answering, resolving, and reopening comment threads                          |
-| `question.ask`                | Asking and answering questions                                                        |
-| `question.move`               | Moving a question to another holder (Section 11)                                      |
-| `session.write`               | Storing and continuing a ticket's sessions (Section 13)                               |
-| `change.record`               | Recording changes and their reasons (Section 14)                                      |
-| `check.record`                | Recording the result of a check over a working copy (Section 9)                       |
-| `scope.delete`                | Deleting a scope explicitly (Section 5)                                               |
+| Right                         | Allows                                                                                       |
+| ----------------------------- | -------------------------------------------------------------------------------------------- |
+| `account.create`              | Creating an account                                                                          |
+| `account.manage`              | Registering and revoking other accounts' keys and devices, deactivating accounts             |
+| `layer.read`                  | Reading a layer that is not on one's own path: its configuration, members, groups, and roles |
+| `layer.create`                | Creating a layer below                                                                       |
+| `layer.configure`             | Changing a layer's configuration (Section 6)                                                 |
+| `layer.manage-members`        | Managing a layer's members and groups and assigning roles in it                              |
+| `plugin.approve`              | Approving a plugin package and its capabilities (Section 9)                                  |
+| `exception.grant`             | Granting an exception to the rules of a layer                                                |
+| `project.create`              | Creating a project at a layer                                                                |
+| `project.read`                | Reading a project: its tickets, documents, comments, questions, sessions, and changes        |
+| `ticket.create`               | Starting a ticket                                                                            |
+| `ticket.edit`                 | Changing a ticket's title, description, fields, status, and relations                        |
+| `ticket.move`                 | Moving a ticket to another project (Section 7)                                               |
+| `ticket.extend`               | Adding steps, checks, or required fields to a single ticket (Section 6)                      |
+| `ticket.switch-profile`       | Switching a running ticket to another profile (Section 8)                                    |
+| `ticket.update-configuration` | Switching a running ticket to the current configuration (Section 6)                          |
+| `time.record`                 | Recording time                                                                               |
+| `step.complete`               | Completing a step                                                                            |
+| `step.skip`                   | Skipping a step                                                                              |
+| `variant.approve`             | Approving or rejecting a variant (Section 8)                                                 |
+| `document.create`             | Creating a document                                                                          |
+| `document.edit`               | Editing a document                                                                           |
+| `document.approve`            | Approving a document or requesting changes (Section 11)                                      |
+| `comment.write`               | Opening, answering, resolving, and reopening comment threads                                 |
+| `question.ask`                | Asking and answering questions                                                               |
+| `question.move`               | Moving a question to another holder (Section 11)                                             |
+| `session.write`               | Storing and continuing a ticket's sessions (Section 13)                                      |
+| `change.record`               | Recording changes and their reasons (Section 14)                                             |
+| `check.record`                | Recording the result of a check over a working copy (Section 9)                              |
+| `scope.delete`                | Deleting a scope explicitly (Section 5)                                                      |
 
 Custom rights live in the namespace `x-<name>` (for example `x-deploy`). The core does not interpret them; rule plugins read them (Section 9).
 
@@ -236,7 +236,7 @@ Every event belongs to exactly one **scope**, a hierarchical name. A scope decid
 | `project/<project>`                 | The project's documents, its questions, and the records of its numbered objects |
 | `project/<project>/ticket/<ticket>` | A ticket with its steps, comments, sessions, and changes                        |
 
-A **rule reads** the scope of the event it judges, the scopes below it, and the project's scope above it, for example the accepted decisions of the project when judging a step of a ticket. It reads another project only where its project names that project to read (Section 7); every other reference across projects is shown, never checked. The configuration a rule applies is written into the ticket's scope as a frozen snapshot (Section 6), so no rule has to read a layer.
+A **rule reads** the scope of the event it judges, the scopes below it, and the project's scope above it, for example the accepted decisions of the project when judging a step of a ticket. It reads another project only where its project names that project to read (Section 7); every other reference across projects is shown, never checked. The configuration a rule applies is written into the ticket's scope as a frozen snapshot (Section 6), so no plugin has to read a layer. Rights are the exception: members, groups, roles, and their assignment always count as they are at the event's position, never frozen, so taking a role away reaches running tickets at once. The core therefore reads the scopes of the layers on the project's path, and every member of a layer may read the scopes of the layers above it; `layer.read` is needed only for layers off one's own path.
 
 ### Deleting
 
@@ -284,7 +284,6 @@ A layer's configuration holds:
 - ticket fields and ticket statuses (Section 7),
 - steps, profiles, selection rules, and the steps required for every ticket (Section 8),
 - the plugins filling slots and the packages adopted (Section 9),
-- groups, roles, and their assignment (Section 4),
 - agent documents (see below),
 - additions to the list of events of weight (Section 4),
 - for a project, the one other project whose scope its rules read (Section 7).
@@ -341,7 +340,7 @@ It is built from top to bottom: the layers from the tenant down to the project, 
 
 ### Frozen per ticket
 
-When a ticket starts, its resolved configuration is written into the ticket's scope as a **snapshot** event, with its hash. The rules of the ticket read only this snapshot, so a ticket keeps the rules it started with, and no rule has to read a layer above the project. Plugins are frozen with it: the snapshot names every plugin by hash, so a ticket keeps the plugin versions it started with as well.
+When a ticket starts, its resolved configuration is written into the ticket's scope as a **snapshot** event, with its hash. The rules of the ticket read only this snapshot, so a ticket keeps the rules it started with, and no plugin has to read a layer above the project. Rights are not part of the snapshot (Section 5). Plugins are frozen with it: the snapshot names every plugin by hash, so a ticket keeps the plugin versions it started with as well.
 
 A change above reaches a running ticket only when an account with `ticket.update-configuration` switches it; the switch writes a new snapshot and is visible in the history.
 
