@@ -1,0 +1,78 @@
+# Identity
+
+Level: Reader for the formats, Node for verifying signatures. Schemas: `schemas/events/account.*.schema.json`, `schemas/events/key.*.schema.json`, `schemas/events/device.*.schema.json`, `schemas/events/authority.changed.schema.json`. Test cases: `schemas/tests/payloads/` ([conformance](conformance.md)).
+
+This chapter defines who acts: accounts, their SSH keys, devices and their certificates, the signatures on every event, and agents acting for a person. The envelope of an event and its position are defined in [history](history.md); rights in [tenancy](tenancy.md).
+
+## Accounts
+
+1. An **account** is an identity of a tenant. It has an ID ([data](data.md)), a kind, `person` or `bot`, and a name for display, a non-empty string. Rights always belong to an account.
+2. An account is created by the event `account.created` in the scope `tenant`. Its payload names the new account, its kind, its name, and at least one SSH public key. Writing it needs the right `account.create`.
+3. `account.renamed` changes the name. The account itself or an account with `account.manage` writes it.
+4. `account.deactivated` deactivates an account, with an OPTIONAL reason; `account.reactivated` undoes it. Both need `account.manage`. An event whose `account` is deactivated at the event's position MUST be rejected with the code `account-deactivated`.
+5. Whether an event was written by a person or a bot follows from the kind of its account. It is never stored on the event.
+
+## SSH keys
+
+6. An SSH public key is written in the OpenSSH form `<type> <base64>`, one line, without a comment.
+7. The protocol knows these key types. A key of any other type MUST be rejected.
+
+   | Key type                     | Signature algorithm used                         |
+   | ---------------------------- | ------------------------------------------------ |
+   | `ssh-mldsa44-ed25519`        | `ssh-mldsa44-ed25519` (hybrid, RECOMMENDED)      |
+   | `ssh-ed25519`                | `ssh-ed25519`                                    |
+   | `sk-ssh-ed25519@openssh.com` | `sk-ssh-ed25519@openssh.com`                     |
+   | `ecdsa-sha2-nistp384`        | `ecdsa-sha2-nistp384`                            |
+   | `ssh-rsa`                    | `rsa-sha2-512` only; the modulus has ≥ 3072 bits |
+
+8. The **allowed key types** are the list `signatures.ssh` of the top layer's configuration ([configuration](configuration.md)). Without such a list, every type of rule 7 is allowed. The top layer MAY remove types (tightening); it MUST NOT add types beyond rule 7. A signature by a key whose type is not allowed at the event's position MUST be rejected with the code `algorithm-not-allowed`, also for keys registered while the type was still allowed.
+9. `key.registered` adds a key to an account; `key.revoked` revokes it, with an OPTIONAL reason. The account itself writes them, or an account with `account.manage`. A key is valid for an account from the position of its registration (or of `account.created`) until the position of its revocation.
+10. One key MAY be registered to one account only. Registering a key that is registered to another account and not revoked MUST be rejected with the code `key-taken`.
+
+## Authority and devices
+
+11. Every tenant has an **authority key**, an Ed25519 public key (RFC 8032) named in the event that creates the tenant ([history](history.md)). `authority.changed` replaces it; it carries the signature of the current authority key.
+12. A **device** is a node that writes events for one account. It has an ID and an Ed25519 key pair of its own. A device belongs to exactly one account.
+13. A device asks to act for an account with `device.requested`, naming the device, the account, and the device's public key. The event is signed with the new device key and with an SSH key of the account, which confirms that the device acts for the account.
+14. `device.certified` names a requested device and carries the signature of the authority key: that is the device's **certificate**. A device is valid from the position of its certificate until the position of its revocation. A certificate does not expire.
+15. `device.revoked` revokes a device, with an OPTIONAL reason. The device's account writes it, or an account with `account.manage`. Events the device signed that are positioned before the revocation stay valid; events positioned after it MUST be rejected with the code `device-revoked`, whenever they were signed.
+
+## Signatures
+
+16. Every event carries the member `signatures`, an object with these members, each `{ "algorithm": …, "value": … }`:
+    - `device` (REQUIRED): algorithm `ed25519`, the signature of the writing device.
+    - `account`: the SSHSIG of an SSH key of the event's account. REQUIRED for events of weight (rules 19 to 21) and for `device.requested`.
+    - `authority`: algorithm `ed25519`, the signature of the authority key. REQUIRED for `device.certified` and `authority.changed`.
+17. The **signed message** is the UTF-8 bytes of the canonical form ([data](data.md)) of the event without its member `signatures`. The position of an event is not part of it.
+18. Signature values:
+    1. `ed25519`: the 64-byte signature of RFC 8032 over the signed message, in Base64 (RFC 4648, Section 4, with padding).
+    2. `account`: the binary SSHSIG blob of OpenSSH (`PROTOCOL.sshsig`), in Base64, over the signed message, with the namespace `hone` and the hash algorithm `sha512`. Its `algorithm` is the key type. The public key inside the blob MUST be a key valid for the event's account at the event's position (rule 9), otherwise the event MUST be rejected with the code `key-unknown`.
+
+## Verifying an event
+
+19. A node verifies every event at its position, before any other rule judges it. The event MUST be rejected when:
+    1. a signature does not verify: `signature-invalid`;
+    2. the device is not certified at the position, except for its own `device.requested`: `device-unknown`;
+    3. the device is revoked at the position: `device-revoked`;
+    4. the device belongs to another account than the event's `account`: `device-foreign`;
+    5. an event of weight lacks the `account` signature: `account-signature-missing`;
+    6. a signature uses a key type not allowed at the position: `algorithm-not-allowed`;
+    7. the account is deactivated at the position: `account-deactivated`.
+20. **Events of weight** carry the `account` signature in addition to the device's. They are:
+    - granting or using an exception,
+    - approving a document or a variant, and requesting changes,
+    - a statement that a step is done,
+    - changing roles, role assignments, members, or groups,
+    - changing a layer's configuration,
+    - deleting a scope, and moving a ticket to another project,
+    - creating, deactivating, or reactivating an account, registering or revoking a key, requesting, certifying, or revoking a device, and changing the authority key.
+
+    Each chapter marks the event types that are of weight.
+
+21. A layer MAY name further event types as of weight in its configuration (`weight`), for the events of its subtree. It MUST NOT remove any.
+
+## Agents
+
+22. An agent acts on behalf of a person, through a device of that person. An event an agent wrote names it in the member `agent`: `{ "product": …, "model"?: … }`, two non-empty strings. The event's `account` is the person.
+23. An agent never holds an SSH key. An event that names an agent and is of weight MUST be rejected with the code `agent-not-allowed`, unless a chapter allows it; the only such case is a statement that a step is done where the step allows an agent to complete it ([workflow](workflow.md)), which then carries no `account` signature.
+24. An event naming an agent MUST NOT grant or use an exception, whatever a layer allows.

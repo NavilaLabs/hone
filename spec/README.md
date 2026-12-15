@@ -26,7 +26,7 @@ An implementation claims one level and proves it with the test cases of that lev
 | --------------------------------- | ------------------------------------------------------------------------------- | ------- | ----------------------- |
 | [Conformance](conformance.md)     | Levels, test suites, and the format of every test case                          | 15      | Written                 |
 | [Data](data.md)                   | Data model, canonical form, YAML profile, IDs, numbers, names, times            | 2, 3    | Written                 |
-| Identity                          | Accounts, devices, certificates, signatures, events of weight, agents           | 4       | Planned                 |
+| [Identity](identity.md)           | Accounts, devices, certificates, signatures, events of weight, agents           | 4       | Written                 |
 | Tenancy                           | Tenant, layers, projects, members, groups, roles, rights, seeing, exceptions    | 4       | Planned                 |
 | History                           | Events, order, judging at a position, numbers, scopes, deleting, the store      | 5       | Planned                 |
 | [Configuration](configuration.md) | Layer configuration, packages, tightening, the resolved configuration, snapshot | 6       | Planned (design-1 text) |
