@@ -1,0 +1,14 @@
+{
+  "valid": [
+    {
+      "layer": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "name": "Payments EU"
+    }
+  ],
+  "invalid": [
+    {
+      "layer": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "name": ""
+    }
+  ]
+}

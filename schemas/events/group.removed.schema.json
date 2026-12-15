@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/group.removed.schema.json",
+  "title": "Payload of group.removed",
+  "description": "Removes a group the same layer defined. Of weight.",
+  "type": "object",
+  "required": ["layer", "group"],
+  "properties": {
+    "layer": {
+      "$ref": "../common.schema.json#/$defs/Id",
+      "description": "A layer or a project."
+    },
+    "group": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

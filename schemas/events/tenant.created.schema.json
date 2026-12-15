@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/tenant.created.schema.json",
+  "title": "Payload of tenant.created",
+  "description": "The first event of a tenant (spec/tenancy.md): the tenant, its protocol version and authority key, the creating account, and its first device. Of weight.",
+  "type": "object",
+  "required": ["tenant", "name", "protocol", "authority", "account", "device"],
+  "properties": {
+    "tenant": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "name": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    },
+    "protocol": {
+      "$ref": "../common.schema.json#/$defs/ProtocolVersion"
+    },
+    "authority": {
+      "$ref": "../common.schema.json#/$defs/Ed25519Key"
+    },
+    "account": {
+      "type": "object",
+      "required": ["account", "kind", "name", "keys"],
+      "properties": {
+        "account": {
+          "$ref": "../common.schema.json#/$defs/Id"
+        },
+        "kind": {
+          "enum": ["person", "bot"]
+        },
+        "name": {
+          "$ref": "../common.schema.json#/$defs/Text"
+        },
+        "keys": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common.schema.json#/$defs/SshKey"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "device": {
+      "type": "object",
+      "required": ["device", "key"],
+      "properties": {
+        "device": {
+          "$ref": "../common.schema.json#/$defs/Id"
+        },
+        "key": {
+          "$ref": "../common.schema.json#/$defs/Ed25519Key"
+        },
+        "name": {
+          "$ref": "../common.schema.json#/$defs/Text"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

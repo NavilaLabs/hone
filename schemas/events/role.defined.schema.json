@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/role.defined.schema.json",
+  "title": "Payload of role.defined",
+  "description": "Defines a role or replaces its rights. Of weight.",
+  "type": "object",
+  "required": ["layer", "role", "rights"],
+  "properties": {
+    "layer": {
+      "$ref": "../common.schema.json#/$defs/Id",
+      "description": "A layer or a project."
+    },
+    "role": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "rights": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Right"
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

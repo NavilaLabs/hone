@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/layer.moved.schema.json",
+  "title": "Payload of layer.moved",
+  "description": "Moves a layer or a project to another parent. Of weight.",
+  "type": "object",
+  "required": ["layer", "parent"],
+  "properties": {
+    "layer": {
+      "$ref": "../common.schema.json#/$defs/Id",
+      "description": "A layer or a project."
+    },
+    "parent": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

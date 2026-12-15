@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/layer.created.schema.json",
+  "title": "Payload of layer.created",
+  "description": "Creates a layer below a parent layer.",
+  "type": "object",
+  "required": ["layer", "parent", "name"],
+  "properties": {
+    "layer": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "parent": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "name": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

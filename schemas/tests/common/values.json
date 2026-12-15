@@ -136,5 +136,13 @@
         "version": "1"
       }
     ]
+  },
+  "Right": {
+    "valid": ["document.approve", "x-deploy"],
+    "invalid": ["document.publish", "user.create", "Document.approve"]
+  },
+  "JsonPointer": {
+    "valid": ["", "/steps/review", "/a~1b/c~0d"],
+    "invalid": ["steps", "/a~2"]
   }
 }

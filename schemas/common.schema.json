@@ -103,6 +103,53 @@
         }
       },
       "additionalProperties": false
+    },
+    "Right": {
+      "description": "A right the core judges (spec/tenancy.md), or an extension right the core does not interpret.",
+      "anyOf": [
+        {
+          "enum": [
+            "account.create",
+            "account.manage",
+            "layer.read",
+            "layer.create",
+            "layer.configure",
+            "layer.manage-members",
+            "plugin.approve",
+            "exception.grant",
+            "project.create",
+            "project.read",
+            "ticket.create",
+            "ticket.edit",
+            "ticket.move",
+            "ticket.extend",
+            "ticket.switch-profile",
+            "ticket.update-configuration",
+            "time.record",
+            "step.complete",
+            "step.skip",
+            "variant.approve",
+            "document.create",
+            "document.edit",
+            "document.approve",
+            "comment.write",
+            "question.ask",
+            "question.move",
+            "session.write",
+            "change.record",
+            "check.record",
+            "scope.delete"
+          ]
+        },
+        {
+          "$ref": "#/$defs/Extension"
+        }
+      ]
+    },
+    "JsonPointer": {
+      "description": "A JSON Pointer (RFC 6901).",
+      "type": "string",
+      "pattern": "^(/([^~/]|~[01])*)*$"
     }
   }
 }

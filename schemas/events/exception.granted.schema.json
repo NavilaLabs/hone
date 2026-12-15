@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/exception.granted.schema.json",
+  "title": "Payload of exception.granted",
+  "description": "Loosens one value of a ticket's configuration for the ticket or one step. Of weight.",
+  "type": "object",
+  "required": ["exception", "ticket", "pointer", "value", "account", "reason"],
+  "properties": {
+    "exception": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "step": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "pointer": {
+      "$ref": "../common.schema.json#/$defs/JsonPointer"
+    },
+    "value": {
+      "description": "The new value, any value of the data model."
+    },
+    "account": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "reason": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

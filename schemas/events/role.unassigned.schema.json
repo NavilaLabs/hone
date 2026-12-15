@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/role.unassigned.schema.json",
+  "title": "Payload of role.unassigned",
+  "description": "Takes back an assignment the same layer made. Of weight.",
+  "type": "object",
+  "required": ["layer", "role"],
+  "properties": {
+    "layer": {
+      "$ref": "../common.schema.json#/$defs/Id",
+      "description": "A layer or a project."
+    },
+    "role": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "account": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "group": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "required": ["account"]
+    },
+    {
+      "required": ["group"]
+    }
+  ]
+}
