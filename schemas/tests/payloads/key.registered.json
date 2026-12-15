@@ -1,0 +1,17 @@
+{
+  "valid": [
+    {
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur"
+    }
+  ],
+  "invalid": [
+    {
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "key": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCd9SxUVnZQcJNa1M4AFRed3BzzaXOxVcy964X0FkbIyU9kzbwj9NoWnTU7pT7KqZyyEUkZU9R0qnu0qzQLXSTE="
+    },
+    {
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "valid": [
+    {
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "kind": "person",
+      "name": "Anna",
+      "keys": [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur"
+      ]
+    },
+    {
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "kind": "bot",
+      "name": "CI",
+      "keys": [
+        "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBCBzG50mfv5dzuQlzpeFPqqj0Z6RMsQzi5A1cN5dmaiozpUaIGAivMX/w7mk9MBi8XgZExTdkFD1ZUkGRutKnltcaNRgj1fq/B3VItR/4Ff6027YrEd5+oashp/Tjlqadg==",
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur"
+      ],
+      "x-team": "infra"
+    }
+  ],
+  "invalid": [
+    {
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "kind": "person",
+      "name": "Anna",
+      "keys": []
+    },
+    {
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "kind": "user",
+      "name": "Anna",
+      "keys": [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur"
+      ]
+    },
+    {
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "kind": "person",
+      "name": "Anna",
+      "keys": [
+        "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCd9SxUVnZQcJNa1M4AFRed3BzzaXOxVcy964X0FkbIyU9kzbwj9NoWnTU7pT7KqZyyEUkZU9R0qnu0qzQLXSTE="
+      ]
+    },
+    {
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "kind": "person",
+      "name": "Anna",
+      "keys": [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur",
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur"
+      ]
+    },
+    {
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "kind": "person",
+      "name": "Anna",
+      "keys": [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur"
+      ],
+      "email": "a@example.org"
+    }
+  ]
+}

@@ -85,5 +85,55 @@
   "ProtocolVersion": {
     "valid": [1, 2],
     "invalid": [0, "1"]
+  },
+  "Text": {
+    "valid": ["Anna", "a"],
+    "invalid": ["", 1]
+  },
+  "Base64": {
+    "valid": ["", "aGk=", "aGVsbG8="],
+    "invalid": ["aGk", "a-b_", "aGVsbG8=="]
+  },
+  "Ed25519Key": {
+    "valid": ["APoeFvhOkzmr2pIk1HnZNYhzoHux9Q5IPgwXG4xpW6s="],
+    "invalid": [
+      "APoeFvhOkzmr2pIk1HnZNYhzoHux9Q5IPgwXG4xpW6t=",
+      "APoeFvhOkzmr2pIk1HnZNYhzoHux9Q5IPgwXG4xpW6s",
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur"
+    ]
+  },
+  "SshKey": {
+    "valid": [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur",
+      "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBCBzG50mfv5dzuQlzpeFPqqj0Z6RMsQzi5A1cN5dmaiozpUaIGAivMX/w7mk9MBi8XgZExTdkFD1ZUkGRutKnltcaNRgj1fq/B3VItR/4Ff6027YrEd5+oashp/Tjlqadg==",
+      "ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTk="
+    ],
+    "invalid": [
+      "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCd9SxUVnZQcJNa1M4AFRed3BzzaXOxVcy964X0FkbIyU9kzbwj9NoWnTU7pT7KqZyyEUkZU9R0qnu0qzQLXSTE=",
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur anna@laptop",
+      "ssh-dss AAAAB3NzaC1kc3M=",
+      "ssh-ed25519"
+    ]
+  },
+  "Agent": {
+    "valid": [
+      {
+        "product": "Claude Code"
+      },
+      {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "product": ""
+      },
+      {
+        "product": "Claude Code",
+        "version": "1"
+      }
+    ]
   }
 }

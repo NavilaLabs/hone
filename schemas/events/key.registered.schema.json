@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/key.registered.schema.json",
+  "title": "Payload of key.registered",
+  "description": "Registers an SSH key for an account. Of weight.",
+  "type": "object",
+  "required": ["account", "key"],
+  "properties": {
+    "account": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "key": {
+      "$ref": "../common.schema.json#/$defs/SshKey"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

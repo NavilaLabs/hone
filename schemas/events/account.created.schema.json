@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/account.created.schema.json",
+  "title": "Payload of account.created",
+  "description": "Creates an account in the scope tenant (spec/identity.md). Of weight.",
+  "type": "object",
+  "required": ["account", "kind", "name", "keys"],
+  "properties": {
+    "account": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "kind": {
+      "enum": ["person", "bot"]
+    },
+    "name": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    },
+    "keys": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/SshKey"
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

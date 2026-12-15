@@ -69,6 +69,40 @@
       "description": "The version of the protocol.",
       "type": "integer",
       "minimum": 1
+    },
+    "Text": {
+      "description": "Free text for people, such as a name for display or a reason. Not empty.",
+      "type": "string",
+      "minLength": 1
+    },
+    "Base64": {
+      "description": "Bytes in Base64 (RFC 4648, Section 4) with padding.",
+      "type": "string",
+      "pattern": "^([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
+    },
+    "Ed25519Key": {
+      "description": "An Ed25519 public key (RFC 8032): 32 bytes in Base64.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=$"
+    },
+    "SshKey": {
+      "description": "An SSH public key in the OpenSSH form `<type> <base64>`, without a comment, of a key type the protocol knows (spec/identity.md).",
+      "type": "string",
+      "pattern": "^(ssh-mldsa44-ed25519|ssh-ed25519|sk-ssh-ed25519@openssh\\.com|ecdsa-sha2-nistp384|ssh-rsa) ([A-Za-z0-9+/]{4})*([A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
+    },
+    "Agent": {
+      "description": "The agent that acted for the event's account.",
+      "type": "object",
+      "required": ["product"],
+      "properties": {
+        "product": {
+          "$ref": "#/$defs/Text"
+        },
+        "model": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

@@ -1,0 +1,12 @@
+{
+  "valid": [
+    {
+      "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55"
+    },
+    {
+      "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+      "reason": "stolen"
+    }
+  ],
+  "invalid": [{}]
+}

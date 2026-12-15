@@ -1,0 +1,26 @@
+{
+  "valid": [
+    {
+      "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "key": "APoeFvhOkzmr2pIk1HnZNYhzoHux9Q5IPgwXG4xpW6s="
+    },
+    {
+      "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "key": "APoeFvhOkzmr2pIk1HnZNYhzoHux9Q5IPgwXG4xpW6s=",
+      "name": "laptop"
+    }
+  ],
+  "invalid": [
+    {
+      "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur"
+    },
+    {
+      "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+      "key": "APoeFvhOkzmr2pIk1HnZNYhzoHux9Q5IPgwXG4xpW6s="
+    }
+  ]
+}

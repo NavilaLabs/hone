@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/device.requested.schema.json",
+  "title": "Payload of device.requested",
+  "description": "A device asks to act for an account; signed with the new device key and an SSH key of the account. Of weight.",
+  "type": "object",
+  "required": ["device", "account", "key"],
+  "properties": {
+    "device": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "account": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "key": {
+      "$ref": "../common.schema.json#/$defs/Ed25519Key"
+    },
+    "name": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

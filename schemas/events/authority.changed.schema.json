@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/authority.changed.schema.json",
+  "title": "Payload of authority.changed",
+  "description": "Replaces the authority key of the tenant, signed by the current authority key. Of weight.",
+  "type": "object",
+  "required": ["key"],
+  "properties": {
+    "key": {
+      "$ref": "../common.schema.json#/$defs/Ed25519Key"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

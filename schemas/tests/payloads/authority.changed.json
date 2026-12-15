@@ -1,0 +1,13 @@
+{
+  "valid": [
+    {
+      "key": "APoeFvhOkzmr2pIk1HnZNYhzoHux9Q5IPgwXG4xpW6s="
+    }
+  ],
+  "invalid": [
+    {
+      "key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur"
+    },
+    {}
+  ]
+}

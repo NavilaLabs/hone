@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/device.certified.schema.json",
+  "title": "Payload of device.certified",
+  "description": "The certificate of a requested device, signed by the authority key. Of weight.",
+  "type": "object",
+  "required": ["device"],
+  "properties": {
+    "device": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

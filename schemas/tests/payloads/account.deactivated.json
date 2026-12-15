@@ -1,0 +1,18 @@
+{
+  "valid": [
+    {
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"
+    },
+    {
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "reason": "left the company"
+    }
+  ],
+  "invalid": [
+    {
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "reason": ""
+    },
+    {}
+  ]
+}

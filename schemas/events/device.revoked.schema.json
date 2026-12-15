@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/device.revoked.schema.json",
+  "title": "Payload of device.revoked",
+  "description": "Revokes a device. Of weight.",
+  "type": "object",
+  "required": ["device"],
+  "properties": {
+    "device": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "reason": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

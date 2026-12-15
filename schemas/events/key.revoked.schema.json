@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/key.revoked.schema.json",
+  "title": "Payload of key.revoked",
+  "description": "Revokes an SSH key of an account. Of weight.",
+  "type": "object",
+  "required": ["account", "key"],
+  "properties": {
+    "account": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "key": {
+      "$ref": "../common.schema.json#/$defs/SshKey"
+    },
+    "reason": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}
