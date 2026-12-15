@@ -1,121 +1,4 @@
 {
-  "Id": {
-    "valid": [
-      "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
-      "019b2c4e-7a10-7d3e-bf21-5c8a0b6e4d12"
-    ],
-    "invalid": [
-      "019B2C4E-7A10-7D3E-9F21-5C8A0B6E4D12",
-      "019b2c4e-7a10-4d3e-9f21-5c8a0b6e4d12",
-      "019b2c4e-7a10-7d3e-cf21-5c8a0b6e4d12",
-      "tk-019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
-      "019b2c4e7a107d3e9f215c8a0b6e4d12"
-    ]
-  },
-  "Integer": {
-    "valid": [0, -9007199254740991, 9007199254740991],
-    "invalid": [9007199254740992, -9007199254740992, 1.5, "1"]
-  },
-  "Number": {
-    "valid": [1, 42],
-    "invalid": [0, -1]
-  },
-  "Minutes": {
-    "valid": [0, 90],
-    "invalid": [-1]
-  },
-  "Hash": {
-    "valid": [
-      "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    ],
-    "invalid": [
-      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "sha256:E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
-      "sha256:e3b0c442"
-    ]
-  },
-  "Name": {
-    "valid": ["review", "test-plan", "x-deploy", "step2"],
-    "invalid": [
-      "Review",
-      "2fa",
-      "test_plan",
-      "test--plan",
-      "-review",
-      "review-",
-      "",
-      "a234567890123456789012345678901234567890123456789012345678901234x"
-    ]
-  },
-  "QualifiedName": {
-    "valid": [
-      "ticket.created",
-      "document.approve",
-      "layer.manage-members",
-      "review"
-    ],
-    "invalid": ["ticket.", ".created", "ticket..created", "Ticket.created"]
-  },
-  "Extension": {
-    "valid": ["x-deploy", "x-graph.measured"],
-    "invalid": ["deploy", "x-", "x-Deploy", "x_deploy"]
-  },
-  "PackageName": {
-    "valid": ["hone/core", "acme/payments"],
-    "invalid": ["hone", "hone/core/extra", "Hone/core", "/core"]
-  },
-  "Date": {
-    "valid": ["2026-12-24", "2028-02-29"],
-    "invalid": [
-      "2026-13-01",
-      "2026-12-32",
-      "26-12-24",
-      "2026-12-24T10:00:00.000Z"
-    ]
-  },
-  "Time": {
-    "valid": ["2026-12-24T10:00:00.000Z", "2026-12-24T23:59:59.999Z"],
-    "invalid": [
-      "2026-12-24T10:00:00Z",
-      "2026-12-24T10:00:00.000+01:00",
-      "2026-12-24 10:00:00.000Z",
-      "2026-12-24T24:00:00.000Z"
-    ]
-  },
-  "ProtocolVersion": {
-    "valid": [1, 2],
-    "invalid": [0, "1"]
-  },
-  "Text": {
-    "valid": ["Anna", "a"],
-    "invalid": ["", 1]
-  },
-  "Base64": {
-    "valid": ["", "aGk=", "aGVsbG8="],
-    "invalid": ["aGk", "a-b_", "aGVsbG8==", "aGl=", "aGVsbG9=", "aGk==="]
-  },
-  "Ed25519Key": {
-    "valid": ["APoeFvhOkzmr2pIk1HnZNYhzoHux9Q5IPgwXG4xpW6s="],
-    "invalid": [
-      "APoeFvhOkzmr2pIk1HnZNYhzoHux9Q5IPgwXG4xpW6t=",
-      "APoeFvhOkzmr2pIk1HnZNYhzoHux9Q5IPgwXG4xpW6s",
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur"
-    ]
-  },
-  "SshKey": {
-    "valid": [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur",
-      "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBCBzG50mfv5dzuQlzpeFPqqj0Z6RMsQzi5A1cN5dmaiozpUaIGAivMX/w7mk9MBi8XgZExTdkFD1ZUkGRutKnltcaNRgj1fq/B3VItR/4Ff6027YrEd5+oashp/Tjlqadg==",
-      "ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTk="
-    ],
-    "invalid": [
-      "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCd9SxUVnZQcJNa1M4AFRed3BzzaXOxVcy964X0FkbIyU9kzbwj9NoWnTU7pT7KqZyyEUkZU9R0qnu0qzQLXSTE=",
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur anna@laptop",
-      "ssh-dss AAAAB3NzaC1kc3M=",
-      "ssh-ed25519",
-      "ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTl="
-    ]
-  },
   "Agent": {
     "valid": [
       {
@@ -137,13 +20,190 @@
       }
     ]
   },
-  "Right": {
-    "valid": ["document.approve", "x-deploy", "checkpoint.provide"],
-    "invalid": ["document.publish", "user.create", "Document.approve"]
+  "Anchor": {
+    "valid": [
+      {
+        "path": "src/a.rs"
+      },
+      {
+        "path": "src/a.rs",
+        "symbol": "Cart::total"
+      },
+      {
+        "glob": "src/**/*.rs"
+      },
+      {
+        "repository": "webshop",
+        "path": "src/a.rs"
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "symbol": "Cart::total"
+      },
+      {
+        "glob": "src/*",
+        "symbol": "x"
+      },
+      {
+        "path": "src/a.rs",
+        "glob": "src/*"
+      },
+      {
+        "repository": "Webshop",
+        "path": "src/a.rs"
+      },
+      {
+        "path": "src/a.rs",
+        "line": 3
+      }
+    ]
+  },
+  "Base64": {
+    "valid": ["", "aGk=", "aGVsbG8="],
+    "invalid": ["aGk", "a-b_", "aGVsbG8==", "aGl=", "aGVsbG9=", "aGk==="]
+  },
+  "Date": {
+    "valid": ["2026-12-24", "2028-02-29"],
+    "invalid": [
+      "2026-13-01",
+      "2026-12-32",
+      "26-12-24",
+      "2026-12-24T10:00:00.000Z"
+    ]
+  },
+  "Ed25519Key": {
+    "valid": ["APoeFvhOkzmr2pIk1HnZNYhzoHux9Q5IPgwXG4xpW6s="],
+    "invalid": [
+      "APoeFvhOkzmr2pIk1HnZNYhzoHux9Q5IPgwXG4xpW6t=",
+      "APoeFvhOkzmr2pIk1HnZNYhzoHux9Q5IPgwXG4xpW6s",
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur"
+    ]
+  },
+  "EventType": {
+    "valid": ["ticket.created", "layer.configured", "x-measure.recorded"],
+    "invalid": ["Ticket.created", "ticket..created", "x-", ""]
+  },
+  "Extension": {
+    "valid": ["x-deploy", "x-graph.measured"],
+    "invalid": ["deploy", "x-", "x-Deploy", "x_deploy"]
+  },
+  "Hash": {
+    "valid": [
+      "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "invalid": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256:E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "sha256:e3b0c442"
+    ]
+  },
+  "Id": {
+    "valid": [
+      "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "019b2c4e-7a10-7d3e-bf21-5c8a0b6e4d12"
+    ],
+    "invalid": [
+      "019B2C4E-7A10-7D3E-9F21-5C8A0B6E4D12",
+      "019b2c4e-7a10-4d3e-9f21-5c8a0b6e4d12",
+      "019b2c4e-7a10-7d3e-cf21-5c8a0b6e4d12",
+      "tk-019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "019b2c4e7a107d3e9f215c8a0b6e4d12"
+    ]
+  },
+  "Integer": {
+    "valid": [0, -9007199254740991, 9007199254740991],
+    "invalid": [9007199254740992, -9007199254740992, 1.5, "1"]
   },
   "JsonPointer": {
     "valid": ["", "/steps/review", "/a~1b/c~0d"],
     "invalid": ["steps", "/a~2"]
+  },
+  "KeyType": {
+    "valid": [
+      "ssh-mldsa44-ed25519",
+      "ssh-ed25519",
+      "sk-ssh-ed25519@openssh.com",
+      "ecdsa-sha2-nistp384",
+      "ssh-rsa"
+    ],
+    "invalid": [
+      "rsa-sha2-512",
+      "ecdsa-sha2-nistp256",
+      "sk-ecdsa-sha2-nistp256@openssh.com",
+      "ssh-dss"
+    ]
+  },
+  "Line": {
+    "valid": ["Login fails on Safari", "\u00e4"],
+    "invalid": ["", "two\nlines", "carriage\rreturn", 1]
+  },
+  "Minutes": {
+    "valid": [0, 90],
+    "invalid": [-1]
+  },
+  "Name": {
+    "valid": ["review", "test-plan", "x-deploy", "step2"],
+    "invalid": [
+      "Review",
+      "2fa",
+      "test_plan",
+      "test--plan",
+      "-review",
+      "review-",
+      "",
+      "a234567890123456789012345678901234567890123456789012345678901234x"
+    ]
+  },
+  "Number": {
+    "valid": [1, 42],
+    "invalid": [0, -1]
+  },
+  "PackageName": {
+    "valid": ["hone/core", "acme/payments"],
+    "invalid": ["hone", "hone/core/extra", "Hone/core", "/core"]
+  },
+  "Position": {
+    "valid": [1, 42],
+    "invalid": [0, -1]
+  },
+  "ProtocolVersion": {
+    "valid": [1, 2],
+    "invalid": [0, "1"]
+  },
+  "QualifiedName": {
+    "valid": [
+      "ticket.created",
+      "document.approve",
+      "layer.manage-members",
+      "review"
+    ],
+    "invalid": ["ticket.", ".created", "ticket..created", "Ticket.created"]
+  },
+  "RepositoryPath": {
+    "valid": [
+      "src/main.rs",
+      "src/auth/**/*.rs",
+      "README.md",
+      ".github/workflows/ci.yml"
+    ],
+    "invalid": [
+      "/etc/passwd",
+      "src/../secret",
+      "../x",
+      "src/./a.rs",
+      "src//a.rs",
+      "src/",
+      "src\\a.rs",
+      "",
+      ".",
+      "src/.."
+    ]
+  },
+  "Right": {
+    "valid": ["document.approve", "x-deploy", "checkpoint.provide"],
+    "invalid": ["document.publish", "user.create", "Document.approve"]
   },
   "Scope": {
     "valid": [
@@ -163,27 +223,43 @@
       "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/ticket/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b/step"
     ]
   },
-  "Position": {
-    "valid": [1, 42],
-    "invalid": [0, -1]
-  },
-  "EventType": {
-    "valid": ["ticket.created", "layer.configured", "x-measure.recorded"],
-    "invalid": ["Ticket.created", "ticket..created", "x-", ""]
-  },
-  "KeyType": {
+  "SshKey": {
     "valid": [
-      "ssh-mldsa44-ed25519",
-      "ssh-ed25519",
-      "sk-ssh-ed25519@openssh.com",
-      "ecdsa-sha2-nistp384",
-      "ssh-rsa"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur",
+      "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBCBzG50mfv5dzuQlzpeFPqqj0Z6RMsQzi5A1cN5dmaiozpUaIGAivMX/w7mk9MBi8XgZExTdkFD1ZUkGRutKnltcaNRgj1fq/B3VItR/4Ff6027YrEd5+oashp/Tjlqadg==",
+      "ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTk="
     ],
     "invalid": [
-      "rsa-sha2-512",
-      "ecdsa-sha2-nistp256",
-      "sk-ecdsa-sha2-nistp256@openssh.com",
-      "ssh-dss"
+      "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCd9SxUVnZQcJNa1M4AFRed3BzzaXOxVcy964X0FkbIyU9kzbwj9NoWnTU7pT7KqZyyEUkZU9R0qnu0qzQLXSTE=",
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur anna@laptop",
+      "ssh-dss AAAAB3NzaC1kc3M=",
+      "ssh-ed25519",
+      "ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTl="
+    ]
+  },
+  "Text": {
+    "valid": ["Anna", "a"],
+    "invalid": ["", 1]
+  },
+  "Time": {
+    "valid": ["2026-12-24T10:00:00.000Z", "2026-12-24T23:59:59.999Z"],
+    "invalid": [
+      "2026-12-24T10:00:00Z",
+      "2026-12-24T10:00:00.000+01:00",
+      "2026-12-24 10:00:00.000Z",
+      "2026-12-24T24:00:00.000Z"
+    ]
+  },
+  "Url": {
+    "valid": [
+      "https://jira.example.com/browse/PAY-17",
+      "mailto:ben@example.com"
+    ],
+    "invalid": [
+      "jira.example.com/browse",
+      "/relative/path",
+      "https://exa mple.com",
+      ""
     ]
   },
   "Version": {

@@ -37,7 +37,7 @@
     {
       "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "addition": {
-        "reads": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"
+        "reads": ["019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"]
       }
     },
     {

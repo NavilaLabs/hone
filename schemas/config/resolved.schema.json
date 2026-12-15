@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/config/resolved.schema.json",
   "title": "Resolved configuration",
-  "description": "The process configuration of a ticket, resolved from the layers of its path and its creator's personal layer, with every default written out (spec/configuration.md). It holds no settings and no origins. The parts other than `required-steps` get their shape in the chapters named in layer.schema.json.",
+  "description": "The process configuration of a ticket, resolved from the layers of its path and its creator's personal layer, with every default written out (spec/configuration.md). It holds no settings and no origins. The parts other than `required-steps`, `fields`, `statuses`, and `priorities` get their shape in the chapters named in layer.schema.json.",
   "type": "object",
   "required": [
     "kinds",
@@ -22,12 +22,118 @@
       "$ref": "layer.schema.json#/$defs/Definitions"
     },
     "fields": {
-      "$ref": "layer.schema.json#/$defs/Definitions"
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "properties": {
+        "description": {
+          "type": "object",
+          "required": ["required"],
+          "properties": {
+            "required": {
+              "$ref": "#/$defs/Required"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "status": {
+          "type": "object",
+          "required": ["required"],
+          "properties": {
+            "required": {
+              "$ref": "#/$defs/Required"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "priority": {
+          "type": "object",
+          "required": ["required"],
+          "properties": {
+            "required": {
+              "$ref": "#/$defs/Required"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "responsible": {
+          "type": "object",
+          "required": ["required"],
+          "properties": {
+            "required": {
+              "$ref": "#/$defs/Required"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "due": {
+          "type": "object",
+          "required": ["required"],
+          "properties": {
+            "required": {
+              "$ref": "#/$defs/Required"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "estimate": {
+          "type": "object",
+          "required": ["required"],
+          "properties": {
+            "required": {
+              "$ref": "#/$defs/Required"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "external": {
+          "type": "object",
+          "required": ["required"],
+          "properties": {
+            "required": {
+              "$ref": "#/$defs/Required"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "title": false,
+        "profile": false
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/CustomField"
+      },
+      "default": {}
     },
     "statuses": {
-      "$ref": "layer.schema.json#/$defs/Definitions"
+      "$ref": "layer.schema.json#/$defs/Ranked",
+      "default": {}
     },
-    "priorities": true,
+    "priorities": {
+      "$ref": "layer.schema.json#/$defs/Ranked",
+      "default": {}
+    },
     "steps": {
       "$ref": "layer.schema.json#/$defs/Definitions"
     },
@@ -103,6 +209,95 @@
       "patternProperties": {
         "^x-": true
       }
+    },
+    "Required": {
+      "type": "object",
+      "required": ["submitted", "before"],
+      "default": {},
+      "properties": {
+        "submitted": {
+          "type": "boolean",
+          "default": false
+        },
+        "before": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "default": []
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "CustomField": {
+      "type": "object",
+      "required": ["title", "type", "required"],
+      "properties": {
+        "title": {
+          "$ref": "../common.schema.json#/$defs/Line"
+        },
+        "type": {
+          "$ref": "layer.schema.json#/$defs/CustomField/properties/type"
+        },
+        "multiple": {
+          "type": "boolean"
+        },
+        "options": {
+          "$ref": "layer.schema.json#/$defs/CustomField/properties/options"
+        },
+        "required": {
+          "$ref": "#/$defs/Required"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": ["choice", "choices"]
+              }
+            }
+          },
+          "then": {
+            "required": ["options"]
+          },
+          "else": {
+            "not": {
+              "required": ["options"]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": ["account", "ticket", "document", "url"]
+              }
+            }
+          },
+          "then": {
+            "required": ["multiple"],
+            "properties": {
+              "multiple": {
+                "default": false
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": ["multiple"]
+            }
+          }
+        }
+      ],
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
     }
   }
 }

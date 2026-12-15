@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/ticket.moved.schema.json",
+  "title": "Payload of ticket.moved",
+  "description": "Sends a submitted ticket to another project of the tenant. Of weight (spec/tickets.md).",
+  "type": "object",
+  "required": ["ticket", "project", "reason"],
+  "properties": {
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "project": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "reason": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

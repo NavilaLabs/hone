@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/ticket.arrived.schema.json",
+  "title": "Payload of ticket.arrived",
+  "description": "Receives a ticket from another project; the number record of the ticket and of its questions in the target. Of weight (spec/tickets.md).",
+  "type": "object",
+  "required": ["ticket", "from", "questions"],
+  "properties": {
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "from": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "questions": {
+      "description": "The questions that arose in the ticket; they are numbered in this order.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

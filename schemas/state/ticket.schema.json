@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/state/ticket.schema.json",
+  "title": "State of a ticket",
+  "description": "The state of a ticket at a position, computed from accepted events (spec/tickets.md). Steps, comments, and questions are part of the state of their own chapters.",
+  "type": "object",
+  "required": [
+    "ticket",
+    "project",
+    "stage",
+    "fields",
+    "links",
+    "time",
+    "context"
+  ],
+  "properties": {
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "project": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "stage": {
+      "enum": ["draft", "submitted", "leaving", "arrived"]
+    },
+    "number": {
+      "$ref": "../common.schema.json#/$defs/Number"
+    },
+    "fields": {
+      "description": "The values of the fields that are not empty, by name, the description included.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "properties": {
+        "profile": false
+      }
+    },
+    "links": {
+      "description": "The links of the ticket, sorted by type and then by target.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["type", "target"],
+        "properties": {
+          "type": {
+            "$ref": "../events/link.added.schema.json#/properties/type"
+          },
+          "target": {
+            "$ref": "../common.schema.json#/$defs/Id"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "time": {
+      "description": "The time entries not removed, in the order of their positions.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["entry", "account", "date", "minutes"],
+        "properties": {
+          "entry": {
+            "$ref": "../common.schema.json#/$defs/Id"
+          },
+          "account": {
+            "$ref": "../common.schema.json#/$defs/Id"
+          },
+          "date": {
+            "$ref": "../common.schema.json#/$defs/Date"
+          },
+          "minutes": {
+            "$ref": "../common.schema.json#/$defs/Minutes",
+            "minimum": 1
+          },
+          "step": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "context": {
+      "description": "The observed context entries not removed, in the order of their positions.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["entry", "source", "confirmed"],
+        "properties": {
+          "entry": {
+            "$ref": "../common.schema.json#/$defs/Id"
+          },
+          "module": {
+            "$ref": "../common.schema.json#/$defs/Id"
+          },
+          "anchor": {
+            "$ref": "../common.schema.json#/$defs/Anchor"
+          },
+          "source": {
+            "description": "The session or source the entry names, or else the account that recorded it.",
+            "$ref": "../common.schema.json#/$defs/Id"
+          },
+          "confirmed": {
+            "type": "boolean"
+          }
+        },
+        "oneOf": [{ "required": ["module"] }, { "required": ["anchor"] }],
+        "additionalProperties": false
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "stage": { "const": "draft" } }
+      },
+      "then": {
+        "not": { "required": ["number"] }
+      },
+      "else": {
+        "required": ["number"]
+      }
+    }
+  ],
+  "additionalProperties": false
+}

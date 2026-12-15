@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/time.recorded.schema.json",
+  "title": "Payload of time.recorded",
+  "description": "Records a time entry of a ticket (spec/tickets.md).",
+  "type": "object",
+  "required": ["entry", "ticket", "account", "date", "minutes"],
+  "properties": {
+    "entry": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "account": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "date": {
+      "$ref": "../common.schema.json#/$defs/Date"
+    },
+    "minutes": {
+      "$ref": "../common.schema.json#/$defs/Minutes",
+      "minimum": 1
+    },
+    "step": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

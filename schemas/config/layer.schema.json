@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/config/layer.schema.json",
   "title": "Configuration of a layer",
-  "description": "The whole configuration of one layer, project, or personal layer, as `layer.configured` writes it (spec/configuration.md). The keyword `tighten` names the direction in which a lower layer may change a value set above; a value without it is fixed. The parts of the process configuration other than `required-steps` get their shape in the chapters named in their descriptions.",
+  "description": "The whole configuration of one layer, project, or personal layer, as `layer.configured` writes it (spec/configuration.md). The keyword `tighten` names the direction in which a lower layer may change a value set above; a value without it is fixed. The parts of the process configuration other than `required-steps`, `fields`, `statuses`, and `priorities` get their shape in the chapters named in their descriptions.",
   "type": "object",
   "$ref": "#/$defs/Process",
   "properties": {
@@ -27,8 +27,13 @@
       "tighten": "add"
     },
     "reads": {
-      "description": "A setting of a project only: the one other project of the tenant whose scope its rules read (spec/tenancy.md).",
-      "$ref": "../common.schema.json#/$defs/Id"
+      "description": "A setting of a project only: the other projects of the tenant whose scopes its rules read (spec/tenancy.md).",
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      }
     },
     "signatures": {
       "description": "A setting of the top layer only.",
@@ -107,14 +112,15 @@
         },
         "fields": {
           "description": "Ticket fields (spec/tickets.md).",
-          "$ref": "#/$defs/Definitions"
+          "$ref": "#/$defs/Fields"
         },
         "statuses": {
           "description": "Ticket statuses (spec/tickets.md).",
-          "$ref": "#/$defs/Definitions"
+          "$ref": "#/$defs/Ranked"
         },
         "priorities": {
-          "description": "Ticket priorities (spec/tickets.md)."
+          "description": "Ticket priorities (spec/tickets.md).",
+          "$ref": "#/$defs/Ranked"
         },
         "steps": {
           "description": "Steps (spec/workflow.md).",
@@ -157,6 +163,195 @@
         "^x-": true
       },
       "unevaluatedProperties": false
+    },
+    "Required": {
+      "description": "From when a field must have a value.",
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "submitted": {
+          "description": "From the ticket's submission on.",
+          "type": "boolean",
+          "tighten": "true"
+        },
+        "before": {
+          "description": "Before any of these steps completes.",
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "tighten": "add"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "StandardField": {
+      "description": "The configuration of a standard field: only from when it is required.",
+      "type": "object",
+      "properties": {
+        "required": {
+          "$ref": "#/$defs/Required"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "CustomField": {
+      "description": "The definition of a custom field.",
+      "type": "object",
+      "required": ["title", "type"],
+      "properties": {
+        "title": {
+          "$ref": "../common.schema.json#/$defs/Line"
+        },
+        "type": {
+          "enum": [
+            "text",
+            "number",
+            "boolean",
+            "date",
+            "account",
+            "ticket",
+            "document",
+            "url",
+            "choice",
+            "choices"
+          ]
+        },
+        "multiple": {
+          "description": "Whether the value is a non-empty list of unique values. Only for account, ticket, document, and url.",
+          "type": "boolean"
+        },
+        "options": {
+          "description": "The options of a choice field, by name.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["title"],
+            "properties": {
+              "title": {
+                "$ref": "../common.schema.json#/$defs/Line"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          "tighten": "add"
+        },
+        "required": {
+          "$ref": "#/$defs/Required"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": ["choice", "choices"]
+              }
+            }
+          },
+          "then": {
+            "required": ["options"]
+          },
+          "else": {
+            "not": {
+              "required": ["options"]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": ["account", "ticket", "document", "url"]
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": ["multiple"]
+            }
+          }
+        }
+      ],
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Fields": {
+      "description": "Ticket fields by name: definitions of custom fields, and for standard fields only from when they are required (spec/tickets.md).",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/StandardField"
+        },
+        "status": {
+          "$ref": "#/$defs/StandardField"
+        },
+        "priority": {
+          "$ref": "#/$defs/StandardField"
+        },
+        "responsible": {
+          "$ref": "#/$defs/StandardField"
+        },
+        "due": {
+          "$ref": "#/$defs/StandardField"
+        },
+        "estimate": {
+          "$ref": "#/$defs/StandardField"
+        },
+        "external": {
+          "$ref": "#/$defs/StandardField"
+        },
+        "title": false,
+        "profile": false
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/CustomField"
+      },
+      "tighten": "add"
+    },
+    "Ranked": {
+      "description": "Values by name, each with what people see and a rank for sorting; ranks may repeat (spec/tickets.md).",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["title", "rank"],
+        "properties": {
+          "title": {
+            "$ref": "../common.schema.json#/$defs/Line"
+          },
+          "rank": {
+            "$ref": "../common.schema.json#/$defs/Integer"
+          }
+        },
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false
+      },
+      "tighten": "add"
     }
   }
 }

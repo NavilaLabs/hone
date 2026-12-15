@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/context.removed.schema.json",
+  "title": "Payload of context.removed",
+  "description": "Removes an observed context entry (spec/tickets.md).",
+  "type": "object",
+  "required": ["entry", "ticket"],
+  "properties": {
+    "entry": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

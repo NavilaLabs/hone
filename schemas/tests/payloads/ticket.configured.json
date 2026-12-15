@@ -6,7 +6,7 @@
         "kinds": {},
         "fields": {},
         "statuses": {},
-        "priorities": [],
+        "priorities": {},
         "steps": {},
         "profiles": {},
         "select": {},
@@ -23,7 +23,7 @@
         "kinds": {},
         "fields": {},
         "statuses": {},
-        "priorities": [],
+        "priorities": {},
         "steps": {
           "review": {
             "title": "Review"
@@ -54,6 +54,57 @@
           ]
         }
       }
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "configuration": {
+        "kinds": {},
+        "fields": {
+          "due": {
+            "required": {
+              "submitted": false,
+              "before": ["deploy"]
+            }
+          },
+          "reviewers": {
+            "title": "Reviewers",
+            "type": "account",
+            "multiple": false,
+            "required": {
+              "submitted": false,
+              "before": []
+            }
+          },
+          "risk": {
+            "title": "Risk",
+            "type": "choice",
+            "options": {
+              "low": {
+                "title": "Low"
+              }
+            },
+            "required": {
+              "submitted": true,
+              "before": []
+            }
+          }
+        },
+        "statuses": {
+          "open": {
+            "title": "Open",
+            "rank": 10
+          }
+        },
+        "priorities": {},
+        "steps": {},
+        "profiles": {},
+        "select": {},
+        "required-steps": [],
+        "slots": {},
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {}
     }
   ],
   "invalid": [
@@ -63,7 +114,7 @@
         "kinds": {},
         "fields": {},
         "statuses": {},
-        "priorities": [],
+        "priorities": {},
         "steps": {},
         "profiles": {},
         "select": {},
@@ -79,7 +130,7 @@
         "kinds": {},
         "fields": {},
         "statuses": {},
-        "priorities": [],
+        "priorities": {},
         "steps": {},
         "profiles": {},
         "select": {},
@@ -95,7 +146,7 @@
         "kinds": {},
         "fields": {},
         "statuses": {},
-        "priorities": [],
+        "priorities": {},
         "steps": {},
         "profiles": {},
         "select": {},
@@ -113,7 +164,7 @@
         "kinds": {},
         "fields": {},
         "statuses": {},
-        "priorities": [],
+        "priorities": {},
         "steps": {},
         "profiles": {},
         "select": {},
@@ -134,7 +185,7 @@
         "kinds": {},
         "fields": {},
         "statuses": {},
-        "priorities": [],
+        "priorities": {},
         "steps": {},
         "profiles": {},
         "select": {},
@@ -155,7 +206,7 @@
         "kinds": {},
         "fields": {},
         "statuses": {},
-        "priorities": [],
+        "priorities": {},
         "steps": {},
         "profiles": {},
         "select": {},
@@ -177,7 +228,7 @@
         "kinds": {},
         "fields": {},
         "statuses": {},
-        "priorities": [],
+        "priorities": {},
         "steps": {},
         "profiles": {},
         "select": {},
@@ -196,6 +247,99 @@
           ]
         }
       }
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "configuration": {
+        "kinds": {},
+        "fields": {
+          "due": {
+            "required": {
+              "before": ["deploy"]
+            }
+          }
+        },
+        "statuses": {},
+        "priorities": {},
+        "steps": {},
+        "profiles": {},
+        "select": {},
+        "required-steps": [],
+        "slots": {},
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {}
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "configuration": {
+        "kinds": {},
+        "fields": {
+          "reviewers": {
+            "title": "Reviewers",
+            "type": "account",
+            "required": {
+              "submitted": false,
+              "before": []
+            }
+          }
+        },
+        "statuses": {},
+        "priorities": {},
+        "steps": {},
+        "profiles": {},
+        "select": {},
+        "required-steps": [],
+        "slots": {},
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {}
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "configuration": {
+        "kinds": {},
+        "fields": {
+          "risk": {
+            "title": "Risk",
+            "type": "choice",
+            "options": {
+              "low": {
+                "title": "Low"
+              }
+            }
+          }
+        },
+        "statuses": {},
+        "priorities": {},
+        "steps": {},
+        "profiles": {},
+        "select": {},
+        "required-steps": [],
+        "slots": {},
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {}
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": [],
+        "steps": {},
+        "profiles": {},
+        "select": {},
+        "required-steps": [],
+        "slots": {},
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {}
     }
   ]
 }

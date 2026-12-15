@@ -1,0 +1,386 @@
+{
+  "description": "Links are sorted by type and target; removed links, time entries, and context entries are gone; a context entry without a source has the recording account as its source.",
+  "events": [
+    {
+      "position": 1,
+      "time": "2026-12-15T10:01:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000001",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "ticket.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 2,
+      "time": "2026-12-15T10:02:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000002",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "ticket.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+          "set": {
+            "title": "Checkout"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 3,
+      "time": "2026-12-15T10:03:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000003",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "link.added",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "source": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+          "type": "parent",
+          "target": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e09"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 4,
+      "time": "2026-12-15T10:04:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000004",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "link.added",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "source": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+          "type": "relates",
+          "target": "019b2c63-0000-7000-8000-000000000001"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 5,
+      "time": "2026-12-15T10:05:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000005",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "link.added",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "source": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+          "type": "blocks",
+          "target": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e03"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 6,
+      "time": "2026-12-15T10:06:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000006",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "link.added",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "source": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+          "type": "blocks",
+          "target": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 7,
+      "time": "2026-12-15T10:07:00.000Z",
+      "verdict": "rejected",
+      "code": "link-exists",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000007",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "link.added",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "source": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+          "type": "blocks",
+          "target": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 8,
+      "time": "2026-12-15T10:08:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000008",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "link.removed",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "source": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+          "type": "relates",
+          "target": "019b2c63-0000-7000-8000-000000000001"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 9,
+      "time": "2026-12-15T10:09:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000009",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "time.recorded",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "entry": "019b2c61-0000-7000-8000-000000000001",
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+          "date": "2026-12-14",
+          "minutes": 30
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 10,
+      "time": "2026-12-15T10:10:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000010",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "time.recorded",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "entry": "019b2c61-0000-7000-8000-000000000002",
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+          "date": "2026-12-15",
+          "minutes": 45,
+          "step": "review"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 11,
+      "time": "2026-12-15T10:11:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000011",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "time.removed",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "entry": "019b2c61-0000-7000-8000-000000000001",
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 12,
+      "time": "2026-12-15T10:12:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000012",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "context.observed",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "entry": "019b2c61-0000-7000-8000-000000000011",
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+          "module": "019b2c63-0000-7000-8000-000000000002",
+          "source": "019b2c62-0000-7000-8000-000000000001"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 13,
+      "time": "2026-12-15T10:13:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000013",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "context.observed",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "entry": "019b2c61-0000-7000-8000-000000000012",
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+          "anchor": {
+            "repository": "webshop",
+            "path": "src/cart.rs",
+            "symbol": "Cart::total"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 14,
+      "time": "2026-12-15T10:14:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000014",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "context.confirmed",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "entry": "019b2c61-0000-7000-8000-000000000012",
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    }
+  ],
+  "tickets": {
+    "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01": {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "stage": "draft",
+      "fields": {
+        "title": "Checkout"
+      },
+      "links": [
+        {
+          "type": "blocks",
+          "target": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"
+        },
+        {
+          "type": "blocks",
+          "target": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e03"
+        },
+        {
+          "type": "parent",
+          "target": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e09"
+        }
+      ],
+      "time": [
+        {
+          "entry": "019b2c61-0000-7000-8000-000000000002",
+          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+          "date": "2026-12-15",
+          "minutes": 45,
+          "step": "review"
+        }
+      ],
+      "context": [
+        {
+          "entry": "019b2c61-0000-7000-8000-000000000011",
+          "module": "019b2c63-0000-7000-8000-000000000002",
+          "source": "019b2c62-0000-7000-8000-000000000001",
+          "confirmed": false
+        },
+        {
+          "entry": "019b2c61-0000-7000-8000-000000000012",
+          "anchor": {
+            "repository": "webshop",
+            "path": "src/cart.rs",
+            "symbol": "Cart::total"
+          },
+          "source": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+          "confirmed": true
+        }
+      ]
+    }
+  }
+}

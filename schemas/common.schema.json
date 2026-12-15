@@ -188,6 +188,66 @@
       "description": "The version of a package: MAJOR.MINOR.PATCH, three integers without leading zeros.",
       "type": "string",
       "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "Line": {
+      "description": "One line of text for people: not empty, without a line break.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\n\\r]+$"
+    },
+    "Url": {
+      "description": "An absolute URI (RFC 3986).",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]+$"
+    },
+    "Anchor": {
+      "description": "Code in a repository: a path, a glob, or a path with a symbol, optionally in a named repository (spec/tickets.md).",
+      "type": "object",
+      "properties": {
+        "repository": {
+          "$ref": "#/$defs/Name"
+        },
+        "path": {
+          "$ref": "#/$defs/RepositoryPath"
+        },
+        "glob": {
+          "$ref": "#/$defs/RepositoryPath"
+        },
+        "symbol": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "oneOf": [
+        {
+          "required": ["path"],
+          "not": {
+            "required": ["glob"]
+          }
+        },
+        {
+          "required": ["glob"],
+          "not": {
+            "anyOf": [
+              {
+                "required": ["path"]
+              },
+              {
+                "required": ["symbol"]
+              }
+            ]
+          }
+        }
+      ],
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "RepositoryPath": {
+      "description": "A path relative to a repository's root, with `/` between its parts and no part `.` or `..`.",
+      "type": "string",
+      "pattern": "^(?!/)(?!.*//)(?!(.*/)?\\.\\.?(/|$))[^\\\\]+(?<!/)$"
     }
   }
 }

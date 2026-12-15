@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/ticket.updated.schema.json",
+  "title": "Payload of ticket.updated",
+  "description": "Sets and clears fields of a ticket (spec/tickets.md).",
+  "type": "object",
+  "required": ["ticket"],
+  "properties": {
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "set": {
+      "description": "New values by field name: the standard fields with their types, custom fields with any value, checked by the ticket's configuration.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "properties": {
+        "title": {
+          "$ref": "../common.schema.json#/$defs/Line"
+        },
+        "description": false,
+        "profile": false,
+        "status": {
+          "$ref": "../common.schema.json#/$defs/Name"
+        },
+        "priority": {
+          "$ref": "../common.schema.json#/$defs/Name"
+        },
+        "responsible": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "../common.schema.json#/$defs/Id"
+          }
+        },
+        "due": {
+          "$ref": "../common.schema.json#/$defs/Date"
+        },
+        "estimate": {
+          "$ref": "../common.schema.json#/$defs/Minutes"
+        },
+        "external": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["system", "key", "url"],
+            "properties": {
+              "system": {
+                "$ref": "../common.schema.json#/$defs/Name"
+              },
+              "key": {
+                "$ref": "../common.schema.json#/$defs/Line"
+              },
+              "url": {
+                "$ref": "../common.schema.json#/$defs/Url"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "clear": {
+      "description": "Names of fields that become empty.",
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Name",
+        "not": {
+          "enum": ["title", "description", "profile"]
+        }
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": ["set"]
+    },
+    {
+      "required": ["clear"]
+    }
+  ]
+}

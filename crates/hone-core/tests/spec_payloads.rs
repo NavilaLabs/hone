@@ -1,6 +1,7 @@
 //! The payload test cases (`schemas/tests/payloads/`), where every event type with a payload
-//! schema under `schemas/events/` has valid and invalid payloads, and the event test cases
-//! (`schemas/tests/events/`) of `spec/history.md`.
+//! schema under `schemas/events/` has valid and invalid payloads, the event test cases
+//! (`schemas/tests/events/`) of `spec/history.md`, and the shape of the state test cases
+//! (`schemas/tests/state/`).
 
 use std::path::{Path, PathBuf};
 
@@ -70,14 +71,17 @@ fn payloads_follow_their_schemas() {
     }
 }
 
-/// The schemas that payload schemas refer to: the common definitions and the configuration.
+/// The schemas that other schemas refer to: the common definitions, the configuration, the
+/// payloads, and the states.
 fn registry() -> jsonschema::Registry<'static> {
     let mut paths = vec![schemas().join("common.schema.json")];
-    paths.extend(
-        names(&schemas().join("config"), ".schema.json")
-            .into_iter()
-            .map(|name| schemas().join(format!("config/{name}.schema.json"))),
-    );
+    for directory in ["config", "events", "state"] {
+        paths.extend(
+            names(&schemas().join(directory), ".schema.json")
+                .into_iter()
+                .map(|name| schemas().join(format!("{directory}/{name}.schema.json"))),
+        );
+    }
     let mut registry = Registry::new();
     for path in paths {
         let schema = json(&path);
@@ -135,4 +139,58 @@ fn events_follow_the_envelope_and_their_payload() {
         names(&directory.join("invalid"), ".json"),
         "expected.txt lists every case, sorted"
     );
+}
+
+/// Checks the shape of a state test case: positioned events with verdicts, and the expected
+/// state of every ticket. The states themselves are computed by an implementation, not here.
+#[test]
+fn state_cases_are_well_formed() {
+    let registry = registry();
+    let state = jsonschema::draft202012::options()
+        .with_registry(&registry)
+        .build(&json(&schemas().join("state/ticket.schema.json")))
+        .expect("state schema is valid");
+    let cases = names(&schemas().join("tests/state"), ".json");
+    assert!(!cases.is_empty(), "no state cases");
+    for name in cases {
+        let case = json(&schemas().join(format!("tests/state/{name}.json")));
+        assert!(case["description"].is_string(), "{name}: description");
+        let mut previous_time = "";
+        for (index, positioned) in case["events"]
+            .as_array()
+            .expect("events")
+            .iter()
+            .enumerate()
+        {
+            assert_eq!(
+                positioned["position"],
+                index + 1,
+                "{name}: positions from 1 without gaps"
+            );
+            let time = positioned["time"].as_str().expect("time");
+            assert!(
+                time >= previous_time,
+                "{name}: time goes back at {}",
+                index + 1
+            );
+            previous_time = time;
+            match positioned["verdict"].as_str() {
+                Some("accepted") => assert!(positioned.get("code").is_none(), "{name}: code"),
+                Some("rejected") => assert!(positioned["code"].is_string(), "{name}: code"),
+                _ => panic!("{name}: verdict at {}", index + 1),
+            }
+            assert_eq!(
+                check_event(&registry, &positioned["event"]),
+                None,
+                "{name}: event at {}",
+                index + 1
+            );
+        }
+        let tickets = case["tickets"].as_object().expect("tickets");
+        assert!(!tickets.is_empty(), "{name}: tickets");
+        for (ticket, expected) in tickets {
+            assert!(state.is_valid(expected), "{name}: state of {ticket}");
+            assert_eq!(expected["ticket"], **ticket, "{name}: key of {ticket}");
+        }
+    }
 }

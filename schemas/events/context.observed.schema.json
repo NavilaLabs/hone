@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/context.observed.schema.json",
+  "title": "Payload of context.observed",
+  "description": "Records code a ticket will likely touch: a module document or an anchor (spec/tickets.md).",
+  "type": "object",
+  "required": ["entry", "ticket"],
+  "properties": {
+    "entry": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "module": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "anchor": {
+      "$ref": "../common.schema.json#/$defs/Anchor"
+    },
+    "source": {
+      "$ref": "../common.schema.json#/$defs/Id",
+      "description": "A session or a source; without it, the event's account is the source."
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "required": ["module"]
+    },
+    {
+      "required": ["anchor"]
+    }
+  ]
+}

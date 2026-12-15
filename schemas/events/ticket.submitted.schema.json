@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/ticket.submitted.schema.json",
+  "title": "Payload of ticket.submitted",
+  "description": "Submits a draft; the ticket's number record (spec/tickets.md).",
+  "type": "object",
+  "required": ["ticket"],
+  "properties": {
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

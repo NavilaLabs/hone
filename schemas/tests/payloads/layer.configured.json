@@ -1,6 +1,9 @@
 {
   "valid": [
-    { "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b", "configuration": {} },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {}
+    },
     {
       "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
       "configuration": {
@@ -20,19 +23,96 @@
         "signatures": {
           "ssh": ["ssh-mldsa44-ed25519", "sk-ssh-ed25519@openssh.com"]
         },
-        "x-acme": { "note": "kept" }
+        "x-acme": {
+          "note": "kept"
+        }
       }
     },
     {
       "layer": "019b2c52-5e20-7b3d-9c5f-7a2b3d4e5f60",
-      "configuration": { "reads": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f" }
+      "configuration": {
+        "reads": ["019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"]
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "statuses": {
+          "open": {
+            "title": "Open",
+            "rank": 10
+          },
+          "in-qa": {
+            "title": "In QA",
+            "rank": 30
+          },
+          "live": {
+            "title": "Live",
+            "rank": 40
+          },
+          "dropped": {
+            "title": "Dropped",
+            "rank": 40
+          }
+        },
+        "priorities": {
+          "low": {
+            "title": "Low",
+            "rank": 10
+          },
+          "high": {
+            "title": "High",
+            "rank": 30
+          }
+        },
+        "fields": {
+          "due": {
+            "required": {
+              "before": ["deploy"]
+            }
+          },
+          "status": {
+            "required": {
+              "submitted": true
+            }
+          },
+          "risk": {
+            "title": "Risk",
+            "type": "choice",
+            "options": {
+              "low": {
+                "title": "Low"
+              },
+              "high": {
+                "title": "High"
+              }
+            },
+            "required": {
+              "submitted": true
+            }
+          },
+          "reviewers": {
+            "title": "Reviewers",
+            "type": "account",
+            "multiple": true
+          },
+          "story-points": {
+            "title": "Story points",
+            "type": "number"
+          }
+        }
+      }
     }
   ],
   "invalid": [
-    { "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b" },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+    },
     {
       "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
-      "configuration": { "roles": {} }
+      "configuration": {
+        "roles": {}
+      }
     },
     {
       "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
@@ -70,23 +150,201 @@
     },
     {
       "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
-      "configuration": { "signatures": { "ssh": ["ecdsa-sha2-nistp256"] } }
+      "configuration": {
+        "signatures": {
+          "ssh": ["ecdsa-sha2-nistp256"]
+        }
+      }
     },
     {
       "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
-      "configuration": { "signatures": { "ssh": [] } }
+      "configuration": {
+        "signatures": {
+          "ssh": []
+        }
+      }
     },
     {
       "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
-      "configuration": { "weight": ["ticket.edited", "ticket.edited"] }
+      "configuration": {
+        "weight": ["ticket.edited", "ticket.edited"]
+      }
     },
     {
       "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
-      "configuration": { "required-steps": ["Review"] }
+      "configuration": {
+        "required-steps": ["Review"]
+      }
     },
     {
       "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
-      "configuration": { "steps": { "review": "Review" } }
+      "configuration": {
+        "steps": {
+          "review": "Review"
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "fields": {
+          "title": {
+            "required": {
+              "submitted": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "fields": {
+          "profile": {
+            "required": {
+              "submitted": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "fields": {
+          "due": {
+            "title": "Due",
+            "type": "date"
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "fields": {
+          "risk": {
+            "title": "Risk",
+            "type": "choice"
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "fields": {
+          "points": {
+            "title": "Points",
+            "type": "number",
+            "options": {
+              "a": {
+                "title": "A"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "fields": {
+          "points": {
+            "title": "Points",
+            "type": "number",
+            "multiple": true
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "fields": {
+          "points": {
+            "title": "Points",
+            "type": "float"
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "fields": {
+          "points": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "fields": {
+          "due": {
+            "required": {}
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "fields": {
+          "due": {
+            "required": {
+              "before": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "statuses": {
+          "open": {
+            "title": "Open"
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "statuses": {
+          "Open": {
+            "title": "Open",
+            "rank": 10
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "statuses": {
+          "open": {
+            "title": "Open",
+            "rank": 10,
+            "finished": false
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "priorities": ["low", "high"]
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "reads": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+      }
     }
   ]
 }

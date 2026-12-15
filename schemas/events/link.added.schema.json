@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/link.added.schema.json",
+  "title": "Payload of link.added",
+  "description": "Adds a navigation link from an object to a target (spec/tickets.md).",
+  "type": "object",
+  "required": ["source", "type", "target"],
+  "properties": {
+    "source": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "type": {
+      "anyOf": [
+        {
+          "enum": ["parent", "blocks", "duplicates", "relates"]
+        },
+        {
+          "$ref": "../common.schema.json#/$defs/Extension"
+        }
+      ]
+    },
+    "target": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

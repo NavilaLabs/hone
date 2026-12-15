@@ -1,0 +1,24 @@
+{
+  "valid": [
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "project": "019b2c52-5e20-7b3d-9c5f-7a2b3d4e5f60",
+      "reason": "Security issue"
+    }
+  ],
+  "invalid": [
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "project": "019b2c52-5e20-7b3d-9c5f-7a2b3d4e5f60"
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "project": "019b2c52-5e20-7b3d-9c5f-7a2b3d4e5f60",
+      "reason": ""
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "reason": "x"
+    }
+  ]
+}

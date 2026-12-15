@@ -1,0 +1,152 @@
+{
+  "valid": [
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {
+        "title": "Login fails on Safari"
+      }
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {
+        "status": "in-progress",
+        "priority": "high",
+        "responsible": ["019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"],
+        "due": "2027-01-10",
+        "estimate": 90,
+        "external": [
+          {
+            "system": "jira",
+            "key": "PAY-17",
+            "url": "https://jira.example.com/browse/PAY-17"
+          }
+        ],
+        "risk": "high",
+        "reviewers": ["019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"],
+        "customer-visible": true
+      }
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "clear": ["estimate", "risk"]
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {
+        "due": "2027-02-01"
+      },
+      "clear": ["estimate"]
+    }
+  ],
+  "invalid": [
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {}
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {
+        "description": "Text"
+      }
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {
+        "profile": "bug"
+      }
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {
+        "title": "Two\nlines"
+      }
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {
+        "title": ""
+      }
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {
+        "status": "In Progress"
+      }
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {
+        "responsible": []
+      }
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {
+        "responsible": [
+          "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+          "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"
+        ]
+      }
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {
+        "due": "2027-02-30T00:00:00.000Z"
+      }
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {
+        "estimate": -5
+      }
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {
+        "external": [
+          {
+            "system": "jira",
+            "key": "PAY-17"
+          }
+        ]
+      }
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {
+        "external": [
+          {
+            "system": "Jira",
+            "key": "PAY-17",
+            "url": "https://jira.example.com"
+          }
+        ]
+      }
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "set": {
+        "Risk": "high"
+      }
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "clear": ["title"]
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "clear": ["profile"]
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "clear": []
+    },
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "clear": ["due", "due"]
+    }
+  ]
+}

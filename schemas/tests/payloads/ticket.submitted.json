@@ -1,0 +1,14 @@
+{
+  "valid": [
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+    }
+  ],
+  "invalid": [
+    {},
+    {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "number": 3
+    }
+  ]
+}

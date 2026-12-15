@@ -1,0 +1,96 @@
+{
+  "valid": [
+    {
+      "entry": "019b2c61-0000-7000-8000-000000000001",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "module": "019b2c63-0000-7000-8000-000000000001"
+    },
+    {
+      "entry": "019b2c61-0000-7000-8000-000000000001",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "anchor": {
+        "path": "src/auth/login.rs"
+      }
+    },
+    {
+      "entry": "019b2c61-0000-7000-8000-000000000001",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "anchor": {
+        "repository": "webshop",
+        "path": "src/auth/login.rs",
+        "symbol": "Session::refresh"
+      },
+      "source": "019b2c62-0000-7000-8000-000000000001"
+    },
+    {
+      "entry": "019b2c61-0000-7000-8000-000000000001",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "anchor": {
+        "glob": "src/auth/**/*.rs"
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "entry": "019b2c61-0000-7000-8000-000000000001",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+    },
+    {
+      "entry": "019b2c61-0000-7000-8000-000000000001",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "module": "019b2c63-0000-7000-8000-000000000001",
+      "anchor": {
+        "path": "src/a.rs"
+      }
+    },
+    {
+      "entry": "019b2c61-0000-7000-8000-000000000001",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "anchor": {}
+    },
+    {
+      "entry": "019b2c61-0000-7000-8000-000000000001",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "anchor": {
+        "symbol": "Session::refresh"
+      }
+    },
+    {
+      "entry": "019b2c61-0000-7000-8000-000000000001",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "anchor": {
+        "glob": "src/**",
+        "symbol": "x"
+      }
+    },
+    {
+      "entry": "019b2c61-0000-7000-8000-000000000001",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "anchor": {
+        "path": "src/a.rs",
+        "glob": "src/*"
+      }
+    },
+    {
+      "entry": "019b2c61-0000-7000-8000-000000000001",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "anchor": {
+        "path": "/etc/passwd"
+      }
+    },
+    {
+      "entry": "019b2c61-0000-7000-8000-000000000001",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "anchor": {
+        "path": "src/../../secret"
+      }
+    },
+    {
+      "entry": "019b2c61-0000-7000-8000-000000000001",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "anchor": {
+        "path": "src\\a.rs"
+      }
+    }
+  ]
+}
