@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/protocol.changed.schema.json",
+  "title": "Payload of protocol.changed",
+  "description": "Raises the protocol version of the tenant, in the scope tenant. Of weight.",
+  "type": "object",
+  "required": ["protocol"],
+  "properties": {
+    "protocol": {
+      "$ref": "../common.schema.json#/$defs/ProtocolVersion"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

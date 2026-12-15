@@ -1,0 +1,17 @@
+{
+  "valid": [
+    {
+      "scope": "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/ticket/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "reason": "customer asked to be forgotten"
+    }
+  ],
+  "invalid": [
+    {
+      "scope": "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/ticket/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+    },
+    {
+      "scope": "ticket",
+      "reason": "x"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "valid": [
+    {
+      "protocol": 2
+    }
+  ],
+  "invalid": [
+    {
+      "protocol": 0
+    },
+    {}
+  ]
+}

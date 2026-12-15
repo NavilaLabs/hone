@@ -1,5 +1,6 @@
-//! The payload test cases (`schemas/tests/payloads/`): every event type with a payload schema
-//! under `schemas/events/` has valid and invalid payloads.
+//! The payload test cases (`schemas/tests/payloads/`), where every event type with a payload
+//! schema under `schemas/events/` has valid and invalid payloads, and the event test cases
+//! (`schemas/tests/events/`) of `spec/history.md`.
 
 use std::path::{Path, PathBuf};
 
@@ -33,12 +34,7 @@ fn names(directory: &Path, suffix: &str) -> Vec<String> {
 
 #[test]
 fn payloads_follow_their_schemas() {
-    let common = json(&schemas().join("common.schema.json"));
-    let registry = Registry::new()
-        .add(common["$id"].as_str().expect("$id"), &common)
-        .expect("valid resource")
-        .prepare()
-        .expect("registry resolves");
+    let registry = registry();
     let types = names(&schemas().join("events"), ".schema.json");
     assert!(!types.is_empty(), "no payload schemas");
     assert_eq!(
@@ -72,4 +68,64 @@ fn payloads_follow_their_schemas() {
             );
         }
     }
+}
+
+fn registry() -> jsonschema::Registry<'static> {
+    let common = json(&schemas().join("common.schema.json"));
+    let id = common["$id"].as_str().expect("$id").to_owned();
+    Registry::new()
+        .add(id, common)
+        .expect("valid resource")
+        .prepare()
+        .expect("registry resolves")
+}
+
+/// The code of `spec/history.md`, rule 3, for an event, or `None` for a valid one.
+fn check_event(registry: &jsonschema::Registry<'_>, event: &Value) -> Option<&'static str> {
+    let envelope = jsonschema::draft202012::options()
+        .with_registry(registry)
+        .build(&json(&schemas().join("event.schema.json")))
+        .expect("event.schema.json is valid");
+    if !envelope.is_valid(event) {
+        return Some("invalid-envelope");
+    }
+    let event_type = event["type"].as_str().expect("type is a string");
+    if event_type.starts_with("x-") {
+        return None;
+    }
+    let path = schemas().join(format!("events/{event_type}.schema.json"));
+    if !path.exists() {
+        return Some("type-unknown");
+    }
+    let payload = jsonschema::draft202012::options()
+        .with_registry(registry)
+        .build(&json(&path))
+        .expect("payload schema is valid");
+    (!payload.is_valid(&event["payload"])).then_some("invalid-payload")
+}
+
+#[test]
+fn events_follow_the_envelope_and_their_payload() {
+    let registry = registry();
+    let directory = schemas().join("tests/events");
+    let valid = names(&directory.join("valid"), ".json");
+    assert!(!valid.is_empty(), "no valid events");
+    for name in valid {
+        let event = json(&directory.join(format!("valid/{name}.json")));
+        assert_eq!(check_event(&registry, &event), None, "{name}");
+    }
+    let expected = std::fs::read_to_string(directory.join("invalid/expected.txt"))
+        .expect("invalid/expected.txt");
+    let mut listed = Vec::new();
+    for line in expected.lines() {
+        let (file, code) = line.split_once(' ').expect("`<file> <code>`");
+        let event = json(&directory.join("invalid").join(file));
+        assert_eq!(check_event(&registry, &event), Some(code), "{file}");
+        listed.push(file.trim_end_matches(".json").to_owned());
+    }
+    assert_eq!(
+        listed,
+        names(&directory.join("invalid"), ".json"),
+        "expected.txt lists every case, sorted"
+    );
 }

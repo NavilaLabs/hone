@@ -1,0 +1,9 @@
+account-key-p256.json invalid-envelope
+agent-without-product.json invalid-envelope
+device-signature-missing.json invalid-envelope
+id-not-uuidv7.json invalid-envelope
+payload-incomplete.json invalid-payload
+scope-malformed.json invalid-envelope
+signatures-missing.json invalid-envelope
+type-unknown.json type-unknown
+unknown-member.json invalid-envelope

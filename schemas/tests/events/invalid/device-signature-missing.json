@@ -1,0 +1,17 @@
+{
+  "id": "019b2c51-2d33-7f55-b2c3-4d5e6f708192",
+  "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+  "type": "member.added",
+  "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+  "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+  "payload": {
+    "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+    "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"
+  },
+  "signatures": {
+    "account": {
+      "algorithm": "ssh-ed25519",
+      "value": "U1NIU0lH"
+    }
+  }
+}

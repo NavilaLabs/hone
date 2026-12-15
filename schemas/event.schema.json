@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/event.schema.json",
+  "title": "hone protocol 1: event",
+  "description": "The envelope of an event (spec/history.md). The payload is checked against schemas/events/<type>.schema.json.",
+  "type": "object",
+  "required": [
+    "id",
+    "scope",
+    "type",
+    "account",
+    "device",
+    "payload",
+    "signatures"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "scope": {
+      "$ref": "common.schema.json#/$defs/Scope"
+    },
+    "type": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/QualifiedName"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/Extension"
+        }
+      ]
+    },
+    "account": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "agent": {
+      "$ref": "common.schema.json#/$defs/Agent"
+    },
+    "device": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "signatures": {
+      "type": "object",
+      "required": ["device"],
+      "properties": {
+        "device": {
+          "$ref": "#/$defs/Ed25519Signature"
+        },
+        "authority": {
+          "$ref": "#/$defs/Ed25519Signature"
+        },
+        "account": {
+          "type": "object",
+          "required": ["algorithm", "value"],
+          "properties": {
+            "algorithm": {
+              "enum": [
+                "ssh-mldsa44-ed25519",
+                "ssh-ed25519",
+                "sk-ssh-ed25519@openssh.com",
+                "ecdsa-sha2-nistp384",
+                "ssh-rsa"
+              ]
+            },
+            "value": {
+              "$ref": "common.schema.json#/$defs/Base64"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Ed25519Signature": {
+      "type": "object",
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": {
+          "const": "ed25519"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9+/]{85}[AQgw]==$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Positioned": {
+      "description": "An event with its position and the time of its position.",
+      "type": "object",
+      "required": ["position", "time", "event"],
+      "properties": {
+        "position": {
+          "$ref": "common.schema.json#/$defs/Position"
+        },
+        "time": {
+          "$ref": "common.schema.json#/$defs/Time"
+        },
+        "event": {
+          "$ref": "#"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -138,11 +138,33 @@
     ]
   },
   "Right": {
-    "valid": ["document.approve", "x-deploy"],
+    "valid": ["document.approve", "x-deploy", "checkpoint.provide"],
     "invalid": ["document.publish", "user.create", "Document.approve"]
   },
   "JsonPointer": {
     "valid": ["", "/steps/review", "/a~1b/c~0d"],
     "invalid": ["steps", "/a~2"]
+  },
+  "Scope": {
+    "valid": [
+      "tenant",
+      "layer/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/ticket/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/document/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/question/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+    ],
+    "invalid": [
+      "layer",
+      "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/open",
+      "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/ticket",
+      "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/comment/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "tenant/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/ticket/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b/step"
+    ]
+  },
+  "Position": {
+    "valid": [1, 42],
+    "invalid": [0, -1]
   }
 }
