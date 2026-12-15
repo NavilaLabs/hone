@@ -1,0 +1,47 @@
+{
+  "valid": [
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "addition": {
+        "required-steps": ["security-review"]
+      }
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "addition": {
+        "steps": {
+          "security-review": {
+            "title": "Security review"
+          }
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "addition": {}
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "addition": {
+        "weight": ["ticket.edited"]
+      }
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "addition": {
+        "packages": {}
+      }
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "addition": {
+        "reads": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"
+      }
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"
+    }
+  ]
+}

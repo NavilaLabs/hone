@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/config/resolved.schema.json",
+  "title": "Resolved configuration",
+  "description": "The process configuration of a ticket, resolved from the layers of its path and its creator's personal layer, with every default written out (spec/configuration.md). It holds no settings and no origins. The parts other than `required-steps` get their shape in the chapters named in layer.schema.json.",
+  "type": "object",
+  "required": [
+    "kinds",
+    "fields",
+    "statuses",
+    "priorities",
+    "steps",
+    "profiles",
+    "select",
+    "required-steps",
+    "slots",
+    "capabilities",
+    "agents"
+  ],
+  "properties": {
+    "kinds": {
+      "$ref": "layer.schema.json#/$defs/Definitions"
+    },
+    "fields": {
+      "$ref": "layer.schema.json#/$defs/Definitions"
+    },
+    "statuses": {
+      "$ref": "layer.schema.json#/$defs/Definitions"
+    },
+    "priorities": true,
+    "steps": {
+      "$ref": "layer.schema.json#/$defs/Definitions"
+    },
+    "profiles": {
+      "$ref": "layer.schema.json#/$defs/Definitions"
+    },
+    "select": true,
+    "required-steps": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "default": []
+    },
+    "slots": true,
+    "capabilities": true,
+    "agents": true
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Origins": {
+      "description": "Where the values of a resolved configuration come from: a map from a JSON Pointer into it to the origin of the value there. The origin of a value is the entry of the longest pointer that is a prefix of the value's pointer, itself included.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "layer.schema.json#/$defs/Pointer"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Origin"
+      }
+    },
+    "Origin": {
+      "type": "object",
+      "required": ["layer"],
+      "properties": {
+        "layer": {
+          "description": "The layer, project, or personal layer that set the value.",
+          "$ref": "../common.schema.json#/$defs/Id"
+        },
+        "package": {
+          "description": "The package the value came from, when the layer took it from a package it adopted.",
+          "$ref": "../common.schema.json#/$defs/PackageName"
+        },
+        "above": {
+          "description": "For a value a lower layer tightened: the looser values set before it, from the top down.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["layer", "value"],
+            "properties": {
+              "layer": {
+                "$ref": "../common.schema.json#/$defs/Id"
+              },
+              "package": {
+                "$ref": "../common.schema.json#/$defs/PackageName"
+              },
+              "value": {
+                "description": "The value that layer set, any value of the data model."
+              }
+            },
+            "additionalProperties": false,
+            "patternProperties": {
+              "^x-": true
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": true
+      }
+    }
+  }
+}

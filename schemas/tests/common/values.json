@@ -166,5 +166,35 @@
   "Position": {
     "valid": [1, 42],
     "invalid": [0, -1]
+  },
+  "EventType": {
+    "valid": ["ticket.created", "layer.configured", "x-measure.recorded"],
+    "invalid": ["Ticket.created", "ticket..created", "x-", ""]
+  },
+  "KeyType": {
+    "valid": [
+      "ssh-mldsa44-ed25519",
+      "ssh-ed25519",
+      "sk-ssh-ed25519@openssh.com",
+      "ecdsa-sha2-nistp384",
+      "ssh-rsa"
+    ],
+    "invalid": [
+      "rsa-sha2-512",
+      "ecdsa-sha2-nistp256",
+      "sk-ecdsa-sha2-nistp256@openssh.com",
+      "ssh-dss"
+    ]
+  },
+  "Version": {
+    "valid": ["1.0.0", "0.3.12", "10.20.30"],
+    "invalid": [
+      "1.0",
+      "01.0.0",
+      "1.0.0-beta",
+      "1.0.0+build",
+      "v1.0.0",
+      "1.0.0.0"
+    ]
   }
 }

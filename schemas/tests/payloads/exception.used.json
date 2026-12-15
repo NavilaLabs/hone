@@ -1,8 +1,22 @@
 {
   "valid": [
+    { "exceptions": ["019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55"] },
     {
-      "exception": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55"
+      "exceptions": [
+        "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "019b2c4f-0c55-7c02-9e6a-2f9d3c1b7a56"
+      ]
     }
   ],
-  "invalid": [{}]
+  "invalid": [
+    {},
+    { "exceptions": [] },
+    { "exception": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55" },
+    {
+      "exceptions": [
+        "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55"
+      ]
+    }
+  ]
 }

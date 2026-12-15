@@ -1,0 +1,92 @@
+{
+  "valid": [
+    { "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b", "configuration": {} },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {
+        "packages": {
+          "hone/core": {
+            "version": "1.0.0",
+            "hash": "sha256:d39c87ecace11f209c5e5608cdedbeb8c8140ba50b53891cd2d4a28f67e17133"
+          },
+          "hone/standard": {
+            "version": "1.2.0",
+            "hash": "sha256:d39c87ecace11f209c5e5608cdedbeb8c8140ba50b53891cd2d4a28f67e17133",
+            "omit": ["/kinds/test-plan"]
+          }
+        },
+        "required-steps": ["review"],
+        "weight": ["ticket.edited", "x-deploy.started"],
+        "signatures": {
+          "ssh": ["ssh-mldsa44-ed25519", "sk-ssh-ed25519@openssh.com"]
+        },
+        "x-acme": { "note": "kept" }
+      }
+    },
+    {
+      "layer": "019b2c52-5e20-7b3d-9c5f-7a2b3d4e5f60",
+      "configuration": { "reads": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f" }
+    }
+  ],
+  "invalid": [
+    { "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b" },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": { "roles": {} }
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {
+        "packages": {
+          "hone/core": {
+            "version": "1.0",
+            "hash": "sha256:d39c87ecace11f209c5e5608cdedbeb8c8140ba50b53891cd2d4a28f67e17133"
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {
+        "packages": {
+          "hone": {
+            "version": "1.0.0",
+            "hash": "sha256:d39c87ecace11f209c5e5608cdedbeb8c8140ba50b53891cd2d4a28f67e17133"
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {
+        "packages": {
+          "hone/core": {
+            "version": "1.0.0",
+            "hash": "sha256:d39c87ecace11f209c5e5608cdedbeb8c8140ba50b53891cd2d4a28f67e17133",
+            "omit": [""]
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": { "signatures": { "ssh": ["ecdsa-sha2-nistp256"] } }
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": { "signatures": { "ssh": [] } }
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": { "weight": ["ticket.edited", "ticket.edited"] }
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": { "required-steps": ["Review"] }
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": { "steps": { "review": "Review" } }
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "valid": [
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": [],
+        "steps": {},
+        "profiles": {},
+        "select": {},
+        "required-steps": [],
+        "slots": {},
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {}
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": [],
+        "steps": {
+          "review": {
+            "title": "Review"
+          }
+        },
+        "profiles": {},
+        "select": {},
+        "required-steps": ["review"],
+        "slots": {},
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {
+        "/steps/review": {
+          "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+          "package": "hone/standard"
+        },
+        "/required-steps/0": {
+          "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+        },
+        "/steps/review/approvals": {
+          "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+          "above": [
+            {
+              "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+              "value": 2
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": [],
+        "steps": {},
+        "profiles": {},
+        "select": {},
+        "required-steps": [],
+        "slots": {},
+        "capabilities": {},
+        "agents": {}
+      }
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": [],
+        "steps": {},
+        "profiles": {},
+        "select": {},
+        "required-steps": [],
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {}
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": [],
+        "steps": {},
+        "profiles": {},
+        "select": {},
+        "required-steps": [],
+        "slots": {},
+        "capabilities": {},
+        "agents": {},
+        "weight": ["ticket.edited"]
+      },
+      "origins": {}
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": [],
+        "steps": {},
+        "profiles": {},
+        "select": {},
+        "required-steps": [],
+        "slots": {},
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {
+        "": {
+          "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+        }
+      }
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": [],
+        "steps": {},
+        "profiles": {},
+        "select": {},
+        "required-steps": [],
+        "slots": {},
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {
+        "/steps/review": {
+          "package": "hone/standard"
+        }
+      }
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": [],
+        "steps": {},
+        "profiles": {},
+        "select": {},
+        "required-steps": [],
+        "slots": {},
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {
+        "/steps/review": {
+          "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+          "above": []
+        }
+      }
+    },
+    {
+      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": [],
+        "steps": {},
+        "profiles": {},
+        "select": {},
+        "required-steps": [],
+        "slots": {},
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {
+        "/steps/review": {
+          "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+          "above": [
+            {
+              "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

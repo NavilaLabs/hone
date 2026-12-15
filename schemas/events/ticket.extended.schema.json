@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/ticket.extended.schema.json",
+  "title": "Payload of ticket.extended",
+  "description": "Adds to or tightens one ticket's configuration.",
+  "type": "object",
+  "required": ["ticket", "addition"],
+  "properties": {
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "addition": {
+      "$ref": "../config/layer.schema.json#/$defs/Addition"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

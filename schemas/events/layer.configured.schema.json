@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/layer.configured.schema.json",
+  "title": "Payload of layer.configured",
+  "description": "Replaces the whole configuration of a layer, a project, or a personal layer. Of weight.",
+  "type": "object",
+  "required": ["layer", "configuration"],
+  "properties": {
+    "layer": {
+      "$ref": "../common.schema.json#/$defs/Id",
+      "description": "A layer, a project, or a personal layer (the account's ID)."
+    },
+    "configuration": {
+      "$ref": "../config/layer.schema.json"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

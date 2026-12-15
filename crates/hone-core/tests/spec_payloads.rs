@@ -70,14 +70,21 @@ fn payloads_follow_their_schemas() {
     }
 }
 
+/// The schemas that payload schemas refer to: the common definitions and the configuration.
 fn registry() -> jsonschema::Registry<'static> {
-    let common = json(&schemas().join("common.schema.json"));
-    let id = common["$id"].as_str().expect("$id").to_owned();
-    Registry::new()
-        .add(id, common)
-        .expect("valid resource")
-        .prepare()
-        .expect("registry resolves")
+    let mut paths = vec![schemas().join("common.schema.json")];
+    paths.extend(
+        names(&schemas().join("config"), ".schema.json")
+            .into_iter()
+            .map(|name| schemas().join(format!("config/{name}.schema.json"))),
+    );
+    let mut registry = Registry::new();
+    for path in paths {
+        let schema = json(&path);
+        let id = schema["$id"].as_str().expect("$id").to_owned();
+        registry = registry.add(id, schema).expect("valid resource");
+    }
+    registry.prepare().expect("registry resolves")
 }
 
 /// The code of `spec/history.md`, rule 3, for an event, or `None` for a valid one.

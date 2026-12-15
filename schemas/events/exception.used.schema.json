@@ -2,12 +2,17 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/events/exception.used.schema.json",
   "title": "Payload of exception.used",
-  "description": "Uses a granted exception. Of weight.",
+  "description": "Uses granted exceptions that loosen the same value together. Of weight.",
   "type": "object",
-  "required": ["exception"],
+  "required": ["exceptions"],
   "properties": {
-    "exception": {
-      "$ref": "../common.schema.json#/$defs/Id"
+    "exceptions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      }
     }
   },
   "patternProperties": {

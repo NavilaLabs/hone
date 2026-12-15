@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/config/layer.schema.json",
+  "title": "Configuration of a layer",
+  "description": "The whole configuration of one layer, project, or personal layer, as `layer.configured` writes it (spec/configuration.md). The keyword `tighten` names the direction in which a lower layer may change a value set above; a value without it is fixed. The parts of the process configuration other than `required-steps` get their shape in the chapters named in their descriptions.",
+  "type": "object",
+  "$ref": "#/$defs/Process",
+  "properties": {
+    "packages": {
+      "description": "The packages this layer adopts, by name.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/PackageName"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Adoption"
+      }
+    },
+    "weight": {
+      "description": "A setting: further event types of weight for the events of this layer's subtree (spec/identity.md).",
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/EventType"
+      },
+      "tighten": "add"
+    },
+    "reads": {
+      "description": "A setting of a project only: the one other project of the tenant whose scope its rules read (spec/tenancy.md).",
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "signatures": {
+      "description": "A setting of the top layer only.",
+      "type": "object",
+      "required": ["ssh"],
+      "properties": {
+        "ssh": {
+          "description": "The SSH key types allowed for account signatures (spec/identity.md).",
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "../common.schema.json#/$defs/KeyType"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "Adoption": {
+      "description": "The adoption of a package: its exact version and hash, and the parts of its configuration this layer leaves out.",
+      "type": "object",
+      "required": ["version", "hash"],
+      "properties": {
+        "version": {
+          "$ref": "../common.schema.json#/$defs/Version"
+        },
+        "hash": {
+          "$ref": "../common.schema.json#/$defs/Hash"
+        },
+        "omit": {
+          "description": "JSON Pointers into the package's configuration; each removes the value it points to.",
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Pointer"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Pointer": {
+      "description": "A JSON Pointer to a value below the root.",
+      "$ref": "../common.schema.json#/$defs/JsonPointer",
+      "minLength": 1
+    },
+    "Definitions": {
+      "description": "A map from a name to a definition.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "additionalProperties": {
+        "type": "object"
+      },
+      "tighten": "add"
+    },
+    "Process": {
+      "description": "The parts of the process configuration, each OPTIONAL in a layer.",
+      "properties": {
+        "kinds": {
+          "description": "Document kinds (spec/documents.md).",
+          "$ref": "#/$defs/Definitions"
+        },
+        "fields": {
+          "description": "Ticket fields (spec/tickets.md).",
+          "$ref": "#/$defs/Definitions"
+        },
+        "statuses": {
+          "description": "Ticket statuses (spec/tickets.md).",
+          "$ref": "#/$defs/Definitions"
+        },
+        "priorities": {
+          "description": "Ticket priorities (spec/tickets.md)."
+        },
+        "steps": {
+          "description": "Steps (spec/workflow.md).",
+          "$ref": "#/$defs/Definitions"
+        },
+        "profiles": {
+          "description": "Profiles (spec/workflow.md).",
+          "$ref": "#/$defs/Definitions"
+        },
+        "select": {
+          "description": "Selection rules (spec/workflow.md)."
+        },
+        "required-steps": {
+          "description": "Steps every ticket of the subtree has, whatever its profile (spec/workflow.md).",
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "tighten": "add"
+        },
+        "slots": {
+          "description": "The plugins filling slots (spec/plugins.md)."
+        },
+        "capabilities": {
+          "description": "The capabilities plugins of the subtree may get (spec/plugins.md)."
+        },
+        "agents": {
+          "description": "Agent documents (spec/agents.md)."
+        }
+      }
+    },
+    "Addition": {
+      "description": "An addition to one ticket's configuration: process configuration only.",
+      "type": "object",
+      "$ref": "#/$defs/Process",
+      "minProperties": 1,
+      "patternProperties": {
+        "^x-": true
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

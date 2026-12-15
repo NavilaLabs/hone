@@ -4,13 +4,25 @@
   "title": "Payload of exception.granted",
   "description": "Loosens one value of a ticket's configuration for the ticket or one step. Of weight.",
   "type": "object",
-  "required": ["exception", "ticket", "pointer", "value", "account", "reason"],
+  "required": [
+    "exception",
+    "ticket",
+    "layer",
+    "pointer",
+    "value",
+    "account",
+    "reason"
+  ],
   "properties": {
     "exception": {
       "$ref": "../common.schema.json#/$defs/Id"
     },
     "ticket": {
       "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "layer": {
+      "$ref": "../common.schema.json#/$defs/Id",
+      "description": "The layer whose value the exception loosens past: the origin of the value or a layer above it."
     },
     "step": {
       "$ref": "../common.schema.json#/$defs/Name"

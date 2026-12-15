@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/ticket.configured.schema.json",
+  "title": "Payload of ticket.configured",
+  "description": "The snapshot of a ticket: its resolved configuration at the event's position, with the origins of its values.",
+  "type": "object",
+  "required": ["ticket", "configuration", "origins"],
+  "properties": {
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "configuration": {
+      "$ref": "../config/resolved.schema.json"
+    },
+    "origins": {
+      "$ref": "../config/resolved.schema.json#/$defs/Origins"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}
