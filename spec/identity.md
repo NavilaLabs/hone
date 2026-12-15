@@ -14,7 +14,7 @@ This chapter defines who acts: accounts, their SSH keys, devices and their certi
 
 ## SSH keys
 
-6. An SSH public key is written in the OpenSSH form `<type> <base64>`, one line, without a comment.
+6. An SSH public key is written in the OpenSSH form `<type> <base64>`, one line, without a comment. The Base64 is canonical: with padding, and the unused bits of its last character are zero. Keys are compared by their decoded blob; the type in the text MUST equal the type inside the blob, otherwise the key MUST be rejected.
 7. The protocol knows these key types. A key of any other type MUST be rejected.
 
    | Key type                     | Signature algorithm used                         |
@@ -34,7 +34,7 @@ This chapter defines who acts: accounts, their SSH keys, devices and their certi
 11. Every tenant has an **authority key**, an Ed25519 public key (RFC 8032) named in the event that creates the tenant ([history](history.md)). `authority.changed` replaces it; it carries the signature of the current authority key.
 12. A **device** is a node that writes events for one account. It has an ID and an Ed25519 key pair of its own. A device belongs to exactly one account.
 13. A device asks to act for an account with `device.requested`, naming the device, the account, and the device's public key. The event is signed with the new device key and with an SSH key of the account, which confirms that the device acts for the account.
-14. `device.certified` names a requested device and carries the signature of the authority key: that is the device's **certificate**. A device is valid from the position of its certificate until the position of its revocation. A certificate does not expire.
+14. `device.certified` names a requested device with its account and its public key, and carries the signature of the authority key: that is the device's **certificate**. Account and key MUST equal those of the device's `device.requested`, otherwise the certificate MUST be rejected with the code `certificate-mismatch`. A device ID is requested once: a second `device.requested` with the same device ID MUST be rejected with the code `device-taken`. A device is valid from the position of its certificate until the position of its revocation. A certificate does not expire.
 15. `device.revoked` revokes a device, with an OPTIONAL reason. The device's account writes it, or an account with `account.manage`. Events the device signed that are positioned before the revocation stay valid; events positioned after it MUST be rejected with the code `device-revoked`, whenever they were signed.
 
 ## Signatures
