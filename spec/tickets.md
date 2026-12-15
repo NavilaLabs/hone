@@ -113,7 +113,7 @@ This chapter defines tickets: drafts and submitting, fields and their configurat
 ## Observed context
 
 27. `context.observed`, in the ticket's scope, records an **observed context** entry: its ID, the code the ticket will likely touch, either a module document's ID or an anchor (rule 28), and OPTIONALLY a source, the ID of a session or of a source ([sources](sources.md)). Without a source, the event's account is the source.
-28. An **anchor** names code in a repository: a `path`, a `glob`, or a `path` with a `symbol`, OPTIONALLY with the name of a `repository`. Paths use `/` and are relative to the repository's root; which repository location a name means is bound on the device.
+28. An **anchor** names code in a repository: a `path`, a `glob`, or a `path` with a `symbol`, OPTIONALLY with the name of a `repository`. Paths use `/` and are relative to the repository's root: no part is empty, `.`, or `..`, none holds a backslash or a control character, and the first is not a drive letter such as `C:`. An implementation that opens a path of an anchor MUST still resolve it and check that it stays below the repository's root; which repository location a name means is bound on the device.
 29. `context.confirmed` confirms an entry; an event naming an agent MUST NOT confirm (`agent-not-allowed`), and the account MUST be a person (`person-required`). `context.removed` removes an entry. Both need an entry that exists and is not removed (`entry-unknown`).
 30. The three events need `ticket.edit` on the project and are not judged by the ticket's configuration. Observed context is context, not input: no rule of the protocol reads it.
 
