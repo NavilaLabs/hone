@@ -28,7 +28,7 @@ An implementation claims one level and proves it with the test cases of that lev
 | [Data](data.md)                   | Data model, canonical form, YAML profile, IDs, numbers, names, times            | 2, 3    | Written                 |
 | [Identity](identity.md)           | Accounts, devices, certificates, signatures, events of weight, agents           | 4       | Written                 |
 | [Tenancy](tenancy.md)             | Tenant, layers, projects, members, groups, roles, rights, seeing, exceptions    | 4       | Written                 |
-| History                           | Events, order, judging at a position, numbers, scopes, deleting, the store      | 5       | Planned                 |
+| [History](history.md)             | Events, order, judging at a position, numbers, scopes, deleting, the store      | 5       | Written                 |
 | [Configuration](configuration.md) | Layer configuration, packages, tightening, the resolved configuration, snapshot | 6       | Planned (design-1 text) |
 | Tickets                           | Fields, statuses, relations, moving, time, observed context                     | 7       | Planned                 |
 | Workflow                          | Steps, profiles, selection, order, outcomes, rounds, skipping, variants, facts  | 8       | Planned                 |

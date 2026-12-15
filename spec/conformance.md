@@ -31,3 +31,7 @@ An implementation of a level MUST pass every suite of that level and of the leve
 ## Payloads
 
 `schemas/tests/payloads/<type>.json` exists for every payload schema `schemas/events/<type>.schema.json`. It holds an object with two non-empty lists: every payload of `valid` MUST conform to the schema of the event type, every payload of `invalid` MUST NOT. Signatures are verified by the test cases of the Node level.
+
+## Events
+
+`schemas/tests/events/valid/<case>.json` is an event that MUST pass the checks of [history](history.md), rule 3. `schemas/tests/events/invalid/<case>.json` MUST fail them; `invalid/expected.txt` has one line per file, sorted: the file name, a space, and the code of the first failing check. Signatures in these cases are well-formed but not real; they are verified by the test cases of the Node level.

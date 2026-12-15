@@ -78,8 +78,9 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 | `change.record`               | Recording changes and their reasons                                                               |
 | `check.record`                | Recording the result of a check over a working copy                                               |
 | `scope.delete`                | Deleting a scope                                                                                  |
+| `checkpoint.provide`          | Providing checkpoints to nodes that join after a deletion ([history](history.md))                 |
 
-25. `account.create` and `account.manage` count only on the top layer.
+25. `account.create`, `account.manage`, and `checkpoint.provide` count only on the top layer.
 26. `exception.grant` counts only where it is assigned: an account holds it for the rules a layer L set when a role containing it is assigned to the account (directly or through a group) by L itself. An assignment at a lower layer never gives it, and the role `member` MUST NOT contain it (`member-grants-exceptions`).
 27. An event that needs a right the account does not hold at the event's position MUST be rejected with the code `right-missing`, naming the right.
 28. **Default.** The package `hone/core` ships the role `member` with every right of rule 24 except `exception.grant`; adopted by the top layer, it is defined there ([configuration](configuration.md)). The top layer MAY change or remove it; lower layers only restrict it (rule 20).
@@ -94,6 +95,6 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 ## Exceptions
 
 33. An **exception** loosens a value of one ticket's configuration for that ticket or one of its steps: a value of the ticket's snapshot or of an addition to it ([configuration](configuration.md)). It never grants a right.
-34. `exception.granted` names the ticket, OPTIONALLY the step, the value as a JSON Pointer (RFC 6901) into the ticket's resolved configuration with its new value, the account that may use it, and a reason. It needs `exception.grant` for the layer that set the value, as the origin of the value in the snapshot states ([configuration](configuration.md)). A value that no layer set cannot be loosened (`exception-without-origin`).
+34. `exception.granted`, in the ticket's scope, names the ticket, OPTIONALLY the step, the value as a JSON Pointer (RFC 6901) into the ticket's resolved configuration with its new value, the account that may use it, and a reason. It needs `exception.grant` for the layer that set the value, as the origin of the value in the snapshot states ([configuration](configuration.md)). A value that no layer set cannot be loosened (`exception-without-origin`).
 35. `exception.used` names a granted exception. Only the account named in the grant writes it, and only once (`exception-used`). From its position, the new value counts for the named ticket, or only for the named step.
 36. Granting and using are events of weight. An event that names an agent MUST NOT grant or use an exception ([identity](identity.md)).
