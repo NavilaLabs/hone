@@ -64,4 +64,4 @@ In roughly this order: which code a ticket touches or will touch, architecture r
 
 ## 8. Further
 
-Search, notifications, archiving (not loading old data on a device), filters such as "open tickets", the AI-drafted summary of a review, and a catalog of plugin packages are product features. How work arrives as pull requests (one unit, design first, stacked) is a recommendation the product may offer.
+Search, notifications, archiving (not loading old data on a device), filters such as "open tickets", the AI-drafted summary of a review, and a catalog of plugin packages are product features. So is a view for working through exceptions: those requested, those granted but not yet used, and those that lapsed when a ticket switched to the current configuration. How work arrives as pull requests (one unit, design first, stacked) is a recommendation the product may offer.

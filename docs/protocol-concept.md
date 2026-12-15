@@ -1,6 +1,6 @@
 # hone protocol: concept
 
-Status: draft, as of 2026-12-14. This concept replaces the design tagged `design-1`. It is the source for the normative specification in `spec/` and the schemas in `schemas/`. Their chapters still describe the previous design and are rewritten from this concept; until a chapter is rewritten, this concept wins.
+Status: draft, as of 2026-12-15. This concept replaces the design tagged `design-1`. It is the source for the normative specification in `spec/` and the schemas in `schemas/`. Their chapters still describe the previous design and are rewritten from this concept; until a chapter is rewritten, this concept wins.
 
 ## 1. Goal
 
@@ -183,7 +183,7 @@ Revoking `project.read` stops new content, never content already delivered. hone
 
 ### Exceptions
 
-A layer's rule can be loosened only by an **exception**, for one ticket or one step, never in a layer's configuration. The layer that set a rule names who may grant exceptions to it (with `exception.grant`); a lower layer cannot give itself that power. An exception needs a reason. It is an event in the history, the ticket is visibly marked, and the layer whose rule was loosened is notified.
+A layer's rule can be loosened only by an **exception**, for one ticket or one step, never in a layer's configuration. The layer that set a rule names who may grant exceptions to it (with `exception.grant`); a lower layer cannot give itself that power. An exception needs a reason. It is an event in the history, the ticket is visibly marked, and the layer whose rule was loosened is notified. Where several layers set the same value, for example Acme two approvals and team A three, an exception needs a grant from every layer whose value is stricter than the new one: going down to two needs team A, going down to one needs team A and Acme.
 
 Granting and using an exception are events of weight, so they carry a fresh signature with the person's SSH key: that is the elevated mode, switched on explicitly, like `sudo`. How long the product keeps the key unlocked (one action, a few minutes) is the product's business. A layer may tighten this, for example by requiring a separate account for exceptions. Agents never grant or use exceptions.
 
@@ -265,7 +265,8 @@ hone does not define its own store or wire. It needs the following properties fr
 - reading and subscribing from a position, per scope,
 - scopes with rights to see and to write, enforced by the store,
 - deleting a scope at a position,
-- for each rule, reading the scopes listed above.
+- for each rule, reading the scopes listed above,
+- fetching content by its hash, such as the files of a package (Section 6), which events name but do not carry.
 
 hone's target for this layer is es-dcb, whose wire format becomes the protocol's wire once it is stable. Until then the wire between nodes and the server belongs to the reference implementation and is not normative. The reference implementation reaches its store through a port shaped after es-dcb, with two adapters before es-dcb is ready: the local store of a single person and a simple server that assigns positions in trusted mode.
 
@@ -275,7 +276,8 @@ What es-dcb does not offer yet, and hone has asked for (not normative here):
 - rules that read declared scopes beyond their own subtree (the project's scope above a ticket, and the one project a project names to read),
 - a time for every position,
 - moving a log from a single person's machine to a server,
-- an engine that deletes the data and keys of a scope once its node loses the right to see it.
+- an engine that deletes the data and keys of a scope once its node loses the right to see it,
+- content addressed by hash beside the log, for package files.
 
 ## 6. Configuration
 
@@ -291,17 +293,22 @@ A layer's configuration holds:
 - the plugins filling slots and the packages adopted (Section 9),
 - agent documents (see below),
 - additions to the list of events of weight (Section 4),
-- for a project, the one other project whose scope its rules read (Section 7).
+- for a project, the one other project whose scope its rules read (Section 7),
+- for the top layer, the SSH key types it allows (Section 4).
+
+The last three are **settings**: like rights, they count as they are at an event's position and are never frozen with a ticket. Everything else is the **process configuration**, which the resolved configuration and a ticket's snapshot hold (see below). Each change writes the layer's whole configuration anew, so a layer removes a definition of its own by leaving it out.
 
 ### Packages
 
 A **package** is a building block, not a layer. It holds a manifest (Section 9), configuration definitions, plugins, or any mix of them; there is one package format for all.
 
-A layer **adopts** a package by name, version, and hash. It may change anything in it before the package's content takes effect; only what the layer then sets binds the layers below. Updating a package is a configuration change of the layer like any other.
+A layer **adopts** a package by name, version, and hash. It may change anything in it before the package's content takes effect, and it may leave out parts of it, for example `hone/standard` without the kind test plan; only what the layer then sets binds the layers below. Updating a package is a configuration change of the layer like any other. Events name a package by its hash and do not carry its files; every node fetches them by hash (Section 5).
+
+A package may suggest roles; adopting it never defines a role or grants a right. Whoever adopts it defines the roles they want as roles of the layer (Section 4).
 
 hone defines two packages:
 
-- **`hone/core`** holds the standard plugins of every slot (Section 9): how hone decides when a step is done, what follows it, and so on; and the role `member` (Section 4). Without it nothing can be decided, so a new tenant's top layer adopts it when the tenant is created. A layer may replace any of its plugins like any other configuration.
+- **`hone/core`** holds the standard plugins of every slot (Section 9): how hone decides when a step is done, what follows it, and so on; and suggests the role `member` (Section 4). Without it nothing can be decided, so when a tenant is created, its top layer adopts it and defines the role `member`, in the events that follow the tenant's creation. A layer may replace any of its plugins like any other configuration.
 - **`hone/standard`** holds the presets a team works with: the document kinds spec, decision, test plan, and module, and steps and profiles that use them. Nothing in it is required, so adopting it changes nothing that is enforced. The product offers it when a tenant is created; adopting it is a choice.
 
 This separates how hone decides from what a team works with.
@@ -326,7 +333,7 @@ A lower layer may **add** and **tighten**, nothing else. Whatever a layer above 
 | Capabilities a plugin may get       | fewer               |
 | Events of weight                    | more                |
 
-A plugin's parameters are fixed from above unless the plugin's manifest names a direction for a parameter ("higher is stricter"); then a lower layer may change it in that direction only. Every other value set above is fixed, because hone cannot know which direction is stricter.
+A plugin's parameters are fixed from above unless the plugin's manifest names a direction for a parameter ("higher is stricter"); then a lower layer may change it in that direction only. Every other value set above is fixed, because hone cannot know which direction is stricter. The specification marks every value of the table in the schema of the configuration with its direction, in the same words a manifest uses, so one check of the core covers all of them.
 
 The core checks this rule at the position of every configuration event and rejects an event that loosens anything set above. A layer may change and remove its own definitions freely; that affects only new tickets. When a layer above later tightens a value that a layer below had set looser, the stricter value counts and hone shows the conflict. A layer removes only what it set itself, so there is no removal marker such as `null`.
 
@@ -339,17 +346,19 @@ The rules never read layers. They read the **resolved configuration**: one docum
 - **Canonical** (RFC 8785), so its hash is a stable identity of the content.
 - **Self-contained**: schemas of document kinds are embedded and plugins are named by hash, so a snapshot needs no package.
 - **Explicit**: every default is written out, so whoever reads it needs to know no defaults.
-- The origin of every definition (which layer or package) lives beside it, never inside it, so the hash depends only on the content.
+- The origin of every definition (which layer or package) lives beside it, never inside it, so the hash depends only on the content. Where a lower layer tightened a value, the origin also keeps the looser values above it, because an exception needs a grant from each layer it loosens past (Section 4).
 
 It is built from top to bottom: the layers from the tenant down to the project, then the personal layer of the account that starts the ticket, then the ticket's own additions. Definitions are maps keyed by name, so layers combine key by key; the notation for editing is the strict YAML profile of Section 10.
 
 ### Frozen per ticket
 
-When a ticket starts, its resolved configuration is written into the ticket's scope as a **snapshot** event, with its hash. The rules of the ticket read only this snapshot, so a ticket keeps the rules it started with, and no plugin has to read a layer above the project. Rights are not part of the snapshot (Section 5). Plugins are frozen with it: the snapshot names every plugin by hash, so a ticket keeps the plugin versions it started with as well.
+When a ticket starts, its resolved configuration is written into the ticket's scope as a **snapshot** event. The rules of the ticket read only this snapshot, so a ticket keeps the rules it started with, and no plugin has to read a layer above the project. Rights and settings are not part of the snapshot (Section 5). Plugins are frozen with it: the snapshot names every plugin by hash, so a ticket keeps the plugin versions it started with as well.
 
-A change above reaches a running ticket only when an account with `ticket.update-configuration` switches it; the switch writes a new snapshot and is visible in the history.
+The snapshot is an event of its own beside the ticket's creation, and every node checks it: it must equal the resolved configuration at its position. A ticket started offline while a layer above changed its configuration therefore exists, but its snapshot is rejected. Until a snapshot counts, the ticket has no configuration: statements that need rules, such as completing a step, are rejected, while text, comments, and questions written meanwhile stay. The person confirms the current configuration with a new snapshot, as with a closed round (Section 5).
 
-**Additions to a single ticket.** An account with `ticket.extend` may add steps, checks, or required fields to one running ticket at any time. The addition is an event, becomes part of the ticket's snapshot, and only adds or tightens, never removes or loosens. Loosening for one ticket is an exception (Section 4).
+A change above reaches a running ticket only when an account with `ticket.update-configuration` switches it; the switch writes a new snapshot, the same kind of event, and is visible in the history.
+
+**Additions to a single ticket.** An account with `ticket.extend` may add steps, checks, or required fields to one running ticket at any time. The addition is an event, becomes part of the ticket's configuration on top of its snapshot, and only adds or tightens, never removes or loosens. Loosening for one ticket is an exception (Section 4). When the ticket switches to a new snapshot, its additions apply again on top of it, while its exceptions lapse visibly, because they loosened values of the old snapshot; they are granted again where still needed.
 
 ### Agent documents
 
@@ -357,7 +366,7 @@ Agent documents (instructions such as `AGENTS.md`, skills, agent profiles) are l
 
 ### Generators
 
-A **generator** is a plugin that produces configuration from an outside source, for example roles from an identity provider. One node runs it and the result is written as a configuration change of a layer, signed by an account with `layer.configure`. It never runs during a check, so it may do things that vary over time, such as reading the network, if its capabilities allow it (Section 9).
+A **generator** is a plugin that produces events of a layer from an outside source, for example the choices of a ticket field from a service catalog, or groups from an identity provider. One node runs it and the result is written as ordinary events: a configuration change, groups, or roles, signed by an account that holds the rights for them. For the protocol these are events like any other; nothing records that a generator produced them. A generator never runs during a check, so it may do things that vary over time, such as reading the network, if its capabilities allow it (Section 9).
 
 ## 7. Tickets
 
