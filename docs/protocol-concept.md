@@ -167,6 +167,7 @@ Whoever creates a tenant holds every right on the top layer, including naming wh
 | `change.record`               | Recording changes and their reasons (Section 14)                                             |
 | `check.record`                | Recording the result of a check over a working copy (Section 9)                              |
 | `scope.delete`                | Deleting a scope explicitly (Section 5)                                                      |
+| `checkpoint.provide`          | Providing checkpoints to nodes that join after a deletion (Section 5)                        |
 
 Custom rights live in the namespace `x-<name>` (for example `x-deploy`). The core does not interpret them; rule plugins read them (Section 9).
 
@@ -229,18 +230,22 @@ Two people editing the same document offline is no special case: their edits are
 
 Every event belongs to exactly one **scope**, a hierarchical name. A scope decides who may see an event and what a rule may read. The specification fixes the names; their shape is:
 
-| Scope                               | Holds                                                                           |
-| ----------------------------------- | ------------------------------------------------------------------------------- |
-| `tenant`                            | Accounts, devices, the protocol version                                         |
-| `layer/<layer>`                     | A layer's configuration, members, groups, roles, plugins                        |
-| `project/<project>`                 | The project's documents, its questions, and the records of its numbered objects |
-| `project/<project>/ticket/<ticket>` | A ticket with its steps, comments, sessions, and changes                        |
+| Scope                                   | Holds                                                      |
+| --------------------------------------- | ---------------------------------------------------------- |
+| `tenant`                                | Accounts, devices, the protocol version                    |
+| `layer/<layer>`                         | A layer's configuration, members, groups, roles, plugins   |
+| `project/<project>`                     | The project itself and the records of its numbered objects |
+| `project/<project>/ticket/<ticket>`     | A ticket with its steps, comments, sessions, and changes   |
+| `project/<project>/document/<document>` | A document with its edits, approvals, and comment threads  |
+| `project/<project>/question/<question>` | A question with its answers and its thread                 |
 
 A **rule reads** the scope of the event it judges, the scopes below it, and the project's scope above it, for example the accepted decisions of the project when judging a step of a ticket. It reads another project only where its project names that project to read (Section 7); every other reference across projects is shown, never checked. The configuration a rule applies is written into the ticket's scope as a frozen snapshot (Section 6), so no plugin has to read a layer. Rights are the exception: members, groups, roles, and their assignment always count as they are at the event's position, never frozen, so taking a role away reaches running tickets at once. The core therefore reads the scopes of the layers on the project's path, and every member of a layer may read the scopes of the layers above it; `layer.read` is needed only for layers off one's own path.
 
 ### Deleting
 
-Nothing is deleted automatically. Deleting is explicit: an account with `scope.delete` deletes a named scope (for example one ticket) with a reason. That it was deleted, by whom, when, and why stays in the history; the content is gone. This is how data protection is served ("forget this customer's ticket"). Archiving, that is not loading old data on a device, is the product's business and deletes nothing.
+Nothing is deleted automatically. Deleting is explicit: an account with `scope.delete` deletes a named scope (one ticket, document, or question, or a whole project) with a reason. That it was deleted, by whom, when, and why stays in the history; the content is gone. This is how data protection is served ("forget this customer's ticket"). Archiving, that is not loading old data on a device, is the product's business and deletes nothing.
+
+Deleting takes away what later nodes would need to judge earlier events again: an event of a ticket may have relied on a document that is gone. A node that joins after a deletion therefore starts from a **checkpoint**: the state and the verdicts at a position, provided by a node with `checkpoint.provide`, which it checks against the hashes the store keeps of deleted records. From there on, it judges every event itself. For the time before the deletion it trusts the provider: by default the server, with end-to-end encryption a node the tenant runs. This is the same model as es-dcb's snapshots; hone says checkpoint, because a snapshot is the frozen configuration of a ticket (Section 6).
 
 ### Nodes and the server
 
