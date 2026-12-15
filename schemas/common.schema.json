@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/common.schema.json",
+  "title": "hone protocol 1: common definitions",
+  "description": "Building blocks shared by every format of the protocol (spec/data.md). The base URL in $id is a placeholder until the domain is settled.",
+  "$defs": {
+    "Id": {
+      "description": "A UUIDv7 (RFC 9562) in lowercase, without a type prefix. Never changes and is never reused.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "Integer": {
+      "description": "An integer of the data model.",
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "Number": {
+      "description": "The number of a ticket, a question, or a document: a positive integer counted from 1.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "Minutes": {
+      "description": "A duration in whole minutes.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "Hash": {
+      "description": "A SHA-256, always with its prefix.",
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "Name": {
+      "description": "The name of a definition within its map: lowercase letters and digits in parts joined by hyphens, starting with a letter.",
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "QualifiedName": {
+      "description": "Names joined by dots, such as an event type or a right.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*(\\.[a-z][a-z0-9]*(-[a-z0-9]+)*)*$"
+    },
+    "Extension": {
+      "description": "A qualified name in the extension namespace.",
+      "type": "string",
+      "pattern": "^x-[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z][a-z0-9]*(-[a-z0-9]+)*)*$"
+    },
+    "PackageName": {
+      "description": "A namespace and a name joined by a slash.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*/[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "Date": {
+      "description": "A calendar day. Always a string.",
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "Time": {
+      "description": "A point in time in UTC with exactly three digits of milliseconds.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}Z$"
+    },
+    "ProtocolVersion": {
+      "description": "The version of the protocol.",
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

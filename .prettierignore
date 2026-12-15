@@ -30,3 +30,7 @@ package-lock.json
 /examples/*/design/
 /examples/*/.hone/resolved.json
 /examples/*/.hone/snapshots/
+# Test cases of the specification whose bytes are under test: YAML profile cases, some of them
+# malformed, and canonical forms without a final line break.
+/schemas/tests/profile/
+/schemas/tests/canonical/

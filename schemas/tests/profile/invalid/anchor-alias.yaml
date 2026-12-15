@@ -1,0 +1,3 @@
+a: &base
+  x: 1
+b: *base

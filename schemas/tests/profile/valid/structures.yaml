@@ -1,0 +1,12 @@
+# a comment
+title: Größe des Puffers
+done: true
+open: false
+nothing: null
+steps: [review, implementation]
+review:
+  works:
+    - developer
+  params: { role: architect, min: 2 }
+empty-list: []
+empty-map: {}

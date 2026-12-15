@@ -1,0 +1,89 @@
+{
+  "Id": {
+    "valid": [
+      "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "019b2c4e-7a10-7d3e-bf21-5c8a0b6e4d12"
+    ],
+    "invalid": [
+      "019B2C4E-7A10-7D3E-9F21-5C8A0B6E4D12",
+      "019b2c4e-7a10-4d3e-9f21-5c8a0b6e4d12",
+      "019b2c4e-7a10-7d3e-cf21-5c8a0b6e4d12",
+      "tk-019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "019b2c4e7a107d3e9f215c8a0b6e4d12"
+    ]
+  },
+  "Integer": {
+    "valid": [0, -9007199254740991, 9007199254740991],
+    "invalid": [9007199254740992, -9007199254740992, 1.5, "1"]
+  },
+  "Number": {
+    "valid": [1, 42],
+    "invalid": [0, -1]
+  },
+  "Minutes": {
+    "valid": [0, 90],
+    "invalid": [-1]
+  },
+  "Hash": {
+    "valid": [
+      "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "invalid": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256:E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "sha256:e3b0c442"
+    ]
+  },
+  "Name": {
+    "valid": ["review", "test-plan", "x-deploy", "step2"],
+    "invalid": [
+      "Review",
+      "2fa",
+      "test_plan",
+      "test--plan",
+      "-review",
+      "review-",
+      "",
+      "a234567890123456789012345678901234567890123456789012345678901234x"
+    ]
+  },
+  "QualifiedName": {
+    "valid": [
+      "ticket.created",
+      "document.approve",
+      "layer.manage-members",
+      "review"
+    ],
+    "invalid": ["ticket.", ".created", "ticket..created", "Ticket.created"]
+  },
+  "Extension": {
+    "valid": ["x-deploy", "x-graph.measured"],
+    "invalid": ["deploy", "x-", "x-Deploy", "x_deploy"]
+  },
+  "PackageName": {
+    "valid": ["hone/core", "acme/payments"],
+    "invalid": ["hone", "hone/core/extra", "Hone/core", "/core"]
+  },
+  "Date": {
+    "valid": ["2026-12-24", "2028-02-29"],
+    "invalid": [
+      "2026-13-01",
+      "2026-12-32",
+      "26-12-24",
+      "2026-12-24T10:00:00.000Z"
+    ]
+  },
+  "Time": {
+    "valid": ["2026-12-24T10:00:00.000Z", "2026-12-24T23:59:59.999Z"],
+    "invalid": [
+      "2026-12-24T10:00:00Z",
+      "2026-12-24T10:00:00.000+01:00",
+      "2026-12-24 10:00:00.000Z",
+      "2026-12-24T24:00:00.000Z"
+    ]
+  },
+  "ProtocolVersion": {
+    "valid": [1, 2],
+    "invalid": [0, "1"]
+  }
+}

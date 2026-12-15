@@ -149,6 +149,13 @@ pub fn parse_yaml(bytes: &[u8]) -> Result<Value, YamlProfileError> {
     })
 }
 
+/// Serializes data in its canonical form, the JSON Canonicalization Scheme of RFC 8785
+/// (`spec/data.md`).
+#[must_use]
+pub fn canonical_json(value: &Value) -> String {
+    canonical::to_canonical(value)
+}
+
 /// Resolves the configuration of the project in `project_root` (the directory that contains
 /// `.hone/`), following concept Section 8, "Resolution steps".
 ///
