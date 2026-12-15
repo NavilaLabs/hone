@@ -65,7 +65,13 @@ People refer to objects by **number**. A rule assigns the next number at the obj
 | Question | project                   | `Q 7`, across projects `webshop Q 7`              |
 | Document | project and document kind | `ADR 12`, with the label of its kind (Section 10) |
 
-So ticket 1, question 1, and ADR 1 exist side by side. An object created offline has no number until it has its position. Because references store IDs, renaming a project's key or a kind's label changes only how references are shown. How a person types a reference in text is the product's business.
+So ticket 1, question 1, and ADR 1 exist side by side. An object gets its number when it is submitted (see Drafts); a draft, and an object submitted offline until it has its position, has none. Because references store IDs, renaming a project's key or a kind's label changes only how references are shown. How a person types a reference in text is the product's business.
+
+### Drafts
+
+A ticket, a document, and a question an agent asks begin as a **draft**: an object that is visible to everyone who may read its project and is marked as a draft, that has no number, and that no rule of its configuration judges yet. Others may comment on it and ask questions about it before it counts, so feedback comes before required fields are filled. The object counts once it is **submitted**: submitting writes the record that gives it its number, and only then are required fields and the other rules of its configuration checked (Sections 7, 10, 11). Creating an object directly is drafting and submitting at once, so nobody has to use drafts. A draft never submitted takes no number; it is removed by deleting its scope (Section 5). A draft that only its author sees lives on the author's device and is the product's business, like a session not yet shared (Section 13).
+
+A draft is not a variant: variants are alternatives inside a step, of which one is chosen (Section 8); a draft is the stage before an object counts.
 
 ### Protocol and product
 
@@ -177,7 +183,7 @@ A **role** bundles rights (for example "architect": `project.read`, `document.ed
 
 ### Seeing
 
-Seeing works through scopes (Section 5): `project.read` on a project means holding what is needed to read it. A ticket with its sessions, comments, and questions is visible to everyone who may read its project. There is no visibility below a project. Work that only some may see, for example security tickets visible only to the security team, belongs to a **project of its own** with its own members; there may be as many such projects as needed. Such a project may name the project it works on, so that its rules read that project's decisions and modules (Section 7). A ticket that turns confidential later is moved there (Section 7), and hone shows who could see it until then. Those accounts keep what they already received, but see nothing new.
+Seeing works through scopes (Section 5): `project.read` on a project means holding what is needed to read it. A ticket with its sessions, comments, and questions is visible to everyone who may read its project. There is no visibility below a project. Work that only some may see, for example security tickets visible only to the security team, belongs to a **project of its own** with its own members; there may be as many such projects as needed. Such a project may name the projects it works on, so that its rules read their decisions and modules (Section 7). A ticket that turns confidential later is moved there (Section 7), and hone shows who could see it until then. Those accounts keep what they already received, but see nothing new.
 
 Revoking `project.read` stops new content, never content already delivered. hone's engine deletes what a device holds of a scope once it loses the right to read it. That is a courtesy of a cooperating engine, not a guarantee: a modified client or a copy keeps the data.
 
@@ -224,7 +230,7 @@ While one person was offline, another may have sent the step back or completed i
 
 Two people editing the same document offline is no special case: their edits are events, merged in the order of their positions. Where both changed the same passage, hone keeps both versions and asks (Section 10).
 
-**Numbers** follow from the order: a rule assigns each new ticket, question, or document the next number of its counter at its position, so the number is unique (Section 3). Creating a numbered object writes a record of its ID and kind into the project's scope, and the number follows from the records before it; so every node counts the same, and the number of a deleted or moved object is never given again. Until then, an offline object has no number.
+**Numbers** follow from the order: a rule assigns each new ticket, question, or document the next number of its counter at its position, so the number is unique (Section 3). Submitting a numbered object (Section 3, Drafts) writes a record of its ID and kind into the project's scope, and the number follows from the records before it; so every node counts the same, and the number of a deleted or moved object is never given again. Until then, a draft or an object submitted offline has no number.
 
 ### Scopes
 
@@ -273,7 +279,8 @@ hone's target for this layer is es-dcb, whose wire format becomes the protocol's
 What es-dcb does not offer yet, and hone has asked for (not normative here):
 
 - a trusted-server mode as the default, with end-to-end encryption as a tightening,
-- rules that read declared scopes beyond their own subtree (the project's scope above a ticket, and the one project a project names to read),
+- rules that read declared scopes beyond their own subtree (the project's scope above a ticket, and the projects a project names to read),
+- moving the events of a scope to another scope with their verdicts, for moving a ticket (Section 7),
 - a time for every position,
 - moving a log from a single person's machine to a server,
 - an engine that deletes the data and keys of a scope once its node loses the right to see it,
@@ -293,7 +300,7 @@ A layer's configuration holds:
 - the plugins filling slots and the packages adopted (Section 9),
 - agent documents (see below),
 - additions to the list of events of weight (Section 4),
-- for a project, the one other project whose scope its rules read (Section 7),
+- for a project, the other projects whose scopes its rules read (Section 7),
 - for the top layer, the SSH key types it allows (Section 4).
 
 The last three are **settings**: like rights, they count as they are at an event's position and are never frozen with a ticket. Everything else is the **process configuration**, which the resolved configuration and a ticket's snapshot hold (see below). Each change writes the layer's whole configuration anew, so a layer removes a definition of its own by leaving it out.
@@ -374,7 +381,7 @@ hone has a complete ticket system of its own. Tickets live only in hone, in thei
 
 ### Identity and number
 
-Like every object, a ticket has an **ID** (Section 3): a UUIDv7, the internal key that references store and that never changes. People never need to read or type it. People use the ticket's **number**: tickets are counted per project (`#42`), and across projects the project's key comes first (`webshop#42`). Until an offline ticket has its position, it shows as "new, no number yet".
+Like every object, a ticket has an **ID** (Section 3): a UUIDv7, the internal key that references store and that never changes. People never need to read or type it. People use the ticket's **number**: tickets are counted per project (`#42`), and across projects the project's key comes first (`webshop#42`). A ticket begins as a draft and gets its number when it is submitted (Section 3); until then, and until a ticket submitted offline has its position, it shows as "draft" or "new, no number yet".
 
 ### Fields
 
@@ -392,7 +399,7 @@ A ticket has these fields:
 | profile     | The workflow the ticket follows (Section 8)                                                                             |
 | external    | References to tickets in other systems, each with system, key, and URL; one hone ticket may refer to several            |
 
-**Custom fields** are defined by layers. Each has a type: text, number, yes/no, date, account, ticket, document, URL, single choice, multiple choice. A layer may make a field required and says from when: when the ticket is created (the default) or before a named step completes. A lower layer may add fields, make a field required, or move the point from which it is required earlier, never remove a field from above or move the point later.
+**Custom fields** are defined by layers. Each has a type: text, number, yes/no, date, account, ticket, document, URL, single choice, multiple choice. A layer may make a field required and says from when: when the ticket is submitted (the default) or before a named step completes. A lower layer may add fields, make a field required, or move the point from which it is required earlier, never remove a field from above or move the point later.
 
 The fields are what profile selection reads (Section 8): there are no separate attributes.
 
@@ -406,13 +413,13 @@ Layers configure the statuses. Each status has a **rank**, an integer used only 
 
 Relations between tickets use the link mechanism of documents (Section 10): only the forward direction is stored, the reverse ("blocked by", "child of") is computed. Ready types are `parent`, `blocks`, `duplicates`, and `relates`; custom types live in the namespace `x-<name>`. A relation is data: whether `blocks` prevents anything is a check that a layer switches on.
 
-**Across projects.** Any object may refer to an object of another project of the same tenant, never across tenants. `parent` may point into another project, so a feature ticket in one project can have its parts in others (for example `app#17` and `webshop#42` as children of `product#5`). Whoever may not read the target sees only its key (`app#17`), no title; the reverse reference is shown only to those who may read the source. References across projects are shown, never checked, except into the one project a project names to read (see below).
+**Across projects.** Any object may refer to an object of another project of the same tenant, never across tenants. `parent` may point into another project, so a feature ticket in one project can have its parts in others (for example `app#17` and `webshop#42` as children of `product#5`). A link stores only the target's ID, so it stays valid when the target moves; whoever may not read the target sees only that a linked object exists that they may not read, no key and no title. The reverse reference is shown only to those who may read the source. References across projects are shown, never checked, except into the projects a project names to read (see below).
 
-**Reading another project.** A project may name one other project of the tenant whose scope its rules read, read-only, for example a project for security work that reads the project whose code it fixes. Its checks then see that project's binding decisions and modules, and nothing flows back. Naming is not transitive: a project that the named project names in turn is not read. A node that cannot read the named project cannot judge the naming project's events, so every member of the naming project needs `project.read` on the named one; hone shows members who lack it.
+**Reading other projects.** A project may name other projects of the tenant whose scopes its rules read, read-only, for example a project for security work that reads the projects whose code it fixes. Its checks then see those projects' binding decisions and modules, and nothing flows back. Naming is not transitive: a project that a named project names in turn is not read. A node that cannot read a named project cannot judge the naming project's events, so every member of the naming project needs `project.read` on each named one; hone shows members who lack it.
 
 ### Moving a ticket
 
-An account with `ticket.move` on its project and `ticket.create` on the target moves a ticket to another project of the tenant, with a reason. hone copies the ticket with its steps, comments, sessions, changes, and the questions that arose in it into the target and deletes it at the old place, as deleting a scope does (Section 5). In the target the ticket keeps its ID and its frozen configuration (Section 6) and gets a new number; its questions get new numbers too. The old numbers are never given again: they show where the ticket went to whoever may read the target, and "moved" to anyone else. Documents belong to the project, not to the ticket, and stay.
+An account with `ticket.move` on its project and `ticket.create` on the target moves a ticket to another project of the tenant, with a reason. Moving writes two events, because no node needs to read both projects: one in the old project, which says where the ticket goes, and one in the target, which receives it and is the record of its new number. Once both count, the store moves the events of the ticket, with its steps, comments, sessions, changes, and the questions that arose in it, to the target, unchanged and with their verdicts, and removes them at the old place (Section 5). The signatures stay valid, because the events are not rewritten. A node of the target that cannot read the old project cannot judge those events again and takes their verdicts from the store, as from a checkpoint; where the target names the old project to read, its nodes check that the ticket was sent before they accept it. If only one of the two events counts, the ticket stays visibly incomplete on that side ("move incomplete" or "arrival without ticket"); hone never repairs it silently. In the target the ticket keeps its ID and its frozen configuration (Section 6) and gets a new number; its questions get new numbers too. The old numbers are never given again: they show where the ticket went to whoever may read the target, and "moved" to anyone else. Documents belong to the project, not to the ticket, and stay.
 
 ### Time
 
@@ -601,7 +608,7 @@ The **content hash** identifies a document's content, wherever it is stored. It 
 
 ### Lifecycle and status
 
-A kind has one of two lifecycles:
+A document begins as a draft (Section 3): readable in its project, without a number, and not approvable. Submitting it gives it its number; from then on its kind's lifecycle applies. A kind has one of two lifecycles:
 
 - **`decided`**: the document has a status from its kind's statuses and can be approved. Examples: spec, decision, test plan.
 - **`living`**: a definition without status that evolves with the code. Example: module.
@@ -635,7 +642,7 @@ A document stores only **forward links**; the reverse ("superseded by", "verifie
 | `code`                           | Code as `path#symbol`, with several repositories `repo:path#symbol`  |
 | `parent`, `blocks`, `duplicates` | Ticket relations (Section 7)                                         |
 
-Custom link types live in the namespace `x-<name>`. A link may point to any object of the same project or of another project of the tenant; links into another project are shown, never checked, except into the project a project names to read (Section 7).
+Custom link types live in the namespace `x-<name>`. A link may point to any object of the same project or of another project of the tenant; links into another project are shown, never checked, except into the projects a project names to read (Section 7).
 
 **Anchors** locate code: a path, a glob, or a symbol. Any kind may have anchors; a language plugin resolves symbols (Section 9). Which repository location belongs to a repository name is bound on the device (product).
 
@@ -689,7 +696,7 @@ A **question** is an object of its own, separate from comment threads, because i
 
 Questions are numbered per project (`Q 7`, Section 3).
 
-**Moving.** A question an agent asks goes to the person using the agent; the answer goes into the shared context. Only a person moves a question on, with `question.move`: to an account, a role (for example the product owner), or the project-wide list. The agent may suggest a target ("suggested: product owner"); the person confirms it with one action or picks another. Neither an agent nor a workflow moves a question by itself, so the person who moves it has first judged whether it is needed and correctly put.
+**Moving.** A question an agent asks goes to the person using the agent as a draft (Section 3); the person submits it, with which it gets its number, or discards it. The answer goes into the shared context. Only a person moves a question on, with `question.move`: to an account, a role (for example the product owner), or the project-wide list. The agent may suggest a target ("suggested: product owner"); the person confirms it with one action or picks another. Neither an agent nor a workflow moves a question by itself, so the person who moves it has first judged whether it is needed and correctly put.
 
 **While a question is open**, work continues with its assumption, visibly marked, unless the workflow says otherwise. When the answer comes, whoever answers marks whether it **differs from the assumption**; hone cannot judge that from text. If it differs, the question's step counts as open again (computed, no new event) until someone completes it again. A layer may weaken that through the standard plugin.
 
@@ -791,9 +798,10 @@ The specification includes JSON Schemas for every format (objects, events, the r
 ### Open questions
 
 1. **A shared session format** across agent products, so one product can continue a session another started (Section 13).
-2. **Checks across projects** beyond the one project a project names to read: results recorded by a node that may read both projects, allowed by the target's side, counted by a rule, like checks over a working copy (Section 7).
+2. **Checks across projects** beyond the projects a project names to read: results recorded by a node that may read both projects, allowed by the target's side, counted by a rule, like checks over a working copy (Section 7).
 3. **The wire** between nodes and server, once es-dcb's is stable (Section 5).
-4. **Requests to es-dcb** (Section 5): a trusted-server mode as default, rules reading declared scopes, a time per position, moving a log from a local machine to a server, engines deleting data whose right to read is lost.
+4. **Requests to es-dcb** (Section 5): a trusted-server mode as default, rules reading declared scopes, a time per position, moving a log from a local machine to a server, moving a scope's events to another scope with their verdicts, engines deleting data whose right to read is lost.
+5. **Sharing a single object**: making one ticket, document, or draft readable, and perhaps commentable, for named accounts that are not members of its project, for example an outside expert on one ticket of a security project. It would also allow drafts that only their author and invited accounts see. It adds a second mechanism for seeing beside projects (which only ever adds readers), needs the store to give one scope readers of its own, and its holders cannot judge the object's events, because those rules read the project; they take the verdicts from the store. Until decided, there is no visibility below a project (Section 4).
 
 ### Next steps
 
