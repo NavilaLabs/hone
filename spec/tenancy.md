@@ -13,10 +13,10 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 
 ## Layers and projects
 
-5. Layers form a tree below the top layer. `layer.created` creates a layer below a parent layer, with an ID and a name; it needs `layer.create` on the parent. `layer.renamed` changes the name and needs `layer.configure` on the layer.
-6. A **project** is a leaf of the tree: no layer or project hangs below it. `project.created` creates a project at a layer, with an ID, a name, and a **key**; it needs `project.create` on that layer. The key is a name ([data](data.md)) and MUST be unique among the projects of the tenant, otherwise the event MUST be rejected with the code `project-key-taken`. `project.renamed` changes name or key and needs `layer.configure` on the project. A key that a project gave up stays reserved for it until a later `project.renamed` of the same project.
+5. Layers form a tree below the top layer. Every event of rules 5 to 22 is written in the scope of a layer or project, `layer/<layer>` ([history](history.md)), and concerns that layer; its payload does not name it again. `layer.created`, in the scope of the parent layer, creates a layer below it, with an ID and a name; it needs `layer.create` on the parent. `layer.renamed`, in the layer's scope, changes the name and needs `layer.configure` on the layer.
+6. A **project** is a leaf of the tree: no layer or project hangs below it. `project.created`, in the scope of a layer, creates a project at that layer, with an ID, a name, and a **key**; it needs `project.create` on that layer. The key is a name ([data](data.md)) and MUST be unique among the projects of the tenant, otherwise the event MUST be rejected with the code `project-key-taken`. `project.renamed`, in the project's layer scope `layer/<project>`, changes name or key and needs `layer.configure` on the project. A key that a project gave up stays reserved for it until a later `project.renamed` of the same project.
 7. A project has configuration, members, groups, and roles like a layer, and it is the only node of the tree that owns data: tickets, documents, questions, and their history.
-8. `layer.moved` moves a layer or a project to another parent. It needs `layer.configure` on the moved layer and `layer.create` (for a layer) or `project.create` (for a project) on the new parent. A layer MUST NOT move below itself (`layer-cycle`). Moving changes which layers apply to new tickets; running tickets keep their snapshot ([configuration](configuration.md)). It is an event of weight.
+8. `layer.moved`, in the scope of the moved layer or project, moves it to another parent. It needs `layer.configure` on the moved layer and `layer.create` (for a layer) or `project.create` (for a project) on the new parent. A layer MUST NOT move below itself (`layer-cycle`). Moving changes which layers apply to new tickets; running tickets keep their snapshot ([configuration](configuration.md)). It is an event of weight.
 9. The **path** of a layer or project is the sequence of layers from the top layer down to it, itself included.
 
 ## Personal layers
@@ -27,19 +27,19 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 
 ## Members
 
-13. `member.added` makes an account a member of a layer or project; `member.removed` ends that membership. Both need `layer.manage-members` there and are events of weight.
+13. `member.added`, in the scope of a layer or project, makes an account a member of it; `member.removed` ends that membership. Both need `layer.manage-members` there and are events of weight.
 14. Membership covers the subtree: an account is a **member** of a layer or project when it was added there or at any layer of its path and not removed there since. `member.removed` ends only the membership added at the same layer; a membership from above cannot be removed below.
 
 ## Groups
 
-15. `group.set` defines a group at a layer or project, or replaces its accounts: a name and a list of account IDs. `group.removed` removes a group the same layer defined. Both need `layer.manage-members` and are events of weight.
+15. `group.set` defines a group at the layer or project of its scope, or replaces its accounts: a name and a list of account IDs. `group.removed` removes a group the same layer defined. Both need `layer.manage-members` and are events of weight.
 16. A group applies to the layer that defines it and everything below. A lower layer MUST NOT define a group with the name of a group of its path (`group-defined-above`).
 17. A group grants nothing by itself. An account in a group holds the group's roles only where it is a member (rule 14).
 
 ## Roles and rights
 
 18. A **right** is a qualified name `<object>.<action>` of the list in rule 24, or an extension `x-<name>` ([data](data.md)). The core judges the rights of rule 24; it never interprets an extension right, which rule plugins MAY read.
-19. `role.defined` defines a role at a layer or project: a name and a list of rights. It replaces the rights of a role the same layer defined earlier. `role.removed` removes it. A lower layer MUST NOT define a role with the name of a role of its path (`role-defined-above`).
+19. `role.defined` defines a role at the layer or project of its scope: a name and a list of rights. It replaces the rights of a role the same layer defined earlier. `role.removed` removes it. A lower layer MUST NOT define a role with the name of a role of its path (`role-defined-above`).
 20. `role.restricted` takes rights away from a role defined above, for the layer that writes it and everything below. It never adds a right.
 21. `role.assigned` assigns a role of the path to an account or a group of the path; `role.unassigned` takes back an assignment the same layer made. Both need `layer.manage-members`.
 22. The events of rules 19 to 21 need `layer.manage-members` at the layer that writes them and are events of weight.

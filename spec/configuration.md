@@ -7,7 +7,7 @@ This chapter defines the configuration a layer carries, the settings that count 
 ## A layer's configuration
 
 1. Every layer, project, and personal layer has a **configuration**: an object that matches `schemas/config/layer.schema.json`. Before its first `layer.configured`, it is the empty object.
-2. `layer.configured` replaces the whole configuration of the layer it names. It is written in the scope `layer/<layer>`; for a project that is `layer/<project>`, for a personal layer `layer/<account>`. It needs `layer.configure` on the layer, except on a personal layer, which only its account configures, without a right ([tenancy](tenancy.md)). It is an event of weight. A layer removes a definition of its own by leaving it out; there is no removal marker. A configuration produced by a generator ([plugins](plugins.md)) is written by this event like any other; nothing records the generator.
+2. `layer.configured` replaces the whole configuration of the layer whose scope it is written in, `layer/<layer>`; for a project that is `layer/<project>`, for a personal layer `layer/<account>`. It needs `layer.configure` on the layer, except on a personal layer, which only its account configures, without a right ([tenancy](tenancy.md)). It is an event of weight. A layer removes a definition of its own by leaving it out; there is no removal marker. A configuration produced by a generator ([plugins](plugins.md)) is written by this event like any other; nothing records the generator.
 3. A configuration has three parts:
    - `packages`, the packages the layer adopts (rules 9 to 13);
    - the **settings** `weight`, `reads`, and `signatures`;

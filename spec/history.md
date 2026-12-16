@@ -53,15 +53,15 @@ Everything that happens in hone is an event. This chapter defines the envelope o
     | Scope                                   | Holds                                                                      |
     | --------------------------------------- | -------------------------------------------------------------------------- |
     | `tenant`                                | The tenant, accounts, keys, devices, the authority, the protocol version   |
-    | `layer/<layer>`                         | A layer's configuration, members, groups, and roles                        |
-    | `project/<project>`                     | The project itself, its drafts' creation, and the number records           |
+    | `layer/<layer>`                         | A layer's configuration, members, groups, roles, and the layers below it   |
+    | `project/<project>`                     | The creation of its drafts and the number records of its objects           |
     | `project/<project>/ticket/<ticket>`     | A ticket with its steps, exceptions, comments, sessions, changes, and time |
     | `project/<project>/document/<document>` | A document with its edits, approvals, and comment threads                  |
     | `project/<project>/question/<question>` | A question with its answers and its thread                                 |
 
     `<…>` is the ID of the layer, project, or object. A personal layer has the scope `layer/<account>`. Each chapter names the scope of every event type it defines.
 
-15. A scope belongs to the layer or project it names or lies below. An event in the scope of a ticket, document, or question concerns that object; its payload does not name the object again.
+15. A scope belongs to the layer or project it names or lies below. An event in the scope of a layer, ticket, document, or question concerns that layer or object; its payload does not name it again, unless a chapter says so.
 16. A rule judging an event reads, up to the position before the event:
     - for an event in `tenant`: the scope `tenant`;
     - for an event in a layer's scope: `tenant` and the scopes of the layers of its path ([tenancy](tenancy.md));
