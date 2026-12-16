@@ -1,7 +1,6 @@
 {
   "valid": [
     {
-      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "configuration": {
         "kinds": {},
         "fields": {},
@@ -18,7 +17,6 @@
       "origins": {}
     },
     {
-      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "configuration": {
         "kinds": {},
         "fields": {},
@@ -56,7 +54,6 @@
       }
     },
     {
-      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "configuration": {
         "kinds": {},
         "fields": {
@@ -109,7 +106,6 @@
   ],
   "invalid": [
     {
-      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "configuration": {
         "kinds": {},
         "fields": {},
@@ -125,7 +121,6 @@
       }
     },
     {
-      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "configuration": {
         "kinds": {},
         "fields": {},
@@ -141,7 +136,6 @@
       "origins": {}
     },
     {
-      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "configuration": {
         "kinds": {},
         "fields": {},
@@ -159,7 +153,6 @@
       "origins": {}
     },
     {
-      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "configuration": {
         "kinds": {},
         "fields": {},
@@ -180,7 +173,6 @@
       }
     },
     {
-      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "configuration": {
         "kinds": {},
         "fields": {},
@@ -201,7 +193,6 @@
       }
     },
     {
-      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "configuration": {
         "kinds": {},
         "fields": {},
@@ -223,7 +214,6 @@
       }
     },
     {
-      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "configuration": {
         "kinds": {},
         "fields": {},
@@ -249,7 +239,6 @@
       }
     },
     {
-      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "configuration": {
         "kinds": {},
         "fields": {
@@ -272,7 +261,6 @@
       "origins": {}
     },
     {
-      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "configuration": {
         "kinds": {},
         "fields": {
@@ -298,7 +286,6 @@
       "origins": {}
     },
     {
-      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "configuration": {
         "kinds": {},
         "fields": {
@@ -325,7 +312,6 @@
       "origins": {}
     },
     {
-      "ticket": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "configuration": {
         "kinds": {},
         "fields": {},
@@ -340,6 +326,23 @@
         "agents": {}
       },
       "origins": {}
+    },
+    {
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": {},
+        "steps": {},
+        "profiles": {},
+        "select": {},
+        "required-steps": [],
+        "slots": {},
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {},
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
     }
   ]
 }

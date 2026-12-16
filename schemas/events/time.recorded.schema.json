@@ -4,12 +4,9 @@
   "title": "Payload of time.recorded",
   "description": "Records a time entry of a ticket (spec/tickets.md).",
   "type": "object",
-  "required": ["entry", "ticket", "account", "date", "minutes"],
+  "required": ["entry", "account", "date", "minutes"],
   "properties": {
     "entry": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
-    "ticket": {
       "$ref": "../common.schema.json#/$defs/Id"
     },
     "account": {

@@ -4,11 +4,8 @@
   "title": "Payload of ticket.extended",
   "description": "Adds to or tightens one ticket's configuration.",
   "type": "object",
-  "required": ["ticket", "addition"],
+  "required": ["addition"],
   "properties": {
-    "ticket": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "addition": {
       "$ref": "../config/layer.schema.json#/$defs/Addition"
     }

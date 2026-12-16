@@ -4,12 +4,9 @@
   "title": "Payload of time.removed",
   "description": "Removes a time entry (spec/tickets.md).",
   "type": "object",
-  "required": ["entry", "ticket"],
+  "required": ["entry"],
   "properties": {
     "entry": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
-    "ticket": {
       "$ref": "../common.schema.json#/$defs/Id"
     }
   },

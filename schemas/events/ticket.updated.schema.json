@@ -4,11 +4,7 @@
   "title": "Payload of ticket.updated",
   "description": "Sets and clears fields of a ticket (spec/tickets.md).",
   "type": "object",
-  "required": ["ticket"],
   "properties": {
-    "ticket": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "set": {
       "description": "New values by field name: the standard fields with their types, custom fields with any value, checked by the ticket's configuration.",
       "type": "object",

@@ -1,40 +1,38 @@
 {
   "valid": [
     {
-      "source": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
       "type": "parent",
       "target": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"
     },
     {
-      "source": "019b2c63-0000-7000-8000-000000000001",
       "type": "relates",
       "target": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
     },
     {
-      "source": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
       "type": "x-caused-by",
       "target": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"
     }
   ],
   "invalid": [
     {
-      "source": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
       "type": "supersedes",
       "target": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"
     },
     {
-      "source": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
       "type": "child",
       "target": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"
     },
     {
-      "source": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
       "type": "parent"
     },
     {
-      "source": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
       "type": "parent",
       "target": "app#17"
+    },
+    {
+      "type": "parent",
+      "target": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02",
+      "source": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
     }
   ]
 }

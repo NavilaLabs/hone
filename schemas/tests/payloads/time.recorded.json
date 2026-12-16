@@ -2,14 +2,12 @@
   "valid": [
     {
       "entry": "019b2c61-0000-7000-8000-000000000001",
-      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
       "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "date": "2026-12-15",
       "minutes": 45
     },
     {
       "entry": "019b2c61-0000-7000-8000-000000000001",
-      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
       "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "date": "2026-12-15",
       "minutes": 1,
@@ -19,31 +17,34 @@
   "invalid": [
     {
       "entry": "019b2c61-0000-7000-8000-000000000001",
-      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
       "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "date": "2026-12-15",
       "minutes": 0
     },
     {
       "entry": "019b2c61-0000-7000-8000-000000000001",
-      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
       "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "date": "2026-12-15T10:00:00.000Z",
       "minutes": 30
     },
     {
       "entry": "019b2c61-0000-7000-8000-000000000001",
-      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
       "date": "2026-12-15",
       "minutes": 30
     },
     {
       "entry": "019b2c61-0000-7000-8000-000000000001",
-      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
       "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "date": "2026-12-15",
       "minutes": 30,
       "step": "Review"
+    },
+    {
+      "entry": "019b2c61-0000-7000-8000-000000000001",
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "date": "2026-12-15",
+      "minutes": 45,
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
     }
   ]
 }

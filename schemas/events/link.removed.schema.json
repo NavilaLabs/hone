@@ -4,11 +4,8 @@
   "title": "Payload of link.removed",
   "description": "Removes a navigation link (spec/tickets.md).",
   "type": "object",
-  "required": ["source", "type", "target"],
+  "required": ["type", "target"],
   "properties": {
-    "source": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "type": {
       "anyOf": [
         {
