@@ -4,12 +4,8 @@
   "title": "Payload of group.removed",
   "description": "Removes a group the same layer defined. Of weight.",
   "type": "object",
-  "required": ["layer", "group"],
+  "required": ["group"],
   "properties": {
-    "layer": {
-      "$ref": "../common.schema.json#/$defs/Id",
-      "description": "A layer or a project."
-    },
     "group": {
       "$ref": "../common.schema.json#/$defs/Name"
     }

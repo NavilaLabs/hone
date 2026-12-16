@@ -1,12 +1,13 @@
 {
   "valid": [
     {
-      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
       "group": "security"
     }
   ],
   "invalid": [
+    {},
     {
+      "group": "security",
       "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
     }
   ]

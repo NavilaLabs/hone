@@ -4,12 +4,8 @@
   "title": "Payload of role.defined",
   "description": "Defines a role or replaces its rights. Of weight.",
   "type": "object",
-  "required": ["layer", "role", "rights"],
+  "required": ["role", "rights"],
   "properties": {
-    "layer": {
-      "$ref": "../common.schema.json#/$defs/Id",
-      "description": "A layer or a project."
-    },
     "role": {
       "$ref": "../common.schema.json#/$defs/Name"
     },

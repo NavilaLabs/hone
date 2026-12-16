@@ -4,11 +4,8 @@
   "title": "Payload of layer.renamed",
   "description": "Changes the name of a layer.",
   "type": "object",
-  "required": ["layer", "name"],
+  "required": ["name"],
   "properties": {
-    "layer": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "name": {
       "$ref": "../common.schema.json#/$defs/Text"
     }

@@ -4,12 +4,8 @@
   "title": "Payload of member.removed",
   "description": "Ends a membership added at the same layer or project. Of weight.",
   "type": "object",
-  "required": ["layer", "account"],
+  "required": ["account"],
   "properties": {
-    "layer": {
-      "$ref": "../common.schema.json#/$defs/Id",
-      "description": "A layer or a project."
-    },
     "account": {
       "$ref": "../common.schema.json#/$defs/Id"
     }

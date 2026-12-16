@@ -4,11 +4,7 @@
   "title": "Payload of project.renamed",
   "description": "Changes the key or the name of a project.",
   "type": "object",
-  "required": ["project"],
   "properties": {
-    "project": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "key": {
       "$ref": "../common.schema.json#/$defs/Name"
     },

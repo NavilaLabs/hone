@@ -2,7 +2,6 @@
   "valid": [
     {
       "project": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
-      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
       "key": "webshop",
       "name": "Webshop"
     }
@@ -10,14 +9,18 @@
   "invalid": [
     {
       "project": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
-      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
       "key": "Webshop",
       "name": "Webshop"
     },
     {
       "project": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
-      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
       "name": "Webshop"
+    },
+    {
+      "project": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "key": "webshop",
+      "name": "Webshop",
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
     }
   ]
 }

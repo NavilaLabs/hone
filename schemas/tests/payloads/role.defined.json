@@ -1,7 +1,6 @@
 {
   "valid": [
     {
-      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
       "role": "architect",
       "rights": [
         "project.read",
@@ -13,14 +12,22 @@
   ],
   "invalid": [
     {
-      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
       "role": "architect",
       "rights": ["document.publish"]
     },
     {
-      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
       "role": "architect",
       "rights": ["project.read", "project.read"]
+    },
+    {
+      "role": "architect",
+      "rights": [
+        "project.read",
+        "document.edit",
+        "document.approve",
+        "x-deploy"
+      ],
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
     }
   ]
 }
