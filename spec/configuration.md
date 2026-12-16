@@ -75,7 +75,7 @@ This chapter defines the configuration a layer carries, the settings that count 
 
 ## Snapshots
 
-19. `ticket.configured` writes a **snapshot** of a ticket, in the ticket's scope: the ticket, its resolved configuration, and the origins. Both MUST equal the resolution of rule 14 at the event's position, compared as data; otherwise the event MUST be rejected with the code `snapshot-mismatch`.
+19. `ticket.configured` writes a **snapshot** of a ticket, in the ticket's scope: its resolved configuration and the origins. Both MUST equal the resolution of rule 14 at the event's position, compared as data; otherwise the event MUST be rejected with the code `snapshot-mismatch`.
 20. The first `ticket.configured` of a ticket MAY be written by the account that created the ticket; every other one needs `ticket.update-configuration` on the project. A later one switches the ticket to the configuration at its position.
 21. The **snapshot** of a ticket is the configuration of its latest accepted `ticket.configured`. A ticket without one has no configuration: an event that the ticket's configuration judges MUST then be rejected with the code `configuration-missing`. Every chapter names the events its rules judge by the configuration; all other events of the ticket, such as text and comments, are judged without it.
 22. `ticket.extended` adds to or tightens one ticket's configuration, in the ticket's scope. It needs `ticket.extend` on the project and a ticket with a snapshot (`configuration-missing`). Merging its addition as the lower value into the ticket's configuration at the event's position MUST report no conflict (`loosens`).

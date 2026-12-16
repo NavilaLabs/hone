@@ -61,7 +61,7 @@ Everything that happens in hone is an event. This chapter defines the envelope o
 
     `<…>` is the ID of the layer, project, or object. A personal layer has the scope `layer/<account>`. Each chapter names the scope of every event type it defines.
 
-15. A scope belongs to the layer or project it names or lies below.
+15. A scope belongs to the layer or project it names or lies below. An event in the scope of a ticket, document, or question concerns that object; its payload does not name the object again.
 16. A rule judging an event reads, up to the position before the event:
     - for an event in `tenant`: the scope `tenant`;
     - for an event in a layer's scope: `tenant` and the scopes of the layers of its path ([tenancy](tenancy.md));
