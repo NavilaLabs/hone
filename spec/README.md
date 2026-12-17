@@ -31,7 +31,7 @@ An implementation claims one level and proves it with the test cases of that lev
 | [History](history.md)             | Events, order, judging at a position, numbers, scopes, deleting, the store     | 5       | Written                 |
 | [Configuration](configuration.md) | Layer configuration, settings, packages, tightening, resolving, snapshots      | 6       | Written                 |
 | [Tickets](tickets.md)             | Drafts, fields, statuses, priorities, links, moving, time, observed context    | 3, 7    | Written                 |
-| Workflow                          | Steps, profiles, selection, order, outcomes, rounds, skipping, variants, facts | 8       | Planned                 |
+| [Workflow](workflow.md)           | Steps, profiles, selection, order, outcomes, rounds, skipping, variants, facts | 8       | Written                 |
 | [Plugins](plugins.md)             | Slots, rules and checks, the query, capabilities, manifest, runtime            | 9       | Planned (design-1 text) |
 | Standard plugins                  | The plugins of `hone/core`: parameters, behaviour, codes                       | 8, 9    | Planned                 |
 | Documents                         | Kinds, storage, content hash, lifecycle, templates, links, anchors, editing    | 10      | Planned                 |

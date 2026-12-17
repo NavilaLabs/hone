@@ -7,7 +7,7 @@ This chapter defines tickets: drafts and submitting, fields and their configurat
 ## Drafts and submitting
 
 1. A ticket begins as a **draft**. `ticket.drafted`, in the project's scope, names the ticket's ID and creates its scope `project/<project>/ticket/<ticket>` ([history](history.md)). It needs `ticket.create` on the project.
-2. `ticket.submitted`, in the project's scope, submits a draft. It is the ticket's **number record**: the ticket's number follows from it ([history](history.md)). It needs `ticket.create` on the project. It MUST name a ticket of the project whose draft was accepted (`object-unknown`) and that is not submitted yet (`ticket-submitted`). The ticket MUST have a title (`title-missing`). It is judged by the ticket's configuration: without a snapshot it is rejected with `configuration-missing` ([configuration](configuration.md)), and the plugin of the slot `fields` judges every field of the ticket (rule 16).
+2. `ticket.submitted`, in the project's scope, submits a draft. It is the ticket's **number record**: the ticket's number follows from it ([history](history.md)). It needs `ticket.create` on the project. It MUST name a ticket of the project whose draft was accepted (`object-unknown`) and that is not submitted yet (`ticket-submitted`). The ticket MUST have a title (`title-missing`). It is judged by the ticket's configuration: without a snapshot it is rejected with `configuration-missing` ([configuration](configuration.md)), and the plugin of the slot `fields` judges every field of the ticket (rule 16). It names the ticket's profile, judged by the slot `select` ([workflow](workflow.md)).
 3. Creating a ticket directly is `ticket.drafted`, the first `ticket.configured`, the ticket's first fields, and `ticket.submitted`, written one after another. A draft that is never submitted takes no number; it is removed with `scope.deleted` ([history](history.md)).
 4. A draft is readable by everyone who may read its project ([tenancy](tenancy.md)). Comments and questions about it are written as about any ticket.
 
@@ -148,7 +148,7 @@ This chapter defines tickets: drafts and submitting, fields and their configurat
 | `link-unknown`      | A link is removed that does not exist                                           |
 | `link-self`         | A link from an object to itself                                                 |
 | `link-type-invalid` | A ticket relation from an object that is not a ticket                           |
-| `ticket-draft`      | A draft is moved                                                                |
+| `ticket-draft`      | An event that needs a submitted ticket is written for a draft                   |
 | `project-invalid`   | A move names the ticket's own project or no project of the tenant               |
 | `move-missing`      | An arrival without a matching move, where the target reads the source's project |
 | `entry-unknown`     | An entry is removed or confirmed that does not exist or is removed              |

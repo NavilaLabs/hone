@@ -36,7 +36,7 @@ Everything that happens in hone is an event. This chapter defines the envelope o
 
 ## Judging
 
-11. Every node judges every event it holds at its position, against the history up to the position before it. Judging is deterministic: every node that holds the same history reaches the same **verdict**, `accepted`, or `rejected` with a code.
+11. Every node judges every event it holds at its position, against the history up to the position before it. Judging is deterministic: every node that holds the same history reaches the same **verdict**, `accepted`, or `rejected` with a code. Where a chapter defines a **result** for an event type, an accepted verdict of that type also carries the result its rule plugins return ([plugins](plugins.md)); the result is part of the verdict, and a node that takes verdicts as given takes the result with them.
 12. The checks, in this order, the first failing one deciding the code:
     1. the envelope and the payload (rule 3);
     2. the scope: the event's type belongs in a scope of this kind (`scope-mismatch`), the scope's object exists, that is, its creation was accepted at an earlier position (`object-unknown`), and the scope is not deleted (`scope-deleted`);
