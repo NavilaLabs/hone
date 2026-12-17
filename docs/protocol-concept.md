@@ -297,19 +297,20 @@ A layer's configuration holds:
 - document kinds with their templates and storage (Section 10),
 - ticket fields and ticket statuses (Section 7),
 - steps, profiles, selection rules, and the steps required for every ticket (Section 8),
-- the plugins filling slots and the packages adopted (Section 9),
+- the plugins filling slots, the language plugins, and the packages adopted (Section 9),
 - agent documents (see below),
 - additions to the list of events of weight (Section 4),
 - for a project, the other projects whose scopes its rules read (Section 7),
-- for the top layer, the SSH key types it allows (Section 4).
+- for the top layer, the SSH key types it allows (Section 4),
+- the capabilities plugins of the subtree may get (Section 9).
 
-The last three are **settings**: like rights, they count as they are at an event's position and are never frozen with a ticket. Everything else is the **process configuration**, which the resolved configuration and a ticket's snapshot hold (see below). Each change writes the layer's whole configuration anew, so a layer removes a definition of its own by leaving it out.
+The last four are **settings**: like rights, they count as they are at an event's position and are never frozen with a ticket. Everything else is the **process configuration**, which the resolved configuration and a ticket's snapshot hold (see below). Each change writes the layer's whole configuration anew, so a layer removes a definition of its own by leaving it out.
 
 ### Packages
 
-A **package** is a building block, not a layer. It holds a manifest (Section 9), configuration definitions, plugins, or any mix of them; there is one package format for all.
+A **package** is a building block, not a layer. It holds a manifest (Section 9), configuration definitions, plugins, or any mix of them; there is one package format for all. A package is a tree of files: the manifest `manifest.yaml`, optionally its configuration `config.yaml`, and one `plugins/<name>.wasm` per plugin; it holds no symbolic links. Its hash is the tree hash of these files, defined like the working-copy hash (Section 9), so the same content keeps its hash in any archive. How a package travels (an archive, a link) is the product's business.
 
-A layer **adopts** a package by name, version, and hash. It may change anything in it before the package's content takes effect, and it may leave out parts of it, for example `hone/standard` without the kind test plan; only what the layer then sets binds the layers below. Updating a package is a configuration change of the layer like any other. Events name a package by its hash and do not carry its files; every node fetches them by hash (Section 5).
+A layer **adopts** a package by name, version, and hash. It may change anything in it before the package's content takes effect, and it may leave out parts of it, for example `hone/standard` without the kind test plan; only what the layer then sets binds the layers below. Updating a package is a configuration change of the layer like any other. Events name a package by its hash and do not carry its files; every node fetches them by hash (Section 5). A layer names a plugin by its package and its name, such as `hone/core/done`; the name means the package as the layer that sets it, or the nearest layer above, adopts it, so a lower layer adopting another version changes nothing set above.
 
 A package may suggest roles; adopting it never defines a role or grants a right. Whoever adopts it defines the roles they want as roles of the layer (Section 4).
 
@@ -351,7 +352,7 @@ The core checks this rule at the position of every configuration event and rejec
 The rules never read layers. They read the **resolved configuration**: one document of pure data with everything needed to judge a ticket and nothing that runs code. It keeps the properties of the previous design:
 
 - **Canonical** (RFC 8785), so its hash is a stable identity of the content.
-- **Self-contained**: schemas of document kinds are embedded and plugins are named by hash, so a snapshot needs no package.
+- **Self-contained**: schemas of document kinds are embedded and plugins are named by the hash of their package, so a snapshot needs no package's configuration, only the files of the packages it names, fetched by hash.
 - **Explicit**: every default is written out, so whoever reads it needs to know no defaults.
 - The origin of every definition (which layer or package) lives beside it, never inside it, so the hash depends only on the content. Where a lower layer tightened a value, the origin also keeps the looser values above it, because an exception needs a grant from each layer it loosens past (Section 4).
 
@@ -512,7 +513,7 @@ In the end one variant is chosen, by the step's approval rule (`variant.approve`
 
 Much work happens outside hone, for example designing interfaces in the IDE. The step is the frame in hone: start, context, questions, checks, end. The product opens the IDE at the right state, hands the step's context to the local agent, and shows the working state while the step runs.
 
-Rules need facts from the machine, such as "the work is committed" or "the branch is `feat/42`". Such **facts** are results of checks over the working copy (Section 9): a plugin defines which facts exist (for example a standard plugin for Git), a node determines them and records them. The protocol knows only the form: fact, value, from which node, for which state. Whether a step may complete only once the work is committed is a check a layer switches on.
+Rules need facts from the machine, such as "the work is committed" or "the branch is `feat/42`". Such **facts** are part of the result of a check over the working copy (Section 9): a plugin defines which facts exist (for example a standard plugin for Git), a node determines them and records them. The protocol knows only the form: fact, value, from which node, for which state. Whether a step may complete only once the work is committed is a check a layer switches on, with a parameter of the fact plugin that turns an unwanted value into a finding.
 
 ### Logic as plugins
 
@@ -530,19 +531,18 @@ WebAssembly, because a plugin runs isolated from its host and can do only what i
 
 Every decision hone makes about the process is a **slot**: the protocol defines its entry point, its input, and its output, and a layer fills it with a plugin. The slots:
 
-| Slot              | Decides                                                                               | Kind  |
-| ----------------- | ------------------------------------------------------------------------------------- | ----- |
-| `before-start`    | Whether a step may start (default: wait for the preceding steps)                      | rule  |
-| `before-complete` | Whether a step may complete, one plugin per labelled check                            | rule  |
-| `done`            | When a step is done (default: every assigned account says done)                       | rule  |
-| `next`            | Which steps open after an outcome; step logic that adds steps (Section 8)             | rule  |
-| `select`          | Which profile a ticket gets (default: the selection rules)                            | rule  |
-| `variants`        | How a variant is chosen and whether rejecting needs a reason                          | rule  |
-| `template`        | Whether a document fulfils its kind's template (Section 10)                           | rule  |
-| `fields`          | Whether a ticket's fields are valid and required fields are set                       | rule  |
-| `working-copy`    | Checks over a working copy: tests, compiling, architecture rules, anchors, public API | check |
-| `facts`           | Facts from the machine, such as "committed" (Section 8)                               | check |
-| `language`        | Symbols and public API of the files of a language, for other checks                   | check |
+| Slot              | Decides                                                                    | Kind |
+| ----------------- | -------------------------------------------------------------------------- | ---- |
+| `before-start`    | Whether a step may start (default: wait for the preceding steps)           | rule |
+| `before-complete` | Whether a recorded result of a check counts (default: every result counts) | rule |
+| `done`            | When a step is done (default: every assigned account says done)            | rule |
+| `next`            | Which steps open after an outcome; step logic that adds steps (Section 8)  | rule |
+| `select`          | Which profile a ticket gets (default: the selection rules)                 | rule |
+| `variants`        | How a variant is chosen and whether rejecting needs a reason               | rule |
+| `template`        | Whether a document fulfils its kind's template (Section 10)                | rule |
+| `fields`          | Whether a ticket's fields are valid and required fields are set            | rule |
+
+Besides the slots, a step names **checks** by label, before it starts and before it completes: each is a rule plugin that judges the event itself, or a check over the working copy (tests, compiling, architecture rules, anchors, public API, facts such as "committed"), whose recorded result the slot `before-start` or `before-complete` judges. **Language plugins** serve the symbols and public API of the files of a language to checks; a layer names them by language, and two plugins for one file extension conflict.
 
 **The fixed core has no slot:** data formats and the history, the order, the plugin host with hash pinning and capabilities, rights and exceptions, and the rule "only add and tighten". Replacing any of them would let a plugin decide who may replace plugins.
 
@@ -553,15 +553,15 @@ Automation that writes events, for example setting the ticket status when the la
 **Rules** judge the history. Every node runs them at the position of the event they judge and must reach the same verdict, so they are deterministic, and the host enforces it:
 
 - A rule gets the event it judges, the ticket's snapshot (Section 6), and its parameters. It reads further history itself through a read-only **query** function of the host: events by type and scope, up to the position just before the judged event, only in the scopes a rule may read (Section 5). The protocol defines the query and the event types; each plugin computes what it needs from them. So the logic lives in the `.wasm`, and no implementation has to rebuild it.
-- It gets no network, no files, no environment.
+- It gets no network, no files, no environment. The query returns only accepted events, with their results; a scope the rule may not read returns an error to the plugin.
 - Its clock is the time of the judged event's position, and its random numbers come from a seed fixed by that event. Determinism is enforced, not only required.
-- It is limited by **fuel**, the number of instructions it may execute, set in its manifest. A time limit would not do: a slow device would hit it where the server does not, and the nodes would disagree. A plugin that runs out of fuel, traps, or returns invalid output fails the same way everywhere; the event it judged is rejected with the reason `plugin-failed`.
-- It returns a verdict: accepted, or rejected with findings (code, message, and the object concerned). Where a slot decides more than acceptance, an accepted verdict also carries the slot's **result**, for example the done rule's decision that a statement completes a step with an outcome. The result is part of the verdict: every node computes the same, a reader takes it as given, and a checkpoint carries it.
+- It is limited by **fuel**, the number of instructions it may execute, and by memory, both set in its manifest. The protocol defines how fuel is counted, instruction by instruction, so every runtime counts the same. A time limit would not do: a slow device would hit it where the server does not, and the nodes would disagree. A plugin that runs out of fuel, traps, or returns invalid output fails the same way everywhere; the event it judged is rejected with the reason `plugin-failed`.
+- It returns a verdict: accepted, or rejected with findings (code, message, and optionally the object concerned). Findings have no levels: every finding rejects. Where a slot decides more than acceptance, an accepted verdict also carries the slot's **result**, for example the done rule's decision that a statement completes a step with an outcome. The result is part of the verdict: every node computes the same, a reader takes it as given, and a checkpoint carries it.
 
-**Checks** look at a working copy: they read source files, compile, run tests. Not every node can do that, and the result depends on the machine. So one node runs a check, and the result is recorded as an event: the plugin (by hash), its parameters, the **working-copy hash**, the findings, and the node. Recording a result needs `check.record`.
+**Checks** look at a working copy: they read source files, compile, run tests. Not every node can do that, and the result depends on the machine. So one node runs a check, and the result is recorded as an event in the project's scope, so one run serves every ticket: the plugin (by its package's hash), its parameters, the **working-copy hash**, the findings, and the facts it found; the node is the event's own. Recording a result needs `check.record`. Every finding fails a check.
 
-- The working-copy hash is defined by the protocol: the sorted list of paths with the SHA-256 of each file. Which files belong to the working copy (ignored files, generated files) is the product's business.
-- No node runs a check again. A rule decides whether a recorded result counts: it compares the result's working-copy hash with the one the completing event names, and looks at who recorded it. By default every result counts; a layer may tighten that, for example "only results from the CI bot".
+- The working-copy hash is defined by the protocol: one line per file, the SHA-256 of the file and its path as `sha256sum` writes them, sorted by path, and the SHA-256 of that text. A symbolic link counts as a file whose content is its target; the executable bit does not count. Which files belong to the working copy (ignored files, generated files) is the product's business.
+- No node runs a check again. A rule decides whether a recorded result counts: it compares the result's working-copy hash with the one the starting or completing event names, and looks at who recorded it. By default every result without findings counts; a layer may tighten that, for example "only results from the CI bot".
 - A check gets the real clock and real random numbers and is limited by time.
 - A check may run **commands** (for example `cargo test`). They are declared in the manifest with fixed arguments; the host runs them and hands their output to the plugin, which turns it into findings. A plugin never starts a command itself.
 
@@ -571,21 +571,21 @@ Automation that writes events, for example setting the ticket status when the la
 
 A plugin can do nothing beyond what hone hands it. Anything more is a **capability**, requested in the manifest with a plain-text reason: hosts it may reach, paths outside the project it may read, commands with their arguments, environment variables, memory, and fuel or time. Rules can request only memory and fuel.
 
-An account with `plugin.approve` approves a package with its capabilities; the approval stores the hashes hone computed and is an event of weight. A changed `.wasm` or a changed request needs a new approval. A layer can forbid capabilities for everything below it, for example "no plugin may reach the network" (Section 6: fewer capabilities is tighter).
+An account with `plugin.approve` approves a package with its capabilities, in a layer's scope, for that layer and everything below; the approval names the package's hash, which covers the manifest and every `.wasm`, and is an event of weight. A changed `.wasm` or a changed request needs a new approval. Only packages with plugins need one; a package of configuration only runs no code. A layer can forbid capabilities for everything below it, for example "no plugin may reach the network" (Section 6: fewer capabilities is tighter). The limits are a setting: they count at an event's position, so a recorded result of a plugin that a layer forbids later no longer counts.
 
 ### Packages and manifest
 
 Plugins come in packages (Section 6), shared as one file (an archive) or a link; a catalog may come later. A package has a readable **manifest**, the only description of its plugins. It holds only what cannot be derived:
 
 - name with namespace (`acme/payments`), version, protocol version, description, authors, license, an optional link to the source,
-- dependencies on other packages, with versions,
-- per plugin: its requested capabilities, each with a reason; the parameters it accepts, as a JSON Schema, and for each parameter optionally the direction that is stricter (Section 6); for a rule its fuel; for a language plugin its file extensions.
+- dependencies on other packages, with versions: adopting a package needs each dependency adopted by the same layer or one above, in a compatible version,
+- per plugin: its requested capabilities, each with a reason; the parameters it accepts, as a JSON Schema, and for each parameter optionally the direction that is stricter (Section 6); for a rule its fuel and memory, both required; for a language plugin its file extensions.
 
 hone derives the rest and shows it on installation, never storing it in the manifest: which files the package adds, its entry points and thereby the kind of each plugin, the hashes, and which kinds of access the `.wasm` imports. Imports beyond the requested capabilities are a warning. hone refuses a package whose files do not match its manifest. A package may suggest roles; it never grants rights to anyone.
 
 ### Runtime
 
-A plugin is a WASI preview 1 module. Only the contract is normative: entry points, JSON in and out, the query function, capabilities, fuel. hone's host uses Extism on wasmtime; the runtime manifest it builds from the approved capabilities is not part of the protocol. The WebAssembly component model may follow as a second binding.
+A plugin is a WASI preview 1 module. Only the contract is normative: entry points, JSON in and out, the query function, capabilities, fuel, and the binding that passes JSON between host and module, which is the plug-in ABI of Extism, so its PDKs serve every language; another runtime provides the functions of its kernel. A generator (Section 6) has an entry point of its own: it gets its parameters and the layer's configuration and returns drafts of events, which an account signs. hone's host uses Extism on wasmtime; the runtime manifest it builds from the approved capabilities is not part of the protocol. The WebAssembly component model may follow as a second binding.
 
 ## 10. Documents
 
