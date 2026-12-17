@@ -454,7 +454,9 @@ review:
         { plugin: hone/core/approvals, params: { role: architect, min: 2 } }
   outcomes: # only deviations from the normal order, see Order
     changes-requested: { next: implementation }
+  done: {} # parameters of the done rule (Section 9)
   skip: { allowed: true, reason: optional }
+  reject: { reason: required } # choosing one variant rejects the others
   agent-completes: false # may an agent complete it alone
 ```
 
@@ -462,9 +464,11 @@ A step names roles, never persons. It contains no instructions for a specific ag
 
 ### Profile and selection
 
-A **profile** is the workflow for a kind of ticket: which steps it has and whether each is required or optional. Steps are a map, so layers combine them key by key, and every profile contains the steps a layer requires for every ticket (Section 6).
+A **profile** is the workflow for a kind of ticket: which steps it has and whether each is required or optional. Steps are a map, so layers combine them key by key, and every profile contains the steps a layer requires for every ticket (Section 6). A required step holds up the steps after it until it is done or skipped; an optional step holds up nothing, and may still be worked on.
 
-**Selection rules** choose the profile from the ticket's fields: a rule compares fields with values (a value for equality, a list for membership), every compared field must match, and the first matching rule wins, otherwise the default. Rules from above are tried first (Section 6). There is no expression language; whoever needs more lets a plugin decide (see Logic as plugins).
+**Selection rules** choose the profile from the ticket's fields: a rule compares fields with values (a value for equality, a list for membership), every compared field must match, and the first matching rule wins. A rule that compares nothing matches every ticket, so a layer sets its default as a last rule, and a layer below still adds rules for the tickets no rule above matched. Rules from above are tried first (Section 6). A ticket that no rule matches has no profile, only the steps required for every ticket. There is no expression language; whoever needs more lets a plugin decide (see Logic as plugins).
+
+The profile is chosen when the ticket is submitted: the submission names it, and the rule of selection checks it. A draft has no profile and no steps. Changing fields later does not change the profile.
 
 A ticket can **switch its profile** midway, with `ticket.switch-profile`, recorded in the history. Steps present in both profiles keep their state. Completed steps of the old profile stay visible in the history but no longer count. Changing a profile's definition affects only new tickets; a running ticket keeps its frozen version (Section 6).
 
@@ -480,11 +484,13 @@ The normal order follows from inputs, outputs, and `requires`: a step comes afte
 
 Going back opens the target step again as a new round (see When a step is done); its earlier completion stays in the history. The steps between it and the step that sent it back are open again too.
 
+A step **starts** explicitly: someone who works on it begins it, and the start opens a new round. Whether it may start is judged at the start (the slots `next` and `before-start`, Section 9), so a condition met later, such as a fact or a blocking ticket that closed, lets the step start then.
+
 **Parallel** means several steps open at once: steps that the order does not separate run side by side. A step after several parallel steps waits for all of them by default; a check before start may say otherwise.
 
 ### When a step is done
 
-Each step has accounts that work on it: assigned to the step, or, with nobody assigned, anyone with one of its roles. Each of them states that they are done, an event that needs `step.complete` and names the step's round. Whether the step is done is computed by its **done rule** from these statements, for example "2 of 3 approve". The default: every account assigned to the step says done; with nobody assigned, one account with one of the step's roles. The statement that makes the step done must pass the checks before completion.
+Each step has accounts that work on it: assigned to the step in a ticket, or, with nobody assigned, anyone with one of its roles. An assigned account must still hold one of the step's roles; assigning narrows, never widens. An account with one of the step's roles may assign itself. Each account that works on the step states that it is done, an event that needs `step.complete`, names the step's round, and may name an outcome. Whether the step is done is decided by its **done rule** from these statements, for example "2 of 3 approve". The default: every account assigned to the step says done; with nobody assigned, one account with one of the step's roles. The done rule decides at each statement whether that statement completes the step, and with which outcome; the decision is part of the statement's verdict (Section 9), so two statements written offline complete the step once both have their positions, without a further event. The statement that makes the step done must pass the checks before completion.
 
 Every time a step opens, a new **round** begins: the first time, and again each time it is sent back. Statements count only for the round they name, so a statement for a closed round is rejected (Section 5).
 
@@ -500,7 +506,7 @@ By default every step can be skipped, with an optional reason, recorded in the h
 
 A step can hold several **variants** side by side: of code, documents, or diagrams. Two people writing a new document in the same step are two variants. When someone starts what another already writes in the same step, hone asks "join or own variant?".
 
-In the end one variant is chosen, by the step's approval rule (`variant.approve`). Parts of rejected variants can be taken over, with their origin recorded. Rejected variants stay as "rejected, because …" and become project knowledge; by default rejecting needs a reason. A code variant is a set of recorded changes (Section 14); how the product keeps it on disk (a worktree, a branch) is the product's business.
+In the end one variant is chosen, by the step's approval rule (`variant.approve`): a step with two or more variants not rejected completes only once one is chosen. Choosing one variant rejects every other, with one reason for all and optionally a reason per variant; a step without variants needs no choice. Parts of rejected variants can be taken over, with their origin recorded. Rejected variants stay as "rejected, because …" and become project knowledge; by default rejecting needs a reason. A code variant is a set of recorded changes (Section 14); how the product keeps it on disk (a worktree, a branch) is the product's business.
 
 ### Work outside hone and facts
 
@@ -550,7 +556,7 @@ Automation that writes events, for example setting the ticket status when the la
 - It gets no network, no files, no environment.
 - Its clock is the time of the judged event's position, and its random numbers come from a seed fixed by that event. Determinism is enforced, not only required.
 - It is limited by **fuel**, the number of instructions it may execute, set in its manifest. A time limit would not do: a slow device would hit it where the server does not, and the nodes would disagree. A plugin that runs out of fuel, traps, or returns invalid output fails the same way everywhere; the event it judged is rejected with the reason `plugin-failed`.
-- It returns a verdict: accepted, or rejected with findings (code, message, and the object concerned).
+- It returns a verdict: accepted, or rejected with findings (code, message, and the object concerned). Where a slot decides more than acceptance, an accepted verdict also carries the slot's **result**, for example the done rule's decision that a statement completes a step with an outcome. The result is part of the verdict: every node computes the same, a reader takes it as given, and a checkpoint carries it.
 
 **Checks** look at a working copy: they read source files, compile, run tests. Not every node can do that, and the result depends on the machine. So one node runs a check, and the result is recorded as an event: the plugin (by hash), its parameters, the **working-copy hash**, the findings, and the node. Recording a result needs `check.record`.
 
