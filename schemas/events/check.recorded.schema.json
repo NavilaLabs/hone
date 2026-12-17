@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/check.recorded.schema.json",
+  "title": "Payload of check.recorded",
+  "description": "Records the result of a check over a working copy, in the project's scope (spec/plugins.md).",
+  "type": "object",
+  "required": ["check", "working-copy", "findings"],
+  "properties": {
+    "check": {
+      "description": "The plugin that ran, by its package's hash, with its parameters as the configuration names them.",
+      "$ref": "../config/resolved.schema.json#/$defs/PluginUse"
+    },
+    "working-copy": {
+      "description": "The hash of the working copy the check ran over.",
+      "$ref": "../common.schema.json#/$defs/Hash"
+    },
+    "findings": {
+      "description": "The findings of the check; every finding fails it.",
+      "type": "array",
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Finding"
+      }
+    },
+    "facts": {
+      "$ref": "../plugin.schema.json#/$defs/Facts"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

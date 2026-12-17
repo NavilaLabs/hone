@@ -1,0 +1,1778 @@
+{
+  "Reason": {
+    "valid": ["Compiling takes minutes"],
+    "invalid": ["", 1]
+  },
+  "Host": {
+    "valid": ["crates.io", "static.crates.io", "localhost"],
+    "invalid": [
+      "https://crates.io",
+      "Crates.io",
+      "crates.io:443",
+      "*.crates.io",
+      "-a.io"
+    ]
+  },
+  "AbsolutePath": {
+    "valid": ["/opt/toolchains", "/home/ci/.cargo"],
+    "invalid": [
+      "opt/toolchains",
+      "/",
+      "/opt/../etc",
+      "/opt//x",
+      "/opt/./x",
+      "C:/x"
+    ]
+  },
+  "Program": {
+    "valid": ["cargo", "/usr/bin/cargo"],
+    "invalid": ["", "car\ngo"]
+  },
+  "Variable": {
+    "valid": ["CARGO_HOME", "_X1"],
+    "invalid": ["1X", "CARGO-HOME", ""]
+  },
+  "FileExtension": {
+    "valid": ["rs", "d.ts"],
+    "invalid": [".rs", "RS", "", ".d.ts"]
+  },
+  "Requests": {
+    "valid": [
+      {},
+      {
+        "time": {
+          "value": 600000,
+          "reason": "Compiling takes minutes"
+        },
+        "commands": {
+          "test": {
+            "argv": ["cargo", "test", "--quiet"],
+            "reason": "Runs the tests"
+          }
+        },
+        "env": [
+          {
+            "name": "CARGO_HOME",
+            "reason": "Finds the cache of crates"
+          }
+        ]
+      },
+      {
+        "hosts": [
+          {
+            "host": "crates.io",
+            "reason": "Fetches crates"
+          }
+        ],
+        "paths": [
+          {
+            "path": "/opt/toolchains",
+            "reason": "Uses the toolchain"
+          }
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "fuel": {
+          "value": 1000
+        }
+      },
+      {
+        "fuel": {
+          "value": 0,
+          "reason": "r"
+        }
+      },
+      {
+        "hosts": ["crates.io"]
+      },
+      {
+        "commands": {
+          "test": {
+            "argv": [],
+            "reason": "r"
+          }
+        }
+      },
+      {
+        "commands": {
+          "test": {
+            "argv": ["cargo test"],
+            "reason": "r",
+            "shell": true
+          }
+        }
+      },
+      {
+        "network": {
+          "value": 1,
+          "reason": "r"
+        }
+      }
+    ]
+  },
+  "Plugin": {
+    "valid": [
+      {
+        "description": "Says when a step is done"
+      },
+      {
+        "description": "Symbols and public API of Rust",
+        "extensions": ["rs"],
+        "capabilities": {
+          "time": {
+            "value": 30000,
+            "reason": "Parses files"
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "description": "d",
+        "extensions": []
+      },
+      {
+        "description": "d",
+        "entry": "rule"
+      },
+      {
+        "description": "d",
+        "kind": "rule"
+      }
+    ]
+  },
+  "Manifest": {
+    "valid": [
+      {
+        "name": "acme/rust",
+        "version": "1.2.0",
+        "protocol": 1,
+        "description": "Checks for Rust code",
+        "authors": ["Acme platform team"],
+        "license": "MIT OR Apache-2.0",
+        "source": "https://example.com/acme/rust",
+        "dependencies": {
+          "hone/core": "1.0.0"
+        },
+        "roles": {
+          "reviewer": {
+            "description": "Reviews Rust code",
+            "rights": ["step.complete"]
+          }
+        },
+        "plugins": {
+          "cargo-test": {
+            "description": "Runs the tests with cargo",
+            "params": {
+              "type": "object",
+              "properties": {
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "capabilities": {
+              "time": {
+                "value": 600000,
+                "reason": "Compiling takes minutes"
+              },
+              "commands": {
+                "test": {
+                  "argv": ["cargo", "test", "--quiet"],
+                  "reason": "Runs the tests"
+                }
+              },
+              "env": [
+                {
+                  "name": "CARGO_HOME",
+                  "reason": "Finds the cache of crates"
+                }
+              ]
+            }
+          },
+          "lang": {
+            "description": "Symbols and public API of Rust",
+            "extensions": ["rs"],
+            "capabilities": {
+              "time": {
+                "value": 30000,
+                "reason": "Parses files"
+              }
+            }
+          },
+          "fee-rule": {
+            "description": "Fees need a second review",
+            "capabilities": {
+              "fuel": {
+                "value": 100000000,
+                "reason": "Reads the ticket's history"
+              },
+              "memory": {
+                "value": 16777216,
+                "reason": "Holds the events read"
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "hone/standard",
+        "version": "0.1.0",
+        "protocol": 1,
+        "description": "Presets",
+        "authors": ["hone"],
+        "license": "CC0-1.0"
+      }
+    ],
+    "invalid": [
+      {
+        "name": "acme/rust",
+        "version": "1.2.0",
+        "protocol": 1,
+        "description": "Checks for Rust code",
+        "authors": ["Acme platform team"],
+        "source": "https://example.com/acme/rust",
+        "dependencies": {
+          "hone/core": "1.0.0"
+        },
+        "roles": {
+          "reviewer": {
+            "description": "Reviews Rust code",
+            "rights": ["step.complete"]
+          }
+        },
+        "plugins": {
+          "cargo-test": {
+            "description": "Runs the tests with cargo",
+            "params": {
+              "type": "object",
+              "properties": {
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "capabilities": {
+              "time": {
+                "value": 600000,
+                "reason": "Compiling takes minutes"
+              },
+              "commands": {
+                "test": {
+                  "argv": ["cargo", "test", "--quiet"],
+                  "reason": "Runs the tests"
+                }
+              },
+              "env": [
+                {
+                  "name": "CARGO_HOME",
+                  "reason": "Finds the cache of crates"
+                }
+              ]
+            }
+          },
+          "lang": {
+            "description": "Symbols and public API of Rust",
+            "extensions": ["rs"],
+            "capabilities": {
+              "time": {
+                "value": 30000,
+                "reason": "Parses files"
+              }
+            }
+          },
+          "fee-rule": {
+            "description": "Fees need a second review",
+            "capabilities": {
+              "fuel": {
+                "value": 100000000,
+                "reason": "Reads the ticket's history"
+              },
+              "memory": {
+                "value": 16777216,
+                "reason": "Holds the events read"
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "acme/rust",
+        "version": "1.2.0",
+        "description": "Checks for Rust code",
+        "authors": ["Acme platform team"],
+        "license": "MIT OR Apache-2.0",
+        "source": "https://example.com/acme/rust",
+        "dependencies": {
+          "hone/core": "1.0.0"
+        },
+        "roles": {
+          "reviewer": {
+            "description": "Reviews Rust code",
+            "rights": ["step.complete"]
+          }
+        },
+        "plugins": {
+          "cargo-test": {
+            "description": "Runs the tests with cargo",
+            "params": {
+              "type": "object",
+              "properties": {
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "capabilities": {
+              "time": {
+                "value": 600000,
+                "reason": "Compiling takes minutes"
+              },
+              "commands": {
+                "test": {
+                  "argv": ["cargo", "test", "--quiet"],
+                  "reason": "Runs the tests"
+                }
+              },
+              "env": [
+                {
+                  "name": "CARGO_HOME",
+                  "reason": "Finds the cache of crates"
+                }
+              ]
+            }
+          },
+          "lang": {
+            "description": "Symbols and public API of Rust",
+            "extensions": ["rs"],
+            "capabilities": {
+              "time": {
+                "value": 30000,
+                "reason": "Parses files"
+              }
+            }
+          },
+          "fee-rule": {
+            "description": "Fees need a second review",
+            "capabilities": {
+              "fuel": {
+                "value": 100000000,
+                "reason": "Reads the ticket's history"
+              },
+              "memory": {
+                "value": 16777216,
+                "reason": "Holds the events read"
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "rust",
+        "version": "1.2.0",
+        "protocol": 1,
+        "description": "Checks for Rust code",
+        "authors": ["Acme platform team"],
+        "license": "MIT OR Apache-2.0",
+        "source": "https://example.com/acme/rust",
+        "dependencies": {
+          "hone/core": "1.0.0"
+        },
+        "roles": {
+          "reviewer": {
+            "description": "Reviews Rust code",
+            "rights": ["step.complete"]
+          }
+        },
+        "plugins": {
+          "cargo-test": {
+            "description": "Runs the tests with cargo",
+            "params": {
+              "type": "object",
+              "properties": {
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "capabilities": {
+              "time": {
+                "value": 600000,
+                "reason": "Compiling takes minutes"
+              },
+              "commands": {
+                "test": {
+                  "argv": ["cargo", "test", "--quiet"],
+                  "reason": "Runs the tests"
+                }
+              },
+              "env": [
+                {
+                  "name": "CARGO_HOME",
+                  "reason": "Finds the cache of crates"
+                }
+              ]
+            }
+          },
+          "lang": {
+            "description": "Symbols and public API of Rust",
+            "extensions": ["rs"],
+            "capabilities": {
+              "time": {
+                "value": 30000,
+                "reason": "Parses files"
+              }
+            }
+          },
+          "fee-rule": {
+            "description": "Fees need a second review",
+            "capabilities": {
+              "fuel": {
+                "value": 100000000,
+                "reason": "Reads the ticket's history"
+              },
+              "memory": {
+                "value": 16777216,
+                "reason": "Holds the events read"
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "acme/rust",
+        "version": "1.2",
+        "protocol": 1,
+        "description": "Checks for Rust code",
+        "authors": ["Acme platform team"],
+        "license": "MIT OR Apache-2.0",
+        "source": "https://example.com/acme/rust",
+        "dependencies": {
+          "hone/core": "1.0.0"
+        },
+        "roles": {
+          "reviewer": {
+            "description": "Reviews Rust code",
+            "rights": ["step.complete"]
+          }
+        },
+        "plugins": {
+          "cargo-test": {
+            "description": "Runs the tests with cargo",
+            "params": {
+              "type": "object",
+              "properties": {
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "capabilities": {
+              "time": {
+                "value": 600000,
+                "reason": "Compiling takes minutes"
+              },
+              "commands": {
+                "test": {
+                  "argv": ["cargo", "test", "--quiet"],
+                  "reason": "Runs the tests"
+                }
+              },
+              "env": [
+                {
+                  "name": "CARGO_HOME",
+                  "reason": "Finds the cache of crates"
+                }
+              ]
+            }
+          },
+          "lang": {
+            "description": "Symbols and public API of Rust",
+            "extensions": ["rs"],
+            "capabilities": {
+              "time": {
+                "value": 30000,
+                "reason": "Parses files"
+              }
+            }
+          },
+          "fee-rule": {
+            "description": "Fees need a second review",
+            "capabilities": {
+              "fuel": {
+                "value": 100000000,
+                "reason": "Reads the ticket's history"
+              },
+              "memory": {
+                "value": 16777216,
+                "reason": "Holds the events read"
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "acme/rust",
+        "version": "1.2.0",
+        "protocol": 1,
+        "description": "Checks for Rust code",
+        "authors": ["Acme platform team"],
+        "license": "MIT OR Apache-2.0",
+        "source": "https://example.com/acme/rust",
+        "dependencies": {
+          "hone/core": "^1.0"
+        },
+        "roles": {
+          "reviewer": {
+            "description": "Reviews Rust code",
+            "rights": ["step.complete"]
+          }
+        },
+        "plugins": {
+          "cargo-test": {
+            "description": "Runs the tests with cargo",
+            "params": {
+              "type": "object",
+              "properties": {
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "capabilities": {
+              "time": {
+                "value": 600000,
+                "reason": "Compiling takes minutes"
+              },
+              "commands": {
+                "test": {
+                  "argv": ["cargo", "test", "--quiet"],
+                  "reason": "Runs the tests"
+                }
+              },
+              "env": [
+                {
+                  "name": "CARGO_HOME",
+                  "reason": "Finds the cache of crates"
+                }
+              ]
+            }
+          },
+          "lang": {
+            "description": "Symbols and public API of Rust",
+            "extensions": ["rs"],
+            "capabilities": {
+              "time": {
+                "value": 30000,
+                "reason": "Parses files"
+              }
+            }
+          },
+          "fee-rule": {
+            "description": "Fees need a second review",
+            "capabilities": {
+              "fuel": {
+                "value": 100000000,
+                "reason": "Reads the ticket's history"
+              },
+              "memory": {
+                "value": 16777216,
+                "reason": "Holds the events read"
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "acme/rust",
+        "version": "1.2.0",
+        "protocol": 1,
+        "description": "Checks for Rust code",
+        "authors": ["Acme platform team"],
+        "license": "MIT OR Apache-2.0",
+        "source": "https://example.com/acme/rust",
+        "dependencies": {
+          "hone/core": "1.0.0"
+        },
+        "roles": {
+          "reviewer": {
+            "description": "Reviews Rust code",
+            "rights": ["step.complete"]
+          }
+        },
+        "plugins": {
+          "cargo-test": {
+            "description": "Runs the tests with cargo",
+            "params": {
+              "type": "object",
+              "properties": {
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "capabilities": {
+              "time": {
+                "value": 600000,
+                "reason": "Compiling takes minutes"
+              },
+              "commands": {
+                "test": {
+                  "argv": ["cargo", "test", "--quiet"],
+                  "reason": "Runs the tests"
+                }
+              },
+              "env": [
+                {
+                  "name": "CARGO_HOME",
+                  "reason": "Finds the cache of crates"
+                }
+              ]
+            }
+          },
+          "lang": {
+            "description": "Symbols and public API of Rust",
+            "extensions": ["rs"],
+            "capabilities": {
+              "time": {
+                "value": 30000,
+                "reason": "Parses files"
+              }
+            }
+          },
+          "fee-rule": {
+            "description": "Fees need a second review",
+            "capabilities": {
+              "fuel": {
+                "value": 100000000,
+                "reason": "Reads the ticket's history"
+              },
+              "memory": {
+                "value": 16777216,
+                "reason": "Holds the events read"
+              }
+            }
+          }
+        },
+        "hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "name": "acme/rust",
+        "version": "1.2.0",
+        "protocol": 1,
+        "description": "Checks for Rust code",
+        "authors": [],
+        "license": "MIT OR Apache-2.0",
+        "source": "https://example.com/acme/rust",
+        "dependencies": {
+          "hone/core": "1.0.0"
+        },
+        "roles": {
+          "reviewer": {
+            "description": "Reviews Rust code",
+            "rights": ["step.complete"]
+          }
+        },
+        "plugins": {
+          "cargo-test": {
+            "description": "Runs the tests with cargo",
+            "params": {
+              "type": "object",
+              "properties": {
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "capabilities": {
+              "time": {
+                "value": 600000,
+                "reason": "Compiling takes minutes"
+              },
+              "commands": {
+                "test": {
+                  "argv": ["cargo", "test", "--quiet"],
+                  "reason": "Runs the tests"
+                }
+              },
+              "env": [
+                {
+                  "name": "CARGO_HOME",
+                  "reason": "Finds the cache of crates"
+                }
+              ]
+            }
+          },
+          "lang": {
+            "description": "Symbols and public API of Rust",
+            "extensions": ["rs"],
+            "capabilities": {
+              "time": {
+                "value": 30000,
+                "reason": "Parses files"
+              }
+            }
+          },
+          "fee-rule": {
+            "description": "Fees need a second review",
+            "capabilities": {
+              "fuel": {
+                "value": 100000000,
+                "reason": "Reads the ticket's history"
+              },
+              "memory": {
+                "value": 16777216,
+                "reason": "Holds the events read"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "Positioned": {
+    "valid": [
+      {
+        "position": 1,
+        "time": "2026-12-17T10:01:00.000Z",
+        "event": {
+          "id": "019b2c70-0000-7000-8000-000000000001",
+          "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+          "type": "ticket.drafted",
+          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+          "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+          "payload": {
+            "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+          },
+          "signatures": {
+            "device": {
+              "algorithm": "ed25519",
+              "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "position": 1,
+        "event": {
+          "id": "019b2c70-0000-7000-8000-000000000001",
+          "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+          "type": "ticket.drafted",
+          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+          "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+          "payload": {
+            "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+          },
+          "signatures": {
+            "device": {
+              "algorithm": "ed25519",
+              "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        }
+      },
+      {
+        "position": 0,
+        "time": "2026-12-17T10:01:00.000Z",
+        "event": {
+          "id": "019b2c70-0000-7000-8000-000000000001",
+          "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+          "type": "ticket.drafted",
+          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+          "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+          "payload": {
+            "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+          },
+          "signatures": {
+            "device": {
+              "algorithm": "ed25519",
+              "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        }
+      },
+      {
+        "position": 1,
+        "time": "2026-12-17T10:01:00.000Z",
+        "event": {
+          "id": "019b2c70-0000-7000-8000-000000000001",
+          "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+          "type": "ticket.drafted",
+          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+          "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+          "payload": {
+            "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+          },
+          "signatures": {
+            "device": {
+              "algorithm": "ed25519",
+              "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        },
+        "verdict": "accepted"
+      }
+    ]
+  },
+  "RuleInput": {
+    "valid": [
+      {
+        "protocol": 1,
+        "slot": "done",
+        "event": {
+          "position": 1,
+          "time": "2026-12-17T10:01:00.000Z",
+          "event": {
+            "id": "019b2c70-0000-7000-8000-000000000001",
+            "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+            "type": "ticket.drafted",
+            "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+            "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+            "payload": {
+              "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+            },
+            "signatures": {
+              "device": {
+                "algorithm": "ed25519",
+                "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+              }
+            }
+          }
+        },
+        "configuration": {
+          "kinds": {},
+          "fields": {},
+          "statuses": {},
+          "priorities": {},
+          "steps": {},
+          "profiles": {},
+          "select": [],
+          "required-steps": [],
+          "slots": {},
+          "languages": {},
+          "agents": {}
+        },
+        "params": {}
+      },
+      {
+        "protocol": 1,
+        "slot": "before-complete",
+        "label": "tests",
+        "check": {
+          "plugin": "acme/rust/cargo-test",
+          "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
+          "params": {}
+        },
+        "event": {
+          "position": 1,
+          "time": "2026-12-17T10:01:00.000Z",
+          "event": {
+            "id": "019b2c70-0000-7000-8000-000000000001",
+            "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+            "type": "ticket.drafted",
+            "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+            "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+            "payload": {
+              "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+            },
+            "signatures": {
+              "device": {
+                "algorithm": "ed25519",
+                "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+              }
+            }
+          }
+        },
+        "configuration": {
+          "kinds": {},
+          "fields": {},
+          "statuses": {},
+          "priorities": {},
+          "steps": {},
+          "profiles": {},
+          "select": [],
+          "required-steps": [],
+          "slots": {},
+          "languages": {},
+          "agents": {}
+        },
+        "params": {
+          "by": []
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "protocol": 1,
+        "slot": "working-copy",
+        "event": {
+          "position": 1,
+          "time": "2026-12-17T10:01:00.000Z",
+          "event": {
+            "id": "019b2c70-0000-7000-8000-000000000001",
+            "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+            "type": "ticket.drafted",
+            "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+            "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+            "payload": {
+              "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+            },
+            "signatures": {
+              "device": {
+                "algorithm": "ed25519",
+                "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+              }
+            }
+          }
+        },
+        "configuration": {
+          "kinds": {},
+          "fields": {},
+          "statuses": {},
+          "priorities": {},
+          "steps": {},
+          "profiles": {},
+          "select": [],
+          "required-steps": [],
+          "slots": {},
+          "languages": {},
+          "agents": {}
+        },
+        "params": {}
+      },
+      {
+        "protocol": 1,
+        "slot": "done",
+        "event": {
+          "id": "019b2c70-0000-7000-8000-000000000001",
+          "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+          "type": "ticket.drafted",
+          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+          "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+          "payload": {
+            "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+          },
+          "signatures": {
+            "device": {
+              "algorithm": "ed25519",
+              "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          }
+        },
+        "configuration": {
+          "kinds": {},
+          "fields": {},
+          "statuses": {},
+          "priorities": {},
+          "steps": {},
+          "profiles": {},
+          "select": [],
+          "required-steps": [],
+          "slots": {},
+          "languages": {},
+          "agents": {}
+        },
+        "params": {}
+      },
+      {
+        "protocol": 1,
+        "slot": "done",
+        "event": {
+          "position": 1,
+          "time": "2026-12-17T10:01:00.000Z",
+          "event": {
+            "id": "019b2c70-0000-7000-8000-000000000001",
+            "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+            "type": "ticket.drafted",
+            "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+            "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+            "payload": {
+              "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+            },
+            "signatures": {
+              "device": {
+                "algorithm": "ed25519",
+                "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+              }
+            }
+          }
+        },
+        "configuration": {},
+        "params": {}
+      },
+      {
+        "slot": "done",
+        "event": {
+          "position": 1,
+          "time": "2026-12-17T10:01:00.000Z",
+          "event": {
+            "id": "019b2c70-0000-7000-8000-000000000001",
+            "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+            "type": "ticket.drafted",
+            "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+            "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+            "payload": {
+              "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+            },
+            "signatures": {
+              "device": {
+                "algorithm": "ed25519",
+                "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+              }
+            }
+          }
+        },
+        "configuration": {
+          "kinds": {},
+          "fields": {},
+          "statuses": {},
+          "priorities": {},
+          "steps": {},
+          "profiles": {},
+          "select": [],
+          "required-steps": [],
+          "slots": {},
+          "languages": {},
+          "agents": {}
+        },
+        "params": {}
+      }
+    ]
+  },
+  "RuleOutput": {
+    "valid": [
+      {
+        "verdict": "accepted"
+      },
+      {
+        "verdict": "accepted",
+        "result": {
+          "outcome": "done"
+        }
+      },
+      {
+        "verdict": "rejected",
+        "findings": [
+          {
+            "code": "variant-choice-missing",
+            "message": "Choose a variant"
+          }
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "verdict": "rejected",
+        "findings": []
+      },
+      {
+        "verdict": "rejected"
+      },
+      {
+        "verdict": "accepted",
+        "findings": [
+          {
+            "code": "a",
+            "message": "m"
+          }
+        ]
+      },
+      {
+        "verdict": "rejected",
+        "code": "x",
+        "findings": [
+          {
+            "code": "a",
+            "message": "m"
+          }
+        ]
+      },
+      {
+        "verdict": "maybe"
+      }
+    ]
+  },
+  "QueryInput": {
+    "valid": [
+      {
+        "scopes": [
+          {
+            "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+          }
+        ]
+      },
+      {
+        "scopes": [
+          {
+            "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+          },
+          {
+            "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+            "below": true
+          }
+        ],
+        "types": ["step.stated", "check.recorded"]
+      }
+    ],
+    "invalid": [
+      {
+        "scopes": []
+      },
+      {
+        "types": ["step.stated"]
+      },
+      {
+        "scopes": [
+          {
+            "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+            "below": false
+          }
+        ]
+      },
+      {
+        "scopes": [
+          {
+            "scope": "project"
+          }
+        ]
+      },
+      {
+        "scopes": [
+          {
+            "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+          }
+        ],
+        "types": []
+      },
+      {
+        "scopes": [
+          {
+            "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+          }
+        ],
+        "until": 5
+      }
+    ]
+  },
+  "QueryOutput": {
+    "valid": [
+      {
+        "events": []
+      },
+      {
+        "events": [
+          {
+            "position": 1,
+            "time": "2026-12-17T10:01:00.000Z",
+            "event": {
+              "id": "019b2c70-0000-7000-8000-000000000001",
+              "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+              "type": "ticket.drafted",
+              "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+              "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+              "payload": {
+                "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+              },
+              "signatures": {
+                "device": {
+                  "algorithm": "ed25519",
+                  "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+                }
+              }
+            }
+          },
+          {
+            "position": 1,
+            "time": "2026-12-17T10:01:00.000Z",
+            "event": {
+              "id": "019b2c70-0000-7000-8000-000000000001",
+              "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+              "type": "ticket.drafted",
+              "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+              "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+              "payload": {
+                "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+              },
+              "signatures": {
+                "device": {
+                  "algorithm": "ed25519",
+                  "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+                }
+              }
+            },
+            "result": {
+              "outcome": "done"
+            }
+          }
+        ]
+      },
+      {
+        "error": {
+          "code": "scope-unreadable",
+          "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "events": [
+          {
+            "position": 1,
+            "time": "2026-12-17T10:01:00.000Z",
+            "event": {
+              "id": "019b2c70-0000-7000-8000-000000000001",
+              "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+              "type": "ticket.drafted",
+              "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+              "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+              "payload": {
+                "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+              },
+              "signatures": {
+                "device": {
+                  "algorithm": "ed25519",
+                  "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+                }
+              }
+            },
+            "verdict": "accepted"
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "id": "019b2c70-0000-7000-8000-000000000001",
+            "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+            "type": "ticket.drafted",
+            "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+            "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+            "payload": {
+              "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+            },
+            "signatures": {
+              "device": {
+                "algorithm": "ed25519",
+                "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+              }
+            }
+          }
+        ]
+      },
+      {
+        "error": {
+          "code": "scope-unreadable"
+        }
+      },
+      {
+        "events": [],
+        "error": {
+          "code": "scope-unreadable",
+          "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+        }
+      }
+    ]
+  },
+  "CommandOutput": {
+    "valid": [
+      {
+        "exit": 0,
+        "stdout": "ok",
+        "stderr": "",
+        "truncated": false
+      },
+      {
+        "stdout": "",
+        "stderr": "killed",
+        "truncated": true
+      }
+    ],
+    "invalid": [
+      {
+        "exit": 0,
+        "stdout": "",
+        "truncated": false
+      },
+      {
+        "exit": "0",
+        "stdout": "",
+        "stderr": "",
+        "truncated": false
+      }
+    ]
+  },
+  "CheckInput": {
+    "valid": [
+      {
+        "protocol": 1,
+        "params": {}
+      },
+      {
+        "protocol": 1,
+        "params": {
+          "features": ["full"]
+        },
+        "commands": {
+          "test": {
+            "exit": 101,
+            "stdout": "",
+            "stderr": "1 failed",
+            "truncated": false
+          }
+        }
+      }
+    ],
+    "invalid": [
+      {
+        "protocol": 1
+      },
+      {
+        "protocol": 1,
+        "params": {},
+        "commands": {}
+      },
+      {
+        "protocol": 1,
+        "params": {},
+        "working-copy": "sha256:671b1e5ee802894b9d37255b1226f21abcfc2be28cdc04d2c7fd2fa46cc55bad"
+      }
+    ]
+  },
+  "Facts": {
+    "valid": [
+      {
+        "committed": true,
+        "branch": "feat/42"
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "Branch": "x"
+      }
+    ]
+  },
+  "CheckOutput": {
+    "valid": [
+      {
+        "findings": []
+      },
+      {
+        "findings": [
+          {
+            "code": "test-failed",
+            "message": "fee::tests::rounding failed"
+          }
+        ],
+        "facts": {
+          "tests": 12
+        }
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "findings": [],
+        "facts": {}
+      },
+      {
+        "findings": [
+          {
+            "code": "a",
+            "message": "m",
+            "level": "warning"
+          }
+        ]
+      }
+    ]
+  },
+  "ResolveInput": {
+    "valid": [
+      {
+        "protocol": 1,
+        "symbols": [
+          {
+            "path": "src/fee.rs",
+            "symbol": "Fee::add"
+          }
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "protocol": 1,
+        "symbols": []
+      },
+      {
+        "protocol": 1,
+        "symbols": [
+          {
+            "path": "../fee.rs",
+            "symbol": "Fee"
+          }
+        ]
+      },
+      {
+        "protocol": 1,
+        "state": "base",
+        "symbols": [
+          {
+            "path": "src/fee.rs",
+            "symbol": "Fee"
+          }
+        ]
+      }
+    ]
+  },
+  "ResolveOutput": {
+    "valid": [
+      {
+        "results": [
+          {
+            "status": "found",
+            "line": 3
+          },
+          {
+            "status": "missing"
+          },
+          {
+            "status": "unparsable",
+            "message": "unexpected token"
+          }
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "results": [
+          {
+            "status": "found",
+            "line": 0
+          }
+        ]
+      },
+      {
+        "results": [
+          {
+            "status": "unparsable"
+          }
+        ]
+      },
+      {
+        "results": [
+          {
+            "status": "gone"
+          }
+        ]
+      }
+    ]
+  },
+  "PublicApiInput": {
+    "valid": [
+      {
+        "protocol": 1,
+        "paths": ["src/fee.rs"]
+      }
+    ],
+    "invalid": [
+      {
+        "protocol": 1,
+        "paths": []
+      },
+      {
+        "protocol": 1,
+        "paths": ["src/fee.rs", "src/fee.rs"]
+      }
+    ]
+  },
+  "PublicApiOutput": {
+    "valid": [
+      {
+        "results": [
+          {
+            "status": "ok",
+            "symbols": [
+              {
+                "symbol": "Fee::add",
+                "kind": "method",
+                "receiver": "&self",
+                "parameters": [
+                  {
+                    "name": "other",
+                    "type": "&Fee",
+                    "passing": "positional"
+                  }
+                ],
+                "returns": "Fee",
+                "text": "pub fn add(&self, other: &Fee) -> Fee"
+              }
+            ]
+          },
+          {
+            "status": "unparsable",
+            "message": "unexpected token"
+          }
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "results": [
+          {
+            "status": "ok"
+          }
+        ]
+      },
+      {
+        "results": [
+          {
+            "status": "ok",
+            "symbols": [
+              {
+                "symbol": "Fee::add",
+                "kind": "method",
+                "receiver": "&self",
+                "parameters": [
+                  {
+                    "name": "other",
+                    "type": "&Fee",
+                    "passing": "positional"
+                  }
+                ],
+                "returns": "Fee"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "PublicApiEntry": {
+    "valid": [
+      {
+        "symbol": "Fee::add",
+        "kind": "method",
+        "receiver": "&self",
+        "parameters": [
+          {
+            "name": "other",
+            "type": "&Fee",
+            "passing": "positional"
+          }
+        ],
+        "returns": "Fee",
+        "text": "pub fn add(&self, other: &Fee) -> Fee"
+      },
+      {
+        "symbol": "Fee",
+        "kind": "struct",
+        "text": "pub struct Fee"
+      }
+    ],
+    "invalid": [
+      {
+        "symbol": "Fee::add",
+        "receiver": "&self",
+        "parameters": [
+          {
+            "name": "other",
+            "type": "&Fee",
+            "passing": "positional"
+          }
+        ],
+        "returns": "Fee",
+        "text": "pub fn add(&self, other: &Fee) -> Fee"
+      },
+      {
+        "symbol": "Fee::add",
+        "kind": "method",
+        "receiver": "&self",
+        "parameters": [
+          {
+            "name": "other",
+            "type": "&Fee",
+            "passing": "positional"
+          }
+        ],
+        "returns": "Fee",
+        "text": "pub fn add(&self, other: &Fee) -> Fee",
+        "static": false
+      },
+      {
+        "symbol": "Fee::add",
+        "kind": "method",
+        "receiver": "&self",
+        "parameters": [
+          {
+            "name": "other",
+            "type": "&Fee",
+            "passing": "positional"
+          }
+        ],
+        "returns": "Fee",
+        "text": "pub fn add(&self, other: &Fee) -> Fee",
+        "modifiers": []
+      },
+      {
+        "symbol": "Fee::add",
+        "kind": "method",
+        "receiver": "&self",
+        "parameters": [
+          {
+            "name": "other",
+            "type": "&Fee",
+            "passing": "positional"
+          }
+        ],
+        "returns": "Fee",
+        "text": "pub fn add(&self, other: &Fee) -> Fee",
+        "visibility": "pub"
+      }
+    ]
+  },
+  "PublicApiParameter": {
+    "valid": [
+      {
+        "name": "other",
+        "passing": "positional"
+      },
+      {
+        "name": "rest",
+        "type": "&[u8]",
+        "variadic": true,
+        "passing": "both"
+      }
+    ],
+    "invalid": [
+      {
+        "name": "x"
+      },
+      {
+        "name": "x",
+        "passing": "keyword"
+      },
+      {
+        "name": "x",
+        "passing": "named",
+        "optional": false
+      }
+    ]
+  },
+  "SourceType": {
+    "valid": ["Map<K, V>"],
+    "invalid": ["", 3]
+  },
+  "GenerateInput": {
+    "valid": [
+      {
+        "protocol": 1,
+        "params": {
+          "url": "https://example.com/catalog"
+        },
+        "configuration": {}
+      }
+    ],
+    "invalid": [
+      {
+        "protocol": 1,
+        "params": {}
+      },
+      {
+        "protocol": 1,
+        "params": {},
+        "configuration": {
+          "capabilities": {
+            "memory": -1
+          }
+        }
+      }
+    ]
+  },
+  "GenerateOutput": {
+    "valid": [
+      {
+        "events": []
+      },
+      {
+        "events": [
+          {
+            "type": "group.set",
+            "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+            "payload": {
+              "name": "payments",
+              "accounts": []
+            }
+          }
+        ]
+      }
+    ],
+    "invalid": [
+      {
+        "events": [
+          {
+            "id": "019b2c70-0000-7000-8000-000000000001",
+            "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+            "type": "ticket.drafted",
+            "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+            "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+            "payload": {
+              "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+            },
+            "signatures": {
+              "device": {
+                "algorithm": "ed25519",
+                "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+              }
+            }
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "type": "group.set",
+            "scope": "layer/x",
+            "payload": {}
+          }
+        ]
+      },
+      {
+        "events": [
+          {
+            "type": "group.set",
+            "payload": {}
+          }
+        ]
+      }
+    ]
+  }
+}

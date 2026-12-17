@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/config/resolved.schema.json",
   "title": "Resolved configuration",
-  "description": "The process configuration of a ticket, resolved from the layers of its path and its creator's personal layer, with every default written out (spec/configuration.md). It holds no settings and no origins. The parts other than `fields`, `statuses`, `priorities`, `steps`, `profiles`, `select`, `required-steps`, and `slots` get their shape in the chapters named in layer.schema.json.",
+  "description": "The process configuration of a ticket, resolved from the layers of its path and its creator's personal layer, with every default written out (spec/configuration.md). It holds no settings and no origins. The parts other than `fields`, `statuses`, `priorities`, `steps`, `profiles`, `select`, `required-steps`, `slots`, and `languages` get their shape in the chapters named in layer.schema.json.",
   "type": "object",
   "required": [
     "kinds",
@@ -14,7 +14,7 @@
     "select",
     "required-steps",
     "slots",
-    "capabilities",
+    "languages",
     "agents"
   ],
   "properties": {
@@ -179,7 +179,15 @@
         "$ref": "#/$defs/PluginUse"
       }
     },
-    "capabilities": true,
+    "languages": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/PluginUse"
+      }
+    },
     "agents": true
   },
   "patternProperties": {
@@ -329,15 +337,18 @@
       "additionalProperties": false
     },
     "PluginUse": {
+      "description": "A plugin by its name and the hash of the package it comes from, with its parameters and every default of the plugin's parameter schema written out (spec/plugins.md).",
       "type": "object",
-      "required": ["plugin", "params"],
+      "required": ["plugin", "package", "params"],
       "properties": {
         "plugin": {
           "$ref": "layer.schema.json#/$defs/PluginUse/properties/plugin"
         },
+        "package": {
+          "$ref": "../common.schema.json#/$defs/Hash"
+        },
         "params": {
-          "type": "object",
-          "default": {}
+          "type": "object"
         }
       },
       "patternProperties": {

@@ -87,7 +87,7 @@
             "select": [],
             "required-steps": [],
             "slots": {},
-            "capabilities": {},
+            "languages": {},
             "agents": {}
           },
           "origins": {}

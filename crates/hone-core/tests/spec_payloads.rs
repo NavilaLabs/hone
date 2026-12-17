@@ -1,7 +1,7 @@
 //! The payload test cases (`schemas/tests/payloads/`), where every event type with a payload
 //! schema under `schemas/events/` has valid and invalid payloads, the event test cases
-//! (`schemas/tests/events/`) of `spec/history.md`, and the shape of the state test cases
-//! (`schemas/tests/state/`).
+//! (`schemas/tests/events/`) of `spec/history.md`, the values of the plugin formats
+//! (`schemas/tests/plugin/`), and the shape of the state test cases (`schemas/tests/state/`).
 
 use std::path::{Path, PathBuf};
 
@@ -71,10 +71,13 @@ fn payloads_follow_their_schemas() {
     }
 }
 
-/// The schemas that other schemas refer to: the common definitions, the configuration, the
-/// payloads, and the states.
+/// The schemas that other schemas refer to: the common definitions, the envelope, the plugin
+/// formats, the configuration, the payloads, and the states.
 fn registry() -> jsonschema::Registry<'static> {
-    let mut paths = vec![schemas().join("common.schema.json")];
+    let mut paths: Vec<PathBuf> = ["common", "event", "plugin"]
+        .iter()
+        .map(|name| schemas().join(format!("{name}.schema.json")))
+        .collect();
     for directory in ["config", "events", "state"] {
         paths.extend(
             names(&schemas().join(directory), ".schema.json")
@@ -89,6 +92,40 @@ fn registry() -> jsonschema::Registry<'static> {
         registry = registry.add(id, schema).expect("valid resource");
     }
     registry.prepare().expect("registry resolves")
+}
+
+#[test]
+fn plugin_values_follow_their_definitions() {
+    let registry = registry();
+    let plugin = json(&schemas().join("plugin.schema.json"));
+    let id = plugin["$id"].as_str().expect("$id");
+    let cases = json(&schemas().join("tests/plugin/values.json"));
+    let cases = cases.as_object().expect("an object of definitions");
+    let mut definitions: Vec<&String> =
+        plugin["$defs"].as_object().expect("$defs").keys().collect();
+    definitions.sort();
+    let mut tested: Vec<&String> = cases.keys().collect();
+    tested.sort();
+    assert_eq!(definitions, tested, "every definition has values");
+    for (name, values) in cases {
+        let validator = jsonschema::draft202012::options()
+            .with_registry(&registry)
+            .should_validate_formats(true)
+            .build(&serde_json::json!({ "$ref": format!("{id}#/$defs/{name}") }))
+            .unwrap_or_else(|error| panic!("{name}: {error}"));
+        let valid = values["valid"].as_array().expect("valid");
+        let invalid = values["invalid"].as_array().expect("invalid");
+        assert!(
+            !valid.is_empty() && !invalid.is_empty(),
+            "{name}: both lists"
+        );
+        for value in valid {
+            assert!(validator.is_valid(value), "{name}: {value} is rejected");
+        }
+        for value in invalid {
+            assert!(!validator.is_valid(value), "{name}: {value} is accepted");
+        }
+    }
 }
 
 /// The code of `spec/history.md`, rule 3, for an event, or `None` for a valid one.

@@ -1,0 +1,25 @@
+{
+  "valid": [
+    {
+      "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359"
+    },
+    {
+      "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
+      "x-note": "reviewed by security"
+    }
+  ],
+  "invalid": [
+    {},
+    {
+      "package": "acme/rust"
+    },
+    {
+      "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
+      "version": "1.2.0"
+    },
+    {
+      "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+    }
+  ]
+}

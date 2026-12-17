@@ -1,0 +1,115 @@
+{
+  "valid": [
+    {
+      "check": {
+        "plugin": "acme/rust/cargo-test",
+        "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
+        "params": {}
+      },
+      "working-copy": "sha256:671b1e5ee802894b9d37255b1226f21abcfc2be28cdc04d2c7fd2fa46cc55bad",
+      "findings": []
+    },
+    {
+      "check": {
+        "plugin": "acme/rust/cargo-test",
+        "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
+        "params": {
+          "features": ["full"]
+        }
+      },
+      "working-copy": "sha256:671b1e5ee802894b9d37255b1226f21abcfc2be28cdc04d2c7fd2fa46cc55bad",
+      "findings": [
+        {
+          "code": "test-failed",
+          "message": "fee::tests::rounding failed"
+        }
+      ]
+    },
+    {
+      "check": {
+        "plugin": "hone/core/git",
+        "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
+        "params": {}
+      },
+      "working-copy": "sha256:671b1e5ee802894b9d37255b1226f21abcfc2be28cdc04d2c7fd2fa46cc55bad",
+      "findings": [],
+      "facts": {
+        "committed": true,
+        "branch": "feat/42"
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "check": {
+        "plugin": "acme/rust/cargo-test",
+        "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
+        "params": {}
+      },
+      "working-copy": "sha256:671b1e5ee802894b9d37255b1226f21abcfc2be28cdc04d2c7fd2fa46cc55bad"
+    },
+    {
+      "check": {
+        "plugin": "acme/rust/cargo-test",
+        "params": {}
+      },
+      "working-copy": "sha256:671b1e5ee802894b9d37255b1226f21abcfc2be28cdc04d2c7fd2fa46cc55bad",
+      "findings": []
+    },
+    {
+      "check": {
+        "plugin": "acme/rust/cargo-test",
+        "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
+        "params": {}
+      },
+      "findings": []
+    },
+    {
+      "check": {
+        "plugin": "acme/rust/cargo-test",
+        "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
+        "params": {}
+      },
+      "working-copy": "sha256:671b1e5ee802894b9d37255b1226f21abcfc2be28cdc04d2c7fd2fa46cc55bad",
+      "findings": [
+        {
+          "code": "test-failed",
+          "message": "failed",
+          "level": "warning"
+        }
+      ]
+    },
+    {
+      "check": {
+        "plugin": "hone/core/git",
+        "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
+        "params": {}
+      },
+      "working-copy": "sha256:671b1e5ee802894b9d37255b1226f21abcfc2be28cdc04d2c7fd2fa46cc55bad",
+      "findings": [],
+      "facts": {}
+    },
+    {
+      "check": {
+        "plugin": "hone/core/git",
+        "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
+        "params": {}
+      },
+      "working-copy": "sha256:671b1e5ee802894b9d37255b1226f21abcfc2be28cdc04d2c7fd2fa46cc55bad",
+      "findings": [],
+      "facts": {
+        "Committed": true
+      }
+    },
+    {
+      "check": {
+        "plugin": "acme/rust/cargo-test",
+        "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
+        "params": {}
+      },
+      "working-copy": "sha256:671b1e5ee802894b9d37255b1226f21abcfc2be28cdc04d2c7fd2fa46cc55bad",
+      "findings": [],
+      "node": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55"
+    }
+  ]
+}

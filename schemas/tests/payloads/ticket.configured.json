@@ -11,7 +11,7 @@
         "select": [],
         "required-steps": [],
         "slots": {},
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {}
@@ -51,7 +51,7 @@
         "select": [],
         "required-steps": ["review"],
         "slots": {},
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {
@@ -118,7 +118,7 @@
         "select": [],
         "required-steps": [],
         "slots": {},
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {}
@@ -141,6 +141,7 @@
               "before-complete": {
                 "approved": {
                   "plugin": "hone/core/approvals",
+                  "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                   "params": {
                     "min": 2
                   }
@@ -182,10 +183,11 @@
         "slots": {
           "done": {
             "plugin": "hone/core/done",
+            "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
             "params": {}
           }
         },
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {}
@@ -203,7 +205,7 @@
         "select": [],
         "required-steps": [],
         "slots": {},
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       }
     },
@@ -217,7 +219,7 @@
         "profiles": {},
         "select": [],
         "required-steps": [],
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {}
@@ -233,7 +235,7 @@
         "select": [],
         "required-steps": [],
         "slots": {},
-        "capabilities": {},
+        "languages": {},
         "agents": {},
         "weight": ["ticket.edited"]
       },
@@ -250,7 +252,7 @@
         "select": [],
         "required-steps": [],
         "slots": {},
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {
@@ -270,7 +272,7 @@
         "select": [],
         "required-steps": [],
         "slots": {},
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {
@@ -290,7 +292,7 @@
         "select": [],
         "required-steps": [],
         "slots": {},
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {
@@ -311,7 +313,7 @@
         "select": [],
         "required-steps": [],
         "slots": {},
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {
@@ -342,7 +344,7 @@
         "select": [],
         "required-steps": [],
         "slots": {},
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {}
@@ -367,7 +369,7 @@
         "select": [],
         "required-steps": [],
         "slots": {},
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {}
@@ -393,7 +395,7 @@
         "select": [],
         "required-steps": [],
         "slots": {},
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {}
@@ -409,7 +411,7 @@
         "select": [],
         "required-steps": [],
         "slots": {},
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {}
@@ -425,7 +427,7 @@
         "select": [],
         "required-steps": [],
         "slots": {},
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {},
@@ -449,6 +451,7 @@
               "before-complete": {
                 "approved": {
                   "plugin": "hone/core/approvals",
+                  "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                   "params": {
                     "min": 2
                   }
@@ -486,10 +489,11 @@
         "slots": {
           "done": {
             "plugin": "hone/core/done",
+            "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
             "params": {}
           }
         },
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {}
@@ -511,6 +515,7 @@
               "before-complete": {
                 "approved": {
                   "plugin": "hone/core/approvals",
+                  "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                   "params": {
                     "min": 2
                   }
@@ -552,10 +557,11 @@
         "slots": {
           "done": {
             "plugin": "hone/core/done",
+            "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
             "params": {}
           }
         },
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {}
@@ -577,7 +583,8 @@
               "before-start": {},
               "before-complete": {
                 "approved": {
-                  "plugin": "hone/core/approvals"
+                  "plugin": "hone/core/approvals",
+                  "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6"
                 }
               }
             },
@@ -616,10 +623,11 @@
         "slots": {
           "done": {
             "plugin": "hone/core/done",
+            "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
             "params": {}
           }
         },
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {}
@@ -642,6 +650,7 @@
               "before-complete": {
                 "approved": {
                   "plugin": "hone/core/approvals",
+                  "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                   "params": {
                     "min": 2
                   }
@@ -681,10 +690,11 @@
         "slots": {
           "done": {
             "plugin": "hone/core/done",
+            "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
             "params": {}
           }
         },
-        "capabilities": {},
+        "languages": {},
         "agents": {}
       },
       "origins": {}
@@ -707,6 +717,7 @@
               "before-complete": {
                 "approved": {
                   "plugin": "hone/core/approvals",
+                  "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                   "params": {
                     "min": 2
                   }
@@ -747,10 +758,59 @@
         "required-steps": [],
         "slots": {
           "done": {
-            "plugin": "hone/core/done"
+            "plugin": "hone/core/done",
+            "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6"
           }
         },
-        "capabilities": {},
+        "languages": {},
+        "agents": {}
+      },
+      "origins": {}
+    },
+    {
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": {},
+        "steps": {},
+        "profiles": {},
+        "select": [],
+        "required-steps": [],
+        "slots": { "done": { "plugin": "hone/core/done", "params": {} } },
+        "languages": {},
+        "agents": {}
+      },
+      "origins": {}
+    },
+    {
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": {},
+        "steps": {},
+        "profiles": {},
+        "select": [],
+        "required-steps": [],
+        "slots": {},
+        "languages": {},
+        "agents": {},
+        "capabilities": {}
+      },
+      "origins": {}
+    },
+    {
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": {},
+        "steps": {},
+        "profiles": {},
+        "select": [],
+        "required-steps": [],
+        "slots": {},
         "agents": {}
       },
       "origins": {}

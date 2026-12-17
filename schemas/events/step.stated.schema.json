@@ -18,6 +18,10 @@
       "not": {
         "const": "done"
       }
+    },
+    "working-copy": {
+      "description": "The hash of the working copy the event is about; checks of the step compare it with recorded results (spec/plugins.md).",
+      "$ref": "../common.schema.json#/$defs/Hash"
     }
   },
   "patternProperties": {

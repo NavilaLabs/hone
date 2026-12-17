@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/config/layer.schema.json",
   "title": "Configuration of a layer",
-  "description": "The whole configuration of one layer, project, or personal layer, as `layer.configured` writes it (spec/configuration.md). The keyword `tighten` names the direction in which a lower layer may change a value set above; a value without it is fixed. The parts of the process configuration other than `fields`, `statuses`, `priorities`, `steps`, `profiles`, `select`, `required-steps`, and `slots` get their shape in the chapters named in their descriptions.",
+  "description": "The whole configuration of one layer, project, or personal layer, as `layer.configured` writes it (spec/configuration.md). The keyword `tighten` names the direction in which a lower layer may change a value set above; a value without it is fixed. The parts of the process configuration other than `fields`, `statuses`, `priorities`, `steps`, `profiles`, `select`, `required-steps`, `slots`, and `languages` get their shape in the chapters named in their descriptions.",
   "type": "object",
   "$ref": "#/$defs/Process",
   "properties": {
@@ -54,6 +54,10 @@
         "^x-": true
       },
       "additionalProperties": false
+    },
+    "capabilities": {
+      "description": "A setting: the most that plugins of this layer's subtree may get (spec/plugins.md).",
+      "$ref": "#/$defs/Capabilities"
     }
   },
   "patternProperties": {
@@ -168,8 +172,16 @@
           "description": "The plugins filling the rule slots (spec/workflow.md, spec/plugins.md).",
           "$ref": "#/$defs/Slots"
         },
-        "capabilities": {
-          "description": "The capabilities plugins of the subtree may get (spec/plugins.md)."
+        "languages": {
+          "description": "The language plugins, by the name of a language (spec/plugins.md).",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/PluginUse"
+          },
+          "tighten": "add"
         },
         "agents": {
           "description": "Agent documents (spec/agents.md)."
@@ -380,7 +392,7 @@
       "required": ["plugin"],
       "properties": {
         "plugin": {
-          "description": "A plugin of a package: the package's name and the plugin's name joined by a slash.",
+          "description": "A plugin of a package: the package's name and the plugin's name joined by a slash. It means the package as the layer that sets it, or the nearest layer above, adopts it (spec/plugins.md).",
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*/[a-z][a-z0-9]*(-[a-z0-9]+)*/[a-z][a-z0-9]*(-[a-z0-9]+)*$"
         },
@@ -607,11 +619,12 @@
       "additionalProperties": false
     },
     "Slots": {
-      "description": "The plugin filling each rule slot.",
+      "description": "The plugin filling each rule slot (spec/plugins.md).",
       "type": "object",
       "propertyNames": {
         "enum": [
           "before-start",
+          "before-complete",
           "done",
           "next",
           "select",
@@ -623,6 +636,74 @@
       "additionalProperties": {
         "$ref": "#/$defs/PluginUse"
       }
+    },
+    "Capabilities": {
+      "description": "Limits on the capabilities of plugins. An absent value sets no limit (spec/plugins.md).",
+      "type": "object",
+      "properties": {
+        "hosts": {
+          "description": "The hosts plugins may reach.",
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "../plugin.schema.json#/$defs/Host"
+          },
+          "tighten": "subset"
+        },
+        "paths": {
+          "description": "The paths outside the working copy plugins may read, each with everything below it.",
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "../plugin.schema.json#/$defs/AbsolutePath"
+          },
+          "tighten": "subset"
+        },
+        "commands": {
+          "description": "The programs commands of plugins may run.",
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "../plugin.schema.json#/$defs/Program"
+          },
+          "tighten": "subset"
+        },
+        "env": {
+          "description": "The environment variables plugins may read.",
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "../plugin.schema.json#/$defs/Variable"
+          },
+          "tighten": "subset"
+        },
+        "memory": {
+          "description": "The most memory of one call, in bytes.",
+          "$ref": "../common.schema.json#/$defs/Integer",
+          "minimum": 0,
+          "tighten": "lower"
+        },
+        "fuel": {
+          "description": "The most fuel of one call of a rule.",
+          "$ref": "../common.schema.json#/$defs/Integer",
+          "minimum": 0,
+          "tighten": "lower"
+        },
+        "time": {
+          "description": "The most time of one call of a check, a language plugin, or a generator, in milliseconds.",
+          "$ref": "../common.schema.json#/$defs/Integer",
+          "minimum": 0,
+          "tighten": "lower"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
     }
   }
 }

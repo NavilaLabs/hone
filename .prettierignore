@@ -34,3 +34,5 @@ package-lock.json
 # malformed, and canonical forms without a final line break.
 /schemas/tests/profile/
 /schemas/tests/canonical/
+# Tree hash cases: the hash covers the exact bytes of every file.
+/schemas/tests/tree/

@@ -132,30 +132,36 @@
             "slots": {
               "before-start": {
                 "plugin": "hone/core/before-start",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                 "params": {}
               },
               "done": {
                 "plugin": "hone/core/done",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                 "params": {}
               },
               "next": {
                 "plugin": "hone/core/next",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                 "params": {}
               },
               "select": {
                 "plugin": "hone/core/select",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                 "params": {}
               },
               "variants": {
                 "plugin": "hone/core/variants",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                 "params": {}
               },
               "fields": {
                 "plugin": "hone/core/fields",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                 "params": {}
               }
             },
-            "capabilities": {},
+            "languages": {},
             "agents": {}
           },
           "origins": {}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/package.approved.schema.json",
+  "title": "Payload of package.approved",
+  "description": "Approves a package with its plugins and their capabilities for the layer of its scope and every layer below it (spec/plugins.md).",
+  "type": "object",
+  "required": ["package"],
+  "properties": {
+    "package": {
+      "description": "The hash of the package.",
+      "$ref": "../common.schema.json#/$defs/Hash"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

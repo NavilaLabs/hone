@@ -8,6 +8,11 @@
       "step": "review",
       "round": 2,
       "outcome": "changes-requested"
+    },
+    {
+      "step": "review",
+      "round": 1,
+      "working-copy": "sha256:671b1e5ee802894b9d37255b1226f21abcfc2be28cdc04d2c7fd2fa46cc55bad"
     }
   ],
   "invalid": [
@@ -31,6 +36,11 @@
       "step": "review",
       "round": 1,
       "completes": true
+    },
+    {
+      "step": "review",
+      "round": 1,
+      "working-copy": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }

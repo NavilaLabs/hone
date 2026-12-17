@@ -89,6 +89,45 @@
     "valid": ["x-deploy", "x-graph.measured"],
     "invalid": ["deploy", "x-", "x-Deploy", "x_deploy"]
   },
+  "Finding": {
+    "valid": [
+      {
+        "code": "tests-failed",
+        "message": "3 tests failed"
+      },
+      {
+        "code": "field-missing",
+        "message": "The field estimate is required",
+        "object": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+      }
+    ],
+    "invalid": [
+      {
+        "code": "tests-failed"
+      },
+      {
+        "message": "3 tests failed"
+      },
+      {
+        "code": "Tests_Failed",
+        "message": "3 tests failed"
+      },
+      {
+        "code": "tests-failed",
+        "message": ""
+      },
+      {
+        "code": "tests-failed",
+        "message": "m",
+        "object": "ticket-1"
+      },
+      {
+        "code": "tests-failed",
+        "message": "m",
+        "level": "error"
+      }
+    ]
+  },
   "Hash": {
     "valid": [
       "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"

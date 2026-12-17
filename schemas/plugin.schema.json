@@ -1,0 +1,928 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/plugin.schema.json",
+  "title": "Plugins",
+  "description": "The manifest of a package and the JSON that passes between the host and a plugin (spec/plugins.md). Each definition is one format.",
+  "$defs": {
+    "Reason": {
+      "description": "A reason in plain text.",
+      "$ref": "common.schema.json#/$defs/Text"
+    },
+    "Host": {
+      "description": "A host name in lowercase, matched exactly.",
+      "type": "string",
+      "maxLength": 253,
+      "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$"
+    },
+    "AbsolutePath": {
+      "description": "An absolute path of the machine with `/` as separator: parts not empty, not `.` or `..`, without a control character.",
+      "type": "string",
+      "pattern": "^(/(?!\\.{1,2}(/|$))[^/\\u0000-\\u001f\\u007f]+)+$"
+    },
+    "Program": {
+      "description": "The program of a command: a name looked up by the host, or an absolute path.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "Variable": {
+      "description": "The name of an environment variable.",
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+    },
+    "FileExtension": {
+      "description": "A file extension without the dot, in lowercase.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9]+)*$"
+    },
+    "Requests": {
+      "description": "The capabilities a plugin requests, each with a reason.",
+      "type": "object",
+      "properties": {
+        "memory": {
+          "description": "The most memory of one call, in bytes.",
+          "type": "object",
+          "required": ["value", "reason"],
+          "properties": {
+            "value": {
+              "$ref": "common.schema.json#/$defs/Integer",
+              "minimum": 1
+            },
+            "reason": {
+              "description": "Why the plugin needs it, for the account that approves.",
+              "$ref": "#/$defs/Reason"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "fuel": {
+          "description": "The fuel of one call of a rule.",
+          "type": "object",
+          "required": ["value", "reason"],
+          "properties": {
+            "value": {
+              "$ref": "common.schema.json#/$defs/Integer",
+              "minimum": 1
+            },
+            "reason": {
+              "description": "Why the plugin needs it, for the account that approves.",
+              "$ref": "#/$defs/Reason"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "time": {
+          "description": "The time of one call of a check, a language plugin, or a generator, in milliseconds.",
+          "type": "object",
+          "required": ["value", "reason"],
+          "properties": {
+            "value": {
+              "$ref": "common.schema.json#/$defs/Integer",
+              "minimum": 1
+            },
+            "reason": {
+              "description": "Why the plugin needs it, for the account that approves.",
+              "$ref": "#/$defs/Reason"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "hosts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "A host the plugin reaches.",
+            "type": "object",
+            "required": ["host", "reason"],
+            "properties": {
+              "host": {
+                "$ref": "#/$defs/Host"
+              },
+              "reason": {
+                "description": "Why the plugin needs it, for the account that approves.",
+                "$ref": "#/$defs/Reason"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          }
+        },
+        "paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "A path outside the working copy the plugin reads, with everything below it.",
+            "type": "object",
+            "required": ["path", "reason"],
+            "properties": {
+              "path": {
+                "$ref": "#/$defs/AbsolutePath"
+              },
+              "reason": {
+                "description": "Why the plugin needs it, for the account that approves.",
+                "$ref": "#/$defs/Reason"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          }
+        },
+        "env": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "An environment variable the plugin reads.",
+            "type": "object",
+            "required": ["name", "reason"],
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/Variable"
+              },
+              "reason": {
+                "description": "Why the plugin needs it, for the account that approves.",
+                "$ref": "#/$defs/Reason"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          }
+        },
+        "commands": {
+          "description": "Commands the host runs for a check, by name, in the order of this map.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/Name"
+          },
+          "additionalProperties": {
+            "description": "A command with fixed arguments.",
+            "type": "object",
+            "required": ["argv", "reason"],
+            "properties": {
+              "argv": {
+                "description": "The program and its arguments; no shell.",
+                "type": "array",
+                "minItems": 1,
+                "prefixItems": [
+                  {
+                    "$ref": "#/$defs/Program"
+                  }
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reason": {
+                "description": "Why the plugin needs it, for the account that approves.",
+                "$ref": "#/$defs/Reason"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Plugin": {
+      "description": "A plugin of the package. Its kind follows from the entry points its module exports (spec/plugins.md).",
+      "type": "object",
+      "required": ["description"],
+      "properties": {
+        "description": {
+          "$ref": "common.schema.json#/$defs/Text"
+        },
+        "params": {
+          "description": "The JSON Schema (2020-12) of its parameters, an object schema; `tighten` names the stricter direction of a parameter in the words of the configuration (spec/configuration.md).",
+          "type": "object"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/Requests"
+        },
+        "extensions": {
+          "description": "For a language plugin: the file extensions it serves.",
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/FileExtension"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Manifest": {
+      "description": "The manifest of a package, `manifest.yaml` (spec/plugins.md).",
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "protocol",
+        "description",
+        "authors",
+        "license"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "common.schema.json#/$defs/PackageName"
+        },
+        "version": {
+          "$ref": "common.schema.json#/$defs/Version"
+        },
+        "protocol": {
+          "$ref": "common.schema.json#/$defs/ProtocolVersion"
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/Text"
+        },
+        "authors": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/Text"
+          }
+        },
+        "license": {
+          "description": "An SPDX license expression.",
+          "$ref": "common.schema.json#/$defs/Text"
+        },
+        "source": {
+          "description": "Where the source of the package is.",
+          "$ref": "common.schema.json#/$defs/Url"
+        },
+        "dependencies": {
+          "description": "Packages that must be adopted with this one, each with the least compatible version.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/PackageName"
+          },
+          "additionalProperties": {
+            "$ref": "common.schema.json#/$defs/Version"
+          }
+        },
+        "roles": {
+          "description": "Roles the package suggests; adopting it defines none.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/Name"
+          },
+          "additionalProperties": {
+            "description": "A suggested role.",
+            "type": "object",
+            "required": ["rights"],
+            "properties": {
+              "description": {
+                "$ref": "common.schema.json#/$defs/Text"
+              },
+              "rights": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "common.schema.json#/$defs/Right"
+                }
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          }
+        },
+        "plugins": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/Name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Plugin"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Positioned": {
+      "description": "A positioned event (spec/history.md).",
+      "type": "object",
+      "required": ["position", "time", "event"],
+      "properties": {
+        "position": {
+          "$ref": "common.schema.json#/$defs/Position"
+        },
+        "time": {
+          "$ref": "common.schema.json#/$defs/Time"
+        },
+        "event": {
+          "$ref": "event.schema.json"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RuleInput": {
+      "description": "The input of the entry point `rule`.",
+      "type": "object",
+      "required": ["protocol", "slot", "event", "configuration", "params"],
+      "properties": {
+        "protocol": {
+          "$ref": "common.schema.json#/$defs/ProtocolVersion"
+        },
+        "slot": {
+          "description": "The slot the plugin judges in.",
+          "enum": [
+            "before-start",
+            "before-complete",
+            "done",
+            "next",
+            "select",
+            "variants",
+            "fields",
+            "template"
+          ]
+        },
+        "label": {
+          "description": "Present when the plugin is a check of a step: its label.",
+          "$ref": "common.schema.json#/$defs/Name"
+        },
+        "check": {
+          "description": "Present when the slot judges the recorded result of a check of a step: that check.",
+          "$ref": "config/resolved.schema.json#/$defs/PluginUse"
+        },
+        "event": {
+          "$ref": "#/$defs/Positioned"
+        },
+        "configuration": {
+          "description": "The configuration the event is judged by.",
+          "$ref": "config/resolved.schema.json"
+        },
+        "params": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "RuleOutput": {
+      "description": "The output of the entry point `rule`: a verdict.",
+      "oneOf": [
+        {
+          "description": "Accepted, with the slot's result where the slot defines one.",
+          "type": "object",
+          "required": ["verdict"],
+          "properties": {
+            "verdict": {
+              "const": "accepted"
+            },
+            "result": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "description": "Rejected, with at least one finding.",
+          "type": "object",
+          "required": ["verdict", "findings"],
+          "properties": {
+            "verdict": {
+              "const": "rejected"
+            },
+            "findings": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "common.schema.json#/$defs/Finding"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "QueryInput": {
+      "description": "The input of the host function `query`.",
+      "type": "object",
+      "required": ["scopes"],
+      "properties": {
+        "scopes": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "description": "A scope, and with `below` every scope below it.",
+            "type": "object",
+            "required": ["scope"],
+            "properties": {
+              "scope": {
+                "$ref": "common.schema.json#/$defs/Scope"
+              },
+              "below": {
+                "const": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "types": {
+          "description": "The event types; absent means every type.",
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/EventType"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "QueryOutput": {
+      "description": "The output of the host function `query`.",
+      "oneOf": [
+        {
+          "description": "The accepted events, in the order of their positions.",
+          "type": "object",
+          "required": ["events"],
+          "properties": {
+            "events": {
+              "type": "array",
+              "items": {
+                "description": "An accepted event with its result.",
+                "type": "object",
+                "required": ["position", "time", "event"],
+                "properties": {
+                  "position": {
+                    "$ref": "common.schema.json#/$defs/Position"
+                  },
+                  "time": {
+                    "$ref": "common.schema.json#/$defs/Time"
+                  },
+                  "event": {
+                    "$ref": "event.schema.json"
+                  },
+                  "result": {
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "description": "A scope the rule may not read.",
+          "type": "object",
+          "required": ["error"],
+          "properties": {
+            "error": {
+              "description": "The error.",
+              "type": "object",
+              "required": ["code", "scope"],
+              "properties": {
+                "code": {
+                  "const": "scope-unreadable"
+                },
+                "scope": {
+                  "$ref": "common.schema.json#/$defs/Scope"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "CommandOutput": {
+      "description": "What a command of the manifest did.",
+      "type": "object",
+      "required": ["stdout", "stderr", "truncated"],
+      "properties": {
+        "exit": {
+          "description": "The exit code; absent when the program did not end by itself.",
+          "$ref": "common.schema.json#/$defs/Integer"
+        },
+        "stdout": {
+          "type": "string"
+        },
+        "stderr": {
+          "type": "string"
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CheckInput": {
+      "description": "The input of the entry point `check`.",
+      "type": "object",
+      "required": ["protocol", "params"],
+      "properties": {
+        "protocol": {
+          "$ref": "common.schema.json#/$defs/ProtocolVersion"
+        },
+        "params": {
+          "type": "object"
+        },
+        "commands": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/Name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/CommandOutput"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Facts": {
+      "description": "Facts by name, each any value of the data model.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/Name"
+      }
+    },
+    "CheckOutput": {
+      "description": "The output of the entry point `check`.",
+      "type": "object",
+      "required": ["findings"],
+      "properties": {
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Finding"
+          }
+        },
+        "facts": {
+          "$ref": "#/$defs/Facts"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ResolveInput": {
+      "description": "The input of the entry point `resolve`.",
+      "type": "object",
+      "required": ["protocol", "symbols"],
+      "properties": {
+        "protocol": {
+          "$ref": "common.schema.json#/$defs/ProtocolVersion"
+        },
+        "symbols": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "description": "A symbol in a file.",
+            "type": "object",
+            "required": ["path", "symbol"],
+            "properties": {
+              "path": {
+                "$ref": "common.schema.json#/$defs/RepositoryPath"
+              },
+              "symbol": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ResolveOutput": {
+      "description": "The output of `resolve`: one result per symbol, in order.",
+      "type": "object",
+      "required": ["results"],
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "description": "Found.",
+                "type": "object",
+                "required": ["status"],
+                "properties": {
+                  "status": {
+                    "const": "found"
+                  },
+                  "line": {
+                    "$ref": "common.schema.json#/$defs/Integer",
+                    "minimum": 1
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "description": "Missing.",
+                "type": "object",
+                "required": ["status"],
+                "properties": {
+                  "status": {
+                    "const": "missing"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "description": "The file cannot be parsed.",
+                "type": "object",
+                "required": ["status", "message"],
+                "properties": {
+                  "status": {
+                    "const": "unparsable"
+                  },
+                  "message": {
+                    "$ref": "common.schema.json#/$defs/Text"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "PublicApiInput": {
+      "description": "The input of the entry point `public_api`.",
+      "type": "object",
+      "required": ["protocol", "paths"],
+      "properties": {
+        "protocol": {
+          "$ref": "common.schema.json#/$defs/ProtocolVersion"
+        },
+        "paths": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/RepositoryPath"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "PublicApiOutput": {
+      "description": "The output of `public_api`: one result per file, in order.",
+      "type": "object",
+      "required": ["results"],
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "description": "The public declarations of the file.",
+                "type": "object",
+                "required": ["status", "symbols"],
+                "properties": {
+                  "status": {
+                    "const": "ok"
+                  },
+                  "symbols": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/PublicApiEntry"
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "description": "The file cannot be parsed.",
+                "type": "object",
+                "required": ["status", "message"],
+                "properties": {
+                  "status": {
+                    "const": "unparsable"
+                  },
+                  "message": {
+                    "$ref": "common.schema.json#/$defs/Text"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "PublicApiEntry": {
+      "description": "One public declaration of a file. A list is never empty and a flag is present only as `true`.",
+      "type": "object",
+      "required": ["symbol", "kind", "text"],
+      "properties": {
+        "symbol": {
+          "description": "The symbol as `resolve` takes it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "description": "The kind of declaration, the plugin's choice.",
+          "type": "string",
+          "minLength": 1
+        },
+        "type_parameters": {
+          "description": "The generic parameters in order.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/SourceType"
+          }
+        },
+        "where": {
+          "description": "The predicates of a `where` clause in order.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/SourceType"
+          }
+        },
+        "receiver": {
+          "description": "The receiver of a method, without a binding `mut`.",
+          "$ref": "#/$defs/SourceType"
+        },
+        "static": {
+          "description": "A member called through its type instead of an instance.",
+          "const": true
+        },
+        "self_type": {
+          "description": "The type whose implementation block holds the declaration.",
+          "$ref": "#/$defs/SourceType"
+        },
+        "bases": {
+          "description": "The supertypes in order.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/SourceType"
+          }
+        },
+        "modifiers": {
+          "description": "The keywords other than visibility and `static`, compared as a set.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "attributes": {
+          "description": "The attributes, decorators, and annotations, compared as a set.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/SourceType"
+          }
+        },
+        "parameters": {
+          "description": "The parameters in order.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/PublicApiParameter"
+          }
+        },
+        "returns": {
+          "description": "The return type.",
+          "$ref": "#/$defs/SourceType"
+        },
+        "type": {
+          "description": "The type of a field, constant, or variable, the target of an alias, the fields of an enum variant, or the trait of a trait implementation.",
+          "$ref": "#/$defs/SourceType"
+        },
+        "value": {
+          "description": "The value of a compile-time constant or the explicit value of an enum member.",
+          "$ref": "#/$defs/SourceType"
+        },
+        "line": {
+          "description": "The line of the declaration, counted from 1. Not compared.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "description": "The source text without the body, whitespace collapsed. Not compared.",
+          "type": "string"
+        },
+        "extra": {
+          "description": "Further data of the plugin. Not compared.",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PublicApiParameter": {
+      "description": "One parameter. `name` counts only when `passing` is not `positional`; `default` never counts.",
+      "type": "object",
+      "required": ["name", "passing"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "$ref": "#/$defs/SourceType"
+        },
+        "optional": {
+          "description": "A caller may leave it out.",
+          "const": true
+        },
+        "variadic": {
+          "description": "It takes any number of arguments.",
+          "const": true
+        },
+        "default": {
+          "$ref": "#/$defs/SourceType"
+        },
+        "passing": {
+          "enum": ["positional", "named", "both"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "SourceType": {
+      "description": "Source text in token form: one space between two words and after a comma, no other space, no comma before a closing bracket.",
+      "type": "string",
+      "minLength": 1
+    },
+    "GenerateInput": {
+      "description": "The input of the entry point `generate`.",
+      "type": "object",
+      "required": ["protocol", "params", "configuration"],
+      "properties": {
+        "protocol": {
+          "$ref": "common.schema.json#/$defs/ProtocolVersion"
+        },
+        "params": {
+          "type": "object"
+        },
+        "configuration": {
+          "description": "The current configuration of the layer the generator runs for.",
+          "$ref": "config/layer.schema.json"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GenerateOutput": {
+      "description": "The output of `generate`: drafts of events, for an account to sign.",
+      "type": "object",
+      "required": ["events"],
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "description": "A draft.",
+            "type": "object",
+            "required": ["type", "scope", "payload"],
+            "properties": {
+              "type": {
+                "$ref": "common.schema.json#/$defs/EventType"
+              },
+              "scope": {
+                "$ref": "common.schema.json#/$defs/Scope"
+              },
+              "payload": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
