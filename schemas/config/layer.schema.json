@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/config/layer.schema.json",
   "title": "Configuration of a layer",
-  "description": "The whole configuration of one layer, project, or personal layer, as `layer.configured` writes it (spec/configuration.md). The keyword `tighten` names the direction in which a lower layer may change a value set above; a value without it is fixed. The parts of the process configuration other than `required-steps`, `fields`, `statuses`, and `priorities` get their shape in the chapters named in their descriptions.",
+  "description": "The whole configuration of one layer, project, or personal layer, as `layer.configured` writes it (spec/configuration.md). The keyword `tighten` names the direction in which a lower layer may change a value set above; a value without it is fixed. The parts of the process configuration other than `fields`, `statuses`, `priorities`, `steps`, `profiles`, `select`, `required-steps`, and `slots` get their shape in the chapters named in their descriptions.",
   "type": "object",
   "$ref": "#/$defs/Process",
   "properties": {
@@ -123,15 +123,36 @@
           "$ref": "#/$defs/Ranked"
         },
         "steps": {
-          "description": "Steps (spec/workflow.md).",
-          "$ref": "#/$defs/Definitions"
+          "description": "Steps by name (spec/workflow.md).",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Step"
+          },
+          "tighten": "add"
         },
         "profiles": {
-          "description": "Profiles (spec/workflow.md).",
-          "$ref": "#/$defs/Definitions"
+          "description": "Profiles by name (spec/workflow.md).",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Profile"
+          },
+          "tighten": "add"
         },
         "select": {
-          "description": "Selection rules (spec/workflow.md)."
+          "description": "Selection rules; the rules of layers above come first (spec/workflow.md).",
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Rule"
+          },
+          "tighten": "add"
         },
         "required-steps": {
           "description": "Steps every ticket of the subtree has, whatever its profile (spec/workflow.md).",
@@ -144,7 +165,8 @@
           "tighten": "add"
         },
         "slots": {
-          "description": "The plugins filling slots (spec/plugins.md)."
+          "description": "The plugins filling the rule slots (spec/workflow.md, spec/plugins.md).",
+          "$ref": "#/$defs/Slots"
         },
         "capabilities": {
           "description": "The capabilities plugins of the subtree may get (spec/plugins.md)."
@@ -352,6 +374,255 @@
         "additionalProperties": false
       },
       "tighten": "add"
+    },
+    "PluginUse": {
+      "type": "object",
+      "required": ["plugin"],
+      "properties": {
+        "plugin": {
+          "description": "A plugin of a package: the package's name and the plugin's name joined by a slash.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*/[a-z][a-z0-9]*(-[a-z0-9]+)*/[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "params": {
+          "description": "The plugin's parameters, judged by the directions of its manifest (spec/plugins.md).",
+          "type": "object"
+        }
+      },
+      "description": "A plugin with its parameters.",
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Checks": {
+      "description": "Checks by label.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/PluginUse"
+      },
+      "tighten": "add"
+    },
+    "Step": {
+      "type": "object",
+      "required": ["title", "works"],
+      "properties": {
+        "title": {
+          "$ref": "../common.schema.json#/$defs/Line"
+        },
+        "works": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "minItems": 1,
+          "description": "The roles whose members work on the step."
+        },
+        "inputs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "minItems": 1,
+          "description": "The document kinds the step reads; `ticket` stands for the ticket."
+        },
+        "outputs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common.schema.json#/$defs/Name",
+            "not": {
+              "const": "ticket"
+            }
+          },
+          "minItems": 1,
+          "description": "The document kinds the step produces."
+        },
+        "requires": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "minItems": 1,
+          "description": "Further steps that come before the step."
+        },
+        "checks": {
+          "type": "object",
+          "properties": {
+            "before-start": {
+              "$ref": "#/$defs/Checks"
+            },
+            "before-complete": {
+              "$ref": "#/$defs/Checks"
+            }
+          },
+          "minProperties": 1,
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "done": {
+          "description": "The parameters of the done rule for this step.",
+          "type": "object"
+        },
+        "outcomes": {
+          "description": "Outcomes other than `done`, each with the step that follows it.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "../common.schema.json#/$defs/Name",
+            "not": {
+              "const": "done"
+            }
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["next"],
+            "properties": {
+              "next": {
+                "$ref": "../common.schema.json#/$defs/Name"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          }
+        },
+        "skip": {
+          "type": "object",
+          "properties": {
+            "allowed": {
+              "type": "boolean",
+              "tighten": "false"
+            },
+            "reason": {
+              "enum": ["optional", "required"],
+              "tighten": {
+                "order": ["optional", "required"]
+              }
+            }
+          },
+          "minProperties": 1,
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "reject": {
+          "type": "object",
+          "required": ["reason"],
+          "properties": {
+            "reason": {
+              "description": "Whether choosing a variant needs a reason for the variants it rejects.",
+              "enum": ["optional", "required"],
+              "tighten": {
+                "order": ["optional", "required"]
+              }
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "agent-completes": {
+          "description": "Whether an agent may state that the step is done.",
+          "type": "boolean",
+          "tighten": "false"
+        }
+      },
+      "description": "The definition of a step.",
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Profile": {
+      "type": "object",
+      "required": ["title", "steps"],
+      "properties": {
+        "title": {
+          "$ref": "../common.schema.json#/$defs/Line"
+        },
+        "steps": {
+          "description": "The steps of the profile, by name.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "required": {
+                "type": "boolean",
+                "tighten": "true"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          "tighten": "add"
+        }
+      },
+      "description": "A profile: a workflow of steps.",
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Rule": {
+      "type": "object",
+      "required": ["profile"],
+      "properties": {
+        "when": {
+          "description": "Fields and the value, or the list of values, each must have.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "properties": {
+            "profile": false
+          }
+        },
+        "profile": {
+          "$ref": "../common.schema.json#/$defs/Name"
+        }
+      },
+      "description": "A selection rule; without `when` it matches every ticket.",
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Slots": {
+      "description": "The plugin filling each rule slot.",
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "before-start",
+          "done",
+          "next",
+          "select",
+          "variants",
+          "fields",
+          "template"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/PluginUse"
+      }
     }
   }
 }

@@ -173,7 +173,7 @@
             },
             "steps": {},
             "profiles": {},
-            "select": {},
+            "select": [],
             "required-steps": [],
             "slots": {},
             "capabilities": {},
@@ -272,7 +272,7 @@
             },
             "steps": {},
             "profiles": {},
-            "select": {},
+            "select": [],
             "required-steps": [],
             "slots": {},
             "capabilities": {},
@@ -342,7 +342,9 @@
       },
       "links": [],
       "time": [],
-      "context": []
+      "context": [],
+      "steps": {},
+      "variants": {}
     },
     "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02": {
       "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02",
@@ -354,7 +356,9 @@
       },
       "links": [],
       "time": [],
-      "context": []
+      "context": [],
+      "steps": {},
+      "variants": {}
     },
     "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e03": {
       "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e03",
@@ -363,7 +367,9 @@
       "fields": {},
       "links": [],
       "time": [],
-      "context": []
+      "context": [],
+      "steps": {},
+      "variants": {}
     }
   }
 }

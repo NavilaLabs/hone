@@ -9,7 +9,8 @@
       "addition": {
         "steps": {
           "security-review": {
-            "title": "Security review"
+            "title": "Security review",
+            "works": ["security"]
           }
         }
       }

@@ -84,7 +84,7 @@
             },
             "steps": {},
             "profiles": {},
-            "select": {},
+            "select": [],
             "required-steps": [],
             "slots": {},
             "capabilities": {},
@@ -264,7 +264,9 @@
       },
       "links": [],
       "time": [],
-      "context": []
+      "context": [],
+      "steps": {},
+      "variants": {}
     }
   }
 }

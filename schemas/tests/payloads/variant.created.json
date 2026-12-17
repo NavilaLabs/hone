@@ -1,0 +1,29 @@
+{
+  "valid": [
+    {
+      "variant": "019b2c80-0000-7000-8000-000000000001",
+      "step": "design",
+      "title": "Event-sourced store"
+    }
+  ],
+  "invalid": [
+    {
+      "variant": "019b2c80-0000-7000-8000-000000000001",
+      "step": "design"
+    },
+    {
+      "step": "design",
+      "title": "A"
+    },
+    {
+      "variant": "019b2c80-0000-7000-8000-000000000001",
+      "step": "design",
+      "title": "two\nlines"
+    },
+    {
+      "variant": "v1",
+      "step": "design",
+      "title": "A"
+    }
+  ]
+}

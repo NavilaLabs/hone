@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/step.stated.schema.json",
+  "title": "Payload of step.stated",
+  "description": "States that the account is done with a step in a round; without an outcome, the outcome is `done`. Of weight (spec/workflow.md).",
+  "type": "object",
+  "required": ["step", "round"],
+  "properties": {
+    "step": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "round": {
+      "$ref": "../common.schema.json#/$defs/Integer",
+      "minimum": 1
+    },
+    "outcome": {
+      "$ref": "../common.schema.json#/$defs/Name",
+      "not": {
+        "const": "done"
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

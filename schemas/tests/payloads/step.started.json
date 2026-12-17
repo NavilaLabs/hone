@@ -1,0 +1,17 @@
+{
+  "valid": [
+    {
+      "step": "review"
+    }
+  ],
+  "invalid": [
+    {},
+    {
+      "step": "review",
+      "round": 1
+    },
+    {
+      "step": "re view"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/step.skipped.schema.json",
+  "title": "Payload of step.skipped",
+  "description": "Skips a step of the ticket (spec/workflow.md).",
+  "type": "object",
+  "required": ["step"],
+  "properties": {
+    "step": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "reason": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

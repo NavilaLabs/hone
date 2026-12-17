@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/variant.chosen.schema.json",
+  "title": "Payload of variant.chosen",
+  "description": "Chooses a variant and rejects every other variant of its step that is not rejected. Of weight (spec/workflow.md).",
+  "type": "object",
+  "required": ["variant"],
+  "properties": {
+    "variant": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "reason": {
+      "description": "The reason for every variant rejected without a reason of its own.",
+      "$ref": "../common.schema.json#/$defs/Text"
+    },
+    "reasons": {
+      "description": "Reasons of their own, by the ID of a rejected variant.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      },
+      "additionalProperties": {
+        "$ref": "../common.schema.json#/$defs/Text"
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

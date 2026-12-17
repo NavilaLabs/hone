@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/state/ticket.schema.json",
   "title": "State of a ticket",
-  "description": "The state of a ticket at a position, computed from accepted events (spec/tickets.md). Steps, comments, and questions are part of the state of their own chapters.",
+  "description": "The state of a ticket at a position, computed from accepted events and their verdicts (spec/tickets.md, spec/workflow.md). Comments and questions are part of the state of their own chapters.",
   "type": "object",
   "required": [
     "ticket",
@@ -11,7 +11,9 @@
     "fields",
     "links",
     "time",
-    "context"
+    "context",
+    "steps",
+    "variants"
   ],
   "properties": {
     "ticket": {
@@ -25,6 +27,10 @@
     },
     "number": {
       "$ref": "../common.schema.json#/$defs/Number"
+    },
+    "profile": {
+      "description": "The profile the ticket follows, absent when it has none.",
+      "$ref": "../common.schema.json#/$defs/Name"
     },
     "fields": {
       "description": "The values of the fields that are not empty, by name, the description included.",
@@ -105,7 +111,125 @@
             "type": "boolean"
           }
         },
-        "oneOf": [{ "required": ["module"] }, { "required": ["anchor"] }],
+        "oneOf": [
+          {
+            "required": ["module"]
+          },
+          {
+            "required": ["anchor"]
+          }
+        ],
+        "additionalProperties": false
+      }
+    },
+    "steps": {
+      "description": "Every step with an assignment or a round, by name.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["assigned", "rounds"],
+        "properties": {
+          "assigned": {
+            "description": "The accounts assigned, sorted.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "../common.schema.json#/$defs/Id"
+            }
+          },
+          "rounds": {
+            "description": "The rounds, in their order.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["statements"],
+              "properties": {
+                "statements": {
+                  "description": "In the order of their positions.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["account", "outcome"],
+                    "properties": {
+                      "account": {
+                        "$ref": "../common.schema.json#/$defs/Id"
+                      },
+                      "outcome": {
+                        "$ref": "../common.schema.json#/$defs/Name"
+                      }
+                    },
+                    "patternProperties": {
+                      "^x-": true
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "outcome": {
+                  "description": "The outcome the step completed with in this round.",
+                  "$ref": "../common.schema.json#/$defs/Name"
+                },
+                "skipped": {
+                  "const": true
+                },
+                "reason": {
+                  "description": "The reason of the skip.",
+                  "$ref": "../common.schema.json#/$defs/Text"
+                }
+              },
+              "not": {
+                "required": ["outcome", "skipped"]
+              },
+              "dependentRequired": {
+                "reason": ["skipped"]
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false
+      }
+    },
+    "variants": {
+      "description": "Every variant, by ID.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["step", "title", "status"],
+        "properties": {
+          "step": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "title": {
+            "$ref": "../common.schema.json#/$defs/Line"
+          },
+          "status": {
+            "enum": ["open", "chosen", "rejected"]
+          },
+          "reason": {
+            "$ref": "../common.schema.json#/$defs/Text"
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "const": "rejected"
+            }
+          }
+        },
+        "else": {
+          "not": {
+            "required": ["reason"]
+          }
+        },
         "additionalProperties": false
       }
     }
@@ -113,13 +237,33 @@
   "allOf": [
     {
       "if": {
-        "properties": { "stage": { "const": "draft" } }
+        "properties": {
+          "stage": {
+            "const": "draft"
+          }
+        }
       },
       "then": {
-        "not": { "required": ["number"] }
+        "not": {
+          "required": ["number"]
+        }
       },
       "else": {
         "required": ["number"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "draft"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": ["profile"]
+        }
       }
     }
   ],

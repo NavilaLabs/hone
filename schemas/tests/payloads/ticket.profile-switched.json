@@ -1,0 +1,25 @@
+{
+  "valid": [
+    {
+      "profile": "bugfix"
+    },
+    {
+      "profile": "feature",
+      "reason": "Turned out to be a new feature."
+    }
+  ],
+  "invalid": [
+    {},
+    {
+      "profile": "Bugfix"
+    },
+    {
+      "profile": "bugfix",
+      "reason": ""
+    },
+    {
+      "profile": "bugfix",
+      "step": "review"
+    }
+  ]
+}

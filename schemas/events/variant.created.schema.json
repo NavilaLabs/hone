@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/variant.created.schema.json",
+  "title": "Payload of variant.created",
+  "description": "Creates a variant in a step of the ticket (spec/workflow.md).",
+  "type": "object",
+  "required": ["variant", "step", "title"],
+  "properties": {
+    "variant": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "step": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "title": {
+      "$ref": "../common.schema.json#/$defs/Line"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

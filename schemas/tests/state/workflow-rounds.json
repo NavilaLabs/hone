@@ -1,0 +1,696 @@
+{
+  "description": "Rounds, a statement for a closed round, sending back, a step that needs a choice between variants, skipping, and the results of the done rule.",
+  "events": [
+    {
+      "position": 1,
+      "time": "2026-12-17T10:01:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000001",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "ticket.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 2,
+      "time": "2026-12-17T10:02:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000002",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "ticket.configured",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "configuration": {
+            "kinds": {},
+            "fields": {},
+            "statuses": {},
+            "priorities": {},
+            "steps": {
+              "implementation": {
+                "title": "Implementation",
+                "works": ["developer"],
+                "inputs": [],
+                "outputs": [],
+                "requires": [],
+                "checks": {
+                  "before-start": {},
+                  "before-complete": {}
+                },
+                "done": {},
+                "outcomes": {},
+                "skip": {
+                  "allowed": true,
+                  "reason": "optional"
+                },
+                "reject": {
+                  "reason": "required"
+                },
+                "agent-completes": false
+              },
+              "review": {
+                "title": "Review",
+                "works": ["architect"],
+                "inputs": [],
+                "outputs": [],
+                "requires": ["implementation"],
+                "checks": {
+                  "before-start": {},
+                  "before-complete": {}
+                },
+                "done": {},
+                "outcomes": {
+                  "changes-requested": {
+                    "next": "implementation"
+                  }
+                },
+                "skip": {
+                  "allowed": true,
+                  "reason": "optional"
+                },
+                "reject": {
+                  "reason": "required"
+                },
+                "agent-completes": false
+              },
+              "docs": {
+                "title": "Documentation",
+                "works": ["developer"],
+                "inputs": [],
+                "outputs": [],
+                "requires": ["implementation"],
+                "checks": {
+                  "before-start": {},
+                  "before-complete": {}
+                },
+                "done": {},
+                "outcomes": {},
+                "skip": {
+                  "allowed": true,
+                  "reason": "optional"
+                },
+                "reject": {
+                  "reason": "required"
+                },
+                "agent-completes": false
+              }
+            },
+            "profiles": {
+              "bugfix": {
+                "title": "Bug fix",
+                "steps": {
+                  "implementation": {
+                    "required": true
+                  },
+                  "review": {
+                    "required": true
+                  },
+                  "docs": {
+                    "required": false
+                  }
+                }
+              }
+            },
+            "select": [
+              {
+                "profile": "bugfix"
+              }
+            ],
+            "required-steps": [],
+            "slots": {
+              "before-start": {
+                "plugin": "hone/core/before-start",
+                "params": {}
+              },
+              "done": {
+                "plugin": "hone/core/done",
+                "params": {}
+              },
+              "next": {
+                "plugin": "hone/core/next",
+                "params": {}
+              },
+              "select": {
+                "plugin": "hone/core/select",
+                "params": {}
+              },
+              "variants": {
+                "plugin": "hone/core/variants",
+                "params": {}
+              },
+              "fields": {
+                "plugin": "hone/core/fields",
+                "params": {}
+              }
+            },
+            "capabilities": {},
+            "agents": {}
+          },
+          "origins": {}
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 3,
+      "time": "2026-12-17T10:03:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000003",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "ticket.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "set": {
+            "title": "Login fails after timeout"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 4,
+      "time": "2026-12-17T10:04:00.000Z",
+      "verdict": "rejected",
+      "code": "ticket-draft",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000004",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "step.started",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "step": "implementation"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 5,
+      "time": "2026-12-17T10:05:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000005",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "ticket.submitted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+          "profile": "bugfix"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 6,
+      "time": "2026-12-17T10:06:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000006",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "step.assigned",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "step": "review",
+          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 7,
+      "time": "2026-12-17T10:07:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000007",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "step.started",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "step": "implementation"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 8,
+      "time": "2026-12-17T10:08:00.000Z",
+      "verdict": "accepted",
+      "result": {
+        "outcome": "done"
+      },
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000008",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "step.stated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "step": "implementation",
+          "round": 1
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    },
+    {
+      "position": 9,
+      "time": "2026-12-17T10:09:00.000Z",
+      "verdict": "rejected",
+      "code": "round-closed",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000009",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "step.stated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d14",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a57",
+        "payload": {
+          "step": "implementation",
+          "round": 1
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    },
+    {
+      "position": 10,
+      "time": "2026-12-17T10:10:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000010",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "step.started",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "step": "review"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 11,
+      "time": "2026-12-17T10:11:00.000Z",
+      "verdict": "accepted",
+      "result": {
+        "outcome": "changes-requested"
+      },
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000011",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "step.stated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "step": "review",
+          "round": 1,
+          "outcome": "changes-requested"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    },
+    {
+      "position": 12,
+      "time": "2026-12-17T10:12:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000012",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "step.started",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "step": "implementation"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 13,
+      "time": "2026-12-17T10:13:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000013",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "variant.created",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "variant": "019b2c80-0000-7000-8000-000000000001",
+          "step": "implementation",
+          "title": "Refresh the token"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 14,
+      "time": "2026-12-17T10:14:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000014",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "variant.created",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d14",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a57",
+        "payload": {
+          "variant": "019b2c80-0000-7000-8000-000000000002",
+          "step": "implementation",
+          "title": "Longer session"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 15,
+      "time": "2026-12-17T10:15:00.000Z",
+      "verdict": "rejected",
+      "code": "variant-choice-missing",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000015",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "step.stated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "step": "implementation",
+          "round": 2
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    },
+    {
+      "position": 16,
+      "time": "2026-12-17T10:16:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000016",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "variant.chosen",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "variant": "019b2c80-0000-7000-8000-000000000001",
+          "reason": "A longer session weakens security."
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    },
+    {
+      "position": 17,
+      "time": "2026-12-17T10:17:00.000Z",
+      "verdict": "accepted",
+      "result": {
+        "outcome": "done"
+      },
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000017",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "step.stated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "step": "implementation",
+          "round": 2
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    },
+    {
+      "position": 18,
+      "time": "2026-12-17T10:18:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000018",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "step.skipped",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "step": "docs",
+          "reason": "No behaviour visible to users changed."
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 19,
+      "time": "2026-12-17T10:19:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000019",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "step.started",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "step": "review"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 20,
+      "time": "2026-12-17T10:20:00.000Z",
+      "verdict": "accepted",
+      "result": {
+        "outcome": "done"
+      },
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000020",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "step.stated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "step": "review",
+          "round": 2
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": {
+    "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01": {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "stage": "submitted",
+      "number": 1,
+      "profile": "bugfix",
+      "fields": {
+        "title": "Login fails after timeout"
+      },
+      "links": [],
+      "time": [],
+      "context": [],
+      "steps": {
+        "implementation": {
+          "assigned": [],
+          "rounds": [
+            {
+              "statements": [
+                {
+                  "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+                  "outcome": "done"
+                }
+              ],
+              "outcome": "done"
+            },
+            {
+              "statements": [
+                {
+                  "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+                  "outcome": "done"
+                }
+              ],
+              "outcome": "done"
+            }
+          ]
+        },
+        "review": {
+          "assigned": ["019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13"],
+          "rounds": [
+            {
+              "statements": [
+                {
+                  "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+                  "outcome": "changes-requested"
+                }
+              ],
+              "outcome": "changes-requested"
+            },
+            {
+              "statements": [
+                {
+                  "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+                  "outcome": "done"
+                }
+              ],
+              "outcome": "done"
+            }
+          ]
+        },
+        "docs": {
+          "assigned": [],
+          "rounds": [
+            {
+              "statements": [],
+              "skipped": true,
+              "reason": "No behaviour visible to users changed."
+            }
+          ]
+        }
+      },
+      "variants": {
+        "019b2c80-0000-7000-8000-000000000001": {
+          "step": "implementation",
+          "title": "Refresh the token",
+          "status": "chosen"
+        },
+        "019b2c80-0000-7000-8000-000000000002": {
+          "step": "implementation",
+          "title": "Longer session",
+          "status": "rejected",
+          "reason": "A longer session weakens security."
+        }
+      }
+    }
+  }
+}

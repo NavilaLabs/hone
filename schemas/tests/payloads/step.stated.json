@@ -1,0 +1,36 @@
+{
+  "valid": [
+    {
+      "step": "review",
+      "round": 1
+    },
+    {
+      "step": "review",
+      "round": 2,
+      "outcome": "changes-requested"
+    }
+  ],
+  "invalid": [
+    {
+      "step": "review"
+    },
+    {
+      "step": "review",
+      "round": 0
+    },
+    {
+      "step": "review",
+      "round": 1,
+      "outcome": "done"
+    },
+    {
+      "step": "review",
+      "round": "1"
+    },
+    {
+      "step": "review",
+      "round": 1,
+      "completes": true
+    }
+  ]
+}

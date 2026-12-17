@@ -1,0 +1,22 @@
+{
+  "valid": [
+    {
+      "step": "review"
+    },
+    {
+      "step": "review",
+      "reason": "Trivial change."
+    }
+  ],
+  "invalid": [
+    {},
+    {
+      "step": "review",
+      "reason": ""
+    },
+    {
+      "step": "review",
+      "round": 1
+    }
+  ]
+}

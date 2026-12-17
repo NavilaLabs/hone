@@ -8,7 +8,7 @@
         "priorities": {},
         "steps": {},
         "profiles": {},
-        "select": {},
+        "select": [],
         "required-steps": [],
         "slots": {},
         "capabilities": {},
@@ -24,11 +24,31 @@
         "priorities": {},
         "steps": {
           "review": {
-            "title": "Review"
+            "title": "Review",
+            "works": ["developer"],
+            "inputs": [],
+            "outputs": [],
+            "requires": [],
+            "checks": {
+              "before-start": {},
+              "before-complete": {}
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {},
+            "skip": {
+              "allowed": true,
+              "reason": "optional"
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
           }
         },
         "profiles": {},
-        "select": {},
+        "select": [],
         "required-steps": ["review"],
         "slots": {},
         "capabilities": {},
@@ -42,7 +62,7 @@
         "/required-steps/0": {
           "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
         },
-        "/steps/review/approvals": {
+        "/steps/review/done/min": {
           "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
           "above": [
             {
@@ -95,9 +115,76 @@
         "priorities": {},
         "steps": {},
         "profiles": {},
-        "select": {},
+        "select": [],
         "required-steps": [],
         "slots": {},
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {}
+    },
+    {
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": {},
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer"],
+            "inputs": ["ticket"],
+            "outputs": [],
+            "requires": [],
+            "checks": {
+              "before-start": {},
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {},
+            "outcomes": {
+              "changes-requested": {
+                "next": "review"
+              }
+            },
+            "skip": {
+              "allowed": true,
+              "reason": "optional"
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": [],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done",
+            "params": {}
+          }
+        },
         "capabilities": {},
         "agents": {}
       },
@@ -113,7 +200,7 @@
         "priorities": {},
         "steps": {},
         "profiles": {},
-        "select": {},
+        "select": [],
         "required-steps": [],
         "slots": {},
         "capabilities": {},
@@ -128,7 +215,7 @@
         "priorities": {},
         "steps": {},
         "profiles": {},
-        "select": {},
+        "select": [],
         "required-steps": [],
         "capabilities": {},
         "agents": {}
@@ -143,7 +230,7 @@
         "priorities": {},
         "steps": {},
         "profiles": {},
-        "select": {},
+        "select": [],
         "required-steps": [],
         "slots": {},
         "capabilities": {},
@@ -160,7 +247,7 @@
         "priorities": {},
         "steps": {},
         "profiles": {},
-        "select": {},
+        "select": [],
         "required-steps": [],
         "slots": {},
         "capabilities": {},
@@ -180,7 +267,7 @@
         "priorities": {},
         "steps": {},
         "profiles": {},
-        "select": {},
+        "select": [],
         "required-steps": [],
         "slots": {},
         "capabilities": {},
@@ -200,7 +287,7 @@
         "priorities": {},
         "steps": {},
         "profiles": {},
-        "select": {},
+        "select": [],
         "required-steps": [],
         "slots": {},
         "capabilities": {},
@@ -221,7 +308,7 @@
         "priorities": {},
         "steps": {},
         "profiles": {},
-        "select": {},
+        "select": [],
         "required-steps": [],
         "slots": {},
         "capabilities": {},
@@ -252,7 +339,7 @@
         "priorities": {},
         "steps": {},
         "profiles": {},
-        "select": {},
+        "select": [],
         "required-steps": [],
         "slots": {},
         "capabilities": {},
@@ -277,7 +364,7 @@
         "priorities": {},
         "steps": {},
         "profiles": {},
-        "select": {},
+        "select": [],
         "required-steps": [],
         "slots": {},
         "capabilities": {},
@@ -303,7 +390,7 @@
         "priorities": {},
         "steps": {},
         "profiles": {},
-        "select": {},
+        "select": [],
         "required-steps": [],
         "slots": {},
         "capabilities": {},
@@ -319,7 +406,7 @@
         "priorities": [],
         "steps": {},
         "profiles": {},
-        "select": {},
+        "select": [],
         "required-steps": [],
         "slots": {},
         "capabilities": {},
@@ -335,7 +422,7 @@
         "priorities": {},
         "steps": {},
         "profiles": {},
-        "select": {},
+        "select": [],
         "required-steps": [],
         "slots": {},
         "capabilities": {},
@@ -343,6 +430,330 @@
       },
       "origins": {},
       "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+    },
+    {
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": {},
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer"],
+            "inputs": ["ticket"],
+            "outputs": [],
+            "requires": [],
+            "checks": {
+              "before-start": {},
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {},
+            "outcomes": {
+              "changes-requested": {
+                "next": "review"
+              }
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": [],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done",
+            "params": {}
+          }
+        },
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {}
+    },
+    {
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": {},
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer"],
+            "inputs": ["ticket"],
+            "outputs": [],
+            "requires": [],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {},
+            "outcomes": {
+              "changes-requested": {
+                "next": "review"
+              }
+            },
+            "skip": {
+              "allowed": true,
+              "reason": "optional"
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": [],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done",
+            "params": {}
+          }
+        },
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {}
+    },
+    {
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": {},
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer"],
+            "inputs": ["ticket"],
+            "outputs": [],
+            "requires": [],
+            "checks": {
+              "before-start": {},
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals"
+                }
+              }
+            },
+            "done": {},
+            "outcomes": {
+              "changes-requested": {
+                "next": "review"
+              }
+            },
+            "skip": {
+              "allowed": true,
+              "reason": "optional"
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": [],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done",
+            "params": {}
+          }
+        },
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {}
+    },
+    {
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": {},
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer"],
+            "inputs": ["ticket"],
+            "outputs": [],
+            "requires": [],
+            "checks": {
+              "before-start": {},
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {},
+            "outcomes": {
+              "changes-requested": {
+                "next": "review"
+              }
+            },
+            "skip": {
+              "allowed": true,
+              "reason": "optional"
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "review": {}
+            }
+          }
+        },
+        "select": [
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": [],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done",
+            "params": {}
+          }
+        },
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {}
+    },
+    {
+      "configuration": {
+        "kinds": {},
+        "fields": {},
+        "statuses": {},
+        "priorities": {},
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer"],
+            "inputs": ["ticket"],
+            "outputs": [],
+            "requires": [],
+            "checks": {
+              "before-start": {},
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {},
+            "outcomes": {
+              "changes-requested": {
+                "next": "review"
+              }
+            },
+            "skip": {
+              "allowed": true,
+              "reason": "optional"
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": [],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          }
+        },
+        "capabilities": {},
+        "agents": {}
+      },
+      "origins": {}
     }
   ]
 }

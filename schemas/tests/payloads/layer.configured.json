@@ -98,6 +98,81 @@
           }
         }
       }
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation"
+              }
+            },
+            "skip": {
+              "allowed": false
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation",
+            "works": ["developer"]
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "implementation": {},
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "when": {
+              "type": "bug",
+              "area": ["api", "web"]
+            },
+            "profile": "bugfix"
+          },
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          }
+        }
+      }
     }
   ],
   "invalid": [
@@ -319,6 +394,1114 @@
     {
       "configuration": {},
       "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation"
+              }
+            },
+            "skip": {
+              "allowed": false
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation"
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "implementation": {},
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "when": {
+              "type": "bug",
+              "area": ["api", "web"]
+            },
+            "profile": "bugfix"
+          },
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation"
+              }
+            },
+            "skip": {
+              "allowed": false
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation",
+            "works": []
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "implementation": {},
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "when": {
+              "type": "bug",
+              "area": ["api", "web"]
+            },
+            "profile": "bugfix"
+          },
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation"
+              }
+            },
+            "skip": {
+              "allowed": false
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation",
+            "works": ["developer"],
+            "outputs": ["ticket"]
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "implementation": {},
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "when": {
+              "type": "bug",
+              "area": ["api", "web"]
+            },
+            "profile": "bugfix"
+          },
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation"
+              },
+              "done": {
+                "next": "implementation"
+              }
+            },
+            "skip": {
+              "allowed": false
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation",
+            "works": ["developer"]
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "implementation": {},
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "when": {
+              "type": "bug",
+              "area": ["api", "web"]
+            },
+            "profile": "bugfix"
+          },
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation",
+                "step": "implementation"
+              }
+            },
+            "skip": {
+              "allowed": false
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation",
+            "works": ["developer"]
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "implementation": {},
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "when": {
+              "type": "bug",
+              "area": ["api", "web"]
+            },
+            "profile": "bugfix"
+          },
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation"
+              }
+            },
+            "skip": {
+              "reason": "sometimes"
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation",
+            "works": ["developer"]
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "implementation": {},
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "when": {
+              "type": "bug",
+              "area": ["api", "web"]
+            },
+            "profile": "bugfix"
+          },
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation"
+              }
+            },
+            "skip": {
+              "allowed": false
+            },
+            "reject": {},
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation",
+            "works": ["developer"]
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "implementation": {},
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "when": {
+              "type": "bug",
+              "area": ["api", "web"]
+            },
+            "profile": "bugfix"
+          },
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              },
+              "after": {
+                "x": {
+                  "plugin": "hone/core/approvals"
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation"
+              }
+            },
+            "skip": {
+              "allowed": false
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation",
+            "works": ["developer"]
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "implementation": {},
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "when": {
+              "type": "bug",
+              "area": ["api", "web"]
+            },
+            "profile": "bugfix"
+          },
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation"
+              }
+            },
+            "skip": {
+              "allowed": false
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation",
+            "works": ["developer"]
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "implementation": {},
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "when": {
+              "type": "bug",
+              "area": ["api", "web"]
+            },
+            "profile": "bugfix"
+          },
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation"
+              }
+            },
+            "skip": {
+              "allowed": false
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation",
+            "works": ["developer"]
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "implementation": {},
+              "review": {
+                "required": "yes"
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "when": {
+              "type": "bug",
+              "area": ["api", "web"]
+            },
+            "profile": "bugfix"
+          },
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation"
+              }
+            },
+            "skip": {
+              "allowed": false
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation",
+            "works": ["developer"]
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix"
+          }
+        },
+        "select": [
+          {
+            "when": {
+              "type": "bug",
+              "area": ["api", "web"]
+            },
+            "profile": "bugfix"
+          },
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation"
+              }
+            },
+            "skip": {
+              "allowed": false
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation",
+            "works": ["developer"]
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "implementation": {},
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "when": {
+              "profile": "bugfix"
+            },
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation"
+              }
+            },
+            "skip": {
+              "allowed": false
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation",
+            "works": ["developer"]
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "implementation": {},
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "when": {},
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation"
+              }
+            },
+            "skip": {
+              "allowed": false
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation",
+            "works": ["developer"]
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "implementation": {},
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer", "architect"],
+            "inputs": ["spec", "ticket"],
+            "requires": ["implementation"],
+            "checks": {
+              "before-complete": {
+                "approved": {
+                  "plugin": "hone/core/approvals",
+                  "params": {
+                    "role": "architect",
+                    "min": 2
+                  }
+                }
+              }
+            },
+            "done": {
+              "min": 2
+            },
+            "outcomes": {
+              "changes-requested": {
+                "next": "implementation"
+              }
+            },
+            "skip": {
+              "allowed": false
+            },
+            "reject": {
+              "reason": "required"
+            },
+            "agent-completes": false
+          },
+          "implementation": {
+            "title": "Implementation",
+            "works": ["developer"]
+          }
+        },
+        "profiles": {
+          "bugfix": {
+            "title": "Bug fix",
+            "steps": {
+              "implementation": {},
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "when": {
+              "type": "bug",
+              "area": ["api", "web"]
+            },
+            "profile": "bugfix"
+          },
+          {
+            "profile": "bugfix"
+          }
+        ],
+        "required-steps": ["review"],
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done"
+          },
+          "select": {
+            "plugin": "hone/core/select",
+            "params": {}
+          },
+          "before-complete": {
+            "plugin": "hone/core/approvals"
+          }
+        }
+      }
     }
   ]
 }

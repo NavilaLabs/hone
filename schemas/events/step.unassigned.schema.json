@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/step.unassigned.schema.json",
+  "title": "Payload of step.unassigned",
+  "description": "Removes an account's assignment to a step of the ticket (spec/workflow.md).",
+  "type": "object",
+  "required": ["step", "account"],
+  "properties": {
+    "step": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "account": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

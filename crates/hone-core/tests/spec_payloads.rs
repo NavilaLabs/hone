@@ -141,7 +141,7 @@ fn events_follow_the_envelope_and_their_payload() {
     );
 }
 
-/// Checks the shape of a state test case: positioned events with verdicts, and the expected
+/// Checks the shape of a state test case: positioned events with verdicts and results, and the expected
 /// state of every ticket. The states themselves are computed by an implementation, not here.
 #[test]
 fn state_cases_are_well_formed() {
@@ -176,8 +176,25 @@ fn state_cases_are_well_formed() {
             previous_time = time;
             match positioned["verdict"].as_str() {
                 Some("accepted") => assert!(positioned.get("code").is_none(), "{name}: code"),
-                Some("rejected") => assert!(positioned["code"].is_string(), "{name}: code"),
+                Some("rejected") => {
+                    assert!(positioned["code"].is_string(), "{name}: code");
+                    assert!(positioned.get("result").is_none(), "{name}: result");
+                }
                 _ => panic!("{name}: verdict at {}", index + 1),
+            }
+            if let Some(result) = positioned.get("result") {
+                assert_eq!(
+                    positioned["event"]["type"],
+                    "step.stated",
+                    "{name}: only the done rule has a result, at {}",
+                    index + 1
+                );
+                let object = result.as_object().expect("result is an object");
+                assert!(
+                    object.len() == 1 && object["outcome"].is_string(),
+                    "{name}: a result names only an outcome, at {}",
+                    index + 1
+                );
             }
             assert_eq!(
                 check_event(&registry, &positioned["event"]),

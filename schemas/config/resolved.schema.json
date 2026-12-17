@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/config/resolved.schema.json",
   "title": "Resolved configuration",
-  "description": "The process configuration of a ticket, resolved from the layers of its path and its creator's personal layer, with every default written out (spec/configuration.md). It holds no settings and no origins. The parts other than `required-steps`, `fields`, `statuses`, and `priorities` get their shape in the chapters named in layer.schema.json.",
+  "description": "The process configuration of a ticket, resolved from the layers of its path and its creator's personal layer, with every default written out (spec/configuration.md). It holds no settings and no origins. The parts other than `fields`, `statuses`, `priorities`, `steps`, `profiles`, `select`, `required-steps`, and `slots` get their shape in the chapters named in layer.schema.json.",
   "type": "object",
   "required": [
     "kinds",
@@ -135,12 +135,33 @@
       "default": {}
     },
     "steps": {
-      "$ref": "layer.schema.json#/$defs/Definitions"
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Step"
+      },
+      "default": {}
     },
     "profiles": {
-      "$ref": "layer.schema.json#/$defs/Definitions"
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Profile"
+      },
+      "default": {}
     },
-    "select": true,
+    "select": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "layer.schema.json#/$defs/Rule"
+      },
+      "default": []
+    },
     "required-steps": {
       "type": "array",
       "uniqueItems": true,
@@ -149,7 +170,15 @@
       },
       "default": []
     },
-    "slots": true,
+    "slots": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "layer.schema.json#/$defs/Slots/propertyNames"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/PluginUse"
+      }
+    },
     "capabilities": true,
     "agents": true
   },
@@ -294,6 +323,209 @@
           }
         }
       ],
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "PluginUse": {
+      "type": "object",
+      "required": ["plugin", "params"],
+      "properties": {
+        "plugin": {
+          "$ref": "layer.schema.json#/$defs/PluginUse/properties/plugin"
+        },
+        "params": {
+          "type": "object",
+          "default": {}
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Step": {
+      "type": "object",
+      "required": [
+        "title",
+        "works",
+        "inputs",
+        "outputs",
+        "requires",
+        "checks",
+        "done",
+        "outcomes",
+        "skip",
+        "reject",
+        "agent-completes"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "../common.schema.json#/$defs/Line"
+        },
+        "works": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "minItems": 1
+        },
+        "inputs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "default": []
+        },
+        "outputs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common.schema.json#/$defs/Name",
+            "not": {
+              "const": "ticket"
+            }
+          },
+          "default": []
+        },
+        "requires": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "default": []
+        },
+        "checks": {
+          "type": "object",
+          "required": ["before-start", "before-complete"],
+          "properties": {
+            "before-start": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "../common.schema.json#/$defs/Name"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/PluginUse"
+              },
+              "default": {}
+            },
+            "before-complete": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "../common.schema.json#/$defs/Name"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/PluginUse"
+              },
+              "default": {}
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "done": {
+          "type": "object",
+          "default": {}
+        },
+        "outcomes": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "../common.schema.json#/$defs/Name",
+            "not": {
+              "const": "done"
+            }
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["next"],
+            "properties": {
+              "next": {
+                "$ref": "../common.schema.json#/$defs/Name"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          "default": {}
+        },
+        "skip": {
+          "type": "object",
+          "required": ["allowed", "reason"],
+          "properties": {
+            "allowed": {
+              "type": "boolean",
+              "default": true
+            },
+            "reason": {
+              "enum": ["optional", "required"],
+              "default": "optional"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "reject": {
+          "type": "object",
+          "required": ["reason"],
+          "properties": {
+            "reason": {
+              "enum": ["optional", "required"],
+              "default": "required"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        },
+        "agent-completes": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Profile": {
+      "type": "object",
+      "required": ["title", "steps"],
+      "properties": {
+        "title": {
+          "$ref": "../common.schema.json#/$defs/Line"
+        },
+        "steps": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["required"],
+            "properties": {
+              "required": {
+                "type": "boolean",
+                "default": false
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          }
+        }
+      },
       "patternProperties": {
         "^x-": true
       },
