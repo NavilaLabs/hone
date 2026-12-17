@@ -22,23 +22,23 @@ An implementation claims one level and proves it with the test cases of that lev
 
 ## Chapters
 
-| Chapter                           | Content                                                                        | Concept | State                   |
-| --------------------------------- | ------------------------------------------------------------------------------ | ------- | ----------------------- |
-| [Conformance](conformance.md)     | Levels, test suites, and the format of every test case                         | 15      | Written                 |
-| [Data](data.md)                   | Data model, canonical form, YAML profile, IDs, numbers, names, times           | 2, 3    | Written                 |
-| [Identity](identity.md)           | Accounts, devices, certificates, signatures, events of weight, agents          | 4       | Written                 |
-| [Tenancy](tenancy.md)             | Tenant, layers, projects, members, groups, roles, rights, seeing, exceptions   | 4       | Written                 |
-| [History](history.md)             | Events, order, judging at a position, numbers, scopes, deleting, the store     | 5       | Written                 |
-| [Configuration](configuration.md) | Layer configuration, settings, packages, tightening, resolving, snapshots      | 6       | Written                 |
-| [Tickets](tickets.md)             | Drafts, fields, statuses, priorities, links, moving, time, observed context    | 3, 7    | Written                 |
-| [Workflow](workflow.md)           | Steps, profiles, selection, order, outcomes, rounds, skipping, variants, facts | 8       | Written                 |
-| [Plugins](plugins.md)             | Slots, rules and checks, the query, capabilities, manifest, runtime            | 9       | Planned (design-1 text) |
-| Standard plugins                  | The plugins of `hone/core`: parameters, behaviour, codes                       | 8, 9    | Planned                 |
-| Documents                         | Kinds, storage, content hash, lifecycle, templates, links, anchors, editing    | 10      | Planned                 |
-| Discussion                        | Approvals, comment threads, mentions, questions                                | 11      | Planned                 |
-| Sources                           | Sources with a fixed state, copies of web pages                                | 12      | Planned                 |
-| Agents                            | Sessions and what agents leave in a project                                    | 13      | Planned                 |
-| Changes                           | Changes, anchors by content, reasons                                           | 14      | Planned                 |
+| Chapter                           | Content                                                                          | Concept | State   |
+| --------------------------------- | -------------------------------------------------------------------------------- | ------- | ------- |
+| [Conformance](conformance.md)     | Levels, test suites, and the format of every test case                           | 15      | Written |
+| [Data](data.md)                   | Data model, canonical form, YAML profile, IDs, numbers, names, times             | 2, 3    | Written |
+| [Identity](identity.md)           | Accounts, devices, certificates, signatures, events of weight, agents            | 4       | Written |
+| [Tenancy](tenancy.md)             | Tenant, layers, projects, members, groups, roles, rights, seeing, exceptions     | 4       | Written |
+| [History](history.md)             | Events, order, judging at a position, numbers, scopes, deleting, the store       | 5       | Written |
+| [Configuration](configuration.md) | Layer configuration, settings, packages, tightening, resolving, snapshots        | 6       | Written |
+| [Tickets](tickets.md)             | Drafts, fields, statuses, priorities, links, moving, time, observed context      | 3, 7    | Written |
+| [Workflow](workflow.md)           | Steps, profiles, selection, order, outcomes, rounds, skipping, variants, facts   | 8       | Written |
+| [Plugins](plugins.md)             | Plugins, packages, approvals, capabilities, rules, the query, checks, generators | 6, 9    | Written |
+| Standard plugins                  | The plugins of `hone/core`: parameters, behaviour, codes                         | 8, 9    | Planned |
+| Documents                         | Kinds, storage, content hash, lifecycle, templates, links, anchors, editing      | 10      | Planned |
+| Discussion                        | Approvals, comment threads, mentions, questions                                  | 11      | Planned |
+| Sources                           | Sources with a fixed state, copies of web pages                                  | 12      | Planned |
+| Agents                            | Sessions and what agents leave in a project                                      | 13      | Planned |
+| Changes                           | Changes, anchors by content, reasons                                             | 14      | Planned |
 
 The chapters `artifacts.md`, `gates.md`, `process-store.md`, `replication.md`, and `review.md` still describe the previous design (tag `design-1`) and are removed as the chapters above replace them.
 

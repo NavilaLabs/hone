@@ -10,7 +10,7 @@ This chapter defines steps, profiles and their selection, the order of steps, ro
    - `title`: what people see; fixed.
    - `works`: the roles whose members work on the step, a non-empty list of role names; fixed. A step names roles, never accounts.
    - `inputs`: the document kinds the step reads; `ticket` stands for the ticket itself. `outputs`: the document kinds it produces; `ticket` is not allowed there. `requires`: further steps that come before it. All three are fixed, default empty.
-   - `checks`: `before-start` and `before-complete`, each a map from a label to a plugin with its parameters; marked `tighten: add`, so lower layers add checks and never remove one.
+   - `checks`: `before-start` and `before-complete`, each a map from a label to a plugin with its parameters, a rule or a check over a working copy ([plugins](plugins.md)); marked `tighten: add`, so lower layers add checks and never remove one.
    - `done`: the parameters of the done rule (rule 23) for this step, default empty. They are judged by the directions the plugin's manifest names ([plugins](plugins.md)).
    - `outcomes`: a map from an outcome name to `{ next }`, the step that follows that outcome; fixed. The name `done` is reserved for completing in the normal order and is not an outcome of this map.
    - `skip`: `allowed`, marked `tighten: false`, default `true`, and `reason`, `optional` or `required`, marked with the order `optional`, `required`, default `optional`.
@@ -51,9 +51,9 @@ This chapter defines steps, profiles and their selection, the order of steps, ro
 
 ## Rounds
 
-15. `step.started`, in the ticket's scope, starts a step: it opens the step's next **round**, numbered from 1 per step and ticket. It needs `step.complete` on the project, and the account MUST work on the step (rule 13). A step with an open round cannot start (`round-open`). The plugins of `next` and of `before-start`, and every check of the step's `checks.before-start`, judge it (rule 22).
+15. `step.started`, in the ticket's scope, starts a step: it opens the step's next **round**, numbered from 1 per step and ticket. It names the step and OPTIONALLY the hash of the working copy it is about, which checks of the step compare with recorded results ([plugins](plugins.md)). It needs `step.complete` on the project, and the account MUST work on the step (rule 13). A step with an open round cannot start (`round-open`). The plugins of `next` and of `before-start`, and every check of the step's `checks.before-start`, judge it (rule 22).
 16. A round is **open** from its start until the step completes in it (rule 18) or is skipped (rule 20); then it is **closed**.
-17. `step.stated`, in the ticket's scope, states that its account is done with a step. It names the step, the round, and OPTIONALLY an outcome; without one the outcome is `done`. It needs `step.complete` on the project, the account MUST work on the step (rule 13), and it is an event of weight ([identity](identity.md)). It MUST name a round of the step that was opened (`round-unknown`) and is open (`round-closed`); an account states once per round (`stated-twice`); the outcome MUST be `done` or an outcome of the step (`outcome-unknown`). Where the event names an agent, the step MUST allow agents to complete it (`agent-not-allowed`); such a statement carries no `account` signature ([identity](identity.md)). The plugin of `fields` judges it ([tickets](tickets.md)), then the plugin of `done` (rule 23).
+17. `step.stated`, in the ticket's scope, states that its account is done with a step. It names the step, the round, OPTIONALLY an outcome, and OPTIONALLY the hash of the working copy it is about, as `step.started` does; without an outcome the outcome is `done`. It needs `step.complete` on the project, the account MUST work on the step (rule 13), and it is an event of weight ([identity](identity.md)). It MUST name a round of the step that was opened (`round-unknown`) and is open (`round-closed`); an account states once per round (`stated-twice`); the outcome MUST be `done` or an outcome of the step (`outcome-unknown`). Where the event names an agent, the step MUST allow agents to complete it (`agent-not-allowed`); such a statement carries no `account` signature ([identity](identity.md)). The plugin of `fields` judges it ([tickets](tickets.md)), then the plugin of `done` (rule 23).
 18. The step **completes** at the statement whose accepted verdict carries the result of `done` that it completes the step, with the outcome that result names ([history](history.md)). Before such a verdict is accepted, every check of the step's `checks.before-complete` and the plugin of `variants` judge the statement (rule 30); a statement any of them rejects is rejected as a whole. Completing closes the round.
 19. A step is **sent back** by its completion with an outcome other than `done`: the outcome's `next` names the step that follows. Going back opens no round by itself; the target starts again with `step.started`, in a new round, and earlier rounds stay in the history.
 
@@ -84,20 +84,20 @@ This chapter defines steps, profiles and their selection, the order of steps, ro
 
 ## Facts
 
-31. A fact from the machine, such as "the work is committed", is the result of a check of the slot `facts`, recorded as any check result ([plugins](plugins.md)). Whether a step needs a fact is a check of its `checks` that a layer adds.
+31. A fact from the machine, such as "the work is committed", is part of the recorded result of a check over a working copy ([plugins](plugins.md)). Whether a step needs a fact is a check of its `checks` that a layer adds, whose parameters turn an unwanted value into a finding.
 
 ## Slots
 
 32. The **slots** of the process configuration, `slots` in a layer's configuration, map the name of a rule slot to the plugin that fills it, with its parameters. Their full form is defined in [plugins](plugins.md); the plugins of `hone/core` fill every slot ([configuration](configuration.md)). The slots of this chapter and the events they judge:
 
-    | Slot              | Judges                                                   | Result                                    |
-    | ----------------- | -------------------------------------------------------- | ----------------------------------------- |
-    | `select`          | `ticket.submitted`                                       | none                                      |
-    | `next`            | `step.started`                                           | none                                      |
-    | `before-start`    | `step.started`, with each check of `checks.before-start` | none                                      |
-    | `done`            | `step.stated`                                            | whether it completes, and with an outcome |
-    | `before-complete` | a completing `step.stated`, one check per label          | none                                      |
-    | `variants`        | a completing `step.stated`, and `variant.chosen`         | none                                      |
+    | Slot              | Judges                                                                                     | Result                                    |
+    | ----------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------- |
+    | `select`          | `ticket.submitted`                                                                         | none                                      |
+    | `next`            | `step.started`                                                                             | none                                      |
+    | `before-start`    | `step.started`, and each check over a working copy of `checks.before-start`                | none                                      |
+    | `done`            | `step.stated`                                                                              | whether it completes, and with an outcome |
+    | `before-complete` | a completing `step.stated`, for each check over a working copy of `checks.before-complete` | none                                      |
+    | `variants`        | a completing `step.stated`, and `variant.chosen`                                           | none                                      |
 
 ## State
 

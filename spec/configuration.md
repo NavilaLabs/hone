@@ -10,12 +10,13 @@ This chapter defines the configuration a layer carries, the settings that count 
 2. `layer.configured` replaces the whole configuration of the layer whose scope it is written in, `layer/<layer>`; for a project that is `layer/<project>`, for a personal layer `layer/<account>`. It needs `layer.configure` on the layer, except on a personal layer, which only its account configures, without a right ([tenancy](tenancy.md)). It is an event of weight. A layer removes a definition of its own by leaving it out; there is no removal marker. A configuration produced by a generator ([plugins](plugins.md)) is written by this event like any other; nothing records the generator.
 3. A configuration has three parts:
    - `packages`, the packages the layer adopts (rules 9 to 13);
-   - the **settings** `weight`, `reads`, and `signatures`;
+   - the **settings** `weight`, `reads`, `signatures`, and `capabilities`;
    - the **process configuration**: every other key.
 4. Settings count as they are at an event's position, like rights, and are never frozen with a ticket. For a layer or project X at a position:
    - the event types of weight are those of [identity](identity.md) and every entry of the `weight` lists of the layers of the path of X;
    - the allowed SSH key types are `signatures.ssh` of the top layer ([identity](identity.md));
-   - the project X reads the projects its `reads` names ([tenancy](tenancy.md)).
+   - the project X reads the projects its `reads` names ([tenancy](tenancy.md));
+   - the limits of plugins of X are the `capabilities` of the layers of its path ([plugins](plugins.md)).
 5. `reads` MAY be set only in a project's configuration, `signatures` only in the top layer's; a personal layer holds no settings. A configuration that sets a setting elsewhere MUST be rejected with the code `setting-misplaced`.
 6. Each entry of `reads` MUST name another project of the tenant that exists at the event's position (`reads-invalid`). Reading is not transitive: a project that a named project reads is not read.
 
@@ -48,6 +49,7 @@ This chapter defines the configuration a layer carries, the settings that count 
     1. For each adopted package, its configuration with the value at every pointer of `omit` removed. A pointer of `omit` that names no value MUST be rejected (`omit-without-target`).
     2. The packages of one layer MUST NOT set values at the same pointer or where one pointer is a prefix of the other (`package-conflict`); a layer settles such a conflict with `omit`.
     3. The layer's own process configuration is merged over the packages without any direction: objects key by key, every other value replaced.
+    4. Every plugin the result names takes its resolved form, with the hash of its package ([plugins](plugins.md)); a name that resolves to no plugin is rejected there.
 
     A layer may thereby change anything a package sets. Every value keeps the package it came from as part of its origin (rule 17), unless the layer's own configuration replaced it.
 

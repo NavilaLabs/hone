@@ -12,6 +12,8 @@ An implementation proves its level ([README](README.md#conformance-levels)) with
 | `payloads/`  | Reader | The payloads of the event types                |
 | `events/`    | Reader | The envelope of an event                       |
 | `state/`     | Reader | The state of objects computed from events      |
+| `plugin/`    | Reader | The manifest and the JSON of plugins           |
+| `tree/`      | Node   | The tree hash of packages and working copies   |
 
 An implementation of a level MUST pass every suite of that level and of the levels below it.
 
@@ -41,3 +43,11 @@ An implementation of a level MUST pass every suite of that level and of the leve
 ## State
 
 `schemas/tests/state/<case>.json` holds an object with a `description`, a list `events`, and the expected states. Each entry of `events` is a positioned event ([history](history.md), rule 7) with its `verdict`, `accepted` or `rejected`, for a rejected one its `code`, and for an accepted one the `result` where its chapter defines one ([history](history.md), rule 11); positions count from 1 without gaps. A reader takes the verdicts and results as given. `tickets` maps the ID of every ticket the events name to its state after the last event, which MUST equal the state the implementation computes ([tickets](tickets.md)), compared as data, and matches `schemas/state/ticket.schema.json`.
+
+## Plugin formats
+
+`schemas/tests/plugin/values.json` maps the name of every definition in `schemas/plugin.schema.json` to an object with two non-empty lists: every value of `valid` MUST conform to the definition, every value of `invalid` MUST NOT.
+
+## Tree hash
+
+Every directory of `schemas/tests/tree/` is a tree of files, symbolic links included. `expected.txt` has one line per directory, sorted: its name, a space, and its tree hash ([plugins](plugins.md), rule 7), which an implementation MUST compute.
