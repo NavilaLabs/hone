@@ -112,7 +112,7 @@ Every **device** has a device key of its own. On the first login on a device, th
 **Signatures.** The device signs every event, so every node can follow each event to a device and from the device to the account's SSH key. Events of weight carry, in addition, a fresh signature with the account's SSH key itself:
 
 - granting or using an exception,
-- approving,
+- approving, and setting a document's status,
 - completing a step,
 - changing roles, role assignments, members, or groups,
 - changing a layer's configuration,
@@ -141,39 +141,39 @@ Whoever creates a tenant holds every right on the top layer, including naming wh
 
 **Rights** say what an account may do and see. Each right names the object it acts on (Section 3) and the action, as `<object>.<action>`, so a tenant can be as fine-grained as it wants; roles bundle rights. The protocol defines a fixed list, checked by the core:
 
-| Right                         | Allows                                                                                       |
-| ----------------------------- | -------------------------------------------------------------------------------------------- |
-| `account.create`              | Creating an account                                                                          |
-| `account.manage`              | Registering and revoking other accounts' keys and devices, deactivating accounts             |
-| `layer.read`                  | Reading a layer that is not on one's own path: its configuration, members, groups, and roles |
-| `layer.create`                | Creating a layer below                                                                       |
-| `layer.configure`             | Changing a layer's configuration (Section 6)                                                 |
-| `layer.manage-members`        | Managing a layer's members and groups and assigning roles in it                              |
-| `plugin.approve`              | Approving a plugin package and its capabilities (Section 9)                                  |
-| `exception.grant`             | Granting an exception to the rules of a layer                                                |
-| `project.create`              | Creating a project at a layer                                                                |
-| `project.read`                | Reading a project: its tickets, documents, comments, questions, sessions, and changes        |
-| `ticket.create`               | Starting a ticket                                                                            |
-| `ticket.edit`                 | Changing a ticket's title, description, fields, status, and relations                        |
-| `ticket.move`                 | Moving a ticket to another project (Section 7)                                               |
-| `ticket.extend`               | Adding steps, checks, or required fields to a single ticket (Section 6)                      |
-| `ticket.switch-profile`       | Switching a running ticket to another profile (Section 8)                                    |
-| `ticket.update-configuration` | Switching a running ticket to the current configuration (Section 6)                          |
-| `time.record`                 | Recording time                                                                               |
-| `step.complete`               | Completing a step                                                                            |
-| `step.skip`                   | Skipping a step                                                                              |
-| `variant.approve`             | Approving or rejecting a variant (Section 8)                                                 |
-| `document.create`             | Creating a document                                                                          |
-| `document.edit`               | Editing a document                                                                           |
-| `document.approve`            | Approving a document or requesting changes (Section 11)                                      |
-| `comment.write`               | Opening, answering, resolving, and reopening comment threads                                 |
-| `question.ask`                | Asking and answering questions                                                               |
-| `question.move`               | Moving a question to another holder (Section 11)                                             |
-| `session.write`               | Storing and continuing a ticket's sessions (Section 13)                                      |
-| `change.record`               | Recording changes and their reasons (Section 14)                                             |
-| `check.record`                | Recording the result of a check over a working copy (Section 9)                              |
-| `scope.delete`                | Deleting a scope explicitly (Section 5)                                                      |
-| `checkpoint.provide`          | Providing checkpoints to nodes that join after a deletion (Section 5)                        |
+| Right                         | Allows                                                                                         |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| `account.create`              | Creating an account                                                                            |
+| `account.manage`              | Registering and revoking other accounts' keys and devices, deactivating accounts               |
+| `layer.read`                  | Reading a layer that is not on one's own path: its configuration, members, groups, and roles   |
+| `layer.create`                | Creating a layer below                                                                         |
+| `layer.configure`             | Changing a layer's configuration (Section 6)                                                   |
+| `layer.manage-members`        | Managing a layer's members and groups and assigning roles in it                                |
+| `plugin.approve`              | Approving a plugin package and its capabilities (Section 9)                                    |
+| `exception.grant`             | Granting an exception to the rules of a layer                                                  |
+| `project.create`              | Creating a project at a layer                                                                  |
+| `project.read`                | Reading a project: its tickets, documents, comments, questions, sessions, and changes          |
+| `ticket.create`               | Starting a ticket                                                                              |
+| `ticket.edit`                 | Changing a ticket's title, description, fields, status, and relations                          |
+| `ticket.move`                 | Moving a ticket to another project (Section 7)                                                 |
+| `ticket.extend`               | Adding steps, checks, or required fields to a single ticket (Section 6)                        |
+| `ticket.switch-profile`       | Switching a running ticket to another profile (Section 8)                                      |
+| `ticket.update-configuration` | Switching a running ticket to the current configuration (Section 6)                            |
+| `time.record`                 | Recording time                                                                                 |
+| `step.complete`               | Completing a step                                                                              |
+| `step.skip`                   | Skipping a step                                                                                |
+| `variant.approve`             | Approving or rejecting a variant (Section 8)                                                   |
+| `document.create`             | Creating a document                                                                            |
+| `document.edit`               | Editing a document                                                                             |
+| `document.approve`            | Approving a document or requesting changes (Section 11), setting a binding status (Section 10) |
+| `comment.write`               | Opening, answering, resolving, and reopening comment threads                                   |
+| `question.ask`                | Asking and answering questions                                                                 |
+| `question.move`               | Moving a question to another holder (Section 11)                                               |
+| `session.write`               | Storing and continuing a ticket's sessions (Section 13)                                        |
+| `change.record`               | Recording changes and their reasons (Section 14)                                               |
+| `check.record`                | Recording the result of a check over a working copy (Section 9)                                |
+| `scope.delete`                | Deleting a scope explicitly (Section 5)                                                        |
+| `checkpoint.provide`          | Providing checkpoints to nodes that join after a deletion (Section 5)                          |
 
 Custom rights live in the namespace `x-<name>` (for example `x-deploy`). The core does not interpret them; rule plugins read them (Section 9).
 
@@ -365,6 +365,8 @@ When a ticket starts, its resolved configuration is written into the ticket's sc
 The snapshot is an event of its own beside the ticket's creation, and every node checks it: it must equal the resolved configuration at its position. A ticket started offline while a layer above changed its configuration therefore exists, but its snapshot is rejected. Until a snapshot counts, the ticket has no configuration: statements that need rules, such as completing a step, are rejected, while text, comments, and questions written meanwhile stay. The person confirms the current configuration with a new snapshot, as with a closed round (Section 5).
 
 A change above reaches a running ticket only when an account with `ticket.update-configuration` switches it; the switch writes a new snapshot, the same kind of event, and is visible in the history.
+
+Documents have no snapshot, because they belong to the project and not to a ticket. Their events are judged by the project's resolved configuration at the event's position; "only add and tighten" already keeps existing documents valid.
 
 **Additions to a single ticket.** An account with `ticket.extend` may add steps, checks, or required fields to one running ticket at any time. The addition is an event, becomes part of the ticket's configuration on top of its snapshot, and only adds or tightens, never removes or loosens. Loosening for one ticket is an exception (Section 4). When the ticket switches to a new snapshot, its additions apply again on top of it, while its exceptions lapse visibly, because they loosened values of the old snapshot; they are granted again where still needed.
 
@@ -617,11 +619,11 @@ The **content hash** identifies a document's content, wherever it is stored. It 
 A document begins as a draft (Section 3): readable in its project, without a number, and not approvable. Submitting it gives it its number; from then on its kind's lifecycle applies. A kind has one of two lifecycles:
 
 - **`decided`**: the document has a status from its kind's statuses and can be approved. Examples: spec, decision, test plan.
-- **`living`**: a definition without status that evolves with the code. Example: module.
+- **`living`**: a definition that evolves with the code and is never binding. Example: module. It may have statuses that are never binding, such as `active` and `retired`, so a module that the code no longer has is retired, not deleted.
 
-Statuses are configurable per kind. The protocol knows one property of a status: whether it is **binding**. Every `decided` kind has at least one binding status. `hone/standard` uses `proposed`, `accepted` (binding), `rejected`, and `deprecated`.
+Statuses are configurable per kind. The protocol knows one property of a status: whether it is **binding**. Every `decided` kind has at least one binding status. Setting a binding status needs `document.approve`. `hone/standard` uses `proposed`, `accepted` (binding), `rejected`, and `deprecated`.
 
-A document with a binding status is **never edited again**. A change is a new document that replaces it through the link `supersedes` ("superseded by ADR 12"); the old one is not touched. "Superseded" is never stored: it is computed from the links, so the old document's hash and approvals stay valid, and "what applied when" follows by itself. A superseding document counts when its own status is binding.
+A document that once had a binding status is **never edited again**, even after a later status that is not binding. A change is a new document that replaces it through the link `supersedes` ("superseded by ADR 12"); the old one is not touched. "Superseded" is never stored: it is computed from the links, so the old document's hash and approvals stay valid, and "what applied when" follows by itself. A superseding document counts when its own status is binding.
 
 Only binding documents bind agents and checks. A check such as "changed code needs a binding decision" is therefore a plain check of the state.
 
@@ -658,7 +660,7 @@ A **module** is a named boundary in Ousterhout's sense: an interface behind whic
 
 ### Editing together
 
-Documents in hone are edited **live**: every edit is an event that names the state it was made on and the passage it replaces. Edits apply in the order of their positions (Section 5), so every node reaches the same text. When the passage an edit replaces was changed since the state it names, the edits conflict: hone keeps both versions and asks a person to decide. Two people typing in the same paragraph collide only when they change the same passage. Offline edits are no special case: they get their positions on reconnect and merge the same way.
+Documents in hone are edited **live**: every edit is an event that names the state it was made on and the passage it replaces. Edits apply in the order of their positions (Section 5), so every node reaches the same text. When the passage an edit replaces was changed since the state it names, the edits conflict: the later edit is rejected and stays visible in the history with its text, so hone keeps both versions and a person decides with a new edit. Two people typing in the same paragraph collide only when they change the same passage. Offline edits are no special case: they get their positions on reconnect and merge the same way.
 
 **Overlapping work.** When several tickets work on the same document or the same code, which follows from recorded changes (Section 14) and the working state of running steps, hone warns. It does not block unless a layer switches on a check that does. Contradictions in content are for the review to catch.
 
