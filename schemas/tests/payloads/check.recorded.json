@@ -27,7 +27,7 @@
     },
     {
       "check": {
-        "plugin": "hone/core/git",
+        "plugin": "hone/git/facts",
         "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
         "params": {}
       },
@@ -81,7 +81,7 @@
     },
     {
       "check": {
-        "plugin": "hone/core/git",
+        "plugin": "hone/git/facts",
         "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
         "params": {}
       },
@@ -91,7 +91,7 @@
     },
     {
       "check": {
-        "plugin": "hone/core/git",
+        "plugin": "hone/git/facts",
         "package": "sha256:4c73a6f90aafbde4ad3f17fc8c9d20cf3ce9001cbaa70fcd3ac6acdef445f359",
         "params": {}
       },

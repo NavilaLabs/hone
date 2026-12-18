@@ -49,7 +49,7 @@
                   "before-start": {},
                   "before-complete": {}
                 },
-                "done": {},
+                "done": { "min": 1 },
                 "outcomes": {},
                 "skip": {
                   "allowed": true,
@@ -70,7 +70,7 @@
                   "before-start": {},
                   "before-complete": {}
                 },
-                "done": {},
+                "done": { "min": 1 },
                 "outcomes": {
                   "changes-requested": {
                     "next": "implementation"
@@ -95,7 +95,7 @@
                   "before-start": {},
                   "before-complete": {}
                 },
-                "done": {},
+                "done": { "min": 1 },
                 "outcomes": {},
                 "skip": {
                   "allowed": true,
@@ -131,14 +131,14 @@
             "required-steps": [],
             "slots": {
               "before-start": {
-                "plugin": "hone/core/before-start",
+                "plugin": "hone/core/recorded",
                 "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                 "params": {}
               },
               "done": {
                 "plugin": "hone/core/done",
                 "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
-                "params": {}
+                "params": { "min": 1 }
               },
               "next": {
                 "plugin": "hone/core/next",

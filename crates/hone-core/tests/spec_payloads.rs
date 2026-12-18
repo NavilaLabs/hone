@@ -1,7 +1,9 @@
 //! The payload test cases (`schemas/tests/payloads/`), where every event type with a payload
 //! schema under `schemas/events/` has valid and invalid payloads, the event test cases
 //! (`schemas/tests/events/`) of `spec/history.md`, the values of the plugin formats
-//! (`schemas/tests/plugin/`), and the shape of the state test cases (`schemas/tests/state/`).
+//! (`schemas/tests/plugin/`), the shape of the state test cases (`schemas/tests/state/`), the
+//! manifest of `hone/core` (`schemas/packages/hone/core/`), and the shape of its rule test cases
+//! (`schemas/tests/rules/`).
 
 use std::path::{Path, PathBuf};
 
@@ -178,6 +180,62 @@ fn events_follow_the_envelope_and_their_payload() {
     );
 }
 
+/// Checks a list of positioned events with verdicts, as state and rule test cases hold them, and
+/// returns the time of the last one.
+fn check_history<'a>(
+    registry: &jsonschema::Registry<'_>,
+    name: &str,
+    events: &'a Value,
+) -> &'a str {
+    let mut previous_time = "";
+    for (index, positioned) in events.as_array().expect("events").iter().enumerate() {
+        assert_eq!(
+            positioned["position"],
+            index + 1,
+            "{name}: positions from 1 without gaps"
+        );
+        let time = positioned["time"].as_str().expect("time");
+        assert!(
+            time >= previous_time,
+            "{name}: time goes back at {}",
+            index + 1
+        );
+        previous_time = time;
+        match positioned["verdict"].as_str() {
+            Some("accepted") => assert!(positioned.get("code").is_none(), "{name}: code"),
+            Some("rejected") => {
+                assert!(positioned["code"].is_string(), "{name}: code");
+                assert!(positioned.get("result").is_none(), "{name}: result");
+            }
+            _ => panic!("{name}: verdict at {}", index + 1),
+        }
+        if let Some(result) = positioned.get("result") {
+            assert_eq!(
+                positioned["event"]["type"],
+                "step.stated",
+                "{name}: only the done rule has a result, at {}",
+                index + 1
+            );
+            check_done_result(name, result);
+        }
+        assert_eq!(
+            check_event(registry, &positioned["event"]),
+            None,
+            "{name}: event at {}",
+            index + 1
+        );
+    }
+    previous_time
+}
+
+fn check_done_result(name: &str, result: &Value) {
+    let object = result.as_object().expect("result is an object");
+    assert!(
+        object.len() == 1 && object["outcome"].is_string(),
+        "{name}: a result names only an outcome"
+    );
+}
+
 /// Checks the shape of a state test case: positioned events with verdicts and results, and the expected
 /// state of every ticket. The states themselves are computed by an implementation, not here.
 #[test]
@@ -192,59 +250,191 @@ fn state_cases_are_well_formed() {
     for name in cases {
         let case = json(&schemas().join(format!("tests/state/{name}.json")));
         assert!(case["description"].is_string(), "{name}: description");
-        let mut previous_time = "";
-        for (index, positioned) in case["events"]
-            .as_array()
-            .expect("events")
-            .iter()
-            .enumerate()
-        {
-            assert_eq!(
-                positioned["position"],
-                index + 1,
-                "{name}: positions from 1 without gaps"
-            );
-            let time = positioned["time"].as_str().expect("time");
-            assert!(
-                time >= previous_time,
-                "{name}: time goes back at {}",
-                index + 1
-            );
-            previous_time = time;
-            match positioned["verdict"].as_str() {
-                Some("accepted") => assert!(positioned.get("code").is_none(), "{name}: code"),
-                Some("rejected") => {
-                    assert!(positioned["code"].is_string(), "{name}: code");
-                    assert!(positioned.get("result").is_none(), "{name}: result");
-                }
-                _ => panic!("{name}: verdict at {}", index + 1),
-            }
-            if let Some(result) = positioned.get("result") {
-                assert_eq!(
-                    positioned["event"]["type"],
-                    "step.stated",
-                    "{name}: only the done rule has a result, at {}",
-                    index + 1
-                );
-                let object = result.as_object().expect("result is an object");
-                assert!(
-                    object.len() == 1 && object["outcome"].is_string(),
-                    "{name}: a result names only an outcome, at {}",
-                    index + 1
-                );
-            }
-            assert_eq!(
-                check_event(&registry, &positioned["event"]),
-                None,
-                "{name}: event at {}",
-                index + 1
-            );
-        }
+        check_history(&registry, &name, &case["events"]);
         let tickets = case["tickets"].as_object().expect("tickets");
         assert!(!tickets.is_empty(), "{name}: tickets");
         for (ticket, expected) in tickets {
             assert!(state.is_valid(expected), "{name}: state of {ticket}");
             assert_eq!(expected["ticket"], **ticket, "{name}: key of {ticket}");
+        }
+    }
+}
+
+/// The manifest of `hone/core`, checked against `#/$defs/Manifest` and the rules of a valid
+/// manifest that a schema cannot state.
+fn core_manifest(registry: &jsonschema::Registry<'_>) -> Value {
+    let path = schemas().join("packages/hone/core/manifest.yaml");
+    let bytes = std::fs::read(&path).expect("manifest of hone/core");
+    let manifest = hone_core::parse_yaml(&bytes)
+        .unwrap_or_else(|error| panic!("manifest: {:?}", error.violations));
+    let id = json(&schemas().join("plugin.schema.json"))["$id"]
+        .as_str()
+        .expect("$id")
+        .to_owned();
+    let validator = jsonschema::draft202012::options()
+        .with_registry(registry)
+        .build(&serde_json::json!({ "$ref": format!("{id}#/$defs/Manifest") }))
+        .expect("Manifest");
+    assert!(validator.is_valid(&manifest), "manifest of hone/core");
+    assert_eq!(manifest["name"], "hone/core");
+    for (plugin, definition) in manifest["plugins"].as_object().expect("plugins") {
+        let mut requested: Vec<&String> = definition["capabilities"]
+            .as_object()
+            .expect("capabilities")
+            .keys()
+            .collect();
+        requested.sort();
+        assert_eq!(requested, ["fuel", "memory"], "{plugin}: a rule");
+        let params = &definition["params"];
+        jsonschema::draft202012::new(params)
+            .unwrap_or_else(|error| panic!("{plugin}: params schema: {error}"));
+        assert_eq!(params["type"], "object", "{plugin}: params of an object");
+    }
+    manifest
+}
+
+#[test]
+fn core_manifest_is_valid() {
+    core_manifest(&registry());
+}
+
+/// The slots a standard plugin is called in, and whether it judges a recorded check (`check`)
+/// or is itself a check of a step (`label` only).
+fn slots_of(plugin: &str) -> (&'static [&'static str], bool, bool) {
+    match plugin {
+        "select" => (&["select"], false, false),
+        "next" => (&["next"], false, false),
+        "done" => (&["done"], false, false),
+        "variants" => (&["variants"], false, false),
+        "fields" => (&["fields"], false, false),
+        "recorded" => (&["before-start", "before-complete"], true, true),
+        "unblocked" => (&["before-start", "before-complete"], true, false),
+        other => panic!("no slots known for {other}"),
+    }
+}
+
+/// Checks the shape of the rule test cases (`schemas/tests/rules/<plugin>/`): the history, the
+/// input of the rule, the parameters against the manifest of `hone/core`, and the expected
+/// verdict. The verdicts themselves are computed by the plugins, not here.
+#[test]
+fn rule_cases_are_well_formed() {
+    let registry = registry();
+    let manifest = core_manifest(&registry);
+    let id = json(&schemas().join("plugin.schema.json"))["$id"]
+        .as_str()
+        .expect("$id")
+        .to_owned();
+    let rule_input = jsonschema::draft202012::options()
+        .with_registry(&registry)
+        .build(&serde_json::json!({ "$ref": format!("{id}#/$defs/RuleInput") }))
+        .expect("RuleInput");
+    let plugins = manifest["plugins"].as_object().expect("plugins");
+    let directory = schemas().join("tests/rules");
+    let mut tested: Vec<String> = std::fs::read_dir(&directory)
+        .expect("rule cases")
+        .map(|entry| {
+            entry
+                .expect("directory entry")
+                .file_name()
+                .to_string_lossy()
+                .into_owned()
+        })
+        .collect();
+    tested.sort();
+    let mut defined: Vec<String> = plugins.keys().cloned().collect();
+    defined.sort();
+    assert_eq!(defined, tested, "every plugin of hone/core has cases");
+    for (plugin, definition) in plugins {
+        let params_schema = &definition["params"];
+        let params_validator = jsonschema::draft202012::new(params_schema).expect("params schema");
+        let (slots, labelled, judges_check) = slots_of(plugin);
+        let cases = names(&directory.join(plugin), ".json");
+        assert!(!cases.is_empty(), "{plugin}: no cases");
+        for case_name in cases {
+            let name = format!("{plugin}/{case_name}");
+            let case = json(&directory.join(plugin).join(format!("{case_name}.json")));
+            assert!(case["description"].is_string(), "{name}: description");
+            let last_time = check_history(&registry, &name, &case["events"]);
+            let input = &case["input"];
+            assert!(rule_input.is_valid(input), "{name}: input is no RuleInput");
+            let judged = &input["event"];
+            assert_eq!(
+                judged["position"],
+                case["events"].as_array().expect("events").len() + 1,
+                "{name}: the judged event follows the history"
+            );
+            assert!(
+                judged["time"].as_str().expect("time") >= last_time,
+                "{name}: time of the judged event"
+            );
+            assert_eq!(
+                check_event(&registry, &judged["event"]),
+                None,
+                "{name}: judged event"
+            );
+            let slot = input["slot"].as_str().expect("slot");
+            assert!(slots.contains(&slot), "{name}: slot {slot}");
+            assert_eq!(input.get("label").is_some(), labelled, "{name}: label");
+            assert_eq!(input.get("check").is_some(), judges_check, "{name}: check");
+            let params = &input["params"];
+            assert!(params_validator.is_valid(params), "{name}: params");
+            if let Some(properties) = params_schema["properties"].as_object() {
+                for (key, property) in properties {
+                    if property.get("default").is_some() {
+                        assert!(
+                            params.get(key).is_some(),
+                            "{name}: default of {key} written out"
+                        );
+                    }
+                }
+            }
+            let configuration = &input["configuration"];
+            let named = if labelled {
+                let step = judged["event"]["payload"]["step"].as_str().expect("step");
+                let label = input["label"].as_str().expect("label");
+                let entry = &configuration["steps"][step]["checks"][slot][label];
+                if judges_check {
+                    assert_eq!(*entry, input["check"], "{name}: check of the step");
+                    configuration["slots"][slot].clone()
+                } else {
+                    entry.clone()
+                }
+            } else {
+                configuration["slots"][slot].clone()
+            };
+            assert_eq!(
+                named["plugin"],
+                format!("hone/core/{plugin}"),
+                "{name}: plugin"
+            );
+            if !labelled || !judges_check {
+                if slot == "done" {
+                    let step = judged["event"]["payload"]["step"].as_str().expect("step");
+                    assert_eq!(
+                        configuration["steps"][step]["done"], *params,
+                        "{name}: the done rule gets the step's done"
+                    );
+                } else {
+                    assert_eq!(named["params"], *params, "{name}: params as configured");
+                }
+            }
+            let expected = &case["expected"];
+            match expected["verdict"].as_str() {
+                Some("accepted") => {
+                    assert!(expected.get("codes").is_none(), "{name}: codes");
+                    if let Some(result) = expected.get("result") {
+                        assert_eq!(slot, "done", "{name}: only the done rule has a result");
+                        check_done_result(&name, result);
+                    }
+                }
+                Some("rejected") => {
+                    assert!(expected.get("result").is_none(), "{name}: result");
+                    let codes = expected["codes"].as_array().expect("codes");
+                    assert!(!codes.is_empty(), "{name}: at least one code");
+                    assert!(codes.iter().all(Value::is_string), "{name}: codes");
+                }
+                _ => panic!("{name}: expected verdict"),
+            }
         }
     }
 }

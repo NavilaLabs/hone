@@ -1,0 +1,156 @@
+name: hone/core
+version: 0.1.0
+protocol: 1
+description: The standard plugins of every slot and the role every member holds by default.
+authors:
+  - hone contributors
+license: MIT OR Apache-2.0
+roles:
+  member:
+    description: Every right except granting exceptions.
+    rights:
+      - account.create
+      - account.manage
+      - layer.read
+      - layer.create
+      - layer.configure
+      - layer.manage-members
+      - plugin.approve
+      - project.create
+      - project.read
+      - ticket.create
+      - ticket.edit
+      - ticket.move
+      - ticket.extend
+      - ticket.switch-profile
+      - ticket.update-configuration
+      - time.record
+      - step.complete
+      - step.skip
+      - variant.approve
+      - document.create
+      - document.edit
+      - document.approve
+      - comment.write
+      - question.ask
+      - question.move
+      - session.write
+      - change.record
+      - check.record
+      - scope.delete
+      - checkpoint.provide
+plugins:
+  select:
+    description: Chooses a ticket's profile by the selection rules of its configuration.
+    params:
+      type: object
+      additionalProperties: false
+    capabilities:
+      fuel:
+        value: 100000000
+        reason: Reads the ticket's fields from its history.
+      memory:
+        value: 16777216
+        reason: Holds the ticket's history and configuration.
+  next:
+    description: Lets a step start once the required steps before it are settled, or when an outcome sent the work back to it.
+    params:
+      type: object
+      additionalProperties: false
+    capabilities:
+      fuel:
+        value: 100000000
+        reason: Reads the rounds of every step of the ticket.
+      memory:
+        value: 16777216
+        reason: Holds the ticket's history and configuration.
+  recorded:
+    description: Counts a recorded result of a check of a step when it passes for the event's working copy.
+    params:
+      type: object
+      properties:
+        by:
+          description: The accounts whose results count; absent, every account's.
+          type: array
+          uniqueItems: true
+          minItems: 1
+          items:
+            type: string
+            pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          tighten: subset
+      additionalProperties: false
+    capabilities:
+      fuel:
+        value: 100000000
+        reason: Reads the recorded results of the project.
+      memory:
+        value: 16777216
+        reason: Holds the recorded results of the project.
+  done:
+    description: Decides whether a statement completes a step, and with which outcome.
+    params:
+      type: object
+      properties:
+        min:
+          description: How many accounts at least state that the step is done.
+          type: integer
+          minimum: 1
+          default: 1
+          tighten: higher
+      additionalProperties: false
+    capabilities:
+      fuel:
+        value: 100000000
+        reason: Reads the statements and assignments of the step.
+      memory:
+        value: 16777216
+        reason: Holds the ticket's history and configuration.
+  variants:
+    description: Requires a choice between the variants of a step before it completes, and reasons for rejecting where the step requires them.
+    params:
+      type: object
+      additionalProperties: false
+    capabilities:
+      fuel:
+        value: 100000000
+        reason: Reads the variants of the ticket.
+      memory:
+        value: 16777216
+        reason: Holds the ticket's history and configuration.
+  fields:
+    description: Checks a ticket's fields against their definitions and required fields.
+    params:
+      type: object
+      additionalProperties: false
+    capabilities:
+      fuel:
+        value: 100000000
+        reason: Reads the ticket's fields and the accounts of the tenant.
+      memory:
+        value: 16777216
+        reason: Holds the ticket's history and configuration.
+  unblocked:
+    description: Holds up a step while a ticket that blocks the ticket has none of the given statuses.
+    params:
+      type: object
+      required:
+        - statuses
+      properties:
+        statuses:
+          description: The statuses at which a blocking ticket no longer blocks.
+          type: array
+          uniqueItems: true
+          minItems: 1
+          items:
+            type: string
+            maxLength: 64
+            pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          tighten: subset
+      additionalProperties: false
+    capabilities:
+      fuel:
+        value: 100000000
+        reason: Reads the links and statuses of the tickets of the project.
+      memory:
+        value: 16777216
+        reason: Holds the links and statuses of the tickets of the project.
