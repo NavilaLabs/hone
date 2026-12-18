@@ -43,7 +43,7 @@ Everything that happens in hone is an event. This chapter defines the envelope o
     3. the signatures and the account ([identity](identity.md));
     4. the rights ([tenancy](tenancy.md));
     5. the rules of the core named in the chapters, such as "only add and tighten" ([configuration](configuration.md));
-    6. the rule plugins of the ticket's configuration ([plugins](plugins.md)).
+    6. the rule plugins of the configuration the event is judged by ([configuration](configuration.md), [documents](documents.md), [plugins](plugins.md)).
 13. A rejected event keeps its position and stays visible with its code, but it does not change the state of any object. A later event that relied on it is judged at its own position like any other. No node resubmits an event; submitting again is an account's decision and writes a new event.
 
 ## Scopes
@@ -71,7 +71,7 @@ Everything that happens in hone is an event. This chapter defines the envelope o
 
 ## Numbers
 
-17. A ticket, a question, and a document begin as a **draft**: an event in the project's scope that names the object's ID creates its scope, without a number. Everything else about the object is written in the object's own scope. **Submitting** it writes the **number record**, an event in the project's scope that names the object's ID and, for a document, its kind; each chapter names the events that are number records of its objects. A draft is never judged by the configuration of its object; submitting it is.
+17. A ticket, a question, and a document begin as a **draft**: an event in the project's scope that names the object's ID creates its scope, without a number. Everything else about the object is written in the object's own scope. **Submitting** it writes the **number record**, an event in the project's scope that names the object's ID; a document's kind is the one its draft names. Each chapter names the events that are number records of its objects. A draft is never judged by the configuration of its object, except that a document's draft names a kind of it ([documents](documents.md)); submitting it is.
 18. The number of an object is 1 plus the number of accepted number records of the same counter before its record's position: tickets and questions per project, documents per project and document kind ([data](data.md)). A record that is rejected gets no number and takes none. A number is never given again, also after the object is deleted or moved. An object that arrives from another project gets a number of the target's counter by its arrival record ([tickets](tickets.md)).
 
 ## Deleting

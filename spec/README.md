@@ -34,7 +34,7 @@ An implementation claims one level and proves it with the test cases of that lev
 | [Workflow](workflow.md)                 | Steps, profiles, selection, order, outcomes, rounds, skipping, variants, facts   | 8       | Written |
 | [Plugins](plugins.md)                   | Plugins, packages, approvals, capabilities, rules, the query, checks, generators | 6, 9    | Written |
 | [Standard plugins](standard-plugins.md) | The plugins of `hone/core`: parameters, behaviour, codes                         | 8, 9    | Written |
-| Documents                               | Kinds, storage, content hash, lifecycle, templates, links, anchors, editing      | 10      | Planned |
+| [Documents](documents.md)               | Kinds, storage, content hash, lifecycle, templates, links, anchors, editing      | 10      | Written |
 | Discussion                              | Approvals, comment threads, mentions, questions                                  | 11      | Planned |
 | Sources                                 | Sources with a fixed state, copies of web pages                                  | 12      | Planned |
 | Agents                                  | Sessions and what agents leave in a project                                      | 13      | Planned |

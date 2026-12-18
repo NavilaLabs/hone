@@ -60,7 +60,7 @@ This chapter defines who acts: accounts, their SSH keys, devices and their certi
     7. the account is deactivated at the position: `account-deactivated`.
 20. **Events of weight** carry the `account` signature in addition to the device's. They are:
     - granting or using an exception,
-    - approving a document or a variant, requesting changes, and choosing a variant,
+    - approving a document or a variant, requesting changes, choosing a variant, and setting a document's status,
     - a statement that a step is done,
     - changing roles, role assignments, members, or groups,
     - changing a layer's configuration,

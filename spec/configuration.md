@@ -82,7 +82,7 @@ This chapter defines the configuration a layer carries, the settings that count 
 21. The **snapshot** of a ticket is the configuration of its latest accepted `ticket.configured`. A ticket without one has no configuration: an event that the ticket's configuration judges MUST then be rejected with the code `configuration-missing`. Every chapter names the events its rules judge by the configuration; all other events of the ticket, such as text and comments, are judged without it.
 22. `ticket.extended` adds to or tightens one ticket's configuration, in the ticket's scope. It needs `ticket.extend` on the project and a ticket with a snapshot (`configuration-missing`). Merging its addition as the lower value into the ticket's configuration at the event's position MUST report no conflict (`loosens`).
 23. The **configuration of a ticket** at a position is its snapshot, with every accepted `ticket.extended` of the ticket merged into it as a lower value in the order of their positions, those before the latest snapshot included, and then the exceptions in force ([tenancy](tenancy.md)). Values an addition sets have the ticket's project as their origin. An addition that conflicts with a later snapshot keeps the snapshot's value; the conflict is reported.
-24. Rules judge a ticket's events only by the configuration of the ticket and the settings at the event's position. Neither reads a layer's process configuration.
+24. Rules judge a ticket's events only by the configuration of the ticket and the settings at the event's position. Neither reads a layer's process configuration. A document has no snapshot; its events are judged by the configuration of its project ([documents](documents.md)).
 
 ## Codes
 

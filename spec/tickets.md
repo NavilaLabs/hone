@@ -18,7 +18,7 @@ This chapter defines tickets: drafts and submitting, fields and their configurat
    | Field         | Value                                                                                     |
    | ------------- | ----------------------------------------------------------------------------------------- |
    | `title`       | One line of text: a non-empty string without a line break                                 |
-   | `description` | Markdown, edited live with the edit events of [documents](documents.md)                   |
+   | `description` | Markdown, edited live with `text.edited` ([documents](documents.md))                      |
    | `status`      | The name of a status of the ticket's configuration (rule 12)                              |
    | `priority`    | The name of a priority of the ticket's configuration (rule 13)                            |
    | `responsible` | The accounts responsible for the ticket as a whole: a non-empty list of unique IDs        |
@@ -79,7 +79,7 @@ This chapter defines tickets: drafts and submitting, fields and their configurat
 
 ## Judging fields
 
-15. The **values** of a ticket's fields at a position follow from its accepted `ticket.updated` events in the order of their positions, its description from its edit events.
+15. The **values** of a ticket's fields at a position follow from its accepted `ticket.updated` events in the order of their positions, its description from its `text.edited` events ([documents](documents.md)).
 16. The slot `fields` ([plugins](plugins.md)) judges `ticket.submitted`, every `ticket.updated` that rule 7 judges by the configuration, and every statement that a step is done ([workflow](workflow.md)). The standard plugin of `hone/core` ([standard plugins](standard-plugins.md)) applies, against the ticket's configuration:
     - every value set is a value of its field (rules 5 and 10); a status or a priority is a name of the configuration; a field without a definition other than a standard field is unknown (`field-unknown`), any other mismatch is `field-invalid`, and an `account` value or a `responsible` entry that names no account of the tenant is `field-invalid`;
     - at `ticket.submitted`, every field whose `required.submitted` is `true` has a value (`field-missing`);
@@ -88,7 +88,7 @@ This chapter defines tickets: drafts and submitting, fields and their configurat
 
 ## Links
 
-17. A **link** goes from a source object to a target: `link.added` adds it, `link.removed` removes it. Both are written in the scope of the source object, which is thereby the source, and name the link type and the target's ID. Only the forward direction is stored; the reverse is computed. A link is identified by its source, type, and target: adding one that exists is rejected (`link-exists`), removing one that does not is rejected (`link-unknown`), and a link from an object to itself is rejected (`link-self`).
+17. A **link** goes from a source object to a target: `link.added` adds it, `link.removed` removes it. Both are written in the scope of the source object, which is thereby the source, and name the link type and the target's ID, or for the type `code` an anchor ([documents](documents.md)). Only the forward direction is stored; the reverse is computed. A link is identified by its source, type, and target: adding one that exists is rejected (`link-exists`), removing one that does not is rejected (`link-unknown`), and a link from an object to itself is rejected (`link-self`).
 18. The link types of these events are the **navigation links**: `parent`, `blocks`, `duplicates`, and `relates`, and the extensions `x-<name>`. `parent`, `blocks`, and `duplicates` are **ticket relations**: their source MUST be a ticket (`link-type-invalid`) and their target is a ticket. The links that carry a document's statement are part of its content ([documents](documents.md)), and further navigation links are defined there.
 19. A link stores only the target's ID, so it stays valid when the target moves. A target in another project of the tenant is shown, never checked, except in a project the source's project reads ([configuration](configuration.md)); whoever may not read the target sees only that a linked object exists. A link is data: whether `blocks` holds anything up is a check a layer switches on, such as `hone/core/unblocked` ([standard plugins](standard-plugins.md)).
 20. Adding and removing a link of a ticket needs `ticket.edit` on the project; the chapter of every other source object names its right. Links are not judged by the ticket's configuration.

@@ -12,6 +12,7 @@ An implementation proves its level ([README](README.md#conformance-levels)) with
 | `payloads/`  | Reader | The payloads of the event types                |
 | `events/`    | Reader | The envelope of an event                       |
 | `state/`     | Reader | The state of objects computed from events      |
+| `hash/`      | Reader | The content hash of documents                  |
 | `plugin/`    | Reader | The manifest and the JSON of plugins           |
 | `tree/`      | Node   | The tree hash of packages and working copies   |
 | `rules/`     | Node   | The verdicts of the standard plugins           |
@@ -43,7 +44,11 @@ An implementation of a level MUST pass every suite of that level and of the leve
 
 ## State
 
-`schemas/tests/state/<case>.json` holds an object with a `description`, a list `events`, and the expected states. Each entry of `events` is a positioned event ([history](history.md), rule 7) with its `verdict`, `accepted` or `rejected`, for a rejected one its `code`, and for an accepted one the `result` where its chapter defines one ([history](history.md), rule 11); positions count from 1 without gaps. A reader takes the verdicts and results as given. `tickets` maps the ID of every ticket the events name to its state after the last event, which MUST equal the state the implementation computes ([tickets](tickets.md)), compared as data, and matches `schemas/state/ticket.schema.json`.
+`schemas/tests/state/<case>.json` holds an object with a `description`, a list `events`, and the expected states. Each entry of `events` is a positioned event ([history](history.md), rule 7) with its `verdict`, `accepted` or `rejected`, for a rejected one its `code`, and for an accepted one the `result` where its chapter defines one ([history](history.md), rule 11); positions count from 1 without gaps. A reader takes the verdicts and results as given. `tickets` maps the ID of every ticket the events name to its state after the last event, which MUST equal the state the implementation computes ([tickets](tickets.md)), compared as data, and matches `schemas/state/ticket.schema.json`; `documents` does the same for every document the events name ([documents](documents.md)), with `schemas/state/document.schema.json`. A case without tickets or without documents leaves out its member.
+
+## Content hash
+
+`schemas/tests/hash/<case>.json` holds an object with a `description`, a document's `content` (`fields`, statement `links`, and the `body` as written), and its `hash`, which an implementation MUST compute ([documents](documents.md), rule 12).
 
 ## Plugin formats
 

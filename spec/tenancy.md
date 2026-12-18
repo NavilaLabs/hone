@@ -70,7 +70,7 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 | `variant.approve`             | Approving or rejecting a variant                                                                  |
 | `document.create`             | Creating a document                                                                               |
 | `document.edit`               | Editing a document                                                                                |
-| `document.approve`            | Approving a document or requesting changes                                                        |
+| `document.approve`            | Approving a document or requesting changes, and setting a binding status                          |
 | `comment.write`               | Opening, answering, resolving, and reopening comment threads                                      |
 | `question.ask`                | Asking and answering questions                                                                    |
 | `question.move`               | Moving a question to another holder                                                               |
