@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/config/resolved.schema.json",
   "title": "Resolved configuration",
-  "description": "The process configuration of a ticket, resolved from the layers of its path and its creator's personal layer, with every default written out (spec/configuration.md). It holds no settings and no origins. The parts other than `fields`, `statuses`, `priorities`, `steps`, `profiles`, `select`, `required-steps`, `slots`, and `languages` get their shape in the chapters named in layer.schema.json.",
+  "description": "The process configuration of a ticket, resolved from the layers of its path and its creator's personal layer, with every default written out (spec/configuration.md). It holds no settings and no origins. The parts other than `fields`, `statuses`, `priorities`, `steps`, `profiles`, `select`, `required-steps`, `slots`, `languages`, and `agents` get their shape in the chapters named in layer.schema.json.",
   "type": "object",
   "required": [
     "kinds",
@@ -197,7 +197,10 @@
         "$ref": "#/$defs/PluginUse"
       }
     },
-    "agents": true
+    "agents": {
+      "$ref": "layer.schema.json#/$defs/Agents",
+      "default": {}
+    }
   },
   "patternProperties": {
     "^x-": true

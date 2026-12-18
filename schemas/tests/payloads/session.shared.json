@@ -1,0 +1,163 @@
+{
+  "valid": [
+    {
+      "agent": {
+        "product": "Claude Code"
+      }
+    },
+    {
+      "agent": {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      },
+      "conversation": {
+        "format": "claude-code-jsonl",
+        "content": "{\"type\":\"user\",\"message\":\"Fix the login.\"}\n"
+      },
+      "removed": 2,
+      "decisions": ["Tokens are refreshed on the server."],
+      "questions": ["019b2c64-0000-7000-8000-000000000001"],
+      "files": [
+        {
+          "path": "src/auth/login.rs"
+        },
+        {
+          "repository": "webshop",
+          "path": "src/auth/token.rs"
+        }
+      ],
+      "sources": [
+        {
+          "page": "019b2c65-0000-7000-8000-000000000001",
+          "quote": "Runtime::block_on"
+        },
+        {
+          "session": "019b2c66-0000-7000-8000-000000000002"
+        }
+      ],
+      "ended": true
+    }
+  ],
+  "invalid": [
+    {},
+    {
+      "agent": {}
+    },
+    {
+      "agent": {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      },
+      "conversation": {
+        "product": "Claude Code",
+        "format": "claude-code-jsonl",
+        "content": "x"
+      }
+    },
+    {
+      "agent": {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      },
+      "conversation": {
+        "format": "claude-code-jsonl"
+      }
+    },
+    {
+      "agent": {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      },
+      "conversation": {
+        "format": "claude-code-jsonl",
+        "content": ""
+      }
+    },
+    {
+      "agent": {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      },
+      "removed": 0
+    },
+    {
+      "agent": {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      },
+      "decisions": []
+    },
+    {
+      "agent": {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      },
+      "decisions": [""]
+    },
+    {
+      "agent": {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      },
+      "questions": [
+        "019b2c64-0000-7000-8000-000000000001",
+        "019b2c64-0000-7000-8000-000000000001"
+      ]
+    },
+    {
+      "agent": {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      },
+      "files": [
+        {
+          "glob": "src/**"
+        }
+      ]
+    },
+    {
+      "agent": {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      },
+      "files": [
+        {
+          "path": "../secret"
+        }
+      ]
+    },
+    {
+      "agent": {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      },
+      "files": [
+        {
+          "path": "src/a.rs",
+          "symbol": "main"
+        }
+      ]
+    },
+    {
+      "agent": {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      },
+      "sources": []
+    },
+    {
+      "agent": {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      },
+      "ended": false
+    },
+    {
+      "agent": {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      },
+      "session": "019b2c66-0000-7000-8000-000000000001"
+    }
+  ]
+}

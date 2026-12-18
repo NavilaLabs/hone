@@ -199,6 +199,37 @@
           }
         }
       }
+    },
+    {
+      "configuration": {
+        "sessions": {
+          "conversation": false
+        },
+        "agents": {
+          "instructions": [
+            {
+              "title": "Coding rules",
+              "text": "Run cargo test before you state that a step is done."
+            }
+          ],
+          "skills": {
+            "review": {
+              "description": "Use when reviewing a change.",
+              "text": "Read the diff, then the tests.",
+              "files": {
+                "references/checklist.md": "- Names\n- Tests\n",
+                "scripts/lint.sh": "cargo clippy --all-targets -- -D warnings\n"
+              }
+            }
+          },
+          "profiles": {
+            "tester": {
+              "description": "Writes tests first.",
+              "text": "You write a failing test before any code."
+            }
+          }
+        }
+      }
     }
   ],
   "invalid": [
@@ -1494,6 +1525,98 @@
           "working-copy": {
             "plugin": "hone/core/recorded"
           }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "sessions": {
+          "conversation": "no"
+        }
+      }
+    },
+    {
+      "configuration": {
+        "sessions": {
+          "messages": false
+        }
+      }
+    },
+    {
+      "configuration": {
+        "agents": {
+          "instructions": [
+            {
+              "text": "No title."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "configuration": {
+        "agents": {
+          "instructions": []
+        }
+      }
+    },
+    {
+      "configuration": {
+        "agents": {
+          "skills": {
+            "review": {
+              "text": "No description."
+            }
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "agents": {
+          "skills": {
+            "review": {
+              "description": "d",
+              "text": "t",
+              "files": {
+                "../outside.md": "x"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "agents": {
+          "skills": {
+            "Review": {
+              "description": "d",
+              "text": "t"
+            }
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "agents": {
+          "profiles": {
+            "tester": {
+              "description": "d",
+              "text": "t",
+              "files": {
+                "a.md": "x"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "configuration": {
+        "agents": {
+          "hooks": {}
         }
       }
     }

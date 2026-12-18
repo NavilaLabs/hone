@@ -16,22 +16,8 @@
       "$ref": "../common.schema.json#/$defs/Anchor"
     },
     "source": {
-      "description": "A source, or a session; without it, the event's account is the source.",
-      "oneOf": [
-        {
-          "$ref": "../common.schema.json#/$defs/Source"
-        },
-        {
-          "type": "object",
-          "required": ["session"],
-          "properties": {
-            "session": {
-              "$ref": "../common.schema.json#/$defs/Id"
-            }
-          },
-          "additionalProperties": false
-        }
-      ]
+      "description": "A source; without it, the event's account is the source.",
+      "$ref": "../common.schema.json#/$defs/Source"
     }
   },
   "patternProperties": {

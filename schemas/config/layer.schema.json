@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/config/layer.schema.json",
   "title": "Configuration of a layer",
-  "description": "The whole configuration of one layer, project, or personal layer, as `layer.configured` writes it (spec/configuration.md). The keyword `tighten` names the direction in which a lower layer may change a value set above; a value without it is fixed. The parts of the process configuration other than `fields`, `statuses`, `priorities`, `steps`, `profiles`, `select`, `required-steps`, `slots`, and `languages` get their shape in the chapters named in their descriptions.",
+  "description": "The whole configuration of one layer, project, or personal layer, as `layer.configured` writes it (spec/configuration.md). The keyword `tighten` names the direction in which a lower layer may change a value set above; a value without it is fixed. The parts of the process configuration other than `fields`, `statuses`, `priorities`, `steps`, `profiles`, `select`, `required-steps`, `slots`, `languages`, and `agents` get their shape in the chapters named in their descriptions.",
   "type": "object",
   "$ref": "#/$defs/Process",
   "properties": {
@@ -58,6 +58,21 @@
     "capabilities": {
       "description": "A setting: the most that plugins of this layer's subtree may get (spec/plugins.md).",
       "$ref": "#/$defs/Capabilities"
+    },
+    "sessions": {
+      "description": "A setting: what sessions of this layer's subtree may store (spec/agents.md).",
+      "type": "object",
+      "properties": {
+        "conversation": {
+          "description": "Whether a session may store the full conversation.",
+          "type": "boolean",
+          "tighten": false
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
     }
   },
   "patternProperties": {
@@ -183,7 +198,8 @@
           "tighten": "add"
         },
         "agents": {
-          "description": "Agent documents (spec/agents.md)."
+          "description": "Agent documents, layered by appending (spec/agents.md).",
+          "$ref": "#/$defs/Agents"
         }
       }
     },
@@ -849,6 +865,110 @@
             "additionalProperties": false
           },
           "tighten": "add"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Agents": {
+      "description": "Agent documents: instructions, skills, and agent profiles. A lower layer only appends (spec/agents.md).",
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "description": "Instructions, joined from the top layer down.",
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["title", "text"],
+            "properties": {
+              "title": {
+                "$ref": "../common.schema.json#/$defs/Line"
+              },
+              "text": {
+                "$ref": "../common.schema.json#/$defs/Text"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          "tighten": "add"
+        },
+        "skills": {
+          "description": "Skills by name.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Skill"
+          },
+          "tighten": "add"
+        },
+        "profiles": {
+          "description": "Agent profiles by name.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/AgentProfile"
+          },
+          "tighten": "add"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Skill": {
+      "description": "A skill: what it is for, its main text, and further files of text.",
+      "type": "object",
+      "required": ["description", "text"],
+      "properties": {
+        "description": {
+          "description": "When an agent uses the skill.",
+          "$ref": "../common.schema.json#/$defs/Text"
+        },
+        "text": {
+          "description": "The skill's main text.",
+          "$ref": "../common.schema.json#/$defs/Text"
+        },
+        "files": {
+          "description": "Further files of the skill by a path relative to the skill, each a text.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "../common.schema.json#/$defs/RepositoryPath"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "AgentProfile": {
+      "description": "An agent profile: what it is for and its text.",
+      "type": "object",
+      "required": ["description", "text"],
+      "properties": {
+        "description": {
+          "description": "When an agent takes the profile.",
+          "$ref": "../common.schema.json#/$defs/Text"
+        },
+        "text": {
+          "description": "The profile's text.",
+          "$ref": "../common.schema.json#/$defs/Text"
         }
       },
       "patternProperties": {

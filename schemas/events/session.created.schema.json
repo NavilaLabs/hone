@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/session.created.schema.json",
+  "title": "Payload of session.created",
+  "description": "Creates a session of agent work on a ticket, without its content (spec/agents.md).",
+  "type": "object",
+  "required": ["session"],
+  "properties": {
+    "session": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "step": {
+      "description": "The step of the ticket the session works on.",
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "continues": {
+      "description": "The session of the same ticket this one continues.",
+      "$ref": "../common.schema.json#/$defs/Id"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

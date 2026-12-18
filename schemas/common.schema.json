@@ -191,10 +191,10 @@
     "Scope": {
       "description": "The scope of an event (spec/history.md).",
       "type": "string",
-      "pattern": "^(tenant|layer/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|project/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(/(ticket|document|question|page)/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})?)$"
+      "pattern": "^(tenant|layer/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|project/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(/(ticket/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(/session/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})?|(document|question|page)/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}))?)$"
     },
     "Source": {
-      "description": "A reference with a fixed state: a document at a content hash, a ticket, a comment by the event of its text, an answer by its event, or a page (spec/sources.md).",
+      "description": "A reference with a fixed state: a document at a content hash, a ticket, a comment by the event of its text, an answer by its event, a page, or a session (spec/sources.md).",
       "type": "object",
       "properties": {
         "document": {
@@ -213,6 +213,9 @@
           "$ref": "#/$defs/Id"
         },
         "page": {
+          "$ref": "#/$defs/Id"
+        },
+        "session": {
           "$ref": "#/$defs/Id"
         },
         "quote": {
@@ -249,6 +252,12 @@
           "required": ["page"],
           "propertyNames": {
             "enum": ["page", "quote"]
+          }
+        },
+        {
+          "required": ["session"],
+          "propertyNames": {
+            "enum": ["session"]
           }
         }
       ]

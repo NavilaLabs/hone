@@ -238,7 +238,7 @@ fn check_done_result(name: &str, result: &Value) {
 }
 
 /// Checks the shape of a state test case: positioned events with verdicts and results, and the
-/// expected state of every ticket, document, thread, question, and page it names. The states themselves
+/// expected state of every ticket, document, thread, question, page, and session it names. The states themselves
 /// are computed by an implementation, not here.
 #[test]
 fn state_cases_are_well_formed() {
@@ -249,6 +249,7 @@ fn state_cases_are_well_formed() {
         ("threads", "thread"),
         ("questions", "question"),
         ("pages", "page"),
+        ("sessions", "session"),
     ]
     .map(|(member, object)| {
         let state = jsonschema::draft202012::options()

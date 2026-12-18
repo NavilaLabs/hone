@@ -108,7 +108,7 @@
             "$ref": "../common.schema.json#/$defs/Id"
           },
           "source": {
-            "description": "The source or session the entry names.",
+            "description": "The source the entry names.",
             "$ref": "../events/context.observed.schema.json#/properties/source"
           },
           "confirmed": {

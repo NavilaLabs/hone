@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/state/session.schema.json",
+  "title": "State of a session",
+  "description": "A session of agent work at a position, computed from accepted events (spec/agents.md). Which sessions continue it and where it is cited are computed, never stored.",
+  "type": "object",
+  "required": ["session", "project", "ticket", "account", "ended", "parts"],
+  "properties": {
+    "session": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "project": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "account": {
+      "description": "The person the session worked for.",
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "step": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "continues": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "ended": {
+      "type": "boolean"
+    },
+    "parts": {
+      "description": "Every part in the order of their positions.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["agent"],
+        "properties": {
+          "agent": {
+            "$ref": "../common.schema.json#/$defs/Agent"
+          },
+          "removed": {
+            "$ref": "../events/session.shared.schema.json#/properties/removed"
+          },
+          "conversation": {
+            "$ref": "../events/session.shared.schema.json#/properties/conversation"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "decisions": {
+      "$ref": "../events/session.shared.schema.json#/properties/decisions"
+    },
+    "questions": {
+      "$ref": "../events/session.shared.schema.json#/properties/questions"
+    },
+    "files": {
+      "$ref": "../events/session.shared.schema.json#/properties/files"
+    },
+    "sources": {
+      "$ref": "../events/session.shared.schema.json#/properties/sources"
+    }
+  },
+  "additionalProperties": false
+}

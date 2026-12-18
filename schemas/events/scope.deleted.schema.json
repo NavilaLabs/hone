@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/events/scope.deleted.schema.json",
   "title": "Payload of scope.deleted",
-  "description": "Deletes a ticket, document, question, page, or project scope, with a reason. Of weight.",
+  "description": "Deletes a ticket, document, question, page, session, or project scope, with a reason. Of weight.",
   "type": "object",
   "required": ["scope", "reason"],
   "properties": {
