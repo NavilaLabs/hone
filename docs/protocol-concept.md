@@ -237,21 +237,22 @@ Two people editing the same document offline is no special case: their edits are
 
 Every event belongs to exactly one **scope**, a hierarchical name. A scope decides who may see an event and what a rule may read. The specification fixes the names; their shape is:
 
-| Scope                                   | Holds                                                      |
-| --------------------------------------- | ---------------------------------------------------------- |
-| `tenant`                                | Accounts, devices, the protocol version                    |
-| `layer/<layer>`                         | A layer's configuration, members, groups, roles, plugins   |
-| `project/<project>`                     | The project itself and the records of its numbered objects |
-| `project/<project>/ticket/<ticket>`     | A ticket with its steps, comments, sessions, and changes   |
-| `project/<project>/document/<document>` | A document with its edits, approvals, and comment threads  |
-| `project/<project>/question/<question>` | A question with its answers and its thread                 |
-| `project/<project>/page/<page>`         | A copy of a web page                                       |
+| Scope                                                 | Holds                                                      |
+| ----------------------------------------------------- | ---------------------------------------------------------- |
+| `tenant`                                              | Accounts, devices, the protocol version                    |
+| `layer/<layer>`                                       | A layer's configuration, members, groups, roles, plugins   |
+| `project/<project>`                                   | The project itself and the records of its numbered objects |
+| `project/<project>/ticket/<ticket>`                   | A ticket with its steps, comments, sessions, and changes   |
+| `project/<project>/document/<document>`               | A document with its edits, approvals, and comment threads  |
+| `project/<project>/question/<question>`               | A question with its answers and its thread                 |
+| `project/<project>/page/<page>`                       | A copy of a web page                                       |
+| `project/<project>/ticket/<ticket>/session/<session>` | A session of agent work on the ticket                      |
 
 A **rule reads** the scope of the event it judges, the scopes below it, and the project's scope above it, for example the accepted decisions of the project when judging a step of a ticket. It reads another project only where its project names that project to read (Section 7); every other reference across projects is shown, never checked. The configuration a rule applies is written into the ticket's scope as a frozen snapshot (Section 6), so no plugin has to read a layer. Rights are the exception: members, groups, roles, and their assignment always count as they are at the event's position, never frozen, so taking a role away reaches running tickets at once. The core therefore reads the scopes of the layers on the project's path, and every member of a layer may read the scopes of the layers above it; `layer.read` is needed only for layers off one's own path.
 
 ### Deleting
 
-Nothing is deleted automatically. Deleting is explicit: an account with `scope.delete` deletes a named scope (one ticket, document, question, or page, or a whole project) with a reason. That it was deleted, by whom, when, and why stays in the history; the content is gone. This is how data protection is served ("forget this customer's ticket"). Archiving, that is not loading old data on a device, is the product's business and deletes nothing.
+Nothing is deleted automatically. Deleting is explicit: an account with `scope.delete` deletes a named scope (one ticket, document, question, page, or session, or a whole project) with a reason. That it was deleted, by whom, when, and why stays in the history; the content is gone. This is how data protection is served ("forget this customer's ticket"). Archiving, that is not loading old data on a device, is the product's business and deletes nothing.
 
 Deleting takes away what later nodes would need to judge earlier events again: an event of a ticket may have relied on a document that is gone. A node that joins after a deletion therefore starts from a **checkpoint**: the state and the verdicts at a position, provided by a node with `checkpoint.provide`, which it checks against the hashes the store keeps of deleted records. From there on, it judges every event itself. For the time before the deletion it trusts the provider: by default the server, with end-to-end encryption a node the tenant runs. This is the same model as es-dcb's snapshots; hone says checkpoint, because a snapshot is the frozen configuration of a ticket (Section 6).
 
@@ -304,9 +305,10 @@ A layer's configuration holds:
 - additions to the list of events of weight (Section 4),
 - for a project, the other projects whose scopes its rules read (Section 7),
 - for the top layer, the SSH key types it allows (Section 4),
-- the capabilities plugins of the subtree may get (Section 9).
+- the capabilities plugins of the subtree may get (Section 9),
+- whether sessions may store the full conversation (Section 13).
 
-The last four are **settings**: like rights, they count as they are at an event's position and are never frozen with a ticket. Everything else is the **process configuration**, which the resolved configuration and a ticket's snapshot hold (see below). Each change writes the layer's whole configuration anew, so a layer removes a definition of its own by leaving it out.
+The last five are **settings**: like rights, they count as they are at an event's position and are never frozen with a ticket. Everything else is the **process configuration**, which the resolved configuration and a ticket's snapshot hold (see below). Each change writes the layer's whole configuration anew, so a layer removes a definition of its own by leaving it out.
 
 ### Packages
 
@@ -726,6 +728,7 @@ A **source** is a reference with a fixed state, so whoever reads it later sees w
 | an answered question | the answer's event                                |
 | a ticket             | the position at which it was cited                |
 | a web page           | a copy of it (see below)                          |
+| a session            | the parts shared before it was cited (Section 13) |
 
 Documents, changes, reasons, answers, and sessions list their sources. A source of a document or a web page may mark the passage that was relied on, by quoting it. A document's sources are part of its content, so an approval covers them. A source in a project the reader may not read is shown, never checked.
 
@@ -739,19 +742,19 @@ No agent runs in hone or on the server. Every person connects their own local ag
 
 **Acting on behalf.** An agent always acts for the person using it, writes only through the same events and rules as that person, and may at most do what that person may (Section 4). The history shows both ("Claude Code for Ben"). Whether an agent may complete a step alone is set per step (Section 8). Agents never grant or use exceptions.
 
-**Sessions.** The shared context of agent work is a **session**, and it belongs to a ticket and optionally to a step. A session holds:
+**Sessions.** The shared context of agent work is a **session**, and it belongs to a ticket and optionally to a step. It has a scope of its own below the ticket's, so it moves with the ticket and can be deleted on its own, for example when a message held personal data. A session holds:
 
 - the agent (product and, if known, model) and the person it worked for,
 - decisions made, open questions (Section 11), touched files, and sources (Section 12),
 - by default the full conversation.
 
-A session stays on the person's device until the person hands it over, ends it, or shares it explicitly; the product shares it at the latest when the step completes. Before that, the person may remove single messages: only the note that messages were removed is shared, never their content. So a password pasted by mistake never leaves the device. The price: a session not yet shared is lost with its device.
+A session stays on the person's device until the person hands it over, ends it, or shares it explicitly; the product shares it at the latest when the step completes. Before that, the person may remove single messages: only the note that messages were removed is shared, never their content. So a password pasted by mistake never leaves the device. The price: a session not yet shared is lost with its device. Each sharing adds a part with what is new since the last one; only the session's person adds parts. Because a session reaches hone only when it is shared, a reference to a session that is not found is shown, never checked.
 
-Anyone with `session.write` on the ticket can continue a shared session with their own agent. A layer may forbid storing the full conversation; then only decisions, open questions, touched files, and sources are kept.
+Anyone with `session.write` on the ticket can continue a shared session with their own agent; continuing starts a new session that names the one it continues, so every session has one person. A layer may forbid storing the full conversation; then only decisions, open questions, touched files, and sources are kept. This is a setting: it counts from its position on, also for running tickets.
 
 The full conversation is stored in the agent product's own format, marked with product and format, so the same product can resume it. A shared format across agent products is an open question (Section 16).
 
-**Agent documents** (instructions, skills, agent profiles) are configuration, layered by appending (Section 6).
+**Agent documents** (instructions, skills, agent profiles) are configuration, layered by appending (Section 6). A skill is a text with further files of text; an instruction and an agent profile are a text.
 
 **Questions** of an agent go to its person; only a person moves them on (Section 11).
 
