@@ -74,6 +74,7 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 | `comment.write`               | Opening, answering, resolving, and reopening comment threads                                      |
 | `question.ask`                | Asking and answering questions                                                                    |
 | `question.move`               | Moving a question to another holder                                                               |
+| `page.copy`                   | Keeping a copy of a web page                                                                      |
 | `session.write`               | Storing and continuing a ticket's sessions                                                        |
 | `change.record`               | Recording changes and their reasons                                                               |
 | `check.record`                | Recording the result of a check over a working copy                                               |

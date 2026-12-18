@@ -44,11 +44,11 @@ An implementation of a level MUST pass every suite of that level and of the leve
 
 ## State
 
-`schemas/tests/state/<case>.json` holds an object with a `description`, a list `events`, and the expected states. Each entry of `events` is a positioned event ([history](history.md), rule 7) with its `verdict`, `accepted` or `rejected`, for a rejected one its `code`, and for an accepted one the `result` where its chapter defines one ([history](history.md), rule 11); positions count from 1 without gaps. A reader takes the verdicts and results as given. `tickets` maps the ID of every ticket the events name to its state after the last event, which MUST equal the state the implementation computes ([tickets](tickets.md)), compared as data, and matches `schemas/state/ticket.schema.json`; `documents`, `threads`, and `questions` do the same for every document, thread, and question the events name ([documents](documents.md), [discussion](discussion.md)), with `schemas/state/document.schema.json`, `thread.schema.json`, and `question.schema.json`. A case leaves out the member of a kind of object it does not name.
+`schemas/tests/state/<case>.json` holds an object with a `description`, a list `events`, and the expected states. Each entry of `events` is a positioned event ([history](history.md), rule 7) with its `verdict`, `accepted` or `rejected`, for a rejected one its `code`, and for an accepted one the `result` where its chapter defines one ([history](history.md), rule 11); positions count from 1 without gaps. A reader takes the verdicts and results as given. `tickets` maps the ID of every ticket the events name to its state after the last event, which MUST equal the state the implementation computes ([tickets](tickets.md)), compared as data, and matches `schemas/state/ticket.schema.json`; `documents`, `threads`, `questions`, and `pages` do the same for every document, thread, question, and page the events name ([documents](documents.md), [discussion](discussion.md), [sources](sources.md)), with `schemas/state/document.schema.json`, `thread.schema.json`, `question.schema.json`, and `page.schema.json`. A case leaves out the member of a kind of object it does not name.
 
 ## Content hash
 
-`schemas/tests/hash/<case>.json` holds an object with a `description`, a document's `content` (`fields`, statement `links`, and the `body` as written), and its `hash`, which an implementation MUST compute ([documents](documents.md), rule 12).
+`schemas/tests/hash/<case>.json` holds an object with a `description`, a document's `content` (`fields`, statement `links`, `sources` where it has any, and the `body` as written), and its `hash`, which an implementation MUST compute ([documents](documents.md), rule 12).
 
 ## Plugin formats
 

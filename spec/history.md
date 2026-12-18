@@ -58,10 +58,11 @@ Everything that happens in hone is an event. This chapter defines the envelope o
     | `project/<project>/ticket/<ticket>`     | A ticket with its steps, exceptions, comments, sessions, changes, and time |
     | `project/<project>/document/<document>` | A document with its edits, approvals, and comment threads                  |
     | `project/<project>/question/<question>` | A question with its answers and its thread                                 |
+    | `project/<project>/page/<page>`         | A copy of a web page ([sources](sources.md))                               |
 
     `<…>` is the ID of the layer, project, or object. A personal layer has the scope `layer/<account>`. Each chapter names the scope of every event type it defines.
 
-15. A scope belongs to the layer or project it names or lies below. An event in the scope of a layer, ticket, document, or question concerns that layer or object; its payload does not name it again, unless a chapter says so.
+15. A scope belongs to the layer or project it names or lies below. An event in the scope of a layer, ticket, document, question, or page concerns that layer or object; its payload does not name it again, unless a chapter says so.
 16. A rule judging an event reads, up to the position before the event:
     - for an event in `tenant`: the scope `tenant`;
     - for an event in a layer's scope: `tenant` and the scopes of the layers of its path ([tenancy](tenancy.md));
@@ -76,7 +77,7 @@ Everything that happens in hone is an event. This chapter defines the envelope o
 
 ## Deleting
 
-19. `scope.deleted` deletes a scope at its position, with a REQUIRED reason. It names a ticket, document, or question scope and is written in the project's scope, or it names a project scope and is written in the scope of the project's layer. It needs `scope.delete` on the project, or on that layer for a whole project, and is an event of weight.
+19. `scope.deleted` deletes a scope at its position, with a REQUIRED reason. It names a ticket, document, question, or page scope and is written in the project's scope, or it names a project scope and is written in the scope of the project's layer. It needs `scope.delete` on the project, or on that layer for a whole project, and is an event of weight.
 20. From the position of `scope.deleted` on, every node MUST remove the payloads of the events of the deleted scope and of every scope below it; their positions, IDs, and verdicts remain. A later event in a deleted scope MUST be rejected (`scope-deleted`). The deletion event itself is never deleted.
 21. A node that joins after a deletion cannot judge the events before it again. It starts from a **checkpoint**: the state of the objects and the verdicts of every position up to a position after the deletion, provided by a node whose account holds `checkpoint.provide` on the top layer. The joining node MUST check the checkpoint against the hashes the store keeps of the deleted records, and judges every later event itself. The format of a checkpoint belongs to the wire between nodes and is defined with it.
 

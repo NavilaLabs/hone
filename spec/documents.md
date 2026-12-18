@@ -16,7 +16,7 @@ This chapter defines document kinds, the configuration that judges documents, dr
    - `storage`: `hone` or `repository`, default `hone`, and for `repository` the REQUIRED `path`, a glob of repository paths; both fixed.
 2. A `decided` kind has at least one binding status; a resolved configuration that holds a `decided` kind without one does not match `schemas/config/resolved.schema.json` ([configuration](configuration.md), rule 14). A `living` kind has no binding status.
 3. Two kinds of a configuration MUST NOT have the same `label` (`label-taken`). This is judged where [workflow](workflow.md), rule 9, judges consistency.
-4. The kinds spec, decision, test plan, and module are presets of `hone/standard`; the protocol knows none of them.
+4. The kinds spec, decision, test plan, module, and research ([sources](sources.md)) are presets of `hone/standard`; the protocol knows none of them.
 
 ## The configuration of a document
 
@@ -30,23 +30,25 @@ This chapter defines document kinds, the configuration that judges documents, dr
 
 ## Content
 
-9. The **content** of a document is its fields, its statement links, and its body:
+9. The **content** of a document is its fields, its statement links, its sources, and its body:
    - the **fields**: the standard fields `title`, one line of text, and `anchors`, a non-empty list of unique anchors ([tickets](tickets.md), rule 28), and the kind's own fields, each with a value of the data model ([data](data.md)); a kind's own field MUST NOT be named `title` or `anchors`;
    - the **statement links**: `supersedes`, the documents this one replaces; `affects`, the anchored documents, such as modules, this one deliberately binds; `verifies`, the documents whose criteria this one checks; each a list of target IDs;
+   - the **sources**: what the document relies on, each once ([sources](sources.md));
    - the **body**: Markdown text.
-10. `document.updated`, in the document's scope, changes fields and statement links: `set` maps field names to their new values, `clear` lists fields that become empty, and `links` maps a statement link type to the list of targets that replaces its list; an empty list removes every link of its type. `title` cannot be cleared, and a name MUST NOT appear in both `set` and `clear` (`field-twice`). A document MUST NOT name itself in a statement link (`link-self`). The event needs `document.edit` on the project; the account that drafted a document may update it while it is a draft without that right. It is not judged by the configuration. Targets are shown, never checked ([history](history.md), rule 16); a rule that relies on a statement link checks its target itself.
+10. `document.updated`, in the document's scope, changes fields, statement links, and sources: `set` maps field names to their new values, `clear` lists fields that become empty, `links` maps a statement link type to the list of targets that replaces its list, an empty list removing every link of its type, and `sources` is the list that replaces the document's sources, an empty list removing every source. Its sources are judged as [sources](sources.md) defines. `title` cannot be cleared, and a name MUST NOT appear in both `set` and `clear` (`field-twice`). A document MUST NOT name itself in a statement link (`link-self`). The event needs `document.edit` on the project; the account that drafted a document may update it while it is a draft without that right. It is not judged by the configuration. Targets are shown, never checked ([history](history.md), rule 16); a rule that relies on a statement link checks its target itself.
 11. The body is changed only by `text.edited` (rules 16 to 23).
-12. The **content hash** of a document identifies its content wherever it is stored. It is the hash ([data](data.md)) of the object `{ "fields": …, "links": …, "body": … }`:
+12. The **content hash** of a document identifies its content wherever it is stored. It is the hash ([data](data.md)) of the object `{ "fields": …, "links": …, "sources"?: …, "body": … }`:
     - `fields` holds the fields that have a value;
     - `links` holds each statement link type that has targets, its targets sorted by their bytes;
+    - `sources` holds the sources sorted by the bytes of their canonical form ([data](data.md)), and is present only when the document has sources;
     - `body` is the body **normalized**, in this order: to Unicode normalization form NFC; every CR LF and every lone CR becomes LF; spaces and tabs at the end of every line are removed; every line break at the start and at the end is removed. A document without a body has the body `""`.
 
-    Notation, line endings, and trailing whitespace therefore leave the hash unchanged; every change to a field, a statement link, or the text changes it. The hash is never stored, because it follows from the content.
+    Notation, line endings, and trailing whitespace therefore leave the hash unchanged; every change to a field, a statement link, a source, or the text changes it. The hash is never stored, because it follows from the content.
 
 ## Statuses and binding
 
 13. `document.status-set`, in the document's scope, sets the status of a submitted document (`document-draft`). The status MUST be a status of its kind (`status-unknown`) and differ from its status (`status-same`). Setting a binding status needs `document.approve` on the project, any other status `document.edit`. It is an event of weight ([identity](identity.md)). The plugin of `template` judges it for a document stored in hone (rule 33).
-14. A document is **bound** from its first accepted binding status on, also after a later status that is not binding. Only a document of a `decided` kind can be bound, because no other kind has binding statuses. A `document.updated` that sets or clears a field or changes a statement link of a bound document, and a `text.edited` of it, MUST be rejected (`document-bound`). A change of a bound document is a new document that supersedes it.
+14. A document is **bound** from its first accepted binding status on, also after a later status that is not binding. Only a document of a `decided` kind can be bound, because no other kind has binding statuses. A `document.updated` that sets or clears a field or changes a statement link or the sources of a bound document, and a `text.edited` of it, MUST be rejected (`document-bound`). A change of a bound document is a new document that supersedes it.
 15. A document is **superseded** at a position when a document with a binding status at that position names it in `supersedes`, whatever its kind. A document **binds** at a position when its status is binding and it is not superseded. Both are computed, never stored; checks and agents rely only on documents that bind.
 
 ## Editing text
@@ -73,16 +75,16 @@ This chapter defines document kinds, the configuration that judges documents, dr
 
 ## Storage in the repository
 
-27. A document of a kind with `storage: repository` is a file of a repository whose path matches the kind's `path`. hone holds its ID, number, status, statement links, and navigation links; the file holds its fields and its body. A `document.updated` of such a document MUST NOT set or clear fields (`document-in-repository`).
+27. A document of a kind with `storage: repository` is a file of a repository whose path matches the kind's `path`. hone holds its ID, number, status, statement links, sources, and navigation links; the file holds its fields and its body. A `document.updated` of such a document MUST NOT set or clear fields (`document-in-repository`).
 28. The file is written in the strict YAML profile ([data](data.md)):
     - a file whose name ends in `.md` is the line `---`, the front matter, the line `---`, and the body: everything after that line;
     - any other file is a mapping without a body.
 
     The front matter or the mapping holds `id`, the document's ID, and the fields of the document, nothing else. A file that breaks this has no data ([data](data.md), rule 10).
 
-29. The content hash of a document stored in the repository is that of rule 12, with the fields and the body of its file and the statement links of hone. How hone learns the content of a file and checks its template is defined in [changes](changes.md).
+29. The content hash of a document stored in the repository is that of rule 12, with the fields and the body of its file and the statement links and sources of hone. How hone learns the content of a file and checks its template is defined in [changes](changes.md).
 30. When a kind's `storage` changes, its documents move once. `documents.moved`, in the project's scope, names the kind, `to`, the storage of the kind in the configuration of the project at the event's position, which differs from where its documents are stored (`storage-mismatch`), and `documents`, which maps the ID of every document of the kind that is not deleted and is stored elsewhere, and no other, to its content hash (`documents-mismatch`). It needs `document.edit` on the project.
-31. Into the repository, each hash MUST be the content hash of the document at the event's position (`hash-mismatch`). Into hone, each document carries its `content`, its fields and its body as read from its file; the hash MUST be the content hash of that content with the document's statement links (`hash-mismatch`), and where [changes](changes.md) records a content hash of the document, the latest one. From the event's position, the documents are stored at `to`; moved into hone, a document's content is the content the event carries. A bound document stays bound: moving does not change its content hash.
+31. Into the repository, each hash MUST be the content hash of the document at the event's position (`hash-mismatch`). Into hone, each document carries its `content`, its fields and its body as read from its file; the hash MUST be the content hash of that content with the document's statement links and sources (`hash-mismatch`), and where [changes](changes.md) records a content hash of the document, the latest one. From the event's position, the documents are stored at `to`; moved into hone, a document's content is the content the event carries. A bound document stays bound: moving does not change its content hash.
 
 ## The slot `template`
 
@@ -98,7 +100,7 @@ This chapter defines document kinds, the configuration that judges documents, dr
     - `ticket` and `variant`, where its draft names them;
     - `status`, absent when it has none, and `bound`, present as `true` once it is bound;
     - `storage`: `hone` or `repository`;
-    - `content`, present while it is stored in hone: `fields`, the fields that have a value; `links`, each statement link type that has targets, its targets sorted by their bytes; and `body`, the text as written;
+    - `content`, present while it is stored in hone: `fields`, the fields that have a value; `links`, each statement link type that has targets, its targets sorted by their bytes; `sources`, present when it has sources, sorted as rule 12 sorts them; and `body`, the text as written;
     - `links`, its navigation links as `{ type, target }` or, for `code`, `{ type, anchor }`, sorted by type and then by target, or by the canonical form of the anchor;
     - `approvals`, as [discussion](discussion.md), rule 23, defines.
 

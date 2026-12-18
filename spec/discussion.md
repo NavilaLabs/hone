@@ -40,7 +40,7 @@ This chapter defines approvals of documents, comment threads, mentions, and ques
 17. An account **holds** a question at a position when the question's holder is that account, a role the account holds in the project at that position, or the list.
 18. `question.updated`, in the question's scope, changes a question: `set` maps `text`, `assumption`, or `priority` to its new value, and `clear` lists `assumption` or `priority`; a name MUST NOT appear in both (`field-twice`). It needs `question.ask` on the project. Only the account that asked the question changes its text and its assumption (`not-asker`). Only an account that holds a submitted question changes its priority (`question-draft`, `not-holder`), and the priority MUST be a priority of the ticket's configuration, or, for a question without a ticket, of the configuration of the project ([documents](documents.md), rule 5) (`priority-unknown`); a question whose ticket has no configuration cannot get one (`configuration-missing`).
 19. The **priority** of a question at a position is the priority set for it, otherwise the priority of its ticket at that position ([tickets](tickets.md)); a question without either has none. It is computed, never stored beyond what `question.updated` sets.
-20. `question.answered`, in the question's scope, answers a question: `text`, and `differs`, `true` when the answer differs from the question's assumption. It needs `question.ask` on the project. The question MUST be submitted (`question-draft`), and the account MUST hold it (`not-holder`). A later answer replaces an earlier one, with its `differs`. A submitted question is **open** until it has an answer.
+20. `question.answered`, in the question's scope, answers a question: `text`, `differs`, `true` when the answer differs from the question's assumption, and OPTIONALLY `sources`, judged as [sources](sources.md) defines. It needs `question.ask` on the project. The question MUST be submitted (`question-draft`), and the account MUST hold it (`not-holder`). A later answer replaces an earlier one, with its `differs`. A submitted question is **open** until it has an answer.
 21. Whoever answers judges `differs`; hone cannot judge it from text. An answer that differs makes the question's step count as not settled until it completes again ([workflow](workflow.md), rule 21). Whether an open question holds up work is a check a layer adds ([standard plugins](standard-plugins.md)).
 22. The questions that **arose** in a ticket are those whose draft names it; they move with it ([tickets](tickets.md), rule 21). A question is discussed in threads of its own scope.
 
@@ -63,7 +63,7 @@ This chapter defines approvals of documents, comment threads, mentions, and ques
     - `ticket`, `step`, and `comment`, where its draft names them;
     - `text`, and `assumption` and `priority` where they have a value;
     - `holder`, absent for a draft;
-    - `answer`, its latest answer as `{ account, text, differs }`, absent while it has none.
+    - `answer`, its latest answer as `{ account, text, differs }`, with its `sources` where it names any, absent while it has none.
 
     Its priority from the ticket, whether it is open, and where it is mentioned are computed, never stored.
 

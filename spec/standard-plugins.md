@@ -2,7 +2,7 @@
 
 Level: Node. Manifest: `schemas/packages/hone/core/manifest.yaml`. Test cases: `schemas/tests/rules/` ([conformance](conformance.md)).
 
-This chapter defines the plugins of the package `hone/core`: their names, the slots they fill, their parameters, their behaviour, and their codes. Plugins, packages, and the contract of a rule are defined in [plugins](plugins.md), the slots of the workflow in [workflow](workflow.md), the slot `fields` in [tickets](tickets.md), the slot `template` in [documents](documents.md), approvals, threads, and questions in [discussion](discussion.md). The chapter of changes adds the standard plugins of its objects here as it is written.
+This chapter defines the plugins of the package `hone/core`: their names, the slots they fill, their parameters, their behaviour, and their codes. Plugins, packages, and the contract of a rule are defined in [plugins](plugins.md), the slots of the workflow in [workflow](workflow.md), the slot `fields` in [tickets](tickets.md), the slot `template` in [documents](documents.md), approvals, threads, and questions in [discussion](discussion.md), sources in [sources](sources.md). The chapter of changes adds the standard plugins of its objects here as it is written.
 
 ## The package
 
@@ -23,6 +23,7 @@ This chapter defines the plugins of the package `hone/core`: their names, the sl
    | `approvals` | a step's `checks.before-start` or `checks.before-complete`, with a label |
    | `threads`   | a step's `checks.before-start` or `checks.before-complete`, with a label |
    | `answered`  | a step's `checks.before-start` or `checks.before-complete`, with a label |
+   | `sourced`   | a step's `checks.before-start` or `checks.before-complete`, with a label |
 
 4. A plugin reports its findings in the order this chapter gives, and gives every finding the message of its own choice. Messages are not normative.
 
@@ -96,6 +97,14 @@ This chapter defines the plugins of the package `hone/core`: their names, the sl
 30. `answered` is a check of a step, as `approvals` is (rule 22), and has no parameters.
 31. Each question that arose in the ticket, is submitted, and is open ([discussion](discussion.md), rule 20), and whose draft names the judged event's step or no step, holds the event up (`question-open`). It reports one finding per question, with the question's ID as the object, in the order of their numbers.
 
+## `sourced`
+
+32. `sourced` is a check of a step, as `approvals` is (rule 22).
+33. Its parameters:
+    - `kinds`, a non-empty list of document kind names, with the direction `add`, and REQUIRED;
+    - `min`, an integer of at least 1, with the direction `higher`, and the default 1.
+34. Each document of the step ([discussion](discussion.md), rule 4) whose kind is an entry of `kinds` and that has fewer than `min` sources ([documents](documents.md), rule 9) holds the event up (`sources-missing`). It reports one finding per document, with the document's ID as the object, in the order of the documents' IDs by their bytes.
+
 ## Codes
 
 The codes this chapter adds; the other codes of these plugins are defined in the chapters named above.
@@ -114,3 +123,4 @@ The codes this chapter adds; the other codes of these plugins are defined in the
 | `thread-blocking`   | A blocking thread is open                                         |
 | `thread-unanswered` | A blocking thread was resolved without being answered             |
 | `question-open`     | A question that arose in the ticket for the step is not answered  |
+| `sources-missing`   | A document of the step has fewer sources than required            |
