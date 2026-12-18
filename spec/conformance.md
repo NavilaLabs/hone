@@ -14,6 +14,7 @@ An implementation proves its level ([README](README.md#conformance-levels)) with
 | `state/`     | Reader | The state of objects computed from events      |
 | `plugin/`    | Reader | The manifest and the JSON of plugins           |
 | `tree/`      | Node   | The tree hash of packages and working copies   |
+| `rules/`     | Node   | The verdicts of the standard plugins           |
 
 An implementation of a level MUST pass every suite of that level and of the levels below it.
 
@@ -47,6 +48,10 @@ An implementation of a level MUST pass every suite of that level and of the leve
 ## Plugin formats
 
 `schemas/tests/plugin/values.json` maps the name of every definition in `schemas/plugin.schema.json` to an object with two non-empty lists: every value of `valid` MUST conform to the definition, every value of `invalid` MUST NOT.
+
+## Rules
+
+`schemas/tests/rules/<plugin>/<case>.json` exists for every plugin of `hone/core` ([standard plugins](standard-plugins.md)) and holds an object with a `description`, a list `events`, the history before the judged event in the form of the state test cases, `input`, the input of `rule` (`schemas/plugin.schema.json`, `#/$defs/RuleInput`) whose event follows the last of `events`, and `expected`. The plugin, called with `input` and a query over the accepted events of `events`, MUST return the verdict of `expected`: for `accepted`, the `result` where `expected` names one and none otherwise; for `rejected`, findings whose codes are the list `codes`, in that order. Messages are not compared.
 
 ## Tree hash
 

@@ -89,7 +89,7 @@ This chapter defines plugins and their kinds, packages and their manifest, appro
     - a rule judges the event itself, with the slot of the entry and its label;
     - for a check, the plugin of the slot `before-start` or `before-complete` judges the event, with the entry as `check` and its label.
 
-    The standard plugins of both slots accept the event for a check when it names a working-copy hash (`working-copy-missing`) and an accepted `check.recorded` in the scope of the ticket's project, before the event, names the same plugin, package, and parameters, compared as data, and that hash, and passes (`check-missing`). Their parameters, such as whose results count, are defined in [standard plugins](standard-plugins.md).
+    The standard plugin of both slots, `hone/core/recorded`, accepts the event for a check when it names a working-copy hash (`working-copy-missing`) and an accepted `check.recorded` in the scope of the ticket's project, before the event, names the same plugin, package, and parameters, compared as data, and that hash, and passes (`check-missing`). Their parameters, such as whose results count, are defined in [standard plugins](standard-plugins.md).
 
 ## Language plugins
 
