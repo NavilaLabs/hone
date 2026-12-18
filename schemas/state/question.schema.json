@@ -67,6 +67,11 @@
         },
         "differs": {
           "type": "boolean"
+        },
+        "sources": {
+          "description": "The answer's sources, where it names any.",
+          "$ref": "../common.schema.json#/$defs/Sources",
+          "minItems": 1
         }
       },
       "additionalProperties": false

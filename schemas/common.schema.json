@@ -170,6 +170,7 @@
             "comment.write",
             "question.ask",
             "question.move",
+            "page.copy",
             "session.write",
             "change.record",
             "check.record",
@@ -190,7 +191,75 @@
     "Scope": {
       "description": "The scope of an event (spec/history.md).",
       "type": "string",
-      "pattern": "^(tenant|layer/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|project/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(/(ticket|document|question)/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})?)$"
+      "pattern": "^(tenant|layer/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|project/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(/(ticket|document|question|page)/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})?)$"
+    },
+    "Source": {
+      "description": "A reference with a fixed state: a document at a content hash, a ticket, a comment by the event of its text, an answer by its event, or a page (spec/sources.md).",
+      "type": "object",
+      "properties": {
+        "document": {
+          "$ref": "#/$defs/Id"
+        },
+        "hash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "ticket": {
+          "$ref": "#/$defs/Id"
+        },
+        "comment": {
+          "$ref": "#/$defs/Id"
+        },
+        "answer": {
+          "$ref": "#/$defs/Id"
+        },
+        "page": {
+          "$ref": "#/$defs/Id"
+        },
+        "quote": {
+          "description": "The passage relied on.",
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "oneOf": [
+        {
+          "required": ["document", "hash"],
+          "propertyNames": {
+            "enum": ["document", "hash", "quote"]
+          }
+        },
+        {
+          "required": ["ticket"],
+          "propertyNames": {
+            "enum": ["ticket"]
+          }
+        },
+        {
+          "required": ["comment"],
+          "propertyNames": {
+            "enum": ["comment"]
+          }
+        },
+        {
+          "required": ["answer"],
+          "propertyNames": {
+            "enum": ["answer"]
+          }
+        },
+        {
+          "required": ["page"],
+          "propertyNames": {
+            "enum": ["page", "quote"]
+          }
+        }
+      ]
+    },
+    "Sources": {
+      "description": "The sources of an object, each once (spec/sources.md).",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/Source"
+      }
     },
     "Position": {
       "description": "The position of an event in its tenant's order.",

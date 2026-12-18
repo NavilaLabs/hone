@@ -92,7 +92,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["entry", "source", "confirmed"],
+        "required": ["entry", "account", "confirmed"],
         "properties": {
           "entry": {
             "$ref": "../common.schema.json#/$defs/Id"
@@ -103,9 +103,13 @@
           "anchor": {
             "$ref": "../common.schema.json#/$defs/Anchor"
           },
-          "source": {
-            "description": "The session or source the entry names, or else the account that recorded it.",
+          "account": {
+            "description": "The account that recorded the entry.",
             "$ref": "../common.schema.json#/$defs/Id"
+          },
+          "source": {
+            "description": "The source or session the entry names.",
+            "$ref": "../events/context.observed.schema.json#/properties/source"
           },
           "confirmed": {
             "type": "boolean"

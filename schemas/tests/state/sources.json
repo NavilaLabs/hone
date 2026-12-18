@@ -1,0 +1,360 @@
+{
+  "description": "A page is created and copied once; a document's sources are stored sorted by their canonical form, a source quoting text its page lacks is rejected, and an answer cites the document at its content hash.",
+  "events": [
+    {
+      "position": 1,
+      "time": "2026-12-18T09:21:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000701",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "page.created",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "page": "019b2c65-0000-7000-8000-000000000001"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 2,
+      "time": "2026-12-18T09:22:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000702",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/page/019b2c65-0000-7000-8000-000000000001",
+        "type": "page.copied",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "url": "https://www.sqlite.org/whentouse.html",
+          "fetched": "2026-12-18T09:14:30.000Z",
+          "text": "SQLite is not directly comparable to client/server SQL database engines."
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 3,
+      "time": "2026-12-18T09:23:00.000Z",
+      "verdict": "rejected",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000703",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/page/019b2c65-0000-7000-8000-000000000001",
+        "type": "page.copied",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "url": "https://www.sqlite.org/whentouse.html",
+          "fetched": "2026-12-18T09:20:00.000Z",
+          "text": "Changed later."
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      },
+      "code": "page-copied"
+    },
+    {
+      "position": 4,
+      "time": "2026-12-18T09:24:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000704",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "page.created",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "page": "019b2c65-0000-7000-8000-000000000002"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 5,
+      "time": "2026-12-18T09:25:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000705",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "document.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "document": "019b2c64-0000-7000-8000-000000000001",
+          "kind": "decision"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 6,
+      "time": "2026-12-18T09:26:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000706",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "document.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "set": {
+            "title": "Use SQLite"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 7,
+      "time": "2026-12-18T09:27:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000707",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "document.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "sources": [
+            {
+              "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+            },
+            {
+              "page": "019b2c65-0000-7000-8000-000000000001",
+              "quote": "not directly comparable"
+            }
+          ]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 8,
+      "time": "2026-12-18T09:28:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000708",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "base": 7,
+          "from": 0,
+          "to": 0,
+          "text": "Use SQLite for orders."
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 9,
+      "time": "2026-12-18T09:29:00.000Z",
+      "verdict": "rejected",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000709",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "document.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "sources": [
+            {
+              "page": "019b2c65-0000-7000-8000-000000000001",
+              "quote": "PostgreSQL"
+            }
+          ]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      },
+      "code": "quote-missing"
+    },
+    {
+      "position": 10,
+      "time": "2026-12-18T09:30:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000710",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "question.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "question": "019b2ca0-0000-7000-8000-000000000001",
+          "text": "Is SQLite enough for orders?"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 11,
+      "time": "2026-12-18T09:31:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000711",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "question.submitted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "question": "019b2ca0-0000-7000-8000-000000000001",
+          "holder": {
+            "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 12,
+      "time": "2026-12-18T09:32:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000712",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/question/019b2ca0-0000-7000-8000-000000000001",
+        "type": "question.answered",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "text": "Yes, see the decision.",
+          "differs": false,
+          "sources": [
+            {
+              "document": "019b2c64-0000-7000-8000-000000000001",
+              "hash": "sha256:6963d835832d9edb3e2bafce380eb934d2c1d94410ee521d9d5e5540d621e295",
+              "quote": "Use SQLite"
+            }
+          ]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    }
+  ],
+  "documents": {
+    "019b2c64-0000-7000-8000-000000000001": {
+      "document": "019b2c64-0000-7000-8000-000000000001",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "kind": "decision",
+      "stage": "draft",
+      "storage": "hone",
+      "content": {
+        "fields": {
+          "title": "Use SQLite"
+        },
+        "links": {},
+        "sources": [
+          {
+            "page": "019b2c65-0000-7000-8000-000000000001",
+            "quote": "not directly comparable"
+          },
+          {
+            "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+          }
+        ],
+        "body": "Use SQLite for orders."
+      },
+      "links": []
+    }
+  },
+  "questions": {
+    "019b2ca0-0000-7000-8000-000000000001": {
+      "question": "019b2ca0-0000-7000-8000-000000000001",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "stage": "submitted",
+      "number": 1,
+      "asked": {
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"
+      },
+      "text": "Is SQLite enough for orders?",
+      "holder": {
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13"
+      },
+      "answer": {
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "text": "Yes, see the decision.",
+        "differs": false,
+        "sources": [
+          {
+            "document": "019b2c64-0000-7000-8000-000000000001",
+            "hash": "sha256:6963d835832d9edb3e2bafce380eb934d2c1d94410ee521d9d5e5540d621e295",
+            "quote": "Use SQLite"
+          }
+        ]
+      }
+    }
+  },
+  "pages": {
+    "019b2c65-0000-7000-8000-000000000001": {
+      "page": "019b2c65-0000-7000-8000-000000000001",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "url": "https://www.sqlite.org/whentouse.html",
+      "fetched": "2026-12-18T09:14:30.000Z",
+      "text": "SQLite is not directly comparable to client/server SQL database engines."
+    },
+    "019b2c65-0000-7000-8000-000000000002": {
+      "page": "019b2c65-0000-7000-8000-000000000002",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+    }
+  }
+}

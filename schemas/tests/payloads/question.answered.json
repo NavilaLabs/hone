@@ -7,6 +7,16 @@
     {
       "text": "Six years suffice.",
       "differs": true
+    },
+    {
+      "text": "Ten years, by law.",
+      "differs": false,
+      "sources": [
+        {
+          "page": "019b2c64-0000-7000-8000-000000000001",
+          "quote": "retained for ten years"
+        }
+      ]
     }
   ],
   "invalid": [
@@ -23,6 +33,20 @@
     {
       "text": "Ten years.",
       "differs": "no"
+    },
+    {
+      "text": "Ten years.",
+      "differs": false,
+      "sources": []
+    },
+    {
+      "text": "Ten years.",
+      "differs": false,
+      "sources": [
+        {
+          "session": "019b2c64-0000-7000-8000-000000000001"
+        }
+      ]
     }
   ]
 }

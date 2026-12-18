@@ -56,6 +56,11 @@
             "minItems": 1
           }
         },
+        "sources": {
+          "description": "Its sources, present when it has any, sorted by their canonical form.",
+          "$ref": "../common.schema.json#/$defs/Sources",
+          "minItems": 1
+        },
         "body": {
           "type": "string"
         }

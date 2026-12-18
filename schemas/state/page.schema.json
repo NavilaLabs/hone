@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/state/page.schema.json",
+  "title": "State of a page",
+  "description": "A copy of a web page at a position (spec/sources.md).",
+  "type": "object",
+  "required": ["page", "project"],
+  "properties": {
+    "page": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "project": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "url": {
+      "$ref": "../events/page.copied.schema.json#/properties/url"
+    },
+    "fetched": {
+      "$ref": "../common.schema.json#/$defs/Time"
+    },
+    "text": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    }
+  },
+  "dependentRequired": {
+    "url": ["fetched", "text"],
+    "fetched": ["url", "text"],
+    "text": ["url", "fetched"]
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/page.copied.schema.json",
+  "title": "Payload of page.copied",
+  "description": "The content of a page: the URL, when the citing machine fetched it, and its plain text (spec/sources.md).",
+  "type": "object",
+  "required": ["url", "fetched", "text"],
+  "properties": {
+    "url": {
+      "$ref": "../common.schema.json#/$defs/Url",
+      "pattern": "^[hH][tT][tT][pP][sS]?://"
+    },
+    "fetched": {
+      "description": "When the citing machine fetched the page, as it claims.",
+      "$ref": "../common.schema.json#/$defs/Time"
+    },
+    "text": {
+      "description": "The page as plain text.",
+      "$ref": "../common.schema.json#/$defs/Text"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

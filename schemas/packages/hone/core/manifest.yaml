@@ -34,6 +34,7 @@ roles:
       - comment.write
       - question.ask
       - question.move
+      - page.copy
       - session.write
       - change.record
       - check.record
@@ -235,3 +236,34 @@ plugins:
       memory:
         value: 16777216
         reason: Holds the questions of the ticket.
+  sourced:
+    description: Holds up a step while a document of the step of one of the given kinds has fewer sources than required.
+    params:
+      type: object
+      required:
+        - kinds
+      properties:
+        kinds:
+          description: The document kinds whose documents need sources.
+          type: array
+          uniqueItems: true
+          minItems: 1
+          items:
+            type: string
+            maxLength: 64
+            pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          tighten: add
+        min:
+          description: How many sources at least each such document of the step lists.
+          type: integer
+          minimum: 1
+          default: 1
+          tighten: higher
+      additionalProperties: false
+    capabilities:
+      fuel:
+        value: 100000000
+        reason: Reads the documents of the step and their sources.
+      memory:
+        value: 16777216
+        reason: Holds the documents of the step.

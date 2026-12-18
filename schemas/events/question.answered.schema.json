@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/events/question.answered.schema.json",
   "title": "Payload of question.answered",
-  "description": "Answers a question and states whether the answer differs from its assumption (spec/discussion.md).",
+  "description": "Answers a question, states whether the answer differs from its assumption, and lists its sources (spec/discussion.md).",
   "type": "object",
   "required": ["text", "differs"],
   "properties": {
@@ -12,6 +12,10 @@
     "differs": {
       "description": "Whether the answer differs from the question's assumption, as whoever answers judges it.",
       "type": "boolean"
+    },
+    "sources": {
+      "$ref": "../common.schema.json#/$defs/Sources",
+      "minItems": 1
     }
   },
   "patternProperties": {

@@ -238,7 +238,7 @@ fn check_done_result(name: &str, result: &Value) {
 }
 
 /// Checks the shape of a state test case: positioned events with verdicts and results, and the
-/// expected state of every ticket, document, thread, and question it names. The states themselves
+/// expected state of every ticket, document, thread, question, and page it names. The states themselves
 /// are computed by an implementation, not here.
 #[test]
 fn state_cases_are_well_formed() {
@@ -248,6 +248,7 @@ fn state_cases_are_well_formed() {
         ("documents", "document"),
         ("threads", "thread"),
         ("questions", "question"),
+        ("pages", "page"),
     ]
     .map(|(member, object)| {
         let state = jsonschema::draft202012::options()
@@ -298,6 +299,7 @@ fn hash_cases_are_well_formed() {
             "properties": {
                 "fields": { "$ref": format!("{id}#/$defs/DocumentFields") },
                 "links": { "$ref": format!("{id}#/$defs/StatementLinks") },
+                "sources": { "$ref": format!("{id}#/$defs/Sources"), "minItems": 1 },
                 "body": { "type": "string" }
             },
             "additionalProperties": false
@@ -366,7 +368,7 @@ fn slots_of(plugin: &str) -> (&'static [&'static str], bool, bool) {
         "fields" => (&["fields"], false, false),
         "template" => (&["template"], false, false),
         "recorded" => (&["before-start", "before-complete"], true, true),
-        "unblocked" | "approvals" | "threads" | "answered" => {
+        "unblocked" | "approvals" | "threads" | "answered" | "sourced" => {
             (&["before-start", "before-complete"], true, false)
         }
         other => panic!("no slots known for {other}"),

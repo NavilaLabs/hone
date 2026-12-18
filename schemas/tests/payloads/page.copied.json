@@ -1,0 +1,55 @@
+{
+  "valid": [
+    {
+      "url": "https://docs.rs/tokio/latest/tokio/runtime/",
+      "fetched": "2026-12-18T09:15:02.120Z",
+      "text": "Module tokio::runtime\n\nThe Tokio runtime."
+    },
+    {
+      "url": "http://example.org/a?b=c#d",
+      "fetched": "2026-12-18T09:15:02.120Z",
+      "text": "Example"
+    }
+  ],
+  "invalid": [
+    {
+      "url": "https://example.org/",
+      "fetched": "2026-12-18T09:15:02.120Z"
+    },
+    {
+      "url": "https://example.org/",
+      "text": "Example"
+    },
+    {
+      "url": "ftp://example.org/file.txt",
+      "fetched": "2026-12-18T09:15:02.120Z",
+      "text": "Example"
+    },
+    {
+      "url": "file:///etc/passwd",
+      "fetched": "2026-12-18T09:15:02.120Z",
+      "text": "root"
+    },
+    {
+      "url": "example.org",
+      "fetched": "2026-12-18T09:15:02.120Z",
+      "text": "Example"
+    },
+    {
+      "url": "https://example.org/",
+      "fetched": "2026-12-18",
+      "text": "Example"
+    },
+    {
+      "url": "https://example.org/",
+      "fetched": "2026-12-18T09:15:02.120Z",
+      "text": ""
+    },
+    {
+      "url": "https://example.org/",
+      "fetched": "2026-12-18T09:15:02.120Z",
+      "text": "Example",
+      "quote": "Example"
+    }
+  ]
+}

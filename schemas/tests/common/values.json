@@ -330,7 +330,8 @@
       "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/ticket/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
       "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/document/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
-      "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/question/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/question/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/page/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
     ],
     "invalid": [
       "layer",
@@ -339,6 +340,66 @@
       "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/comment/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
       "tenant/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "project/019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12/ticket/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b/step"
+    ]
+  },
+  "Source": {
+    "valid": [
+      {
+        "document": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "hash": "sha256:abababababababababababababababababababababababababababababababab"
+      },
+      {
+        "document": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "hash": "sha256:abababababababababababababababababababababababababababababababab",
+        "quote": "Tokens expire after one hour."
+      },
+      { "ticket": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b" },
+      { "comment": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b" },
+      { "answer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b" },
+      { "page": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b" },
+      {
+        "page": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "quote": "Runtime::block_on"
+      }
+    ],
+    "invalid": [
+      {},
+      { "document": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b" },
+      {
+        "ticket": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "hash": "sha256:abababababababababababababababababababababababababababababababab"
+      },
+      {
+        "ticket": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "quote": "a passage"
+      },
+      {
+        "comment": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "answer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      },
+      { "page": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b", "quote": "" },
+      { "session": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b" },
+      {
+        "page": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "x-note": "extensions are not sources"
+      },
+      "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+    ]
+  },
+  "Sources": {
+    "valid": [
+      [],
+      [
+        { "ticket": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b" },
+        { "page": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b" }
+      ]
+    ],
+    "invalid": [
+      [
+        { "ticket": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b" },
+        { "ticket": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b" }
+      ],
+      ["019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"]
     ]
   },
   "SshKey": {
