@@ -169,6 +169,7 @@ Whoever creates a tenant holds every right on the top layer, including naming wh
 | `comment.write`               | Opening, answering, resolving, and reopening comment threads                                   |
 | `question.ask`                | Asking and answering questions                                                                 |
 | `question.move`               | Moving a question to another holder (Section 11)                                               |
+| `page.copy`                   | Keeping a copy of a web page (Section 12)                                                      |
 | `session.write`               | Storing and continuing a ticket's sessions (Section 13)                                        |
 | `change.record`               | Recording changes and their reasons (Section 14)                                               |
 | `check.record`                | Recording the result of a check over a working copy (Section 9)                                |
@@ -244,12 +245,13 @@ Every event belongs to exactly one **scope**, a hierarchical name. A scope decid
 | `project/<project>/ticket/<ticket>`     | A ticket with its steps, comments, sessions, and changes   |
 | `project/<project>/document/<document>` | A document with its edits, approvals, and comment threads  |
 | `project/<project>/question/<question>` | A question with its answers and its thread                 |
+| `project/<project>/page/<page>`         | A copy of a web page                                       |
 
 A **rule reads** the scope of the event it judges, the scopes below it, and the project's scope above it, for example the accepted decisions of the project when judging a step of a ticket. It reads another project only where its project names that project to read (Section 7); every other reference across projects is shown, never checked. The configuration a rule applies is written into the ticket's scope as a frozen snapshot (Section 6), so no plugin has to read a layer. Rights are the exception: members, groups, roles, and their assignment always count as they are at the event's position, never frozen, so taking a role away reaches running tickets at once. The core therefore reads the scopes of the layers on the project's path, and every member of a layer may read the scopes of the layers above it; `layer.read` is needed only for layers off one's own path.
 
 ### Deleting
 
-Nothing is deleted automatically. Deleting is explicit: an account with `scope.delete` deletes a named scope (one ticket, document, or question, or a whole project) with a reason. That it was deleted, by whom, when, and why stays in the history; the content is gone. This is how data protection is served ("forget this customer's ticket"). Archiving, that is not loading old data on a device, is the product's business and deletes nothing.
+Nothing is deleted automatically. Deleting is explicit: an account with `scope.delete` deletes a named scope (one ticket, document, question, or page, or a whole project) with a reason. That it was deleted, by whom, when, and why stays in the history; the content is gone. This is how data protection is served ("forget this customer's ticket"). Archiving, that is not loading old data on a device, is the product's business and deletes nothing.
 
 Deleting takes away what later nodes would need to judge earlier events again: an event of a ticket may have relied on a document that is gone. A node that joins after a deletion therefore starts from a **checkpoint**: the state and the verdicts at a position, provided by a node with `checkpoint.provide`, which it checks against the hashes the store keeps of deleted records. From there on, it judges every event itself. For the time before the deletion it trusts the provider: by default the server, with end-to-end encryption a node the tenant runs. This is the same model as es-dcb's snapshots; hone says checkpoint, because a snapshot is the frozen configuration of a ticket (Section 6).
 
@@ -317,7 +319,7 @@ A package may suggest roles; adopting it never defines a role or grants a right.
 hone defines two packages:
 
 - **`hone/core`** holds the standard plugins of every slot (Section 9): how hone decides when a step is done, what follows it, and so on; and suggests the role `member` (Section 4). Without it nothing can be decided, so when a tenant is created, its top layer adopts it and defines the role `member`, in the events that follow the tenant's creation. A layer may replace any of its plugins like any other configuration.
-- **`hone/standard`** holds the presets a team works with: the document kinds spec, decision, test plan, and module, and steps and profiles that use them. Nothing in it is required, so adopting it changes nothing that is enforced. The product offers it when a tenant is created; adopting it is a choice.
+- **`hone/standard`** holds the presets a team works with: the document kinds spec, decision, test plan, module, and research, and steps and profiles that use them. Nothing in it is required, so adopting it changes nothing that is enforced. The product offers it when a tenant is created; adopting it is a choice.
 
 This separates how hone decides from what a team works with.
 
@@ -593,7 +595,7 @@ A plugin is a WASI preview 1 module. Only the contract is normative: entry point
 
 ### Document kinds
 
-Every document has a **document kind**, defined by a layer: its label for numbers (`ADR`, `Spec`), its lifecycle and statuses, its template, its schema for structured fields, and where its documents are stored. The protocol knows no design concept, only the mechanisms below. The kinds spec, decision, test plan, and module are presets in `hone/standard` (Section 6); a team may change, replace, or ignore them and define kinds of its own, such as a threat model.
+Every document has a **document kind**, defined by a layer: its label for numbers (`ADR`, `Spec`), its lifecycle and statuses, its template, its schema for structured fields, and where its documents are stored. The protocol knows no design concept, only the mechanisms below. The kinds spec, decision, test plan, module, and research are presets in `hone/standard` (Section 6); a team may change, replace, or ignore them and define kinds of its own, such as a threat model.
 
 A document belongs to its project, not to a ticket. That it was created in `#42` follows from the history (creating it is an event in `#42`); that it was used in `#57` and `#80` follows from those tickets' references. hone shows both; neither is stored twice.
 
@@ -725,11 +727,11 @@ A **source** is a reference with a fixed state, so whoever reads it later sees w
 | a ticket             | the position at which it was cited                |
 | a web page           | a copy of it (see below)                          |
 
-Documents, changes, reasons, answers, and sessions list their sources.
+Documents, changes, reasons, answers, and sessions list their sources. A source of a document or a web page may mark the passage that was relied on, by quoting it. A document's sources are part of its content, so an approval covers them. A source in a project the reader may not read is shown, never checked.
 
-**Copies of web pages.** For a URL, hone keeps a plain-text copy of the page as it was when used, with the date and the passage that was relied on marked. The copy is made by the machine that cites it, so hone keeps exactly what that agent or person saw. The server never fetches anything. A copy is an object of the project and can be cited again.
+**Copies of web pages.** For a URL, hone keeps a plain-text copy of the page as it was when used, with the date. The copy is made by the machine that cites it, so hone keeps exactly what that agent or person saw. The server never fetches anything. A copy is an object of the project, a **page**: it can be cited again, each time with the passage relied on then, and deleted on its own, for example when it holds personal data.
 
-**Web research** is a normal project document with all its sources, marked as summarized by an agent.
+**Web research** is a normal project document with all its sources, of the kind research in `hone/standard`. That an agent summarized it follows from who wrote it. A layer can require sources, for example "research documents need at least one source", with a standard check.
 
 ## 13. Agents
 
