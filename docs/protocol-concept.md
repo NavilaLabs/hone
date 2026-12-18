@@ -493,7 +493,7 @@ A step **starts** explicitly: someone who works on it begins it, and the start o
 
 ### When a step is done
 
-Each step has accounts that work on it: assigned to the step in a ticket, or, with nobody assigned, anyone with one of its roles. An assigned account must still hold one of the step's roles; assigning narrows, never widens. An account with one of the step's roles may assign itself. Each account that works on the step states that it is done, an event that needs `step.complete`, names the step's round, and may name an outcome. Whether the step is done is decided by its **done rule** from these statements, for example "2 of 3 approve". The default: every account assigned to the step says done; with nobody assigned, one account with one of the step's roles. The done rule decides at each statement whether that statement completes the step, and with which outcome; the decision is part of the statement's verdict (Section 9), so two statements written offline complete the step once both have their positions, without a further event. The statement that makes the step done must pass the checks before completion. The done rule's parameters set at its slot apply to every step; a step's `done` only tightens them, for example `min: 2` for a review.
+Each step has accounts that work on it: assigned to the step in a ticket, or, with nobody assigned, anyone with one of its roles. An assigned account must still hold one of the step's roles; assigning narrows, never widens. An account with one of the step's roles may assign itself. Each account that works on the step states that it is done, an event that needs `step.complete`, names the step's round, and may name an outcome. Whether the step is done is decided by its **done rule** from these statements, for example "2 of 3 say done". The default: every account assigned to the step says done; with nobody assigned, one account with one of the step's roles. The done rule decides at each statement whether that statement completes the step, and with which outcome; the decision is part of the statement's verdict (Section 9), so two statements written offline complete the step once both have their positions, without a further event. The statement that makes the step done must pass the checks before completion. The done rule's parameters set at its slot apply to every step; a step's `done` only tightens them, for example `min: 2` for a review.
 
 Every time a step opens, a new **round** begins: the first time, and again each time it is sent back. Statements count only for the round they name, so a statement for a closed round is rejected (Section 5).
 
@@ -509,7 +509,7 @@ By default every step can be skipped, with an optional reason, recorded in the h
 
 A step can hold several **variants** side by side: of code, documents, or diagrams. Two people writing a new document in the same step are two variants. When someone starts what another already writes in the same step, hone asks "join or own variant?".
 
-In the end one variant is chosen, by the step's approval rule (`variant.approve`): a step with two or more variants not rejected completes only once one is chosen. Choosing one variant rejects every other, with one reason for all and optionally a reason per variant; a step without variants needs no choice. Parts of rejected variants can be taken over, with their origin recorded. Rejected variants stay as "rejected, because …" and become project knowledge; by default rejecting needs a reason. A code variant is a set of recorded changes (Section 14); how the product keeps it on disk (a worktree, a branch) is the product's business.
+In the end one variant is chosen by an account with `variant.approve`, which approves it; a check of the step may require approvals of its documents first (Section 11). A step with two or more variants not rejected completes only once one is chosen. Choosing one variant rejects every other, with one reason for all and optionally a reason per variant; a step without variants needs no choice. Parts of rejected variants can be taken over, with their origin recorded. Rejected variants stay as "rejected, because …" and become project knowledge; by default rejecting needs a reason. A code variant is a set of recorded changes (Section 14); how the product keeps it on disk (a worktree, a branch) is the product's business.
 
 ### Work outside hone and facts
 
@@ -668,10 +668,10 @@ Documents in hone are edited **live**: every edit is an event that names the sta
 
 ### Approvals
 
-An **approval** is an event that names a document (or a variant), its content hash at the moment of approving, and the decision: `approved` or `changes-requested`. It needs `document.approve` (or `variant.approve`) and carries the SSH signature of the approving account (Section 4).
+An **approval** is an event that names a document, its content hash at the moment of approving, and the decision: `approved` or `changes-requested`. It needs `document.approve` and carries the SSH signature of the approving account (Section 4). A variant is approved by choosing it (Section 8); approvals of the code of a variant come with changes (Section 14).
 
 - An approval binds to the **content hash**. If the document changes afterwards, the approval no longer matches its content. It stays in the history; it no longer counts.
-- Who must approve, and how many, is the step's done rule (Section 8). Each account counts once, however many approvals it gave, so one account cannot fill a quorum alone; its last decision counts.
+- Who must approve, and how many, is a check of the step (`hone/core/approvals`, Section 8), separate from the done rule, which counts who says done. Each account counts once, however many approvals it gave, so one account cannot fill a quorum alone; its last decision counts.
 - Approvals live only in hone, also for documents in the repository (Section 10).
 
 A summary of a review, drafted by an AI from its threads, is a view of the product, not data of the protocol.
@@ -706,7 +706,7 @@ Questions are numbered per project (`Q 7`, Section 3).
 
 **Moving.** A question an agent asks goes to the person using the agent as a draft (Section 3); the person submits it, with which it gets its number, or discards it. The answer goes into the shared context. Only a person moves a question on, with `question.move`: to an account, a role (for example the product owner), or the project-wide list. The agent may suggest a target ("suggested: product owner"); the person confirms it with one action or picks another. Neither an agent nor a workflow moves a question by itself, so the person who moves it has first judged whether it is needed and correctly put.
 
-**While a question is open**, work continues with its assumption, visibly marked, unless the workflow says otherwise. When the answer comes, whoever answers marks whether it **differs from the assumption**; hone cannot judge that from text. If it differs, the question's step counts as open again (computed, no new event) until someone completes it again. A layer may weaken that through the standard plugin.
+**While a question is open**, work continues with its assumption, visibly marked, unless the workflow says otherwise. When the answer comes, whoever answers marks whether it **differs from the assumption**; hone cannot judge that from text. If it differs, the question's step counts as open again (computed, no new event) until someone completes it again. A layer weakens that by replacing the standard plugin that decides the order (Section 8), because a parameter can only tighten.
 
 A comment can be turned into a question with one action; the question keeps a reference to the comment. A question is discussed in a thread anchored to it.
 
