@@ -40,7 +40,7 @@ An implementation claims one level and proves it with the test cases of that lev
 | Agents                                  | Sessions and what agents leave in a project                                      | 13      | Planned |
 | Changes                                 | Changes, anchors by content, reasons                                             | 14      | Planned |
 
-The chapters `artifacts.md`, `gates.md`, `process-store.md`, `replication.md`, and `review.md` still describe the previous design (tag `design-1`) and are removed as the chapters above replace them.
+The chapters `gates.md`, `process-store.md`, `replication.md`, and `review.md` still describe the previous design (tag `design-1`) and are removed as the chapters above replace them.
 
 ## License
 
