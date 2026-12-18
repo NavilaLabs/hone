@@ -35,7 +35,7 @@ An implementation claims one level and proves it with the test cases of that lev
 | [Plugins](plugins.md)                   | Plugins, packages, approvals, capabilities, rules, the query, checks, generators | 6, 9    | Written |
 | [Standard plugins](standard-plugins.md) | The plugins of `hone/core`: parameters, behaviour, codes                         | 8, 9    | Written |
 | [Documents](documents.md)               | Kinds, storage, content hash, lifecycle, templates, links, anchors, editing      | 10      | Written |
-| Discussion                              | Approvals, comment threads, mentions, questions                                  | 11      | Planned |
+| [Discussion](discussion.md)             | Approvals, comment threads, mentions, questions                                  | 11      | Written |
 | Sources                                 | Sources with a fixed state, copies of web pages                                  | 12      | Planned |
 | Agents                                  | Sessions and what agents leave in a project                                      | 13      | Planned |
 | Changes                                 | Changes, anchors by content, reasons                                             | 14      | Planned |

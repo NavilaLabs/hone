@@ -99,7 +99,8 @@ This chapter defines document kinds, the configuration that judges documents, dr
     - `status`, absent when it has none, and `bound`, present as `true` once it is bound;
     - `storage`: `hone` or `repository`;
     - `content`, present while it is stored in hone: `fields`, the fields that have a value; `links`, each statement link type that has targets, its targets sorted by their bytes; and `body`, the text as written;
-    - `links`, its navigation links as `{ type, target }` or, for `code`, `{ type, anchor }`, sorted by type and then by target, or by the canonical form of the anchor.
+    - `links`, its navigation links as `{ type, target }` or, for `code`, `{ type, anchor }`, sorted by type and then by target, or by the canonical form of the anchor;
+    - `approvals`, as [discussion](discussion.md), rule 23, defines.
 
     Its content hash, whether it is superseded or binds, and where it is used are computed, never stored.
 

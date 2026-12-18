@@ -63,7 +63,10 @@ This chapter defines steps, profiles and their selection, the order of steps, ro
 
 ## The standard order
 
-21. A step of a ticket is **settled** at a position when its latest round closed with the outcome `done` or by a skip, and no completion after that closing sent the work back over it: a completion of a step X with an outcome whose `next` is T sends back T, X, and every step that T comes before and that comes before X.
+21. A step of a ticket is **settled** at a position when its latest round closed with the outcome `done` or by a skip, and since that closing:
+    - no completion sent the work back over it: a completion of a step X with an outcome whose `next` is T sends back T, X, and every step that T comes before and that comes before X;
+    - no answer that differs from its assumption was given to a question that arose in the ticket and names the step ([discussion](discussion.md), rule 20);
+    - where the step's `done` sets `current` and the round closed by a completion, the step has not changed since completion ([discussion](discussion.md), rule 5).
 22. The standard plugin of `next` accepts a `step.started` of a step B when B is not settled and either every required step of the ticket that comes before B is settled, or B is the `next` of an outcome of a completion after B's latest round, or at any position when B has none. Optional steps hold up nothing. The standard plugins of `before-start` and `before-complete` judge only the recorded results of checks ([plugins](plugins.md), rule 36). A layer may replace any of them ([standard plugins](standard-plugins.md)).
 23. The **done rule** is the plugin of the slot `done`, with the step's `done` of the ticket's configuration as parameters. Its result for an accepted statement is either nothing, or that the statement completes the step with an outcome ([plugins](plugins.md)). The standard plugin decides, for a statement in a round:
     - a statement with an outcome other than `done` completes the step with that outcome;
@@ -77,7 +80,7 @@ This chapter defines steps, profiles and their selection, the order of steps, ro
 26. A variant is **open** until it is chosen or rejected. `variant.chosen`, in the ticket's scope, chooses a variant: the variant becomes **chosen**, and every other variant of the step that is not rejected becomes **rejected**. It names the variant, OPTIONALLY a reason that holds for every variant it rejects, and OPTIONALLY `reasons`, a map from the ID of a variant it rejects to a reason of its own, which takes the place of the common one. It needs `variant.approve` on the project and is an event of weight ([identity](identity.md)).
 27. The chosen variant MUST be a variant of the ticket (`entry-unknown`) that is not rejected (`variant-rejected`); every key of `reasons` MUST be a variant the event rejects (`entry-unknown`).
 28. A variant created after a choice is open; another choice settles it again.
-29. Approving the content of a variant, with its content hash, is defined in [discussion](discussion.md); a `variant.chosen` is judged by the plugin of `variants`, which may require such approvals.
+29. A variant is approved by choosing it ([discussion](discussion.md), rule 3). A check of the step, such as `hone/core/approvals` ([standard plugins](standard-plugins.md)), may require approvals of the documents of the step before it completes.
 30. The standard plugin of `variants`:
     - rejects a completing statement (rule 18) of a step with two or more variants that are not rejected (`variant-choice-missing`); a step without variants or with one needs no choice;
     - rejects a `variant.chosen` that rejects at least one variant without a reason for it, where the step's `reject.reason` is `required` (`reason-missing`).
