@@ -73,6 +73,49 @@
       "2026-12-24T10:00:00.000Z"
     ]
   },
+  "DocumentFields": {
+    "valid": [
+      {},
+      {
+        "title": "Use Postgres"
+      },
+      {
+        "title": "Orders API",
+        "anchors": [
+          {
+            "path": "src/api.rs"
+          }
+        ],
+        "risk": "high",
+        "owners": ["a", "b"]
+      }
+    ],
+    "invalid": [
+      {
+        "title": ""
+      },
+      {
+        "title": "Two\nlines"
+      },
+      {
+        "anchors": []
+      },
+      {
+        "anchors": [
+          {
+            "symbol": "x"
+          }
+        ]
+      },
+      {
+        "Risk": "high"
+      },
+      {
+        "x": 1,
+        "title": 5
+      }
+    ]
+  },
   "Ed25519Key": {
     "valid": ["APoeFvhOkzmr2pIk1HnZNYhzoHux9Q5IPgwXG4xpW6s="],
     "invalid": [
@@ -281,6 +324,35 @@
       "ssh-dss AAAAB3NzaC1kc3M=",
       "ssh-ed25519",
       "ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTl="
+    ]
+  },
+  "StatementLinks": {
+    "valid": [
+      {},
+      {
+        "supersedes": ["019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"]
+      },
+      {
+        "affects": [],
+        "verifies": ["019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"]
+      }
+    ],
+    "invalid": [
+      {
+        "relates": ["019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"]
+      },
+      {
+        "supersedes": [
+          "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02",
+          "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"
+        ]
+      },
+      {
+        "supersedes": ["ADR 12"]
+      },
+      {
+        "supersedes": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"
+      }
     ]
   },
   "Text": {

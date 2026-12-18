@@ -1,0 +1,41 @@
+{
+  "valid": [
+    {
+      "document": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "kind": "decision"
+    },
+    {
+      "document": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "kind": "spec",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"
+    },
+    {
+      "document": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "kind": "spec",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02",
+      "variant": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e03"
+    }
+  ],
+  "invalid": [
+    {
+      "document": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+    },
+    {
+      "kind": "spec"
+    },
+    {
+      "document": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "kind": "spec",
+      "variant": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e03"
+    },
+    {
+      "document": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "kind": "Spec"
+    },
+    {
+      "document": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "kind": "spec",
+      "project": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"
+    }
+  ]
+}

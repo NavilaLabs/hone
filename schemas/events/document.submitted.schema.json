@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/document.submitted.schema.json",
+  "title": "Payload of document.submitted",
+  "description": "Submits a draft; the document's number record. Names its first status where its kind has statuses (spec/documents.md).",
+  "type": "object",
+  "required": ["document"],
+  "properties": {
+    "document": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "status": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

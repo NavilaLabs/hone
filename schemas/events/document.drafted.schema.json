@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/document.drafted.schema.json",
+  "title": "Payload of document.drafted",
+  "description": "Creates a document as a draft, without a number; OPTIONALLY names the ticket and the variant it was created in (spec/documents.md).",
+  "type": "object",
+  "required": ["document", "kind"],
+  "properties": {
+    "document": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "kind": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "variant": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "dependentRequired": {
+    "variant": ["ticket"]
+  }
+}

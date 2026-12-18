@@ -96,23 +96,22 @@
       "$ref": "../common.schema.json#/$defs/JsonPointer",
       "minLength": 1
     },
-    "Definitions": {
-      "description": "A map from a name to a definition.",
-      "type": "object",
-      "propertyNames": {
-        "$ref": "../common.schema.json#/$defs/Name"
-      },
-      "additionalProperties": {
-        "type": "object"
-      },
-      "tighten": "add"
-    },
     "Process": {
       "description": "The parts of the process configuration, each OPTIONAL in a layer.",
       "properties": {
         "kinds": {
-          "description": "Document kinds (spec/documents.md).",
-          "$ref": "#/$defs/Definitions"
+          "description": "Document kinds by name (spec/documents.md).",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "../common.schema.json#/$defs/Name",
+            "not": {
+              "const": "ticket"
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Kind"
+          },
+          "tighten": "add"
         },
         "fields": {
           "description": "Ticket fields (spec/tickets.md).",
@@ -698,6 +697,158 @@
           "$ref": "../common.schema.json#/$defs/Integer",
           "minimum": 0,
           "tighten": "lower"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Kind": {
+      "description": "A document kind (spec/documents.md). A lower layer that states a kind from above repeats its fixed values unchanged and adds statuses and sections.",
+      "type": "object",
+      "required": ["label", "title", "lifecycle"],
+      "properties": {
+        "label": {
+          "description": "The label of its documents' numbers, such as `ADR`; unique among the kinds of a configuration.",
+          "$ref": "../common.schema.json#/$defs/Line"
+        },
+        "title": {
+          "description": "What people see.",
+          "$ref": "../common.schema.json#/$defs/Line"
+        },
+        "lifecycle": {
+          "enum": ["decided", "living"]
+        },
+        "statuses": {
+          "description": "Statuses by name. A `living` kind has no binding status.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["title", "binding"],
+            "properties": {
+              "title": {
+                "$ref": "../common.schema.json#/$defs/Line"
+              },
+              "binding": {
+                "type": "boolean"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          "tighten": "add"
+        },
+        "schema": {
+          "description": "The JSON Schema (2020-12) of the kind's own fields, the standard fields `title` and `anchors` left out.",
+          "type": "object"
+        },
+        "template": {
+          "$ref": "#/$defs/Template"
+        },
+        "storage": {
+          "description": "Where the kind's documents are stored.",
+          "enum": ["hone", "repository"]
+        },
+        "path": {
+          "description": "For storage in the repository: the glob of the repository paths of its files.",
+          "$ref": "../common.schema.json#/$defs/RepositoryPath"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["lifecycle"],
+            "properties": {
+              "lifecycle": {
+                "const": "living"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "statuses": {
+                "additionalProperties": {
+                  "properties": {
+                    "binding": {
+                      "const": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["storage"],
+            "properties": {
+              "storage": {
+                "const": "repository"
+              }
+            }
+          },
+          "then": {
+            "required": ["path"]
+          },
+          "else": {
+            "not": {
+              "required": ["path"]
+            }
+          }
+        }
+      ],
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Template": {
+      "description": "The template of a document kind (spec/documents.md).",
+      "type": "object",
+      "properties": {
+        "strict": {
+          "description": "Whether the required sections must exist, be filled, and stand in their order.",
+          "type": "boolean",
+          "tighten": true
+        },
+        "fields": {
+          "description": "The values of the kind's own fields that a new document starts with.",
+          "type": "object"
+        },
+        "sections": {
+          "description": "Sections by name, each a heading `## <title>` of the body.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["title", "rank"],
+            "properties": {
+              "title": {
+                "$ref": "../common.schema.json#/$defs/Line"
+              },
+              "rank": {
+                "description": "The order of the sections, lowest first.",
+                "$ref": "../common.schema.json#/$defs/Integer"
+              },
+              "required": {
+                "type": "boolean",
+                "tighten": true
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          "tighten": "add"
         }
       },
       "patternProperties": {

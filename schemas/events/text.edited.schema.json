@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/text.edited.schema.json",
+  "title": "Payload of text.edited",
+  "description": "Replaces a passage of a document's body or a ticket's description, as its writer saw the text (spec/documents.md).",
+  "type": "object",
+  "required": ["base", "from", "to", "text"],
+  "properties": {
+    "base": {
+      "description": "The position up to which the writer knew the edits of the text; 0 when it knew none.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "from": {
+      "description": "Where the passage starts, in Unicode scalar values of the text the writer saw.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "to": {
+      "description": "Where the passage ends, exclusive; equal to `from` for an insertion.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "text": {
+      "description": "The text that replaces the passage; empty for a deletion.",
+      "type": "string"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

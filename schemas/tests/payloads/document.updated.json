@@ -1,0 +1,92 @@
+{
+  "valid": [
+    {
+      "set": {
+        "title": "Use Postgres"
+      }
+    },
+    {
+      "set": {
+        "risk": "high",
+        "anchors": [
+          {
+            "path": "src/pay.rs",
+            "symbol": "charge"
+          },
+          {
+            "glob": "src/pay/**"
+          }
+        ]
+      }
+    },
+    {
+      "clear": ["anchors", "risk"]
+    },
+    {
+      "links": {
+        "supersedes": ["019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"]
+      }
+    },
+    {
+      "links": {
+        "affects": []
+      }
+    },
+    {
+      "set": {
+        "title": "Use Postgres"
+      },
+      "links": {
+        "verifies": [
+          "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02",
+          "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e03"
+        ]
+      }
+    }
+  ],
+  "invalid": [
+    {},
+    {
+      "set": {}
+    },
+    {
+      "clear": ["title"]
+    },
+    {
+      "set": {
+        "title": ""
+      }
+    },
+    {
+      "set": {
+        "title": "Two\nlines"
+      }
+    },
+    {
+      "set": {
+        "anchors": []
+      }
+    },
+    {
+      "links": {}
+    },
+    {
+      "links": {
+        "relates": ["019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"]
+      }
+    },
+    {
+      "links": {
+        "supersedes": [
+          "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02",
+          "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e02"
+        ]
+      }
+    },
+    {
+      "set": {
+        "Risk": "high"
+      }
+    }
+  ]
+}

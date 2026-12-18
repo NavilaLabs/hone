@@ -19,7 +19,16 @@
   ],
   "properties": {
     "kinds": {
-      "$ref": "layer.schema.json#/$defs/Definitions"
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name",
+        "not": {
+          "const": "ticket"
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Kind"
+      }
     },
     "fields": {
       "type": "object",
@@ -541,6 +550,55 @@
         "^x-": true
       },
       "additionalProperties": false
+    },
+    "Kind": {
+      "description": "A document kind with every default written out: `statuses`, `schema`, and `template.fields` and `template.sections` empty, `template.strict` false, `storage` hone, a section's `required` true. A `decided` kind has at least one binding status.",
+      "type": "object",
+      "$ref": "layer.schema.json#/$defs/Kind",
+      "required": [
+        "label",
+        "title",
+        "lifecycle",
+        "statuses",
+        "schema",
+        "template",
+        "storage"
+      ],
+      "properties": {
+        "template": {
+          "type": "object",
+          "required": ["strict", "fields", "sections"],
+          "properties": {
+            "sections": {
+              "additionalProperties": {
+                "required": ["title", "rank", "required"]
+              }
+            }
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "lifecycle": {
+            "const": "decided"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "statuses": {
+            "not": {
+              "additionalProperties": {
+                "properties": {
+                  "binding": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

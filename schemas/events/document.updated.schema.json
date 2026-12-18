@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/document.updated.schema.json",
+  "title": "Payload of document.updated",
+  "description": "Sets and clears fields of a document and replaces its statement links (spec/documents.md).",
+  "type": "object",
+  "properties": {
+    "set": {
+      "description": "New values by field name.",
+      "$ref": "../common.schema.json#/$defs/DocumentFields",
+      "minProperties": 1
+    },
+    "clear": {
+      "description": "Names of fields that become empty.",
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Name",
+        "not": {
+          "const": "title"
+        }
+      }
+    },
+    "links": {
+      "description": "Statement links by type, each list replacing the one before; an empty list removes every link of its type.",
+      "$ref": "../common.schema.json#/$defs/StatementLinks",
+      "minProperties": 1
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": ["set"]
+    },
+    {
+      "required": ["clear"]
+    },
+    {
+      "required": ["links"]
+    }
+  ]
+}

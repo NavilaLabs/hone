@@ -1,8 +1,9 @@
 //! The payload test cases (`schemas/tests/payloads/`), where every event type with a payload
 //! schema under `schemas/events/` has valid and invalid payloads, the event test cases
 //! (`schemas/tests/events/`) of `spec/history.md`, the values of the plugin formats
-//! (`schemas/tests/plugin/`), the shape of the state test cases (`schemas/tests/state/`), the
-//! manifest of `hone/core` (`schemas/packages/hone/core/`), and the shape of its rule test cases
+//! (`schemas/tests/plugin/`), the shape of the state test cases (`schemas/tests/state/`) and of
+//! the content hash test cases (`schemas/tests/hash/`), the manifest of `hone/core`
+//! (`schemas/packages/hone/core/`), and the shape of its rule test cases
 //! (`schemas/tests/rules/`).
 
 use std::path::{Path, PathBuf};
@@ -237,26 +238,76 @@ fn check_done_result(name: &str, result: &Value) {
 }
 
 /// Checks the shape of a state test case: positioned events with verdicts and results, and the expected
-/// state of every ticket. The states themselves are computed by an implementation, not here.
+/// state of every ticket and document it names. The states themselves are computed by an
+/// implementation, not here.
 #[test]
 fn state_cases_are_well_formed() {
     let registry = registry();
-    let state = jsonschema::draft202012::options()
-        .with_registry(&registry)
-        .build(&json(&schemas().join("state/ticket.schema.json")))
-        .expect("state schema is valid");
+    let objects = [("tickets", "ticket"), ("documents", "document")].map(|(member, object)| {
+        let state = jsonschema::draft202012::options()
+            .with_registry(&registry)
+            .build(&json(
+                &schemas().join(format!("state/{object}.schema.json")),
+            ))
+            .expect("state schema is valid");
+        (member, object, state)
+    });
     let cases = names(&schemas().join("tests/state"), ".json");
     assert!(!cases.is_empty(), "no state cases");
     for name in cases {
         let case = json(&schemas().join(format!("tests/state/{name}.json")));
         assert!(case["description"].is_string(), "{name}: description");
         check_history(&registry, &name, &case["events"]);
-        let tickets = case["tickets"].as_object().expect("tickets");
-        assert!(!tickets.is_empty(), "{name}: tickets");
-        for (ticket, expected) in tickets {
-            assert!(state.is_valid(expected), "{name}: state of {ticket}");
-            assert_eq!(expected["ticket"], **ticket, "{name}: key of {ticket}");
+        let mut named = 0;
+        for (member, object, state) in &objects {
+            let Some(expected_states) = case.get(*member) else {
+                continue;
+            };
+            let expected_states = expected_states.as_object().expect(member);
+            assert!(!expected_states.is_empty(), "{name}: {member}");
+            for (id, expected) in expected_states {
+                assert!(state.is_valid(expected), "{name}: state of {id}");
+                assert_eq!(expected[*object], **id, "{name}: key of {id}");
+            }
+            named += 1;
         }
+        assert!(named > 0, "{name}: no tickets and no documents");
+    }
+}
+
+/// Checks the shape of the content hash test cases (`schemas/tests/hash/`): a document's content
+/// and its hash. The hashes themselves are computed by an implementation, not here.
+#[test]
+fn hash_cases_are_well_formed() {
+    let registry = registry();
+    let id = json(&schemas().join("common.schema.json"))["$id"]
+        .as_str()
+        .expect("$id")
+        .to_owned();
+    let content = jsonschema::draft202012::options()
+        .with_registry(&registry)
+        .build(&serde_json::json!({
+            "type": "object",
+            "required": ["fields", "links", "body"],
+            "properties": {
+                "fields": { "$ref": format!("{id}#/$defs/DocumentFields") },
+                "links": { "$ref": format!("{id}#/$defs/StatementLinks") },
+                "body": { "type": "string" }
+            },
+            "additionalProperties": false
+        }))
+        .expect("content schema");
+    let hash = jsonschema::draft202012::options()
+        .with_registry(&registry)
+        .build(&serde_json::json!({ "$ref": format!("{id}#/$defs/Hash") }))
+        .expect("Hash");
+    let cases = names(&schemas().join("tests/hash"), ".json");
+    assert!(!cases.is_empty(), "no hash cases");
+    for name in cases {
+        let case = json(&schemas().join(format!("tests/hash/{name}.json")));
+        assert!(case["description"].is_string(), "{name}: description");
+        assert!(content.is_valid(&case["content"]), "{name}: content");
+        assert!(hash.is_valid(&case["hash"]), "{name}: hash");
     }
 }
 
@@ -307,6 +358,7 @@ fn slots_of(plugin: &str) -> (&'static [&'static str], bool, bool) {
         "done" => (&["done"], false, false),
         "variants" => (&["variants"], false, false),
         "fields" => (&["fields"], false, false),
+        "template" => (&["template"], false, false),
         "recorded" => (&["before-start", "before-complete"], true, true),
         "unblocked" => (&["before-start", "before-complete"], true, false),
         other => panic!("no slots known for {other}"),

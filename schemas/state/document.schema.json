@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/state/document.schema.json",
+  "title": "State of a document",
+  "description": "The state of a document at a position, computed from accepted events (spec/documents.md). Its content hash, whether it is superseded, and where it is used are computed, never stored. Approvals and comment threads are part of the state of their own chapter.",
+  "type": "object",
+  "required": ["document", "project", "kind", "stage", "storage", "links"],
+  "properties": {
+    "document": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "project": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "kind": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "stage": {
+      "enum": ["draft", "submitted"]
+    },
+    "number": {
+      "$ref": "../common.schema.json#/$defs/Number"
+    },
+    "ticket": {
+      "description": "The ticket its draft names.",
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "variant": {
+      "description": "The variant its draft names.",
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "status": {
+      "description": "Its status, absent when it has none.",
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "bound": {
+      "description": "Present once it had a binding status.",
+      "const": true
+    },
+    "storage": {
+      "enum": ["hone", "repository"]
+    },
+    "content": {
+      "description": "Its content, present while it is stored in hone: the input of its content hash, with the body as written.",
+      "type": "object",
+      "required": ["fields", "links", "body"],
+      "properties": {
+        "fields": {
+          "description": "The values of the fields that are not empty.",
+          "$ref": "../common.schema.json#/$defs/DocumentFields"
+        },
+        "links": {
+          "description": "The statement links that have targets, each list sorted.",
+          "$ref": "../common.schema.json#/$defs/StatementLinks",
+          "additionalProperties": {
+            "minItems": 1
+          }
+        },
+        "body": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "links": {
+      "description": "Its navigation links, sorted by type and then by target, or by the canonical form of the anchor.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "$ref": "../events/link.added.schema.json#/properties/type"
+          },
+          "target": {
+            "$ref": "../common.schema.json#/$defs/Id"
+          },
+          "anchor": {
+            "$ref": "../common.schema.json#/$defs/Anchor"
+          }
+        },
+        "oneOf": [
+          {
+            "required": ["target"]
+          },
+          {
+            "required": ["anchor"]
+          }
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

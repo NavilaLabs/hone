@@ -265,6 +265,55 @@
         }
       },
       "additionalProperties": false
+    },
+    "DocumentFields": {
+      "description": "The fields of a document: the standard fields `title` and `anchors` and the fields of its kind (spec/documents.md).",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/Name"
+      },
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/Line"
+        },
+        "anchors": {
+          "description": "The code the document is about.",
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Anchor"
+          }
+        }
+      }
+    },
+    "StatementLinks": {
+      "description": "The links that carry a document's statement, each a list of target IDs (spec/documents.md).",
+      "type": "object",
+      "properties": {
+        "supersedes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "affects": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "verifies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

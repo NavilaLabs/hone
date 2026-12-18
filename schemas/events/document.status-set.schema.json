@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/document.status-set.schema.json",
+  "title": "Payload of document.status-set",
+  "description": "Sets the status of a submitted document (spec/documents.md).",
+  "type": "object",
+  "required": ["status"],
+  "properties": {
+    "status": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

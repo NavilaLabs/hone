@@ -1,0 +1,565 @@
+{
+  "description": "A document's draft names its ticket; numbers count per kind; a document that once had a binding status stays bound after a later status that is not; statement links are content, navigation links are sorted by type; a ticket's description follows its edits.",
+  "events": [
+    {
+      "position": 1,
+      "time": "2026-12-18T10:01:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000101",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "ticket.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 2,
+      "time": "2026-12-18T10:02:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000102",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "ticket.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "set": {
+            "title": "Order storage"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 3,
+      "time": "2026-12-18T10:03:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000103",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "base": 2,
+          "from": 0,
+          "to": 0,
+          "text": "Pick a database."
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 4,
+      "time": "2026-12-18T10:04:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000104",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "document.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "document": "019b2c64-0000-7000-8000-000000000001",
+          "kind": "decision",
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 5,
+      "time": "2026-12-18T10:05:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000105",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "document.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "set": {
+            "title": "Use Postgres",
+            "anchors": [
+              {
+                "path": "src/store.rs"
+              }
+            ]
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 6,
+      "time": "2026-12-18T10:06:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000106",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "base": 5,
+          "from": 0,
+          "to": 0,
+          "text": "## Context\nWe need a store for orders.\n\n## Decision\nUse Postgres.\n"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 7,
+      "time": "2026-12-18T10:07:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000107",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "document.submitted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "document": "019b2c64-0000-7000-8000-000000000001",
+          "status": "proposed"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 8,
+      "time": "2026-12-18T10:08:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000108",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "document.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "document": "019b2c64-0000-7000-8000-000000000003",
+          "kind": "module"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 9,
+      "time": "2026-12-18T10:09:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000109",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000003",
+        "type": "document.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "set": {
+            "title": "Order store"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 10,
+      "time": "2026-12-18T10:10:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000110",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "document.submitted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "document": "019b2c64-0000-7000-8000-000000000003"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 11,
+      "time": "2026-12-18T10:11:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000111",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "document.status-set",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "status": "accepted"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    },
+    {
+      "position": 12,
+      "time": "2026-12-18T10:12:00.000Z",
+      "verdict": "rejected",
+      "code": "document-bound",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000112",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "base": 11,
+          "from": 0,
+          "to": 0,
+          "text": "Note: "
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 13,
+      "time": "2026-12-18T10:13:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000113",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "link.added",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "type": "relates",
+          "target": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 14,
+      "time": "2026-12-18T10:14:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000114",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "link.added",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "type": "code",
+          "anchor": {
+            "path": "src/store.rs",
+            "symbol": "Store::open"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 15,
+      "time": "2026-12-18T10:15:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000115",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "document.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "document": "019b2c64-0000-7000-8000-000000000002",
+          "kind": "decision"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 16,
+      "time": "2026-12-18T10:16:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000116",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000002",
+        "type": "document.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "set": {
+            "title": "Use SQLite"
+          },
+          "links": {
+            "supersedes": ["019b2c64-0000-7000-8000-000000000001"],
+            "verifies": ["019b2c64-0000-7000-8000-000000000003"]
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 17,
+      "time": "2026-12-18T10:17:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000117",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "document.submitted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "document": "019b2c64-0000-7000-8000-000000000002",
+          "status": "proposed"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 18,
+      "time": "2026-12-18T10:18:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000118",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "document.status-set",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "status": "deprecated"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    },
+    {
+      "position": 19,
+      "time": "2026-12-18T10:19:00.000Z",
+      "verdict": "rejected",
+      "code": "document-bound",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000119",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "document.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "set": {
+            "title": "Use Postgres 17"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 20,
+      "time": "2026-12-18T10:20:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000120",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000002",
+        "type": "document.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "links": {
+            "verifies": []
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    }
+  ],
+  "tickets": {
+    "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01": {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "stage": "draft",
+      "fields": {
+        "title": "Order storage",
+        "description": "Pick a database."
+      },
+      "links": [],
+      "time": [],
+      "context": [],
+      "steps": {},
+      "variants": {}
+    }
+  },
+  "documents": {
+    "019b2c64-0000-7000-8000-000000000001": {
+      "document": "019b2c64-0000-7000-8000-000000000001",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "kind": "decision",
+      "stage": "submitted",
+      "number": 1,
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "status": "deprecated",
+      "bound": true,
+      "storage": "hone",
+      "content": {
+        "fields": {
+          "title": "Use Postgres",
+          "anchors": [
+            {
+              "path": "src/store.rs"
+            }
+          ]
+        },
+        "links": {},
+        "body": "## Context\nWe need a store for orders.\n\n## Decision\nUse Postgres.\n"
+      },
+      "links": [
+        {
+          "type": "code",
+          "anchor": {
+            "path": "src/store.rs",
+            "symbol": "Store::open"
+          }
+        },
+        {
+          "type": "relates",
+          "target": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+        }
+      ]
+    },
+    "019b2c64-0000-7000-8000-000000000002": {
+      "document": "019b2c64-0000-7000-8000-000000000002",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "kind": "decision",
+      "stage": "submitted",
+      "number": 2,
+      "status": "proposed",
+      "storage": "hone",
+      "content": {
+        "fields": {
+          "title": "Use SQLite"
+        },
+        "links": {
+          "supersedes": ["019b2c64-0000-7000-8000-000000000001"]
+        },
+        "body": ""
+      },
+      "links": []
+    },
+    "019b2c64-0000-7000-8000-000000000003": {
+      "document": "019b2c64-0000-7000-8000-000000000003",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "kind": "module",
+      "stage": "submitted",
+      "number": 1,
+      "storage": "hone",
+      "content": {
+        "fields": {
+          "title": "Order store"
+        },
+        "links": {},
+        "body": ""
+      },
+      "links": []
+    }
+  }
+}

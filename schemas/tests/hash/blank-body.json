@@ -1,0 +1,11 @@
+{
+  "description": "A body of blank lines is empty.",
+  "content": {
+    "fields": {
+      "title": "Empty"
+    },
+    "links": {},
+    "body": "  \n\t\n"
+  },
+  "hash": "sha256:e488ea16ed2b11a93b61faf44225ce83ffa0a8687a27790e59228445cb96b405"
+}

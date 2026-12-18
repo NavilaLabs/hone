@@ -1,0 +1,308 @@
+{
+  "description": "Edits name the position up to which their writer knew the text and their own device's later edits; offsets count Unicode scalar values; an edit unknown to the writer shifts a passage it does not touch, and one that changed the passage rejects the edit, as it rejects later edits of the same device that build on it; a later insertion at the same place goes before an earlier one it did not know.",
+  "events": [
+    {
+      "position": 1,
+      "time": "2026-12-18T10:01:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000201",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "document.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "document": "019b2c64-0000-7000-8000-000000000004",
+          "kind": "note"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 2,
+      "time": "2026-12-18T10:02:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000202",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000004",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "base": 1,
+          "from": 0,
+          "to": 0,
+          "text": "The cat sat on the mat."
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 3,
+      "time": "2026-12-18T10:03:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000203",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000004",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "base": 2,
+          "from": 4,
+          "to": 7,
+          "text": "dog"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 4,
+      "time": "2026-12-18T10:04:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000204",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000004",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "base": 2,
+          "from": 19,
+          "to": 22,
+          "text": "rug"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 5,
+      "time": "2026-12-18T10:05:00.000Z",
+      "verdict": "rejected",
+      "code": "edit-conflict",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000205",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000004",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "base": 2,
+          "from": 4,
+          "to": 7,
+          "text": "bird"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 6,
+      "time": "2026-12-18T10:06:00.000Z",
+      "verdict": "rejected",
+      "code": "edit-conflict",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000206",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000004",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "base": 2,
+          "from": 23,
+          "to": 23,
+          "text": " Done."
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 7,
+      "time": "2026-12-18T10:07:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000207",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000004",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "base": 6,
+          "from": 23,
+          "to": 23,
+          "text": " Done."
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 8,
+      "time": "2026-12-18T10:08:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000208",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000004",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "base": 3,
+          "from": 0,
+          "to": 0,
+          "text": "Today: "
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 9,
+      "time": "2026-12-18T10:09:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000209",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000004",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "base": 8,
+          "from": 0,
+          "to": 5,
+          "text": "Aujourd’hui"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 10,
+      "time": "2026-12-18T10:10:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000210",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000004",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "base": 9,
+          "from": 11,
+          "to": 13,
+          "text": " – "
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 11,
+      "time": "2026-12-18T10:11:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000211",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000004",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "base": 10,
+          "from": 43,
+          "to": 43,
+          "text": "!"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 12,
+      "time": "2026-12-18T10:12:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000212",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000004",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "base": 10,
+          "from": 43,
+          "to": 43,
+          "text": "?"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    }
+  ],
+  "documents": {
+    "019b2c64-0000-7000-8000-000000000004": {
+      "document": "019b2c64-0000-7000-8000-000000000004",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "kind": "note",
+      "stage": "draft",
+      "storage": "hone",
+      "content": {
+        "fields": {},
+        "links": {},
+        "body": "Aujourd’hui – The dog sat on the rug. Done.?!"
+      },
+      "links": []
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "description": "Statement links are sorted, and a type without targets is left out.",
+  "content": {
+    "fields": {
+      "title": "Use SQLite",
+      "anchors": [
+        {
+          "path": "src/store.rs"
+        }
+      ]
+    },
+    "links": {
+      "verifies": [
+        "019b2c64-0000-7000-8000-000000000002",
+        "019b2c64-0000-7000-8000-000000000001"
+      ],
+      "affects": []
+    },
+    "body": "Use SQLite."
+  },
+  "hash": "sha256:ebdc4d094e3505c35e9b690258d957187faa668a89b0f9340c4e7b35d1b1b20b"
+}

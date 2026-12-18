@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/documents.moved.schema.json",
+  "title": "Payload of documents.moved",
+  "description": "Moves the documents of a kind to the storage its kind now names, with each document's content hash and, into hone, its content (spec/documents.md).",
+  "type": "object",
+  "required": ["kind", "to", "documents"],
+  "properties": {
+    "kind": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "to": {
+      "enum": ["hone", "repository"]
+    },
+    "documents": {
+      "description": "Every document of the kind stored elsewhere, by ID.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["hash"],
+        "properties": {
+          "hash": {
+            "$ref": "../common.schema.json#/$defs/Hash"
+          },
+          "content": {
+            "type": "object",
+            "required": ["fields", "body"],
+            "properties": {
+              "fields": {
+                "$ref": "../common.schema.json#/$defs/DocumentFields"
+              },
+              "body": {
+                "type": "string"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          }
+        },
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "to": {
+        "const": "hone"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "documents": {
+        "additionalProperties": {
+          "required": ["content"]
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "documents": {
+        "additionalProperties": {
+          "not": {
+            "required": ["content"]
+          }
+        }
+      }
+    }
+  }
+}

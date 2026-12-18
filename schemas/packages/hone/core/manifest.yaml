@@ -154,3 +154,15 @@ plugins:
       memory:
         value: 16777216
         reason: Holds the links and statuses of the tickets of the project.
+  template:
+    description: Checks a document's fields against the schema of its kind and, where its template is strict, its required sections.
+    params:
+      type: object
+      additionalProperties: false
+    capabilities:
+      fuel:
+        value: 100000000
+        reason: Reads the document's fields and edits.
+      memory:
+        value: 16777216
+        reason: Holds the document's history and configuration.

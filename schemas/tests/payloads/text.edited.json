@@ -1,0 +1,53 @@
+{
+  "valid": [
+    {
+      "base": 0,
+      "from": 0,
+      "to": 0,
+      "text": "Hello"
+    },
+    {
+      "base": 42,
+      "from": 3,
+      "to": 8,
+      "text": ""
+    },
+    {
+      "base": 42,
+      "from": 3,
+      "to": 3,
+      "text": "é\n"
+    }
+  ],
+  "invalid": [
+    {
+      "base": 1,
+      "from": 0,
+      "to": 0
+    },
+    {
+      "base": -1,
+      "from": 0,
+      "to": 0,
+      "text": "x"
+    },
+    {
+      "from": 0,
+      "to": 0,
+      "text": "x"
+    },
+    {
+      "base": 1,
+      "from": -1,
+      "to": 0,
+      "text": "x"
+    },
+    {
+      "base": 1,
+      "from": 0,
+      "to": 0,
+      "text": "x",
+      "document": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+    }
+  ]
+}

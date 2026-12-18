@@ -2,14 +2,21 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/events/link.added.schema.json",
   "title": "Payload of link.added",
-  "description": "Adds a navigation link from an object to a target (spec/tickets.md).",
+  "description": "Adds a navigation link from an object to a target, or to code for the type `code` (spec/tickets.md, spec/documents.md).",
   "type": "object",
-  "required": ["type", "target"],
+  "required": ["type"],
   "properties": {
     "type": {
       "anyOf": [
         {
-          "enum": ["parent", "blocks", "duplicates", "relates"]
+          "enum": [
+            "parent",
+            "blocks",
+            "duplicates",
+            "relates",
+            "depends-on",
+            "code"
+          ]
         },
         {
           "$ref": "../common.schema.json#/$defs/Extension"
@@ -18,10 +25,32 @@
     },
     "target": {
       "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "anchor": {
+      "$ref": "../common.schema.json#/$defs/Anchor"
     }
   },
   "patternProperties": {
     "^x-": true
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "type": {
+        "const": "code"
+      }
+    }
+  },
+  "then": {
+    "required": ["anchor"],
+    "not": {
+      "required": ["target"]
+    }
+  },
+  "else": {
+    "required": ["target"],
+    "not": {
+      "required": ["anchor"]
+    }
+  }
 }

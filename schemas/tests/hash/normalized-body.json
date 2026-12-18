@@ -1,0 +1,11 @@
+{
+  "description": "The body is normalized: NFC, CRLF to LF, trailing spaces and tabs removed, leading and trailing line breaks removed. Fields are hashed as written.",
+  "content": {
+    "fields": {
+      "title": "Café"
+    },
+    "links": {},
+    "body": "\n\n## Context  \r\nCafé au lait.\t\r\n\r\n"
+  },
+  "hash": "sha256:688f93b84658cd1ebc54de13a501ce4bec3031b3f6984ca57fa7b60a20a2b9c8"
+}
