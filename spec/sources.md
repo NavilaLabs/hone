@@ -11,18 +11,19 @@ This chapter defines sources, how an event that lists them is judged, pages, the
    - `{ "ticket": … }`: a ticket, as it was at the position before the event that names it;
    - `{ "comment": … }`: the ID of the event that wrote a text of a comment thread ([discussion](discussion.md), rules 7 and 8);
    - `{ "answer": … }`: the ID of a `question.answered` ([discussion](discussion.md), rule 20);
-   - `{ "page": …, "quote"?: … }`: a page (rule 8).
+   - `{ "page": …, "quote"?: … }`: a page (rule 8);
+   - `{ "session": … }`: a session, with the parts accepted before the event that names it ([agents](agents.md)).
 
    Code as a source is defined in [changes](changes.md).
 
 2. `quote` marks the passage that was relied on. A document and a page can be cited many times, each time with another passage.
-3. The fixed state of a ticket follows from the position of the event that names it; it is computed, never stored.
-4. Documents ([documents](documents.md), rule 9) and answers ([discussion](discussion.md), rule 20) list their sources as a list in which each source appears once; observed context names one ([tickets](tickets.md), rule 27). Changes, reasons, and sessions list theirs as [changes](changes.md) and [agents](agents.md) define. Listing a source needs no right beyond the right of the event that lists it.
+3. The fixed state of a ticket and of a session follows from the position of the event that names it; it is computed, never stored.
+4. Documents ([documents](documents.md), rule 9) and answers ([discussion](discussion.md), rule 20) list their sources as a list in which each source appears once; observed context names one ([tickets](tickets.md), rule 27). Sessions list theirs in their parts ([agents](agents.md)); changes and reasons list theirs as [changes](changes.md) defines. Listing a source needs no right beyond the right of the event that lists it.
 
 ## Judging a source
 
-5. A rule judging an event that lists sources judges each source at the event's position, by what it reads ([history](history.md), rule 16). A source **is found** when the rule reads the accepted creation of the object it names, `ticket.drafted`, `ticket.arrived`, `document.drafted`, or `page.created`, or, for `comment` and `answer`, the accepted event it names, and the scope of that object or event is not deleted. A source that is not found is shown, never checked: an ID does not tell in which project its object lies, so a node cannot tell an object of a project it may not read from one that does not exist.
-6. A source that is found MUST name what its form says (`source-invalid`): `document` a document, `ticket` a ticket, `comment` an event of a comment thread that carries a `text`, `answer` a `question.answered`, and `page` a page whose `page.copied` was accepted. Then:
+5. A rule judging an event that lists sources judges each source at the event's position, by what it reads ([history](history.md), rule 16). A source **is found** when the rule reads the accepted creation of the object it names, `ticket.drafted`, `ticket.arrived`, `document.drafted`, `page.created`, or `session.created`, or, for `comment` and `answer`, the accepted event it names, and the scope of that object or event is not deleted. A source that is not found is shown, never checked: an ID does not tell in which project its object lies, so a node cannot tell an object of a project it may not read from one that does not exist.
+6. A source that is found MUST name what its form says (`source-invalid`): `document` a document, `ticket` a ticket, `comment` an event of a comment thread that carries a `text`, `answer` a `question.answered`, `page` a page whose `page.copied` was accepted, and `session` a session. Then:
    - `hash` MUST be a content hash the document had at a position before the event while it was stored in hone, or one that [changes](changes.md) records for it (`hash-unknown`);
    - `quote`, normalized as [documents](documents.md), rule 12, normalizes a body, MUST be contained in the body of the document's content with that hash, or in the page's text, normalized the same way (`quote-missing`).
 7. The sources of an event are judged in the order of their list, and for one source in the order of rule 6. The first failure rejects the event with its code.

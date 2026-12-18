@@ -37,7 +37,7 @@ An implementation claims one level and proves it with the test cases of that lev
 | [Documents](documents.md)               | Kinds, storage, content hash, lifecycle, templates, links, anchors, editing      | 10      | Written |
 | [Discussion](discussion.md)             | Approvals, comment threads, mentions, questions                                  | 11      | Written |
 | [Sources](sources.md)                   | Sources with a fixed state, judging them, pages, web research                    | 12      | Written |
-| Agents                                  | Sessions and what agents leave in a project                                      | 13      | Planned |
+| [Agents](agents.md)                     | Sessions, their parts and references, the full conversation, agent documents     | 13      | Written |
 | Changes                                 | Changes, anchors by content, reasons                                             | 14      | Planned |
 
 The chapters `gates.md`, `process-store.md`, and `replication.md` still describe the previous design (tag `design-1`) and are removed as the chapters above replace them.

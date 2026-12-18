@@ -14,13 +14,14 @@ This chapter defines approvals of documents, comment threads, mentions, and ques
 
 ## Comment threads
 
-6. A **comment thread** belongs to the object in whose scope it is written: a ticket, a document, or a question ([history](history.md), rule 14). Its events are written in that scope and name the thread's ID as `thread`. They need `comment.write` on the project and are not judged by the configuration, except that a thread anchored to a step needs the ticket's configuration (rule 7).
+6. A **comment thread** belongs to the object in whose scope it is written: a ticket, a document, a question, or a session ([history](history.md), rule 14). Its events are written in that scope and name the thread's ID as `thread`. They need `comment.write` on the project and are not judged by the configuration, except that a thread anchored to a step needs the ticket's configuration (rule 7).
 7. `thread.opened` opens a thread. It names the thread's ID, which MUST NOT be the ID of a thread of the scope (`entry-taken`), its `text`, OPTIONALLY `kind`, a name of the writer's choice that no rule checks (`hone/standard` suggests `question`, `concern`, `suggestion`, and `note`), and OPTIONALLY `blocking`, `true` or `false`, default `false`. What it is anchored to follows from its scope and these members:
    - In a ticket's scope, without `step` and `quote`: the ticket. With `step`: a step of the ticket, which MUST be a step of the ticket's configuration (`step-unknown`), so the ticket MUST be submitted (`ticket-draft`). With `quote`: a passage of the ticket's description.
    - In a document's scope, with `hash`, the document's content hash at the event's position (`hash-mismatch`), as rule 1 states it: the document, or with `quote`, a passage of its body.
    - In a question's scope, without any of them: the question.
+   - In a session's scope, without any of them: the session ([agents](agents.md)).
 
-   Any other combination is rejected (`anchor-invalid`), and so is a `quote` that the text it names, normalized as [documents](documents.md), rule 12, normalizes a body, does not contain normalized the same way (`anchor-invalid`). Anchors to code, to a change, and to a session are defined in [changes](changes.md) and [agents](agents.md).
+   Any other combination is rejected (`anchor-invalid`), and so is a `quote` that the text it names, normalized as [documents](documents.md), rule 12, normalizes a body, does not contain normalized the same way (`anchor-invalid`). Anchors to code and to a change are defined in [changes](changes.md).
 
 8. `thread.answered` adds a `text` to a thread. `thread.resolved` resolves a thread and `thread.reopened` reopens it, each OPTIONALLY with a `text`. Each names a thread opened in the same scope (`entry-unknown`). Only an open thread is resolved (`thread-resolved`), only a resolved one reopened (`thread-open`). An answer does not change whether a thread is open.
 9. A thread is **open** from its opening until it is resolved, and again from a reopening. It is **answered** when an account other than the one that opened it wrote a text in it, in an answer, a resolution, or a reopening; resolving without a text does not answer it. Both are computed.
