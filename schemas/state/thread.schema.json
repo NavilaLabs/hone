@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/state/thread.schema.json",
+  "title": "State of a thread",
+  "description": "The state of a comment thread at a position, computed from accepted events (spec/discussion.md). Whether it is answered or outdated is computed, never stored.",
+  "type": "object",
+  "required": ["thread", "scope", "blocking", "status", "texts"],
+  "properties": {
+    "thread": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "scope": {
+      "description": "The scope it is written in, that of its object.",
+      "$ref": "../common.schema.json#/$defs/Scope"
+    },
+    "step": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "hash": {
+      "$ref": "../common.schema.json#/$defs/Hash"
+    },
+    "quote": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    },
+    "kind": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "blocking": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": ["open", "resolved"]
+    },
+    "texts": {
+      "description": "Every text written in it, in the order of their positions, the opening's first.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["account", "text"],
+        "properties": {
+          "account": {
+            "$ref": "../common.schema.json#/$defs/Id"
+          },
+          "text": {
+            "$ref": "../common.schema.json#/$defs/Text"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

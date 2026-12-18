@@ -1,0 +1,40 @@
+{
+  "valid": [
+    {
+      "question": "019b2ca0-0000-7000-8000-000000000001"
+    },
+    {
+      "question": "019b2ca0-0000-7000-8000-000000000001",
+      "holder": {
+        "role": "product-owner"
+      }
+    },
+    {
+      "question": "019b2ca0-0000-7000-8000-000000000001",
+      "holder": {
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"
+      }
+    },
+    {
+      "question": "019b2ca0-0000-7000-8000-000000000001",
+      "holder": {
+        "list": true
+      }
+    }
+  ],
+  "invalid": [
+    {},
+    {
+      "question": "019b2ca0-0000-7000-8000-000000000001",
+      "holder": {}
+    },
+    {
+      "question": "019b2ca0-0000-7000-8000-000000000001",
+      "holder": "product-owner"
+    },
+    {
+      "question": "019b2ca0-0000-7000-8000-000000000001",
+      "priority": "high"
+    }
+  ]
+}

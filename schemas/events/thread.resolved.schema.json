@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/thread.resolved.schema.json",
+  "title": "Payload of thread.resolved",
+  "description": "Resolves an open comment thread, OPTIONALLY with a text (spec/discussion.md).",
+  "type": "object",
+  "required": ["thread"],
+  "properties": {
+    "thread": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "text": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

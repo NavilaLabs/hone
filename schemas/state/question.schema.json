@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/state/question.schema.json",
+  "title": "State of a question",
+  "description": "The state of a question at a position, computed from accepted events (spec/discussion.md). Its priority from the ticket, whether it is open, and where it is mentioned are computed, never stored.",
+  "type": "object",
+  "required": ["question", "project", "stage", "asked", "text"],
+  "properties": {
+    "question": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "project": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "stage": {
+      "enum": ["draft", "submitted"]
+    },
+    "number": {
+      "$ref": "../common.schema.json#/$defs/Number"
+    },
+    "asked": {
+      "description": "Who asked it.",
+      "type": "object",
+      "required": ["account"],
+      "properties": {
+        "account": {
+          "$ref": "../common.schema.json#/$defs/Id"
+        },
+        "agent": {
+          "$ref": "../common.schema.json#/$defs/Agent"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "step": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "comment": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "text": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    },
+    "assumption": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    },
+    "priority": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "holder": {
+      "description": "Who must answer; absent for a draft.",
+      "$ref": "../common.schema.json#/$defs/Holder"
+    },
+    "answer": {
+      "description": "Its latest answer.",
+      "type": "object",
+      "required": ["account", "text", "differs"],
+      "properties": {
+        "account": {
+          "$ref": "../common.schema.json#/$defs/Id"
+        },
+        "text": {
+          "$ref": "../common.schema.json#/$defs/Text"
+        },
+        "differs": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

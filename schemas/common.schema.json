@@ -32,6 +32,41 @@
       "type": "string",
       "pattern": "^sha256:[0-9a-f]{64}$"
     },
+    "Holder": {
+      "description": "Who must answer a question: an account, every account that holds a role, or every account (the project-wide list).",
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["account"],
+          "properties": {
+            "account": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["role"],
+          "properties": {
+            "role": {
+              "$ref": "#/$defs/Name"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["list"],
+          "properties": {
+            "list": {
+              "const": true
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
     "Name": {
       "description": "The name of a definition within its map: lowercase letters and digits in parts joined by hyphens, starting with a letter.",
       "type": "string",

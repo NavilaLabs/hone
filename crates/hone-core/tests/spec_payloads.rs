@@ -237,13 +237,19 @@ fn check_done_result(name: &str, result: &Value) {
     );
 }
 
-/// Checks the shape of a state test case: positioned events with verdicts and results, and the expected
-/// state of every ticket and document it names. The states themselves are computed by an
-/// implementation, not here.
+/// Checks the shape of a state test case: positioned events with verdicts and results, and the
+/// expected state of every ticket, document, thread, and question it names. The states themselves
+/// are computed by an implementation, not here.
 #[test]
 fn state_cases_are_well_formed() {
     let registry = registry();
-    let objects = [("tickets", "ticket"), ("documents", "document")].map(|(member, object)| {
+    let objects = [
+        ("tickets", "ticket"),
+        ("documents", "document"),
+        ("threads", "thread"),
+        ("questions", "question"),
+    ]
+    .map(|(member, object)| {
         let state = jsonschema::draft202012::options()
             .with_registry(&registry)
             .build(&json(
@@ -271,7 +277,7 @@ fn state_cases_are_well_formed() {
             }
             named += 1;
         }
-        assert!(named > 0, "{name}: no tickets and no documents");
+        assert!(named > 0, "{name}: no objects");
     }
 }
 
@@ -360,7 +366,9 @@ fn slots_of(plugin: &str) -> (&'static [&'static str], bool, bool) {
         "fields" => (&["fields"], false, false),
         "template" => (&["template"], false, false),
         "recorded" => (&["before-start", "before-complete"], true, true),
-        "unblocked" => (&["before-start", "before-complete"], true, false),
+        "unblocked" | "approvals" | "threads" | "answered" => {
+            (&["before-start", "before-complete"], true, false)
+        }
         other => panic!("no slots known for {other}"),
     }
 }

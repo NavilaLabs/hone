@@ -97,6 +97,11 @@ plugins:
           minimum: 1
           default: 1
           tighten: higher
+        current:
+          description: Whether the step counts as settled only while it has not changed since completion; read by the plugin of the order, not by this one.
+          type: boolean
+          default: false
+          tighten: true
       additionalProperties: false
     capabilities:
       fuel:
@@ -166,3 +171,67 @@ plugins:
       memory:
         value: 16777216
         reason: Holds the document's history and configuration.
+  approvals:
+    description: Holds up a step while a document of the step has fewer counted approvals than required, or, with a veto, a standing request for changes.
+    params:
+      type: object
+      properties:
+        min:
+          description: How many accounts at least approve each document of the step.
+          type: integer
+          minimum: 1
+          default: 1
+          tighten: higher
+        role:
+          description: The role an account holds for its approval to count; absent, every account's counts.
+          type: string
+          maxLength: 64
+          pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        others:
+          description: Whether the account that drafted a document is not counted.
+          type: boolean
+          default: false
+          tighten: true
+        veto:
+          description: Whether a standing request for changes of a counted account holds the step up.
+          type: boolean
+          default: false
+          tighten: true
+      additionalProperties: false
+    capabilities:
+      fuel:
+        value: 100000000
+        reason: Reads the documents of the step, their edits, and their approvals, and the roles of the project.
+      memory:
+        value: 16777216
+        reason: Holds the documents of the step and the roles of the project.
+  threads:
+    description: Holds up a step while a blocking comment thread of the ticket, the step, its documents, or the ticket's questions is open.
+    params:
+      type: object
+      properties:
+        answered:
+          description: Whether a blocking thread resolved without an answer holds the step up too.
+          type: boolean
+          default: false
+          tighten: true
+      additionalProperties: false
+    capabilities:
+      fuel:
+        value: 100000000
+        reason: Reads the comment threads of the ticket, its documents, and its questions.
+      memory:
+        value: 16777216
+        reason: Holds the comment threads of the ticket, its documents, and its questions.
+  answered:
+    description: Holds up a step while a question that arose in the ticket for the step, or for no step, is not answered.
+    params:
+      type: object
+      additionalProperties: false
+    capabilities:
+      fuel:
+        value: 100000000
+        reason: Reads the questions of the ticket.
+      memory:
+        value: 16777216
+        reason: Holds the questions of the ticket.

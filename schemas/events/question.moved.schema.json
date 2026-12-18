@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/question.moved.schema.json",
+  "title": "Payload of question.moved",
+  "description": "Moves a question to another holder (spec/discussion.md).",
+  "type": "object",
+  "required": ["holder"],
+  "properties": {
+    "holder": {
+      "$ref": "../common.schema.json#/$defs/Holder"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

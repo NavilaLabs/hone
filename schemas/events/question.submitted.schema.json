@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/question.submitted.schema.json",
+  "title": "Payload of question.submitted",
+  "description": "Submits a drafted question; the number record of the question (spec/discussion.md).",
+  "type": "object",
+  "required": ["question"],
+  "properties": {
+    "question": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "holder": {
+      "description": "Who must answer; absent, the submitting account.",
+      "$ref": "../common.schema.json#/$defs/Holder"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

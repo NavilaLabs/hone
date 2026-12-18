@@ -1,0 +1,48 @@
+{
+  "valid": [
+    {
+      "set": {
+        "priority": "high"
+      }
+    },
+    {
+      "set": {
+        "text": "Must orders be kept for ten years in Germany?",
+        "assumption": "Ten years."
+      }
+    },
+    {
+      "clear": ["assumption"]
+    },
+    {
+      "set": {
+        "priority": "high"
+      },
+      "clear": ["assumption"]
+    }
+  ],
+  "invalid": [
+    {},
+    {
+      "set": {}
+    },
+    {
+      "clear": ["text"]
+    },
+    {
+      "set": {
+        "holder": {
+          "list": true
+        }
+      }
+    },
+    {
+      "set": {
+        "priority": "High"
+      }
+    },
+    {
+      "clear": []
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/question.updated.schema.json",
+  "title": "Payload of question.updated",
+  "description": "Changes the text, the assumption, or the priority of a question (spec/discussion.md).",
+  "type": "object",
+  "properties": {
+    "set": {
+      "description": "New values by member name.",
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "text": {
+          "$ref": "../common.schema.json#/$defs/Text"
+        },
+        "assumption": {
+          "$ref": "../common.schema.json#/$defs/Text"
+        },
+        "priority": {
+          "$ref": "../common.schema.json#/$defs/Name"
+        }
+      },
+      "additionalProperties": false
+    },
+    "clear": {
+      "description": "Members that become empty.",
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "enum": ["assumption", "priority"]
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": ["set"]
+    },
+    {
+      "required": ["clear"]
+    }
+  ]
+}

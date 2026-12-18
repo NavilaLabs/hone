@@ -106,7 +106,8 @@
                   "before-complete": {}
                 },
                 "done": {
-                  "min": 1
+                  "min": 1,
+                  "current": false
                 },
                 "outcomes": {},
                 "skip": {
@@ -129,7 +130,8 @@
                   "before-complete": {}
                 },
                 "done": {
-                  "min": 1
+                  "min": 1,
+                  "current": false
                 },
                 "outcomes": {},
                 "skip": {
@@ -152,7 +154,8 @@
                   "before-complete": {}
                 },
                 "done": {
-                  "min": 1
+                  "min": 1,
+                  "current": false
                 },
                 "outcomes": {
                   "changes-requested": {
@@ -179,7 +182,8 @@
                   "before-complete": {}
                 },
                 "done": {
-                  "min": 1
+                  "min": 1,
+                  "current": false
                 },
                 "outcomes": {},
                 "skip": {
@@ -255,7 +259,8 @@
                 "plugin": "hone/core/done",
                 "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                 "params": {
-                  "min": 1
+                  "min": 1,
+                  "current": false
                 }
               },
               "next": {
@@ -447,7 +452,8 @@
                   "before-complete": {}
                 },
                 "done": {
-                  "min": 1
+                  "min": 1,
+                  "current": false
                 },
                 "outcomes": {},
                 "skip": {
@@ -470,7 +476,8 @@
                   "before-complete": {}
                 },
                 "done": {
-                  "min": 1
+                  "min": 1,
+                  "current": false
                 },
                 "outcomes": {},
                 "skip": {
@@ -493,7 +500,8 @@
                   "before-complete": {}
                 },
                 "done": {
-                  "min": 1
+                  "min": 1,
+                  "current": false
                 },
                 "outcomes": {
                   "changes-requested": {
@@ -520,7 +528,8 @@
                   "before-complete": {}
                 },
                 "done": {
-                  "min": 1
+                  "min": 1,
+                  "current": false
                 },
                 "outcomes": {},
                 "skip": {
@@ -596,7 +605,8 @@
                 "plugin": "hone/core/done",
                 "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                 "params": {
-                  "min": 1
+                  "min": 1,
+                  "current": false
                 }
               },
               "next": {
@@ -826,7 +836,8 @@
             "before-complete": {}
           },
           "done": {
-            "min": 1
+            "min": 1,
+            "current": false
           },
           "outcomes": {},
           "skip": {
@@ -849,7 +860,8 @@
             "before-complete": {}
           },
           "done": {
-            "min": 1
+            "min": 1,
+            "current": false
           },
           "outcomes": {},
           "skip": {
@@ -872,7 +884,8 @@
             "before-complete": {}
           },
           "done": {
-            "min": 1
+            "min": 1,
+            "current": false
           },
           "outcomes": {
             "changes-requested": {
@@ -899,7 +912,8 @@
             "before-complete": {}
           },
           "done": {
-            "min": 1
+            "min": 1,
+            "current": false
           },
           "outcomes": {},
           "skip": {
@@ -975,7 +989,8 @@
           "plugin": "hone/core/done",
           "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
           "params": {
-            "min": 1
+            "min": 1,
+            "current": false
           }
         },
         "next": {

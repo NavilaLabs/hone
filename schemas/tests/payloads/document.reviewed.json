@@ -1,0 +1,33 @@
+{
+  "valid": [
+    {
+      "hash": "sha256:abababababababababababababababababababababababababababababababab",
+      "decision": "approved"
+    },
+    {
+      "hash": "sha256:abababababababababababababababababababababababababababababababab",
+      "decision": "changes-requested"
+    }
+  ],
+  "invalid": [
+    {
+      "hash": "sha256:abababababababababababababababababababababababababababababababab"
+    },
+    {
+      "decision": "approved"
+    },
+    {
+      "hash": "sha256:abababababababababababababababababababababababababababababababab",
+      "decision": "rejected"
+    },
+    {
+      "hash": "abababababababababababababababababababababababababababababababab",
+      "decision": "approved"
+    },
+    {
+      "hash": "sha256:abababababababababababababababababababababababababababababababab",
+      "decision": "approved",
+      "document": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+    }
+  ]
+}

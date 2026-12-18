@@ -181,6 +181,35 @@
       "sha256:e3b0c442"
     ]
   },
+  "Holder": {
+    "valid": [
+      {
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"
+      },
+      {
+        "role": "product-owner"
+      },
+      {
+        "list": true
+      }
+    ],
+    "invalid": [
+      {},
+      {
+        "list": false
+      },
+      {
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "role": "architect"
+      },
+      {
+        "role": "Product Owner"
+      },
+      {
+        "account": "anna"
+      }
+    ]
+  },
   "Id": {
     "valid": [
       "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",

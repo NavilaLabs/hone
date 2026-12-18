@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/state/document.schema.json",
   "title": "State of a document",
-  "description": "The state of a document at a position, computed from accepted events (spec/documents.md). Its content hash, whether it is superseded, and where it is used are computed, never stored. Approvals and comment threads are part of the state of their own chapter.",
+  "description": "The state of a document at a position, computed from accepted events (spec/documents.md). Its content hash, whether it is superseded, and where it is used are computed, never stored. Its approvals are defined in spec/discussion.md; comment threads have a state of their own.",
   "type": "object",
   "required": ["document", "project", "kind", "stage", "storage", "links"],
   "properties": {
@@ -88,6 +88,27 @@
             "required": ["anchor"]
           }
         ],
+        "additionalProperties": false
+      }
+    },
+    "approvals": {
+      "description": "The decision of every account that has one on the document: its latest approval (spec/discussion.md).",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["decision", "hash"],
+        "properties": {
+          "decision": {
+            "enum": ["approved", "changes-requested"]
+          },
+          "hash": {
+            "$ref": "../common.schema.json#/$defs/Hash"
+          }
+        },
         "additionalProperties": false
       }
     }

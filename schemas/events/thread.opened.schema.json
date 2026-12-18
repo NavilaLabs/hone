@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/thread.opened.schema.json",
+  "title": "Payload of thread.opened",
+  "description": "Opens a comment thread in the scope of its object, anchored by its scope and its members `step`, `hash`, and `quote` (spec/discussion.md).",
+  "type": "object",
+  "required": ["thread", "text"],
+  "properties": {
+    "thread": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "text": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    },
+    "kind": {
+      "description": "A name of the writer's choice; no rule checks it.",
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "blocking": {
+      "description": "Whether the thread is blocking; absent, it is not.",
+      "type": "boolean"
+    },
+    "step": {
+      "description": "In a ticket's scope, the step it is anchored to.",
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "hash": {
+      "description": "In a document's scope, the document's content hash at the event's position.",
+      "$ref": "../common.schema.json#/$defs/Hash"
+    },
+    "quote": {
+      "description": "The passage it is anchored to, as it stands in the text.",
+      "$ref": "../common.schema.json#/$defs/Text"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "not": {
+    "required": ["step", "quote"]
+  }
+}

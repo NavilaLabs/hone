@@ -1,0 +1,28 @@
+{
+  "valid": [
+    {
+      "text": "Ten years, by law.",
+      "differs": false
+    },
+    {
+      "text": "Six years suffice.",
+      "differs": true
+    }
+  ],
+  "invalid": [
+    {
+      "text": "Ten years."
+    },
+    {
+      "differs": true
+    },
+    {
+      "text": "",
+      "differs": false
+    },
+    {
+      "text": "Ten years.",
+      "differs": "no"
+    }
+  ]
+}

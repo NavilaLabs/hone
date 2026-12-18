@@ -1,0 +1,995 @@
+{
+  "description": "A blocking thread of a document of the step holds it up, also when it is outdated; one of a document that is not of the step does not.",
+  "events": [
+    {
+      "position": 1,
+      "time": "2026-12-18T12:01:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000501",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "ticket.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 2,
+      "time": "2026-12-18T12:02:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000502",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "ticket.configured",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "configuration": {
+            "kinds": {
+              "decision": {
+                "label": "ADR",
+                "title": "Decision",
+                "lifecycle": "decided",
+                "statuses": {
+                  "proposed": {
+                    "title": "Proposed",
+                    "binding": false
+                  },
+                  "accepted": {
+                    "title": "Accepted",
+                    "binding": true
+                  }
+                },
+                "schema": {},
+                "template": {
+                  "strict": false,
+                  "fields": {},
+                  "sections": {}
+                },
+                "storage": "hone"
+              },
+              "note": {
+                "label": "Note",
+                "title": "Note",
+                "lifecycle": "living",
+                "statuses": {},
+                "schema": {},
+                "template": {
+                  "strict": false,
+                  "fields": {},
+                  "sections": {}
+                },
+                "storage": "hone"
+              }
+            },
+            "fields": {
+              "risk": {
+                "title": "Risk",
+                "type": "choice",
+                "options": {
+                  "low": {
+                    "title": "Low"
+                  },
+                  "high": {
+                    "title": "High"
+                  }
+                },
+                "required": {
+                  "submitted": false,
+                  "before": []
+                }
+              },
+              "reviewers": {
+                "title": "Reviewers",
+                "type": "account",
+                "multiple": true,
+                "required": {
+                  "submitted": false,
+                  "before": []
+                }
+              }
+            },
+            "statuses": {
+              "open": {
+                "title": "Open",
+                "rank": 10
+              },
+              "in-progress": {
+                "title": "In progress",
+                "rank": 20
+              },
+              "done": {
+                "title": "Done",
+                "rank": 30
+              }
+            },
+            "priorities": {
+              "normal": {
+                "title": "Normal",
+                "rank": 20
+              },
+              "high": {
+                "title": "High",
+                "rank": 30
+              }
+            },
+            "steps": {
+              "implementation": {
+                "title": "Implementation",
+                "works": ["developer"],
+                "inputs": [],
+                "outputs": [],
+                "requires": [],
+                "checks": {
+                  "before-start": {},
+                  "before-complete": {}
+                },
+                "done": {
+                  "min": 1,
+                  "current": false
+                },
+                "outcomes": {},
+                "skip": {
+                  "allowed": true,
+                  "reason": "optional"
+                },
+                "reject": {
+                  "reason": "required"
+                },
+                "agent-completes": false
+              },
+              "docs": {
+                "title": "Documentation",
+                "works": ["developer"],
+                "inputs": [],
+                "outputs": [],
+                "requires": ["implementation"],
+                "checks": {
+                  "before-start": {},
+                  "before-complete": {}
+                },
+                "done": {
+                  "min": 1,
+                  "current": false
+                },
+                "outcomes": {},
+                "skip": {
+                  "allowed": true,
+                  "reason": "optional"
+                },
+                "reject": {
+                  "reason": "required"
+                },
+                "agent-completes": false
+              },
+              "review": {
+                "title": "Review",
+                "works": ["architect"],
+                "inputs": ["decision"],
+                "outputs": [],
+                "requires": ["implementation"],
+                "checks": {
+                  "before-start": {},
+                  "before-complete": {
+                    "discussed": {
+                      "plugin": "hone/core/threads",
+                      "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                      "params": {
+                        "answered": false
+                      }
+                    }
+                  }
+                },
+                "done": {
+                  "min": 1,
+                  "current": false
+                },
+                "outcomes": {
+                  "changes-requested": {
+                    "next": "implementation"
+                  }
+                },
+                "skip": {
+                  "allowed": true,
+                  "reason": "optional"
+                },
+                "reject": {
+                  "reason": "required"
+                },
+                "agent-completes": false
+              },
+              "release": {
+                "title": "Release",
+                "works": ["developer"],
+                "inputs": [],
+                "outputs": [],
+                "requires": ["docs", "review"],
+                "checks": {
+                  "before-start": {},
+                  "before-complete": {}
+                },
+                "done": {
+                  "min": 1,
+                  "current": false
+                },
+                "outcomes": {},
+                "skip": {
+                  "allowed": true,
+                  "reason": "optional"
+                },
+                "reject": {
+                  "reason": "required"
+                },
+                "agent-completes": false
+              }
+            },
+            "profiles": {
+              "bugfix": {
+                "title": "Bug fix",
+                "steps": {
+                  "implementation": {
+                    "required": true
+                  },
+                  "docs": {
+                    "required": false
+                  },
+                  "review": {
+                    "required": true
+                  },
+                  "release": {
+                    "required": true
+                  }
+                }
+              },
+              "careful": {
+                "title": "Careful change",
+                "steps": {
+                  "implementation": {
+                    "required": true
+                  },
+                  "docs": {
+                    "required": true
+                  },
+                  "review": {
+                    "required": true
+                  },
+                  "release": {
+                    "required": true
+                  }
+                }
+              }
+            },
+            "select": [
+              {
+                "when": {
+                  "risk": "high"
+                },
+                "profile": "careful"
+              },
+              {
+                "profile": "bugfix"
+              }
+            ],
+            "required-steps": [],
+            "slots": {
+              "before-start": {
+                "plugin": "hone/core/recorded",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {}
+              },
+              "before-complete": {
+                "plugin": "hone/core/recorded",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {}
+              },
+              "done": {
+                "plugin": "hone/core/done",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {
+                  "min": 1,
+                  "current": false
+                }
+              },
+              "next": {
+                "plugin": "hone/core/next",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {}
+              },
+              "select": {
+                "plugin": "hone/core/select",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {}
+              },
+              "variants": {
+                "plugin": "hone/core/variants",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {}
+              },
+              "fields": {
+                "plugin": "hone/core/fields",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {}
+              },
+              "template": {
+                "plugin": "hone/core/template",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {}
+              }
+            },
+            "languages": {},
+            "agents": {}
+          },
+          "origins": {}
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 3,
+      "time": "2026-12-18T12:03:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000503",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "ticket.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "set": {
+            "title": "Order storage"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 4,
+      "time": "2026-12-18T12:04:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000504",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "ticket.submitted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+          "profile": "bugfix"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 5,
+      "time": "2026-12-18T12:05:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000505",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "document.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "document": "019b2c64-0000-7000-8000-000000000001",
+          "kind": "decision",
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 6,
+      "time": "2026-12-18T12:06:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000506",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "document.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "set": {
+            "title": "Use Postgres"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 7,
+      "time": "2026-12-18T12:07:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000507",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "base": 6,
+          "from": 0,
+          "to": 0,
+          "text": "Orders need a store."
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 8,
+      "time": "2026-12-18T12:08:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000508",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "document.submitted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "document": "019b2c64-0000-7000-8000-000000000001",
+          "status": "proposed"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 9,
+      "time": "2026-12-18T12:09:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000509",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "thread.opened",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "thread": "019b2c90-0000-7000-8000-000000000001",
+          "text": "This breaks the API.",
+          "hash": "sha256:8ca465c52f3499f408924dbc785498c0440f5b598a176b92c17a186538466c2f",
+          "blocking": true
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 10,
+      "time": "2026-12-18T12:10:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000510",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "base": 9,
+          "from": 20,
+          "to": 20,
+          "text": "\nUse Postgres 17."
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 11,
+      "time": "2026-12-18T12:11:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000511",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "document.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "document": "019b2c64-0000-7000-8000-000000000002",
+          "kind": "note",
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 12,
+      "time": "2026-12-18T12:12:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000512",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000002",
+        "type": "document.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "set": {
+            "title": "Storage notes"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 13,
+      "time": "2026-12-18T12:13:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000513",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000002",
+        "type": "text.edited",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "base": 12,
+          "from": 0,
+          "to": 0,
+          "text": "Orders need a store."
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 14,
+      "time": "2026-12-18T12:14:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000514",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "document.submitted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "document": "019b2c64-0000-7000-8000-000000000002"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 15,
+      "time": "2026-12-18T12:15:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000515",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000002",
+        "type": "thread.opened",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "thread": "019b2c90-0000-7000-8000-000000000002",
+          "text": "This breaks the API.",
+          "hash": "sha256:038bb3254be8897c0631a51e534c1dab6faf5655c588d4e0796f5d70682fecb1",
+          "blocking": true
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 16,
+      "time": "2026-12-18T12:16:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000516",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "step.started",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "step": "review"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    }
+  ],
+  "input": {
+    "protocol": 1,
+    "slot": "before-complete",
+    "label": "discussed",
+    "event": {
+      "position": 17,
+      "time": "2026-12-18T12:17:00.000Z",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000517",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "step.stated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "step": "review",
+          "round": 1
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    },
+    "configuration": {
+      "kinds": {
+        "decision": {
+          "label": "ADR",
+          "title": "Decision",
+          "lifecycle": "decided",
+          "statuses": {
+            "proposed": {
+              "title": "Proposed",
+              "binding": false
+            },
+            "accepted": {
+              "title": "Accepted",
+              "binding": true
+            }
+          },
+          "schema": {},
+          "template": {
+            "strict": false,
+            "fields": {},
+            "sections": {}
+          },
+          "storage": "hone"
+        },
+        "note": {
+          "label": "Note",
+          "title": "Note",
+          "lifecycle": "living",
+          "statuses": {},
+          "schema": {},
+          "template": {
+            "strict": false,
+            "fields": {},
+            "sections": {}
+          },
+          "storage": "hone"
+        }
+      },
+      "fields": {
+        "risk": {
+          "title": "Risk",
+          "type": "choice",
+          "options": {
+            "low": {
+              "title": "Low"
+            },
+            "high": {
+              "title": "High"
+            }
+          },
+          "required": {
+            "submitted": false,
+            "before": []
+          }
+        },
+        "reviewers": {
+          "title": "Reviewers",
+          "type": "account",
+          "multiple": true,
+          "required": {
+            "submitted": false,
+            "before": []
+          }
+        }
+      },
+      "statuses": {
+        "open": {
+          "title": "Open",
+          "rank": 10
+        },
+        "in-progress": {
+          "title": "In progress",
+          "rank": 20
+        },
+        "done": {
+          "title": "Done",
+          "rank": 30
+        }
+      },
+      "priorities": {
+        "normal": {
+          "title": "Normal",
+          "rank": 20
+        },
+        "high": {
+          "title": "High",
+          "rank": 30
+        }
+      },
+      "steps": {
+        "implementation": {
+          "title": "Implementation",
+          "works": ["developer"],
+          "inputs": [],
+          "outputs": [],
+          "requires": [],
+          "checks": {
+            "before-start": {},
+            "before-complete": {}
+          },
+          "done": {
+            "min": 1,
+            "current": false
+          },
+          "outcomes": {},
+          "skip": {
+            "allowed": true,
+            "reason": "optional"
+          },
+          "reject": {
+            "reason": "required"
+          },
+          "agent-completes": false
+        },
+        "docs": {
+          "title": "Documentation",
+          "works": ["developer"],
+          "inputs": [],
+          "outputs": [],
+          "requires": ["implementation"],
+          "checks": {
+            "before-start": {},
+            "before-complete": {}
+          },
+          "done": {
+            "min": 1,
+            "current": false
+          },
+          "outcomes": {},
+          "skip": {
+            "allowed": true,
+            "reason": "optional"
+          },
+          "reject": {
+            "reason": "required"
+          },
+          "agent-completes": false
+        },
+        "review": {
+          "title": "Review",
+          "works": ["architect"],
+          "inputs": ["decision"],
+          "outputs": [],
+          "requires": ["implementation"],
+          "checks": {
+            "before-start": {},
+            "before-complete": {
+              "discussed": {
+                "plugin": "hone/core/threads",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {
+                  "answered": false
+                }
+              }
+            }
+          },
+          "done": {
+            "min": 1,
+            "current": false
+          },
+          "outcomes": {
+            "changes-requested": {
+              "next": "implementation"
+            }
+          },
+          "skip": {
+            "allowed": true,
+            "reason": "optional"
+          },
+          "reject": {
+            "reason": "required"
+          },
+          "agent-completes": false
+        },
+        "release": {
+          "title": "Release",
+          "works": ["developer"],
+          "inputs": [],
+          "outputs": [],
+          "requires": ["docs", "review"],
+          "checks": {
+            "before-start": {},
+            "before-complete": {}
+          },
+          "done": {
+            "min": 1,
+            "current": false
+          },
+          "outcomes": {},
+          "skip": {
+            "allowed": true,
+            "reason": "optional"
+          },
+          "reject": {
+            "reason": "required"
+          },
+          "agent-completes": false
+        }
+      },
+      "profiles": {
+        "bugfix": {
+          "title": "Bug fix",
+          "steps": {
+            "implementation": {
+              "required": true
+            },
+            "docs": {
+              "required": false
+            },
+            "review": {
+              "required": true
+            },
+            "release": {
+              "required": true
+            }
+          }
+        },
+        "careful": {
+          "title": "Careful change",
+          "steps": {
+            "implementation": {
+              "required": true
+            },
+            "docs": {
+              "required": true
+            },
+            "review": {
+              "required": true
+            },
+            "release": {
+              "required": true
+            }
+          }
+        }
+      },
+      "select": [
+        {
+          "when": {
+            "risk": "high"
+          },
+          "profile": "careful"
+        },
+        {
+          "profile": "bugfix"
+        }
+      ],
+      "required-steps": [],
+      "slots": {
+        "before-start": {
+          "plugin": "hone/core/recorded",
+          "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+          "params": {}
+        },
+        "before-complete": {
+          "plugin": "hone/core/recorded",
+          "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+          "params": {}
+        },
+        "done": {
+          "plugin": "hone/core/done",
+          "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+          "params": {
+            "min": 1,
+            "current": false
+          }
+        },
+        "next": {
+          "plugin": "hone/core/next",
+          "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+          "params": {}
+        },
+        "select": {
+          "plugin": "hone/core/select",
+          "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+          "params": {}
+        },
+        "variants": {
+          "plugin": "hone/core/variants",
+          "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+          "params": {}
+        },
+        "fields": {
+          "plugin": "hone/core/fields",
+          "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+          "params": {}
+        },
+        "template": {
+          "plugin": "hone/core/template",
+          "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+          "params": {}
+        }
+      },
+      "languages": {},
+      "agents": {}
+    },
+    "params": {
+      "answered": false
+    }
+  },
+  "expected": {
+    "verdict": "rejected",
+    "codes": ["thread-blocking"]
+  }
+}

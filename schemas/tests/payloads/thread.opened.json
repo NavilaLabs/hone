@@ -1,0 +1,61 @@
+{
+  "valid": [
+    {
+      "thread": "019b2c90-0000-7000-8000-000000000001",
+      "text": "Why Postgres?"
+    },
+    {
+      "thread": "019b2c90-0000-7000-8000-000000000001",
+      "text": "This breaks the API.",
+      "kind": "concern",
+      "blocking": true,
+      "step": "review"
+    },
+    {
+      "thread": "019b2c90-0000-7000-8000-000000000001",
+      "text": "Which store?",
+      "hash": "sha256:abababababababababababababababababababababababababababababababab",
+      "quote": "Use Postgres."
+    },
+    {
+      "thread": "019b2c90-0000-7000-8000-000000000001",
+      "text": "Typo.",
+      "quote": "recieve"
+    }
+  ],
+  "invalid": [
+    {
+      "thread": "019b2c90-0000-7000-8000-000000000001"
+    },
+    {
+      "text": "Why?"
+    },
+    {
+      "thread": "019b2c90-0000-7000-8000-000000000001",
+      "text": ""
+    },
+    {
+      "thread": "019b2c90-0000-7000-8000-000000000001",
+      "text": "Why?",
+      "step": "review",
+      "quote": "x"
+    },
+    {
+      "thread": "019b2c90-0000-7000-8000-000000000001",
+      "text": "Why?",
+      "blocking": "yes"
+    },
+    {
+      "thread": "019b2c90-0000-7000-8000-000000000001",
+      "text": "Why?",
+      "kind": "Concern"
+    },
+    {
+      "thread": "019b2c90-0000-7000-8000-000000000001",
+      "text": "Why?",
+      "anchor": {
+        "step": "review"
+      }
+    }
+  ]
+}

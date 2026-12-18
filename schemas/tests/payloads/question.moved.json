@@ -1,0 +1,28 @@
+{
+  "valid": [
+    {
+      "holder": {
+        "role": "product-owner"
+      }
+    },
+    {
+      "holder": {
+        "list": true
+      }
+    }
+  ],
+  "invalid": [
+    {},
+    {
+      "holder": {
+        "list": false
+      }
+    },
+    {
+      "holder": {
+        "role": "product-owner"
+      },
+      "question": "019b2ca0-0000-7000-8000-000000000001"
+    }
+  ]
+}

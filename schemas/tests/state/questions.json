@@ -1,0 +1,358 @@
+{
+  "description": "An agent drafts a question and a person submits it; moving, answering, and updating follow the holder and the asker; a later answer replaces an earlier one; numbers follow submission.",
+  "events": [
+    {
+      "position": 1,
+      "time": "2026-12-18T12:01:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000501",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "question.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "agent": {
+          "product": "Claude Code",
+          "model": "claude-opus-5-5"
+        },
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "question": "019b2ca0-0000-7000-8000-000000000001",
+          "text": "Must orders be kept for ten years?",
+          "assumption": "Ten years."
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 2,
+      "time": "2026-12-18T12:02:00.000Z",
+      "verdict": "rejected",
+      "code": "agent-not-allowed",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000502",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "question.submitted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "agent": {
+          "product": "Claude Code",
+          "model": "claude-opus-5-5"
+        },
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "question": "019b2ca0-0000-7000-8000-000000000001"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 3,
+      "time": "2026-12-18T12:03:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000503",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/question/019b2ca0-0000-7000-8000-000000000001",
+        "type": "question.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "set": {
+            "text": "Must orders be kept for ten years in Germany?"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 4,
+      "time": "2026-12-18T12:04:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000504",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "question.submitted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "question": "019b2ca0-0000-7000-8000-000000000001",
+          "holder": {
+            "role": "product-owner"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 5,
+      "time": "2026-12-18T12:05:00.000Z",
+      "verdict": "rejected",
+      "code": "holder-same",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000505",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/question/019b2ca0-0000-7000-8000-000000000001",
+        "type": "question.moved",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "holder": {
+            "role": "product-owner"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 6,
+      "time": "2026-12-18T12:06:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000506",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/question/019b2ca0-0000-7000-8000-000000000001",
+        "type": "question.moved",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "holder": {
+            "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 7,
+      "time": "2026-12-18T12:07:00.000Z",
+      "verdict": "rejected",
+      "code": "not-holder",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000507",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/question/019b2ca0-0000-7000-8000-000000000001",
+        "type": "question.answered",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d14",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a57",
+        "payload": {
+          "text": "Ask the legal team.",
+          "differs": false
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 8,
+      "time": "2026-12-18T12:08:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000508",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/question/019b2ca0-0000-7000-8000-000000000001",
+        "type": "question.answered",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "text": "Ten years, by law.",
+          "differs": false
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 9,
+      "time": "2026-12-18T12:09:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000509",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/question/019b2ca0-0000-7000-8000-000000000001",
+        "type": "question.answered",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "text": "Six years suffice for invoices.",
+          "differs": true
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 10,
+      "time": "2026-12-18T12:10:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000510",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "question.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "question": "019b2ca0-0000-7000-8000-000000000002",
+          "text": "Which currency do invoices use?"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 11,
+      "time": "2026-12-18T12:11:00.000Z",
+      "verdict": "rejected",
+      "code": "not-asker",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000511",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/question/019b2ca0-0000-7000-8000-000000000002",
+        "type": "question.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "set": {
+            "assumption": "Euro."
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 12,
+      "time": "2026-12-18T12:12:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000512",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "question.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "question": "019b2ca0-0000-7000-8000-000000000003",
+          "text": "Do we need an audit log?"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 13,
+      "time": "2026-12-18T12:13:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000000513",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "question.submitted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "question": "019b2ca0-0000-7000-8000-000000000003",
+          "holder": {
+            "list": true
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    }
+  ],
+  "questions": {
+    "019b2ca0-0000-7000-8000-000000000001": {
+      "question": "019b2ca0-0000-7000-8000-000000000001",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "stage": "submitted",
+      "number": 1,
+      "asked": {
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "agent": {
+          "product": "Claude Code",
+          "model": "claude-opus-5-5"
+        }
+      },
+      "text": "Must orders be kept for ten years in Germany?",
+      "assumption": "Ten years.",
+      "holder": {
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13"
+      },
+      "answer": {
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "text": "Six years suffice for invoices.",
+        "differs": true
+      }
+    },
+    "019b2ca0-0000-7000-8000-000000000002": {
+      "question": "019b2ca0-0000-7000-8000-000000000002",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "stage": "draft",
+      "asked": {
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13"
+      },
+      "text": "Which currency do invoices use?"
+    },
+    "019b2ca0-0000-7000-8000-000000000003": {
+      "question": "019b2ca0-0000-7000-8000-000000000003",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "stage": "submitted",
+      "number": 2,
+      "asked": {
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"
+      },
+      "text": "Do we need an audit log?",
+      "holder": {
+        "list": true
+      }
+    }
+  }
+}

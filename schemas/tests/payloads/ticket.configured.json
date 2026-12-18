@@ -34,7 +34,8 @@
               "before-complete": {}
             },
             "done": {
-              "min": 2
+              "min": 2,
+              "current": false
             },
             "outcomes": {},
             "skip": {
@@ -143,12 +144,17 @@
                   "plugin": "hone/core/approvals",
                   "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                   "params": {
-                    "min": 2
+                    "min": 2,
+                    "others": false,
+                    "veto": false
                   }
                 }
               }
             },
-            "done": { "min": 1 },
+            "done": {
+              "min": 1,
+              "current": false
+            },
             "outcomes": {
               "changes-requested": {
                 "next": "review"
@@ -184,7 +190,10 @@
           "done": {
             "plugin": "hone/core/done",
             "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
-            "params": { "min": 1 }
+            "params": {
+              "min": 1,
+              "current": false
+            }
           }
         },
         "languages": {},
@@ -453,12 +462,17 @@
                   "plugin": "hone/core/approvals",
                   "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                   "params": {
-                    "min": 2
+                    "min": 2,
+                    "others": false,
+                    "veto": false
                   }
                 }
               }
             },
-            "done": { "min": 1 },
+            "done": {
+              "min": 1,
+              "current": false
+            },
             "outcomes": {
               "changes-requested": {
                 "next": "review"
@@ -490,7 +504,10 @@
           "done": {
             "plugin": "hone/core/done",
             "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
-            "params": { "min": 1 }
+            "params": {
+              "min": 1,
+              "current": false
+            }
           }
         },
         "languages": {},
@@ -517,12 +534,17 @@
                   "plugin": "hone/core/approvals",
                   "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                   "params": {
-                    "min": 2
+                    "min": 2,
+                    "others": false,
+                    "veto": false
                   }
                 }
               }
             },
-            "done": { "min": 1 },
+            "done": {
+              "min": 1,
+              "current": false
+            },
             "outcomes": {
               "changes-requested": {
                 "next": "review"
@@ -558,7 +580,10 @@
           "done": {
             "plugin": "hone/core/done",
             "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
-            "params": { "min": 1 }
+            "params": {
+              "min": 1,
+              "current": false
+            }
           }
         },
         "languages": {},
@@ -588,7 +613,10 @@
                 }
               }
             },
-            "done": { "min": 1 },
+            "done": {
+              "min": 1,
+              "current": false
+            },
             "outcomes": {
               "changes-requested": {
                 "next": "review"
@@ -624,7 +652,10 @@
           "done": {
             "plugin": "hone/core/done",
             "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
-            "params": { "min": 1 }
+            "params": {
+              "min": 1,
+              "current": false
+            }
           }
         },
         "languages": {},
@@ -652,12 +683,17 @@
                   "plugin": "hone/core/approvals",
                   "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                   "params": {
-                    "min": 2
+                    "min": 2,
+                    "others": false,
+                    "veto": false
                   }
                 }
               }
             },
-            "done": { "min": 1 },
+            "done": {
+              "min": 1,
+              "current": false
+            },
             "outcomes": {
               "changes-requested": {
                 "next": "review"
@@ -691,7 +727,10 @@
           "done": {
             "plugin": "hone/core/done",
             "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
-            "params": { "min": 1 }
+            "params": {
+              "min": 1,
+              "current": false
+            }
           }
         },
         "languages": {},
@@ -719,12 +758,17 @@
                   "plugin": "hone/core/approvals",
                   "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                   "params": {
-                    "min": 2
+                    "min": 2,
+                    "others": false,
+                    "veto": false
                   }
                 }
               }
             },
-            "done": { "min": 1 },
+            "done": {
+              "min": 1,
+              "current": false
+            },
             "outcomes": {
               "changes-requested": {
                 "next": "review"
@@ -777,7 +821,14 @@
         "profiles": {},
         "select": [],
         "required-steps": [],
-        "slots": { "done": { "plugin": "hone/core/done", "params": {} } },
+        "slots": {
+          "done": {
+            "plugin": "hone/core/done",
+            "params": {
+              "current": false
+            }
+          }
+        },
         "languages": {},
         "agents": {}
       },
