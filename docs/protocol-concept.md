@@ -412,7 +412,7 @@ Layers configure the statuses. Each status has a **rank**, an integer used only 
 
 ### Relations
 
-Relations between tickets use the link mechanism of documents (Section 10): only the forward direction is stored, the reverse ("blocked by", "child of") is computed. Ready types are `parent`, `blocks`, `duplicates`, and `relates`; custom types live in the namespace `x-<name>`. A relation is data: whether `blocks` prevents anything is a check that a layer switches on.
+Relations between tickets use the link mechanism of documents (Section 10): only the forward direction is stored, the reverse ("blocked by", "child of") is computed. Ready types are `parent`, `blocks`, `duplicates`, and `relates`; custom types live in the namespace `x-<name>`. A relation is data: whether `blocks` prevents anything is a check that a layer switches on, with the statuses at which a blocking ticket no longer blocks.
 
 **Across projects.** Any object may refer to an object of another project of the same tenant, never across tenants. `parent` may point into another project, so a feature ticket in one project can have its parts in others (for example `app#17` and `webshop#42` as children of `product#5`). A link stores only the target's ID, so it stays valid when the target moves; whoever may not read the target sees only that a linked object exists that they may not read, no key and no title. The reverse reference is shown only to those who may read the source. References across projects are shown, never checked, except into the projects a project names to read (see below).
 
@@ -491,7 +491,7 @@ A step **starts** explicitly: someone who works on it begins it, and the start o
 
 ### When a step is done
 
-Each step has accounts that work on it: assigned to the step in a ticket, or, with nobody assigned, anyone with one of its roles. An assigned account must still hold one of the step's roles; assigning narrows, never widens. An account with one of the step's roles may assign itself. Each account that works on the step states that it is done, an event that needs `step.complete`, names the step's round, and may name an outcome. Whether the step is done is decided by its **done rule** from these statements, for example "2 of 3 approve". The default: every account assigned to the step says done; with nobody assigned, one account with one of the step's roles. The done rule decides at each statement whether that statement completes the step, and with which outcome; the decision is part of the statement's verdict (Section 9), so two statements written offline complete the step once both have their positions, without a further event. The statement that makes the step done must pass the checks before completion.
+Each step has accounts that work on it: assigned to the step in a ticket, or, with nobody assigned, anyone with one of its roles. An assigned account must still hold one of the step's roles; assigning narrows, never widens. An account with one of the step's roles may assign itself. Each account that works on the step states that it is done, an event that needs `step.complete`, names the step's round, and may name an outcome. Whether the step is done is decided by its **done rule** from these statements, for example "2 of 3 approve". The default: every account assigned to the step says done; with nobody assigned, one account with one of the step's roles. The done rule decides at each statement whether that statement completes the step, and with which outcome; the decision is part of the statement's verdict (Section 9), so two statements written offline complete the step once both have their positions, without a further event. The statement that makes the step done must pass the checks before completion. The done rule's parameters set at its slot apply to every step; a step's `done` only tightens them, for example `min: 2` for a review.
 
 Every time a step opens, a new **round** begins: the first time, and again each time it is sent back. Statements count only for the round they name, so a statement for a closed round is rejected (Section 5).
 
@@ -513,7 +513,7 @@ In the end one variant is chosen, by the step's approval rule (`variant.approve`
 
 Much work happens outside hone, for example designing interfaces in the IDE. The step is the frame in hone: start, context, questions, checks, end. The product opens the IDE at the right state, hands the step's context to the local agent, and shows the working state while the step runs.
 
-Rules need facts from the machine, such as "the work is committed" or "the branch is `feat/42`". Such **facts** are part of the result of a check over the working copy (Section 9): a plugin defines which facts exist (for example a standard plugin for Git), a node determines them and records them. The protocol knows only the form: fact, value, from which node, for which state. Whether a step may complete only once the work is committed is a check a layer switches on, with a parameter of the fact plugin that turns an unwanted value into a finding.
+Rules need facts from the machine, such as "the work is committed" or "the branch is `feat/42`". Such **facts** are part of the result of a check over the working copy (Section 9): a plugin defines which facts exist (for example a plugin for Git, in a package of its own, since Git is the product's business), a node determines them and records them. The protocol knows only the form: fact, value, from which node, for which state. Whether a step may complete only once the work is committed is a check a layer switches on, with a parameter of the fact plugin that turns an unwanted value into a finding.
 
 ### Logic as plugins
 
@@ -531,16 +531,16 @@ WebAssembly, because a plugin runs isolated from its host and can do only what i
 
 Every decision hone makes about the process is a **slot**: the protocol defines its entry point, its input, and its output, and a layer fills it with a plugin. The slots:
 
-| Slot              | Decides                                                                    | Kind |
-| ----------------- | -------------------------------------------------------------------------- | ---- |
-| `before-start`    | Whether a step may start (default: wait for the preceding steps)           | rule |
-| `before-complete` | Whether a recorded result of a check counts (default: every result counts) | rule |
-| `done`            | When a step is done (default: every assigned account says done)            | rule |
-| `next`            | Which steps open after an outcome; step logic that adds steps (Section 8)  | rule |
-| `select`          | Which profile a ticket gets (default: the selection rules)                 | rule |
-| `variants`        | How a variant is chosen and whether rejecting needs a reason               | rule |
-| `template`        | Whether a document fulfils its kind's template (Section 10)                | rule |
-| `fields`          | Whether a ticket's fields are valid and required fields are set            | rule |
+| Slot              | Decides                                                                                                      | Kind |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ | ---- |
+| `before-start`    | Whether a recorded result of a check counts at a start (default: every result counts)                        | rule |
+| `before-complete` | Whether a recorded result of a check counts (default: every result counts)                                   | rule |
+| `done`            | When a step is done (default: every assigned account says done)                                              | rule |
+| `next`            | Whether a step may start: the order, outcomes, step logic (default: wait for the preceding steps, Section 8) | rule |
+| `select`          | Which profile a ticket gets (default: the selection rules)                                                   | rule |
+| `variants`        | How a variant is chosen and whether rejecting needs a reason                                                 | rule |
+| `template`        | Whether a document fulfils its kind's template (Section 10)                                                  | rule |
+| `fields`          | Whether a ticket's fields are valid and required fields are set                                              | rule |
 
 Besides the slots, a step names **checks** by label, before it starts and before it completes: each is a rule plugin that judges the event itself, or a check over the working copy (tests, compiling, architecture rules, anchors, public API, facts such as "committed"), whose recorded result the slot `before-start` or `before-complete` judges. **Language plugins** serve the symbols and public API of the files of a language to checks; a layer names them by language, and two plugins for one file extension conflict.
 
