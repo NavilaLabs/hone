@@ -172,6 +172,7 @@ Whoever creates a tenant holds every right on the top layer, including naming wh
 | `page.copy`                   | Keeping a copy of a web page (Section 12)                                                      |
 | `session.write`               | Storing and continuing a ticket's sessions (Section 13)                                        |
 | `change.record`               | Recording changes and their reasons (Section 14)                                               |
+| `code.approve`                | Approving the code of a working copy or requesting changes (Section 11)                        |
 | `check.record`                | Recording the result of a check over a working copy (Section 9)                                |
 | `scope.delete`                | Deleting a scope explicitly (Section 5)                                                        |
 | `checkpoint.provide`          | Providing checkpoints to nodes that join after a deletion (Section 5)                          |
@@ -503,7 +504,7 @@ Every time a step opens, a new **round** begins: the first time, and again each 
 
 Whether an **agent** may complete a step alone is set per step. The default is no: a person confirms.
 
-Completing a step does not lock anything. The step watches its documents; it does not freeze them. Its completion was valid at its position and stays valid. If a document it approved changes later, the approval no longer matches the content (Section 11), and hone shows the step as "changed since completion", computed, never stored. A layer may tighten this through the done rule's parameters: the step then counts as done only while its approvals match the current content, and otherwise holds up the steps after it until someone approves again.
+Completing a step does not lock anything. The step watches its documents; it does not freeze them. Its completion was valid at its position and stays valid. If a document it approved changes later, the approval no longer matches the content (Section 11), or a change of the step is recorded later (Section 14), hone shows the step as "changed since completion", computed, never stored. A layer may tighten this through the done rule's parameters: the step then counts as done only while its approvals match the current content, and otherwise holds up the steps after it until someone approves again.
 
 ### Skipping
 
@@ -547,8 +548,9 @@ Every decision hone makes about the process is a **slot**: the protocol defines 
 | `variants`        | How a variant is chosen and whether rejecting needs a reason                                                 | rule |
 | `template`        | Whether a document fulfils its kind's template (Section 10)                                                  | rule |
 | `fields`          | Whether a ticket's fields are valid and required fields are set                                              | rule |
+| `change`          | Whether a recorded change is accepted, for example whether it needs a written reason (Section 14)            | rule |
 
-Besides the slots, a step names **checks** by label, before it starts and before it completes: each is a rule plugin that judges the event itself, or a check over the working copy (tests, compiling, architecture rules, anchors, public API, facts such as "committed"), whose recorded result the slot `before-start` or `before-complete` judges. **Language plugins** serve the symbols and public API of the files of a language to checks; a layer names them by language, and two plugins for one file extension conflict.
+Besides the slots, a step names **checks** by label, before it starts and before it completes: each is a rule plugin that judges the event itself, or a check over the working copy (tests, compiling, architecture rules, anchors, public API, facts such as "committed"), whose recorded result the slot `before-start` or `before-complete` judges. A check may compare the working copy with a second one, its **base** (for example the state the step started from), which the caller chooses and the recorded result names; so a check can tell whether a public API changed. **Language plugins** serve the symbols and public API of the files of a language to checks; a layer names them by language, and two plugins for one file extension conflict.
 
 **The fixed core has no slot:** data formats and the history, the order, the plugin host with hash pinning and capabilities, rights and exceptions, and the rule "only add and tighten". Replacing any of them would let a plugin decide who may replace plugins.
 
@@ -606,7 +608,7 @@ A document belongs to its project, not to a ticket. That it was created in `#42`
 Each document kind sets where its documents are stored, **either in hone or in the repository, never both**. The default is hone, for every kind, the presets included.
 
 - **In hone**, a document lives in its project's scope (Section 5). It is edited live together, and every edit is an event. Outside hone it is readable through hone or an export.
-- **In the repository**, a document is a file and is treated like code: it is edited within a step, and its edits are recorded as changes (Section 14). This suits documents that move with the code, such as API descriptions. The file holds only the document's ID in its front matter and its content: the body and the fields of its kind. Its status, links, approvals, and number are in hone, so rules read them like those of any other document. Read without hone, the file shows its content, but no status, links, or approvals.
+- **In the repository**, a document is a file and is treated like code: it is edited within a step, and its edits are recorded as changes (Section 14). This suits documents that move with the code, such as API descriptions. The file holds only the document's ID in its front matter and its content: the body and the fields of its kind. Its status, links, approvals, and number are in hone, so rules read them like those of any other document. Read without hone, the file shows its content, but no status, links, or approvals. hone learns the content of the file from a node that reads it from a working copy and records it as an event; the content hash, approvals, and sources refer to the latest content recorded.
 
 When a kind changes its storage, hone moves its documents once: a node writes the files or reads them in, and the move is an event that names each document's content hash. Approvals stay valid, because the content hash does not depend on where a document is stored.
 
@@ -636,7 +638,7 @@ Only binding documents bind agents and checks. A check such as "changed code nee
 Every kind has a **template** with fields and sections. A template is either:
 
 - **loose**: it only fills the start of a new document, or
-- **strict**: the sections must exist and be filled; the `template` slot checks it (Section 9). For documents in hone that is a rule; for documents in the repository it is a check over the working copy.
+- **strict**: the sections must exist and be filled; the `template` slot checks it (Section 9). It is a rule in both cases; for documents in the repository it judges the latest content recorded from the file.
 
 A lower layer may make a loose template strict, never the reverse.
 
@@ -672,7 +674,9 @@ Documents in hone are edited **live**: every edit is an event that names the sta
 
 ### Approvals
 
-An **approval** is an event that names a document, its content hash at the moment of approving, and the decision: `approved` or `changes-requested`. It needs `document.approve` and carries the SSH signature of the approving account (Section 4). A variant is approved by choosing it (Section 8); approvals of the code of a variant come with changes (Section 14).
+An **approval** is an event that names a document, its content hash at the moment of approving, and the decision: `approved` or `changes-requested`. It needs `document.approve` and carries the SSH signature of the approving account (Section 4). A variant is approved by choosing it (Section 8).
+
+Code is approved by its **working-copy hash** (Section 9): an account with `code.approve` approves the code of a working copy or requests changes, in the ticket. The check `hone/core/approvals` can count these approvals for the working copy that a completing event names, so new code needs new approvals.
 
 - An approval binds to the **content hash**. If the document changes afterwards, the approval no longer matches its content. It stays in the history; it no longer counts.
 - Who must approve, and how many, is a check of the step (`hone/core/approvals`, Section 8), separate from the done rule, which counts who says done. Each account counts once, however many approvals it gave, so one account cannot fill a quorum alone; its last decision counts.
@@ -766,11 +770,15 @@ Automation without a person, such as an automatic review step, is a bot with rig
 
 A **change** records pieces of text changed in files at one go, across any lines and files: which files, which pieces of text before and after, by whom (and which agent), when, and in which step. A reason belongs to a change, never to a commit: the protocol knows no commits and works the same with any version control or none.
 
-A change is **anchored by content**, not by line number: for each piece, the changed text, a few lines around it, and the content hash of the file it was made on. Line numbers are worked out anew whenever someone looks:
+A change belongs to a ticket and optionally to a step and a variant of it. Like a session, it has a scope of its own below the ticket's, so it moves with the ticket and can be deleted on its own, for example when a captured piece of text held a password. A change has no number.
 
-- A later change recorded in hone, such as a line inserted above, shifts the anchor exactly.
+A change is **anchored by content**, not by line number: for each file, the content hash of the file before and after the change, and for each piece, the changed text before and after and a few unchanged lines above and below it. Line numbers are worked out anew whenever someone looks:
+
+- A later change recorded in hone, such as a line inserted above, shifts the anchor exactly: its file's hash before is the earlier change's hash after.
 - A change made outside hone, such as one pulled from a colleague, is followed by comparing the old and the new file, as `git blame` does; usually reliably.
 - Text rewritten heavily or moved to another file outside hone may not be found again. hone then shows "assignment uncertain" or "reason no longer found, was here: …" and never guesses silently. The reason itself stays in the history.
+
+A file that is not text keeps its hashes and no pieces. A renamed file is a removed file and a new one.
 
 The protocol defines what is stored for an anchor. How a client finds the lines again is the product's business, so two clients may differ in hard cases. Checks such as "agent changes need a reason" apply at the moment of the change, before anything has shifted.
 
@@ -778,13 +786,15 @@ How changes are captured (an agent hook, an IDE extension, a file watcher, a dif
 
 ### Reasons
 
-An agent's change carries its **references** automatically: the session, the step, the sources (a comment, a document, an answered question) and, where the layer allows it, the full session. A written **reason** is optional; for people everything is optional. A layer can tighten this, for example "agent changes need a written reason".
+An agent's change carries its **references** automatically: the session, the step, the sources (a comment, a document, an answered question) and, where the layer allows it, the full session. A written **reason** is optional; for people everything is optional. A layer can tighten this, for example "agent changes need a written reason": the slot `change` judges a recorded change, and its standard plugin rejects a change without a reason where its parameters require one, so the product records it again with a reason.
 
-A reason can be added later, as an event of its own, visibly marked as added later. A check that requires a reason applies at the moment of the change, so a reason added later does not satisfy it.
+A reason can be added later, as an event of its own, by anyone with `change.record`, visibly marked as added later. A check that requires a reason applies at the moment of the change, so a reason added later does not satisfy it.
 
-When a later change touches the same line, its reason is shown on top. Earlier reasons are never lost and stay visible below it ("+1 earlier reason"), because a new reason often adds to an old one rather than replacing it. Whoever writes the new reason may mark it as **replaces** or **adds to** the earlier one; unmarked means neither is claimed. A layer can make the mark mandatory.
+When a later change touches the same line, its reason is shown on top. Earlier reasons are never lost and stay visible below it ("+1 earlier reason"), because a new reason often adds to an old one rather than replacing it. The recording client names the earlier changes whose text the change overwrote, as it found them. Whoever writes the new reason may mark it as **replaces** or **adds to** each of them; unmarked means neither is claimed. A layer can make the mark mandatory for the reason written with the change.
 
 So, for any line of code, hone shows whether a person or an agent wrote it, and why.
+
+A thread can be anchored to a change or a passage of it, and to code in a ticket (Section 11). A change of a step recorded after the step completed counts as a change since completion, like a changed document (Section 8).
 
 Linking changes to commits is the product's (see the product concept).
 
