@@ -77,6 +77,7 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 | `page.copy`                   | Keeping a copy of a web page                                                                      |
 | `session.write`               | Storing and continuing a ticket's sessions                                                        |
 | `change.record`               | Recording changes and their reasons                                                               |
+| `code.approve`                | Approving the code of a working copy or requesting changes to it                                  |
 | `check.record`                | Recording the result of a check over a working copy                                               |
 | `scope.delete`                | Deleting a scope                                                                                  |
 | `checkpoint.provide`          | Providing checkpoints to nodes that join after a deletion ([history](history.md))                 |

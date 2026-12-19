@@ -113,26 +113,26 @@ This chapter defines steps, profiles and their selection, the order of steps, ro
 
 ## Codes
 
-| Code                     | Meaning                                                           |
-| ------------------------ | ----------------------------------------------------------------- |
-| `definition-missing`     | The configuration uses a name it does not define                  |
-| `order-cycle`            | A step comes before itself                                        |
-| `profile-unknown`        | A profile that the ticket's configuration does not define         |
-| `profile-mismatch`       | A submission names another profile than the selection gives       |
-| `profile-same`           | A switch names the ticket's profile                               |
-| `step-unknown`           | A step that is not a step of the ticket                           |
-| `role-missing`           | The account holds none of the step's roles                        |
-| `not-assigned`           | The step has assigned accounts and the account is not one of them |
-| `assignment-exists`      | An account is assigned that is assigned                           |
-| `assignment-unknown`     | An assignment is removed that does not exist                      |
-| `round-open`             | A step starts while a round of it is open                         |
-| `round-unknown`          | A statement names a round that was never opened                   |
-| `round-closed`           | A statement names a round that is closed                          |
-| `round-missing`          | A variant is created in a step without an open round              |
-| `stated-twice`           | An account states twice in one round                              |
-| `outcome-unknown`        | An outcome that the step does not define                          |
-| `skip-forbidden`         | A step is skipped that may not be skipped                         |
-| `reason-missing`         | A skip or a rejection without a reason where one is required      |
-| `variant-rejected`       | A rejected variant is chosen                                      |
-| `variant-choice-missing` | A step completes with two or more variants not rejected           |
-| `ticket-draft`           | An event that needs a submitted ticket is written for a draft     |
+| Code                     | Meaning                                                                 |
+| ------------------------ | ----------------------------------------------------------------------- |
+| `definition-missing`     | The configuration uses a name it does not define                        |
+| `order-cycle`            | A step comes before itself                                              |
+| `profile-unknown`        | A profile that the ticket's configuration does not define               |
+| `profile-mismatch`       | A submission names another profile than the selection gives             |
+| `profile-same`           | A switch names the ticket's profile                                     |
+| `step-unknown`           | A step that is not a step of the ticket                                 |
+| `role-missing`           | The account holds none of the step's roles                              |
+| `not-assigned`           | The step has assigned accounts and the account is not one of them       |
+| `assignment-exists`      | An account is assigned that is assigned                                 |
+| `assignment-unknown`     | An assignment is removed that does not exist                            |
+| `round-open`             | A step starts while a round of it is open                               |
+| `round-unknown`          | A statement names a round that was never opened                         |
+| `round-closed`           | A statement names a round that is closed                                |
+| `round-missing`          | A variant is created in a step without an open round                    |
+| `stated-twice`           | An account states twice in one round                                    |
+| `outcome-unknown`        | An outcome that the step does not define                                |
+| `skip-forbidden`         | A step is skipped that may not be skipped                               |
+| `reason-missing`         | A skip, a rejection, or a change without a reason where one is required |
+| `variant-rejected`       | A rejected variant is chosen                                            |
+| `variant-choice-missing` | A step completes with two or more variants not rejected                 |
+| `ticket-draft`           | An event that needs a submitted ticket is written for a draft           |

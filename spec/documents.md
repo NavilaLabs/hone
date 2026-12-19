@@ -47,7 +47,7 @@ This chapter defines document kinds, the configuration that judges documents, dr
 
 ## Statuses and binding
 
-13. `document.status-set`, in the document's scope, sets the status of a submitted document (`document-draft`). The status MUST be a status of its kind (`status-unknown`) and differ from its status (`status-same`). Setting a binding status needs `document.approve` on the project, any other status `document.edit`. It is an event of weight ([identity](identity.md)). The plugin of `template` judges it for a document stored in hone (rule 33).
+13. `document.status-set`, in the document's scope, sets the status of a submitted document (`document-draft`). The status MUST be a status of its kind (`status-unknown`) and differ from its status (`status-same`). Setting a binding status needs `document.approve` on the project, any other status `document.edit`. It is an event of weight ([identity](identity.md)). The plugin of `template` judges it (rule 33).
 14. A document is **bound** from its first accepted binding status on, also after a later status that is not binding. Only a document of a `decided` kind can be bound, because no other kind has binding statuses. A `document.updated` that sets or clears a field or changes a statement link or the sources of a bound document, and a `text.edited` of it, MUST be rejected (`document-bound`). A change of a bound document is a new document that supersedes it.
 15. A document is **superseded** at a position when a document with a binding status at that position names it in `supersedes`, whatever its kind. A document **binds** at a position when its status is binding and it is not superseded. Both are computed, never stored; checks and agents rely only on documents that bind.
 
@@ -82,14 +82,14 @@ This chapter defines document kinds, the configuration that judges documents, dr
 
     The front matter or the mapping holds `id`, the document's ID, and the fields of the document, nothing else. A file that breaks this has no data ([data](data.md), rule 10).
 
-29. The content hash of a document stored in the repository is that of rule 12, with the fields and the body of its file and the statement links and sources of hone. How hone learns the content of a file and checks its template is defined in [changes](changes.md).
+29. hone learns the content of a document stored in the repository from a node that reads its file from a working copy. `document.read`, in the document's scope, carries `content`, the document's fields and body as read from its file. It needs `document.edit` on the project. The document MUST be stored in the repository at the event's position (`document-in-hone`). It is not judged by the configuration. The **known content** of a document stored in the repository at a position is the content of its latest accepted `document.read`, or, before any, the content it had when it moved into the repository (rule 31), and none where neither exists. Its known content with the statement links and sources of hone is its content (rule 9), and its content hash is that of rule 12; a document without known content has no content hash.
 30. When a kind's `storage` changes, its documents move once. `documents.moved`, in the project's scope, names the kind, `to`, the storage of the kind in the configuration of the project at the event's position, which differs from where its documents are stored (`storage-mismatch`), and `documents`, which maps the ID of every document of the kind that is not deleted and is stored elsewhere, and no other, to its content hash (`documents-mismatch`). It needs `document.edit` on the project.
-31. Into the repository, each hash MUST be the content hash of the document at the event's position (`hash-mismatch`). Into hone, each document carries its `content`, its fields and its body as read from its file; the hash MUST be the content hash of that content with the document's statement links and sources (`hash-mismatch`), and where [changes](changes.md) records a content hash of the document, the latest one. From the event's position, the documents are stored at `to`; moved into hone, a document's content is the content the event carries. A bound document stays bound: moving does not change its content hash.
+31. Into the repository, each hash MUST be the content hash of the document at the event's position (`hash-mismatch`). Into hone, each document carries its `content`, its fields and its body as read from its file; the hash MUST be the content hash of that content with the document's statement links and sources (`hash-mismatch`). From the event's position, the documents are stored at `to`; moved into hone, a document's content is the content the event carries. A bound document stays bound: moving does not change its content hash.
 
 ## The slot `template`
 
 32. The slot `template` ([plugins](plugins.md)) judges whether a document fulfils its kind: its fields against the kind's `schema` and, where the kind's template is strict, its sections. Its result is none. Its standard plugin is defined in [standard plugins](standard-plugins.md).
-33. The plugin of `template` judges `document.submitted` and `document.status-set` of a document stored in hone, with the configuration of the project (rule 5), after the rules of this chapter. It does not judge updates and edits, so a document may pass through states that a strict template would reject between two of these events.
+33. The plugin of `template` judges `document.submitted` of a document stored in hone and `document.status-set` of every document, with the configuration of the project (rule 5), after the rules of this chapter. A document stored in the repository is judged by its known content (rule 29), and without one as a document without fields and with an empty body. It does not judge updates and edits, so a document may pass through states that a strict template would reject between two of these events.
 
 ## State
 
@@ -100,7 +100,7 @@ This chapter defines document kinds, the configuration that judges documents, dr
     - `ticket` and `variant`, where its draft names them;
     - `status`, absent when it has none, and `bound`, present as `true` once it is bound;
     - `storage`: `hone` or `repository`;
-    - `content`, present while it is stored in hone: `fields`, the fields that have a value; `links`, each statement link type that has targets, its targets sorted by their bytes; `sources`, present when it has sources, sorted as rule 12 sorts them; and `body`, the text as written;
+    - `content`, present while it is stored in hone, and for a document stored in the repository its known content (rule 29) where it has one: `fields`, the fields that have a value; `links`, each statement link type that has targets, its targets sorted by their bytes; `sources`, present when it has sources, sorted as rule 12 sorts them; and `body`, the text as written;
     - `links`, its navigation links as `{ type, target }` or, for `code`, `{ type, anchor }`, sorted by type and then by target, or by the canonical form of the anchor;
     - `approvals`, as [discussion](discussion.md), rule 23, defines.
 
@@ -120,6 +120,7 @@ This chapter defines document kinds, the configuration that judges documents, dr
 | `status-same`            | A status is set that the document has                                                   |
 | `document-bound`         | The content of a bound document is changed                                              |
 | `document-in-repository` | Content that the repository holds is changed in hone                                    |
+| `document-in-hone`       | Content is read from a file for a document stored in hone                               |
 | `edit-invalid`           | An edit names a base at or after its position, a passage outside its view, or no change |
 | `edit-conflict`          | An edit's passage was changed by an edit unknown to it, or it builds on a rejected edit |
 | `storage-mismatch`       | A move names another storage than its kind's, or its documents are already there        |

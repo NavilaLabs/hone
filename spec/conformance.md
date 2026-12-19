@@ -16,6 +16,7 @@ An implementation proves its level ([README](README.md#conformance-levels)) with
 | `plugin/`    | Reader | The manifest and the JSON of plugins           |
 | `tree/`      | Node   | The tree hash of packages and working copies   |
 | `rules/`     | Node   | The verdicts of the standard plugins           |
+| `checks/`    | Full   | The results of the standard checks             |
 
 An implementation of a level MUST pass every suite of that level and of the levels below it.
 
@@ -44,7 +45,7 @@ An implementation of a level MUST pass every suite of that level and of the leve
 
 ## State
 
-`schemas/tests/state/<case>.json` holds an object with a `description`, a list `events`, and the expected states. Each entry of `events` is a positioned event ([history](history.md), rule 7) with its `verdict`, `accepted` or `rejected`, for a rejected one its `code`, and for an accepted one the `result` where its chapter defines one ([history](history.md), rule 11); positions count from 1 without gaps. A reader takes the verdicts and results as given. `tickets` maps the ID of every ticket the events name to its state after the last event, which MUST equal the state the implementation computes ([tickets](tickets.md)), compared as data, and matches `schemas/state/ticket.schema.json`; `documents`, `threads`, `questions`, `pages`, and `sessions` do the same for every document, thread, question, page, and session the events name ([documents](documents.md), [discussion](discussion.md), [sources](sources.md), [agents](agents.md)), with `schemas/state/document.schema.json`, `thread.schema.json`, `question.schema.json`, `page.schema.json`, and `session.schema.json`. A case leaves out the member of a kind of object it does not name.
+`schemas/tests/state/<case>.json` holds an object with a `description`, a list `events`, and the expected states. Each entry of `events` is a positioned event ([history](history.md), rule 7) with its `verdict`, `accepted` or `rejected`, for a rejected one its `code`, and for an accepted one the `result` where its chapter defines one ([history](history.md), rule 11); positions count from 1 without gaps. A reader takes the verdicts and results as given. `tickets` maps the ID of every ticket the events name to its state after the last event, which MUST equal the state the implementation computes ([tickets](tickets.md)), compared as data, and matches `schemas/state/ticket.schema.json`; `documents`, `threads`, `questions`, `pages`, `sessions`, and `changes` do the same for every document, thread, question, page, session, and change the events name ([documents](documents.md), [discussion](discussion.md), [sources](sources.md), [agents](agents.md), [changes](changes.md)), with `schemas/state/document.schema.json`, `thread.schema.json`, `question.schema.json`, `page.schema.json`, `session.schema.json`, and `change.schema.json`. A case leaves out the member of a kind of object it does not name.
 
 ## Content hash
 
@@ -56,8 +57,12 @@ An implementation of a level MUST pass every suite of that level and of the leve
 
 ## Rules
 
-`schemas/tests/rules/<plugin>/<case>.json` exists for every plugin of `hone/core` ([standard plugins](standard-plugins.md)) and holds an object with a `description`, a list `events`, the history before the judged event in the form of the state test cases, `input`, the input of `rule` (`schemas/plugin.schema.json`, `#/$defs/RuleInput`) whose event follows the last of `events`, and `expected`. The plugin, called with `input` and a query over the accepted events of `events`, MUST return the verdict of `expected`: for `accepted`, the `result` where `expected` names one and none otherwise; for `rejected`, findings whose codes are the list `codes`, in that order. Messages are not compared.
+`schemas/tests/rules/<plugin>/<case>.json` exists for every rule of `hone/core` ([standard plugins](standard-plugins.md)) and holds an object with a `description`, a list `events`, the history before the judged event in the form of the state test cases, `input`, the input of `rule` (`schemas/plugin.schema.json`, `#/$defs/RuleInput`) whose event follows the last of `events`, and `expected`. The plugin, called with `input` and a query over the accepted events of `events`, MUST return the verdict of `expected`: for `accepted`, the `result` where `expected` names one and none otherwise; for `rejected`, findings whose codes are the list `codes`, in that order. Messages are not compared.
 
 ## Tree hash
 
 Every directory of `schemas/tests/tree/` is a tree of files, symbolic links included. `expected.txt` has one line per directory, sorted: its name, a space, and its tree hash ([plugins](plugins.md), rule 7), which an implementation MUST compute.
+
+## Checks
+
+`schemas/tests/checks/<plugin>/<case>.json` exists for every check of `hone/core` ([standard plugins](standard-plugins.md)) and holds an object with a `description`; `input`, the input of `check` (`schemas/plugin.schema.json`, `#/$defs/CheckInput`); `work`, the files of the working copy, and, exactly when `input` names `base`, `base`, the files of the base, each a map from a path to its text; `public_api`, the results of the language plugins, `work` and `base` each a map from a path to the result of `public_api` for that file, where a file without an entry is never asked for; and `expected`. The check, called with `input` over these files, with `public_api` answering from `public_api`, MUST return findings whose codes are the list `codes` of `expected`, in that order, and the facts of `expected`, compared as data, or none where `expected` names none. Messages are not compared.

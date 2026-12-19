@@ -1,13 +1,13 @@
 # Standard plugins
 
-Level: Node. Manifest: `schemas/packages/hone/core/manifest.yaml`. Test cases: `schemas/tests/rules/` ([conformance](conformance.md)).
+Level: Node for the rules; Full for the check `api`. Manifest: `schemas/packages/hone/core/manifest.yaml`. Test cases: `schemas/tests/rules/` and `schemas/tests/checks/` ([conformance](conformance.md)).
 
-This chapter defines the plugins of the package `hone/core`: their names, the slots they fill, their parameters, their behaviour, and their codes. Plugins, packages, and the contract of a rule are defined in [plugins](plugins.md), the slots of the workflow in [workflow](workflow.md), the slot `fields` in [tickets](tickets.md), the slot `template` in [documents](documents.md), approvals, threads, and questions in [discussion](discussion.md), sources in [sources](sources.md). The chapter of changes adds the standard plugins of its objects here as it is written.
+This chapter defines the plugins of the package `hone/core`: their names, the slots they fill, their parameters, their behaviour, and their codes. Plugins, packages, and the contract of a rule are defined in [plugins](plugins.md), the slots of the workflow in [workflow](workflow.md), the slot `fields` in [tickets](tickets.md), the slot `template` in [documents](documents.md), approvals, threads, and questions in [discussion](discussion.md), sources in [sources](sources.md), the slot `change` and the changes of a step in [changes](changes.md).
 
 ## The package
 
 1. `hone/core` is a package ([plugins](plugins.md)) whose manifest is `schemas/packages/hone/core/manifest.yaml`. Its names, plugins, parameter schemas with their defaults and directions, and the role it suggests are normative; its `fuel` and `memory` are provisional until its modules are built, and its version and hash follow from the package as published.
-2. Every plugin of `hone/core` is a rule. It reads only what the query returns ([plugins](plugins.md), rule 24) and the input of its call, so every node reaches the same verdict.
+2. Every plugin of `hone/core` is a rule, except `api`, a check over a working copy. A rule reads only what the query returns ([plugins](plugins.md), rule 24) and the input of its call, so every node reaches the same verdict.
 3. The plugins and where a layer names them:
 
    | Plugin      | Named in                                                                 |
@@ -24,6 +24,10 @@ This chapter defines the plugins of the package `hone/core`: their names, the sl
    | `threads`   | a step's `checks.before-start` or `checks.before-complete`, with a label |
    | `answered`  | a step's `checks.before-start` or `checks.before-complete`, with a label |
    | `sourced`   | a step's `checks.before-start` or `checks.before-complete`, with a label |
+   | `reasons`   | the slot `change`                                                        |
+   | `documents` | a step's `checks.before-start` or `checks.before-complete`, with a label |
+   | `bound`     | a step's `checks.before-start` or `checks.before-complete`, with a label |
+   | `api`       | a step's `checks.before-start` or `checks.before-complete`, with a label |
 
 4. A plugin reports its findings in the order this chapter gives, and gives every finding the message of its own choice. Messages are not normative.
 
@@ -81,29 +85,72 @@ This chapter defines the plugins of the package `hone/core`: their names, the sl
     - `min`, an integer of at least 1, with the direction `higher`, and the default 1;
     - `role`, a role name, fixed, and absent by default;
     - `others`, a boolean, with the direction `true`, and the default `false`;
-    - `veto`, a boolean, with the direction `true`, and the default `false`.
+    - `veto`, a boolean, with the direction `true`, and the default `false`;
+    - `code`, a boolean, with the direction `true`, and the default `false`.
 24. For each document of the step ([discussion](discussion.md), rule 4), the **counted accounts** are those whose approval counts ([discussion](discussion.md), rule 2), where `role` is set only accounts that hold that role in the project at the position of the judged event ([tenancy](tenancy.md)), and where `others` is `true` not the account that drafted the document. A document with fewer than `min` counted accounts holds the event up (`approvals-missing`). Where `veto` is `true`, a document for which an account that would count under `role` and `others` has a standing request for changes holds the event up too (`changes-requested`). A step without documents is not held up.
-25. It reports the findings of each document, with the document's ID as the object, in the order of the documents' IDs by their bytes, and for one document `approvals-missing` before `changes-requested`.
+25. Where `code` is `true`, the code of the working copy the judged event names needs approvals too. The event MUST name a working-copy hash (`working-copy-missing`). An account's **decision** on the code is its latest accepted `code.reviewed` in the ticket's scope before the event that names the judged event's step or no step ([discussion](discussion.md)). The counted accounts are those whose decision is `approved` for that working-copy hash, where `role` is set only accounts that hold that role as in rule 24, and where `others` is `true` no account of a change of the ticket ([changes](changes.md)). Fewer than `min` counted accounts hold the event up (`approvals-missing`). Where `veto` is `true`, an account that would count under `role` and `others` and whose decision is `changes-requested` for that hash holds it up too (`changes-requested`).
+26. It reports the findings of each document, with the document's ID as the object, in the order of the documents' IDs by their bytes, and for one document `approvals-missing` before `changes-requested`; then those of the code, without an object, in the same order, or `working-copy-missing` in their place.
 
 ## `threads`
 
-26. `threads` is a check of a step, as `approvals` is (rule 22). The threads it considers ([discussion](discussion.md)) are those of the ticket's scope that name no step or name the judged event's step, those of the scopes of the documents of the step ([discussion](discussion.md), rule 4), and those of the scopes of the questions that arose in the ticket.
-27. Its parameter `answered` is a boolean, with the direction `true`, and the default `false`.
-28. Each considered thread that is blocking and open holds the event up (`thread-blocking`). Where `answered` is `true`, each considered thread that is blocking, resolved, and not answered holds it up too (`thread-unanswered`). Whether a thread is outdated does not matter.
-29. It reports one finding per thread, with the thread's ID as the object, in the order of the positions of the threads' `thread.opened` events.
+27. `threads` is a check of a step, as `approvals` is (rule 22). The threads it considers ([discussion](discussion.md)) are those of the ticket's scope that name no step or name the judged event's step, those of the scopes of the documents of the step ([discussion](discussion.md), rule 4), those of the scopes of the changes of the step ([changes](changes.md), rule 15), and those of the scopes of the questions that arose in the ticket.
+28. Its parameter `answered` is a boolean, with the direction `true`, and the default `false`.
+29. Each considered thread that is blocking and open holds the event up (`thread-blocking`). Where `answered` is `true`, each considered thread that is blocking, resolved, and not answered holds it up too (`thread-unanswered`). Whether a thread is outdated does not matter.
+30. It reports one finding per thread, with the thread's ID as the object, in the order of the positions of the threads' `thread.opened` events.
 
 ## `answered`
 
-30. `answered` is a check of a step, as `approvals` is (rule 22), and has no parameters.
-31. Each question that arose in the ticket, is submitted, and is open ([discussion](discussion.md), rule 20), and whose draft names the judged event's step or no step, holds the event up (`question-open`). It reports one finding per question, with the question's ID as the object, in the order of their numbers.
+31. `answered` is a check of a step, as `approvals` is (rule 22), and has no parameters.
+32. Each question that arose in the ticket, is submitted, and is open ([discussion](discussion.md), rule 20), and whose draft names the judged event's step or no step, holds the event up (`question-open`). It reports one finding per question, with the question's ID as the object, in the order of their numbers.
 
 ## `sourced`
 
-32. `sourced` is a check of a step, as `approvals` is (rule 22).
-33. Its parameters:
+33. `sourced` is a check of a step, as `approvals` is (rule 22).
+34. Its parameters:
     - `kinds`, a non-empty list of document kind names, with the direction `add`, and REQUIRED;
     - `min`, an integer of at least 1, with the direction `higher`, and the default 1.
-34. Each document of the step ([discussion](discussion.md), rule 4) whose kind is an entry of `kinds` and that has fewer than `min` sources ([documents](documents.md), rule 9) holds the event up (`sources-missing`). It reports one finding per document, with the document's ID as the object, in the order of the documents' IDs by their bytes.
+35. Each document of the step ([discussion](discussion.md), rule 4) whose kind is an entry of `kinds` and that has fewer than `min` sources ([documents](documents.md), rule 9) holds the event up (`sources-missing`). It reports one finding per document, with the document's ID as the object, in the order of the documents' IDs by their bytes.
+
+## `reasons`
+
+36. `reasons` judges `change.recorded` in the slot `change` ([changes](changes.md), rule 13), at the position before the event.
+37. Its parameters:
+    - `agents`, a boolean, with the direction `true`, and the default `false`: whether a change of an agent needs a reason;
+    - `people`, a boolean, with the direction `true`, and the default `false`: whether a change of a person needs a reason;
+    - `mark`, a boolean, with the direction `true`, and the default `false`: whether the reason marks the changes it overwrote.
+38. A change is a change of an agent when its event names an agent ([identity](identity.md), rule 22), and a change of a person otherwise. Where it needs a reason and names none, it is rejected (`reason-missing`).
+39. Where `mark` is `true` and the change names a reason, each entry of `overwrites` whose `change.recorded` the plugin reads accepted and that has a reason before the event, its own or an accepted `reason.added`, MUST be an entry of `replaces` or `adds-to` (`mark-missing`, with that change's ID as the object). A change without a reason needs no mark.
+40. It reports `reason-missing`, then the findings of `mark-missing` in the order of `overwrites`.
+
+## `documents`
+
+41. `documents` is a check of a step, as `approvals` is (rule 22).
+42. Its parameters:
+    - `kind`, a document kind name, fixed, and REQUIRED;
+    - `statuses`, a non-empty list of status names, with the direction `subset`, and absent by default;
+    - `min`, an integer of at least 1, with the direction `higher`, and the default 1.
+43. It counts the documents of the step ([discussion](discussion.md), rule 4) of the kind `kind`, where `statuses` is set only those whose status at the position before the event is an entry of it. Fewer than `min` hold the event up (`document-missing`, one finding).
+
+## `bound`
+
+44. `bound` is a check of a step, as `approvals` is (rule 22).
+45. Its parameters:
+    - `anchored`, a document kind name, fixed, and REQUIRED: the kind whose anchors are watched, such as `module`;
+    - `binding`, a document kind name, fixed, and REQUIRED: the kind of the documents that must bind them, such as `adr`;
+    - `api`, a boolean, with the direction `false`, and the default `false`.
+46. The **changed files** it considers:
+    - where `api` is `false`, the files, each a path with its repository, of the changes of the step ([changes](changes.md), rule 15);
+    - where `api` is `true`, the judged event MUST name a working-copy hash (`working-copy-missing`), and an accepted `check.recorded` in the scope of the ticket's project before the event MUST name the plugin `hone/core/api`, that hash, and no finding (`check-missing`). The changed files are the entries of its facts `api-changed` and `api-unchecked`, each a path without a repository; of several such results, the latest counts.
+47. An anchor ([tickets](tickets.md), rule 28) **hits** a changed file when both name the same repository or neither names one, and: a `path` anchor names the file's path or one of its leading paths, compared by whole parts; a `glob` anchor matches the file's path, where `*` matches any characters within one part, `**` any number of whole parts, `?` one character within a part, and every other character itself; a `path` anchor with a `symbol` names the file's path.
+48. A document of the kind `anchored` is **hit** when it is a submitted document of the project that is not deleted and an anchor of its field `anchors`, in its content at the position before the event ([documents](documents.md), rule 9), hits a changed file. Each hit document MUST be named in the statement link `affects` of a document of the kind `binding` that binds at that position ([documents](documents.md), rule 15) (`binding-missing`, with the hit document's ID as the object).
+49. It reports one finding per hit document, in the order of the documents' IDs by their bytes.
+
+## `api`
+
+50. `api` is a check over a working copy ([plugins](plugins.md), rules 29 to 36) and has no parameters. It needs a base: called without one, it reports `base-missing` and no facts.
+51. The files that **differ** are the paths that only one of the working copy and the base holds, or whose bytes differ between them. For each, it asks the language plugins for the public API of the file in the working copy and in the base, where it exists there ([plugins](plugins.md), rule 40); a file that a tree lacks has an empty public API.
+52. A file for which a result is `unparsable` is a finding (`unparsable`, whose message names the path). Otherwise, a file for which a result is `unsupported` is **unchecked**, and a file whose two public APIs are not the same ([plugins](plugins.md), rule 41) is **changed**.
+53. Its facts are `api-changed` and `api-unchecked`, the lists of the changed and the unchecked files, each sorted by the bytes of the paths. It reports the findings in the same order.
 
 ## Codes
 
@@ -118,9 +165,14 @@ The codes this chapter adds; the other codes of these plugins are defined in the
 | `section-missing`   | A required section of a strict template has no heading            |
 | `section-empty`     | A required section of a strict template is not filled             |
 | `section-order`     | Required sections stand against the order of their ranks          |
-| `approvals-missing` | A document of the step has fewer counted approvals than required  |
-| `changes-requested` | A counted account requests changes to a document of the step      |
+| `approvals-missing` | A document or the code has fewer counted approvals than required  |
+| `changes-requested` | A counted account requests changes to a document or the code      |
 | `thread-blocking`   | A blocking thread is open                                         |
 | `thread-unanswered` | A blocking thread was resolved without being answered             |
 | `question-open`     | A question that arose in the ticket for the step is not answered  |
 | `sources-missing`   | A document of the step has fewer sources than required            |
+| `mark-missing`      | A reason leaves an overwritten change with a reason unmarked      |
+| `document-missing`  | A step has fewer documents of a kind with the statuses than `min` |
+| `binding-missing`   | Changed code hits a document that no binding document affects     |
+| `base-missing`      | The check `api` was called without a base                         |
+| `unparsable`        | A language plugin cannot parse a file that differs                |
