@@ -2,12 +2,20 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/events/layer.moved.schema.json",
   "title": "Payload of layer.moved",
-  "description": "Moves a layer or a project to another parent. Of weight.",
+  "description": "Lets a layer or project go from its parent, in the parent's scope, to another parent. Of weight (spec/tenancy.md).",
   "type": "object",
-  "required": ["parent"],
+  "required": ["layer", "parent", "reason"],
   "properties": {
-    "parent": {
+    "layer": {
+      "description": "The layer or project that moves.",
       "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "parent": {
+      "description": "The new parent.",
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "reason": {
+      "$ref": "../common.schema.json#/$defs/Text"
     }
   },
   "patternProperties": {

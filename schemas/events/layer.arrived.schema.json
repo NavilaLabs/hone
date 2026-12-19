@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/layer.arrived.schema.json",
+  "title": "Payload of layer.arrived",
+  "description": "Takes in a layer or project from another parent, in the new parent's scope; the move completes with it. Of weight (spec/tenancy.md).",
+  "type": "object",
+  "required": ["layer", "kind", "from"],
+  "properties": {
+    "layer": {
+      "description": "The layer or project that arrives.",
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "kind": {
+      "enum": ["layer", "project"]
+    },
+    "from": {
+      "description": "The old parent.",
+      "$ref": "../common.schema.json#/$defs/Id"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

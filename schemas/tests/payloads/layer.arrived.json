@@ -1,0 +1,32 @@
+{
+  "valid": [
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "kind": "layer",
+      "from": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8c"
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "kind": "project",
+      "from": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8c"
+    }
+  ],
+  "invalid": [
+    {},
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "from": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8c"
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "kind": "team",
+      "from": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8c"
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "kind": "layer",
+      "from": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8c",
+      "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8c"
+    }
+  ]
+}

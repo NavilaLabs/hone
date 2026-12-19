@@ -1,14 +1,29 @@
 {
   "valid": [
     {
-      "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8c",
+      "reason": "Payments now belongs to the European organization."
     }
   ],
   "invalid": [
     {},
     {
-      "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
-      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8c"
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8c"
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8c",
+      "reason": ""
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "parent": "Europe",
+      "reason": "Reorganized."
     }
   ]
 }
