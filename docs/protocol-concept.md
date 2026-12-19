@@ -98,7 +98,7 @@ Within a tenant, **layers** form a tree of any depth, for example Acme → depar
 
 Every person also has a **personal layer**. It applies to the tickets that person starts, is frozen with them like every other layer (Section 6), and is shown in the ticket as a layer of its own ("personal: Ben"). It may only tighten, like any layer ("always a test step for me"). It does not apply to steps the person works on in other people's tickets, because a running ticket would then change with whoever happens to work on it.
 
-Moving a project to another place in the tree changes which layers apply to its new tickets. Running tickets keep their frozen configuration until someone switches them.
+Moving a layer or project to another place in the tree takes two events, like moving a ticket: its old parent lets it go, its new parent takes it in, each with its own rights, and each side judges only what it can read. The move completes when the new parent takes it in; from then on everything below it reads its new path. It changes which layers apply to new tickets. Running tickets keep their frozen configuration until someone switches them.
 
 ### Accounts, devices, and agents
 
@@ -116,7 +116,7 @@ Every **device** has a device key of its own. On the first login on a device, th
 - completing a step,
 - changing roles, role assignments, members, or groups,
 - changing a layer's configuration,
-- deleting, and moving a ticket to another project,
+- deleting, moving a layer or project, and moving a ticket to another project,
 - registering or revoking a key or a device.
 
 A layer may add event types to this list, never remove any. Signing every event with the SSH key directly, as Git signs a commit, was rejected: editing a document live writes many events, and a hardware key that needs a touch per signature would become unusable.
@@ -285,6 +285,7 @@ What es-dcb does not offer yet, and hone has asked for (not normative here):
 - a trusted-server mode as the default, with end-to-end encryption as a tightening,
 - rules that read declared scopes beyond their own subtree (the project's scope above a ticket, and the projects a project names to read),
 - moving the events of a scope to another scope with their verdicts, for moving a ticket (Section 7),
+- changing at one position which scopes the nodes below a moved layer read, for moving a layer (Section 4),
 - a time for every position,
 - moving a log from a single person's machine to a server,
 - an engine that deletes the data and keys of a scope once its node loses the right to see it,
