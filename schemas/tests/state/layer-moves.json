@@ -1,0 +1,460 @@
+{
+  "description": "A move completes on arrival and changes the parent; a move without an arrival leaves the layer leaving at its old place; an arrival whose move did not complete stays visible; an arrival the new side can check without a move, and a move to the same parent, are rejected.",
+  "events": [
+    {
+      "position": 1,
+      "time": "2026-12-19T11:01:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000110001",
+        "scope": "tenant",
+        "type": "tenant.created",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "tenant": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+          "name": "Acme",
+          "protocol": 1,
+          "authority": "V33xGOW1cm3n4A3YP5EL0p2sxeXS8huuchbgYsL1BgU=",
+          "account": {
+            "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+            "kind": "person",
+            "name": "Anna",
+            "keys": [
+              "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGVGRRACxr4j3LVdIHDRntE9jlABk90tTcEdQjnJdKg0"
+            ]
+          },
+          "device": {
+            "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+            "key": "R+RdMrKYt0GjYfdwHhxGIqOk4SNuEstEzYXa9WKV9BE="
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          },
+          "authority": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 2,
+      "time": "2026-12-19T11:02:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000110002",
+        "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "type": "layer.created",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01",
+          "name": "Team A"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 3,
+      "time": "2026-12-19T11:03:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000110003",
+        "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "type": "layer.created",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a02",
+          "name": "Team B"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 4,
+      "time": "2026-12-19T11:04:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000110004",
+        "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "type": "layer.created",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a03",
+          "name": "Team C"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 5,
+      "time": "2026-12-19T11:05:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000110005",
+        "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a02",
+        "type": "layer.created",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a04",
+          "name": "Team D"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 6,
+      "time": "2026-12-19T11:06:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000110006",
+        "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01",
+        "type": "project.created",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+          "key": "web",
+          "name": "Website"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 7,
+      "time": "2026-12-19T11:07:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000110007",
+        "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01",
+        "type": "layer.moved",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+          "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a02",
+          "reason": "Team B owns the website now"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    },
+    {
+      "position": 8,
+      "time": "2026-12-19T11:08:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000110008",
+        "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a02",
+        "type": "layer.arrived",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+          "kind": "project",
+          "from": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    },
+    {
+      "position": 9,
+      "time": "2026-12-19T11:09:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000110009",
+        "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "type": "layer.moved",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a03",
+          "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01",
+          "reason": "Team C joins Team A"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    },
+    {
+      "position": 10,
+      "time": "2026-12-19T11:10:00.000Z",
+      "verdict": "rejected",
+      "code": "move-missing",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000110010",
+        "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a02",
+        "type": "layer.arrived",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01",
+          "kind": "layer",
+          "from": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    },
+    {
+      "position": 11,
+      "time": "2026-12-19T11:11:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000110011",
+        "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a03",
+        "type": "layer.arrived",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a04",
+          "kind": "layer",
+          "from": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a02"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    },
+    {
+      "position": 12,
+      "time": "2026-12-19T11:12:00.000Z",
+      "verdict": "rejected",
+      "code": "layer-same",
+      "event": {
+        "id": "019b2c70-0000-7000-8000-000000110012",
+        "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "type": "layer.moved",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a02",
+          "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+          "reason": "No change"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    }
+  ],
+  "accounts": {
+    "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12": {
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "kind": "person",
+      "name": "Anna",
+      "active": true,
+      "keys": [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGVGRRACxr4j3LVdIHDRntE9jlABk90tTcEdQjnJdKg0"
+      ],
+      "devices": {
+        "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55": {
+          "key": "R+RdMrKYt0GjYfdwHhxGIqOk4SNuEstEzYXa9WKV9BE=",
+          "certified": true
+        }
+      }
+    }
+  },
+  "layers": {
+    "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b": {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "kind": "tenant",
+      "name": "Acme",
+      "protocol": 1,
+      "authority": "V33xGOW1cm3n4A3YP5EL0p2sxeXS8huuchbgYsL1BgU=",
+      "configuration": {},
+      "members": ["019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"],
+      "groups": {},
+      "roles": {
+        "owner": [
+          "account.create",
+          "account.manage",
+          "layer.read",
+          "layer.create",
+          "layer.configure",
+          "layer.manage-members",
+          "plugin.approve",
+          "exception.grant",
+          "project.create",
+          "project.read",
+          "ticket.create",
+          "ticket.edit",
+          "ticket.move",
+          "ticket.extend",
+          "ticket.switch-profile",
+          "ticket.update-configuration",
+          "time.record",
+          "step.complete",
+          "step.skip",
+          "variant.approve",
+          "document.create",
+          "document.edit",
+          "document.approve",
+          "comment.write",
+          "question.ask",
+          "question.move",
+          "page.copy",
+          "session.write",
+          "change.record",
+          "code.approve",
+          "check.record",
+          "scope.delete",
+          "checkpoint.provide"
+        ]
+      },
+      "restrictions": {},
+      "assignments": [
+        {
+          "role": "owner",
+          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"
+        }
+      ]
+    },
+    "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01": {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01",
+      "kind": "layer",
+      "name": "Team A",
+      "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {},
+      "members": [],
+      "groups": {},
+      "roles": {},
+      "restrictions": {},
+      "assignments": []
+    },
+    "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a02": {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a02",
+      "kind": "layer",
+      "name": "Team B",
+      "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {},
+      "members": [],
+      "groups": {},
+      "roles": {},
+      "restrictions": {},
+      "assignments": []
+    },
+    "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a03": {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a03",
+      "kind": "layer",
+      "name": "Team C",
+      "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {},
+      "members": [],
+      "groups": {},
+      "roles": {},
+      "restrictions": {},
+      "assignments": [],
+      "leaving": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01"
+    },
+    "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a04": {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a04",
+      "kind": "layer",
+      "name": "Team D",
+      "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a02",
+      "configuration": {},
+      "members": [],
+      "groups": {},
+      "roles": {},
+      "restrictions": {},
+      "assignments": [],
+      "arrival": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a03"
+    },
+    "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f": {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "kind": "project",
+      "name": "Website",
+      "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a02",
+      "configuration": {},
+      "members": [],
+      "groups": {},
+      "roles": {},
+      "restrictions": {},
+      "assignments": [],
+      "key": "web"
+    }
+  }
+}

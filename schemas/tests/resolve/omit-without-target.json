@@ -1,0 +1,58 @@
+{
+  "description": "An omitted pointer names no value of the package's configuration.",
+  "packages": {
+    "sha256:1e2ee07da0a8a99d2182209be07b7b6f1f413eb4217376d0ea2dc307236096a8": {
+      "manifest": {
+        "name": "acme/basics",
+        "version": "1.0.0",
+        "protocol": 1,
+        "description": "Statuses and priorities.",
+        "authors": ["Acme"],
+        "license": "MIT"
+      },
+      "configuration": {
+        "statuses": {
+          "open": {
+            "title": "Open",
+            "rank": 1
+          },
+          "closed": {
+            "title": "Closed",
+            "rank": 9
+          }
+        },
+        "priorities": {
+          "low": {
+            "title": "Low",
+            "rank": 1
+          },
+          "high": {
+            "title": "High",
+            "rank": 9
+          }
+        }
+      }
+    }
+  },
+  "layers": [
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {
+        "packages": {
+          "acme/basics": {
+            "version": "1.0.0",
+            "hash": "sha256:1e2ee07da0a8a99d2182209be07b7b6f1f413eb4217376d0ea2dc307236096a8",
+            "omit": ["/priorities/medium"]
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {}
+    }
+  ],
+  "expected": {
+    "codes": ["omit-without-target"]
+  }
+}

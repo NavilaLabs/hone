@@ -3,12 +3,15 @@
     {
       "role": "member",
       "rights": ["document.approve"]
+    },
+    {
+      "role": "member",
+      "rights": []
     }
   ],
   "invalid": [
     {
-      "role": "member",
-      "rights": []
+      "role": "member"
     },
     {
       "role": "member",

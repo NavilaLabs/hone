@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/state/layer.schema.json",
+  "title": "State of a layer",
+  "description": "The top layer, a layer, a project, or a personal layer at a position, computed from accepted events (spec/tenancy.md). It holds what events of the layer itself wrote; children, paths, inherited memberships, and rights held are computed, never stored.",
+  "type": "object",
+  "required": ["layer", "kind", "configuration"],
+  "properties": {
+    "layer": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "kind": {
+      "description": "`tenant` for the top layer, `personal` for the personal layer of an account.",
+      "enum": ["tenant", "layer", "project", "personal"]
+    },
+    "name": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    },
+    "key": {
+      "description": "A project's key.",
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "reserved": {
+      "description": "The key a project gave up, reserved for it until its next `project.renamed`.",
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "parent": {
+      "description": "The parent the layer hangs below; it changes when a move completes.",
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "leaving": {
+      "description": "The new parent of a `layer.moved` that counts and whose move did not complete.",
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "arrival": {
+      "description": "The new parent of an accepted `layer.arrived` whose move did not complete.",
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "protocol": {
+      "description": "The tenant's protocol version.",
+      "$ref": "../common.schema.json#/$defs/ProtocolVersion"
+    },
+    "authority": {
+      "description": "The tenant's authority key.",
+      "$ref": "../common.schema.json#/$defs/Ed25519Key"
+    },
+    "configuration": {
+      "description": "The configuration of its latest accepted `layer.configured`, the empty object before one.",
+      "$ref": "../config/layer.schema.json"
+    },
+    "members": {
+      "description": "The accounts added as members at this layer and not removed since, sorted.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      }
+    },
+    "groups": {
+      "description": "The groups this layer defines, by name, each with the accounts of its latest `group.set` in their order.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "additionalProperties": {
+        "$ref": "../events/group.set.schema.json#/properties/accounts"
+      }
+    },
+    "roles": {
+      "description": "The roles this layer defines, by name, each with the rights of its latest `role.defined` in their order.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "additionalProperties": {
+        "$ref": "../events/role.defined.schema.json#/properties/rights"
+      }
+    },
+    "restrictions": {
+      "description": "The rights this layer takes away from roles defined above, by the role's name, as its latest `role.restricted` of the role lists them; an empty list leaves no entry.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "additionalProperties": {
+        "$ref": "../events/role.restricted.schema.json#/properties/rights",
+        "minItems": 1
+      }
+    },
+    "assignments": {
+      "description": "The role assignments this layer made and did not take back, sorted by role, then assignments to accounts before those to groups, each by its account or group.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["role"],
+        "properties": {
+          "role": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          },
+          "account": {
+            "$ref": "../common.schema.json#/$defs/Id"
+          },
+          "group": {
+            "$ref": "../common.schema.json#/$defs/Name"
+          }
+        },
+        "oneOf": [
+          {
+            "required": ["account"]
+          },
+          {
+            "required": ["group"]
+          }
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "personal"
+          }
+        }
+      },
+      "then": {
+        "propertyNames": {
+          "enum": ["layer", "kind", "configuration"]
+        }
+      },
+      "else": {
+        "required": [
+          "name",
+          "members",
+          "groups",
+          "roles",
+          "restrictions",
+          "assignments"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "tenant"
+          }
+        }
+      },
+      "then": {
+        "required": ["protocol", "authority"],
+        "not": {
+          "anyOf": [
+            {
+              "required": ["parent"]
+            },
+            {
+              "required": ["leaving"]
+            },
+            {
+              "required": ["arrival"]
+            },
+            {
+              "required": ["restrictions"],
+              "properties": {
+                "restrictions": {
+                  "minProperties": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": ["protocol"]
+            },
+            {
+              "required": ["authority"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": ["layer", "project"]
+          }
+        }
+      },
+      "then": {
+        "required": ["parent"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "project"
+          }
+        }
+      },
+      "then": {
+        "required": ["key"]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": ["key"]
+            },
+            {
+              "required": ["reserved"]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

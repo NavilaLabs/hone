@@ -1,0 +1,258 @@
+{
+  "description": "Maps marked add gain keys and arrays marked add gain entries they do not contain, each with an origin of its own; a key or entry stated again unchanged keeps its origin.",
+  "layers": [
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {
+        "statuses": {
+          "open": {
+            "title": "Open",
+            "rank": 1
+          },
+          "done": {
+            "title": "Done",
+            "rank": 9
+          }
+        },
+        "select": [
+          {
+            "profile": "standard"
+          }
+        ],
+        "required-steps": ["build"],
+        "fields": {
+          "team": {
+            "title": "Team",
+            "type": "choice",
+            "options": {
+              "web": {
+                "title": "Web"
+              }
+            }
+          }
+        },
+        "profiles": {
+          "standard": {
+            "title": "Standard",
+            "steps": {
+              "build": {}
+            }
+          }
+        },
+        "steps": {
+          "build": {
+            "title": "Build",
+            "works": ["developer"]
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01",
+      "configuration": {
+        "statuses": {
+          "review": {
+            "title": "Review",
+            "rank": 5
+          },
+          "open": {
+            "title": "Open",
+            "rank": 1
+          }
+        },
+        "fields": {
+          "team": {
+            "title": "Team",
+            "type": "choice",
+            "options": {
+              "app": {
+                "title": "App"
+              }
+            }
+          }
+        },
+        "select": [
+          {
+            "when": {
+              "team": "app"
+            },
+            "profile": "standard"
+          },
+          {
+            "profile": "standard"
+          }
+        ]
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "required-steps": ["review", "build"],
+        "profiles": {
+          "standard": {
+            "title": "Standard",
+            "steps": {
+              "review": {
+                "required": true
+              }
+            }
+          }
+        },
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["architect"]
+          }
+        }
+      }
+    }
+  ],
+  "expected": {
+    "resolved": {
+      "kinds": {},
+      "fields": {
+        "team": {
+          "title": "Team",
+          "type": "choice",
+          "options": {
+            "web": {
+              "title": "Web"
+            },
+            "app": {
+              "title": "App"
+            }
+          },
+          "required": {
+            "submitted": false,
+            "before": []
+          }
+        }
+      },
+      "statuses": {
+        "open": {
+          "title": "Open",
+          "rank": 1
+        },
+        "done": {
+          "title": "Done",
+          "rank": 9
+        },
+        "review": {
+          "title": "Review",
+          "rank": 5
+        }
+      },
+      "priorities": {},
+      "steps": {
+        "build": {
+          "title": "Build",
+          "works": ["developer"],
+          "inputs": [],
+          "outputs": [],
+          "requires": [],
+          "checks": {
+            "before-start": {},
+            "before-complete": {}
+          },
+          "done": {},
+          "outcomes": {},
+          "skip": {
+            "allowed": true,
+            "reason": "optional"
+          },
+          "reject": {
+            "reason": "required"
+          },
+          "agent-completes": false
+        },
+        "review": {
+          "title": "Review",
+          "works": ["architect"],
+          "inputs": [],
+          "outputs": [],
+          "requires": [],
+          "checks": {
+            "before-start": {},
+            "before-complete": {}
+          },
+          "done": {},
+          "outcomes": {},
+          "skip": {
+            "allowed": true,
+            "reason": "optional"
+          },
+          "reject": {
+            "reason": "required"
+          },
+          "agent-completes": false
+        }
+      },
+      "profiles": {
+        "standard": {
+          "title": "Standard",
+          "steps": {
+            "build": {
+              "required": false
+            },
+            "review": {
+              "required": true
+            }
+          }
+        }
+      },
+      "select": [
+        {
+          "profile": "standard"
+        },
+        {
+          "when": {
+            "team": "app"
+          },
+          "profile": "standard"
+        }
+      ],
+      "required-steps": ["build", "review"],
+      "slots": {},
+      "languages": {},
+      "agents": {}
+    },
+    "origins": {
+      "/statuses": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      },
+      "/select": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      },
+      "/required-steps": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      },
+      "/fields": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      },
+      "/profiles": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      },
+      "/steps": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      },
+      "/statuses/review": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01"
+      },
+      "/fields/team/options/app": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01"
+      },
+      "/select/1": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01"
+      },
+      "/required-steps/1": {
+        "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+      },
+      "/profiles/standard/steps/review": {
+        "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+      },
+      "/steps/review": {
+        "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+      }
+    }
+  }
+}

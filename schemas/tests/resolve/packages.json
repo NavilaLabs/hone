@@ -1,0 +1,131 @@
+{
+  "description": "A package's configuration comes before the layer's own, which replaces values key by key; omit removes a value; origins name the package where it is the source and the layer where its own configuration set or replaced a value inside.",
+  "packages": {
+    "sha256:1e2ee07da0a8a99d2182209be07b7b6f1f413eb4217376d0ea2dc307236096a8": {
+      "manifest": {
+        "name": "acme/basics",
+        "version": "1.0.0",
+        "protocol": 1,
+        "description": "Statuses and priorities.",
+        "authors": ["Acme"],
+        "license": "MIT"
+      },
+      "configuration": {
+        "statuses": {
+          "open": {
+            "title": "Open",
+            "rank": 1
+          },
+          "closed": {
+            "title": "Closed",
+            "rank": 9
+          }
+        },
+        "priorities": {
+          "low": {
+            "title": "Low",
+            "rank": 1
+          },
+          "high": {
+            "title": "High",
+            "rank": 9
+          }
+        }
+      }
+    }
+  },
+  "layers": [
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {
+        "packages": {
+          "acme/basics": {
+            "version": "1.0.0",
+            "hash": "sha256:1e2ee07da0a8a99d2182209be07b7b6f1f413eb4217376d0ea2dc307236096a8",
+            "omit": ["/priorities/low"]
+          }
+        },
+        "statuses": {
+          "closed": {
+            "title": "Done",
+            "rank": 9
+          },
+          "blocked": {
+            "title": "Blocked",
+            "rank": 5
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "priorities": {
+          "urgent": {
+            "title": "Urgent",
+            "rank": 10
+          }
+        }
+      }
+    }
+  ],
+  "expected": {
+    "resolved": {
+      "kinds": {},
+      "fields": {},
+      "statuses": {
+        "open": {
+          "title": "Open",
+          "rank": 1
+        },
+        "closed": {
+          "title": "Done",
+          "rank": 9
+        },
+        "blocked": {
+          "title": "Blocked",
+          "rank": 5
+        }
+      },
+      "priorities": {
+        "high": {
+          "title": "High",
+          "rank": 9
+        },
+        "urgent": {
+          "title": "Urgent",
+          "rank": 10
+        }
+      },
+      "steps": {},
+      "profiles": {},
+      "select": [],
+      "required-steps": [],
+      "slots": {},
+      "languages": {},
+      "agents": {}
+    },
+    "origins": {
+      "/statuses": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "package": "acme/basics"
+      },
+      "/statuses/closed/title": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      },
+      "/statuses/closed/rank": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      },
+      "/statuses/blocked": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      },
+      "/priorities": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "package": "acme/basics"
+      },
+      "/priorities/urgent": {
+        "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+      }
+    }
+  }
+}

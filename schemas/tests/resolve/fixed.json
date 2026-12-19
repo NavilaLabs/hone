@@ -1,0 +1,134 @@
+{
+  "description": "A fixed value stated again unchanged is kept; a different one is a conflict that keeps the upper value, while a map marked add inside the same object still gains keys.",
+  "layers": [
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {
+        "kinds": {
+          "adr": {
+            "label": "ADR",
+            "title": "Decision",
+            "lifecycle": "decided",
+            "statuses": {
+              "accepted": {
+                "title": "Accepted",
+                "binding": true
+              }
+            }
+          }
+        },
+        "steps": {
+          "build": {
+            "title": "Build",
+            "works": ["developer"]
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {
+        "kinds": {
+          "adr": {
+            "label": "DEC",
+            "title": "Decision",
+            "lifecycle": "decided",
+            "statuses": {
+              "superseded": {
+                "title": "Superseded",
+                "binding": false
+              }
+            }
+          }
+        },
+        "steps": {
+          "build": {
+            "title": "Build",
+            "works": ["developer", "tester"]
+          }
+        }
+      }
+    }
+  ],
+  "expected": {
+    "resolved": {
+      "kinds": {
+        "adr": {
+          "label": "ADR",
+          "title": "Decision",
+          "lifecycle": "decided",
+          "statuses": {
+            "accepted": {
+              "title": "Accepted",
+              "binding": true
+            },
+            "superseded": {
+              "title": "Superseded",
+              "binding": false
+            }
+          },
+          "schema": {},
+          "template": {
+            "strict": false,
+            "fields": {},
+            "sections": {}
+          },
+          "storage": "hone"
+        }
+      },
+      "fields": {},
+      "statuses": {},
+      "priorities": {},
+      "steps": {
+        "build": {
+          "title": "Build",
+          "works": ["developer"],
+          "inputs": [],
+          "outputs": [],
+          "requires": [],
+          "checks": {
+            "before-start": {},
+            "before-complete": {}
+          },
+          "done": {},
+          "outcomes": {},
+          "skip": {
+            "allowed": true,
+            "reason": "optional"
+          },
+          "reject": {
+            "reason": "required"
+          },
+          "agent-completes": false
+        }
+      },
+      "profiles": {},
+      "select": [],
+      "required-steps": [],
+      "slots": {},
+      "languages": {},
+      "agents": {}
+    },
+    "origins": {
+      "/kinds": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      },
+      "/steps": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      },
+      "/kinds/adr/statuses/superseded": {
+        "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+      }
+    },
+    "conflicts": [
+      {
+        "pointer": "/kinds/adr/label",
+        "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+      },
+      {
+        "pointer": "/steps/build/works",
+        "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+      }
+    ]
+  }
+}

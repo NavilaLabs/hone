@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/state/account.schema.json",
+  "title": "State of an account",
+  "description": "An account at a position, computed from accepted events (spec/identity.md). Revoked keys and devices are left out; they stay in the history. The account's personal layer is a layer (state/layer.schema.json).",
+  "type": "object",
+  "required": ["account", "kind", "name", "active", "keys", "devices"],
+  "properties": {
+    "account": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "kind": {
+      "enum": ["person", "bot"]
+    },
+    "name": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    },
+    "active": {
+      "description": "False while the account is deactivated.",
+      "type": "boolean"
+    },
+    "keys": {
+      "description": "The SSH keys valid for the account, in the order of their positions; those of `account.created` first, in their order.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/SshKey"
+      }
+    },
+    "devices": {
+      "description": "The devices requested for the account and not revoked, by ID.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["key", "certified"],
+        "properties": {
+          "key": {
+            "$ref": "../common.schema.json#/$defs/Ed25519Key"
+          },
+          "name": {
+            "$ref": "../common.schema.json#/$defs/Text"
+          },
+          "certified": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

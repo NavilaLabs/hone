@@ -20,6 +20,7 @@
   "properties": {
     "kinds": {
       "type": "object",
+      "default": {},
       "propertyNames": {
         "$ref": "../common.schema.json#/$defs/Name",
         "not": {
@@ -181,6 +182,7 @@
     },
     "slots": {
       "type": "object",
+      "default": {},
       "propertyNames": {
         "$ref": "layer.schema.json#/$defs/Slots/propertyNames"
       },
@@ -190,6 +192,7 @@
     },
     "languages": {
       "type": "object",
+      "default": {},
       "propertyNames": {
         "$ref": "../common.schema.json#/$defs/Name"
       },
@@ -425,6 +428,7 @@
         "checks": {
           "type": "object",
           "required": ["before-start", "before-complete"],
+          "default": {},
           "properties": {
             "before-start": {
               "type": "object",
@@ -482,6 +486,7 @@
         "skip": {
           "type": "object",
           "required": ["allowed", "reason"],
+          "default": {},
           "properties": {
             "allowed": {
               "type": "boolean",
@@ -500,6 +505,7 @@
         "reject": {
           "type": "object",
           "required": ["reason"],
+          "default": {},
           "properties": {
             "reason": {
               "enum": ["optional", "required"],
@@ -568,16 +574,38 @@
         "storage"
       ],
       "properties": {
+        "statuses": {
+          "default": {}
+        },
+        "schema": {
+          "default": {}
+        },
         "template": {
           "type": "object",
           "required": ["strict", "fields", "sections"],
+          "default": {},
           "properties": {
+            "strict": {
+              "default": false
+            },
+            "fields": {
+              "default": {}
+            },
             "sections": {
+              "default": {},
               "additionalProperties": {
-                "required": ["title", "rank", "required"]
+                "required": ["title", "rank", "required"],
+                "properties": {
+                  "required": {
+                    "default": true
+                  }
+                }
               }
             }
           }
+        },
+        "storage": {
+          "default": "hone"
         }
       },
       "if": {

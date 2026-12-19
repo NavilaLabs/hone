@@ -1,0 +1,178 @@
+{
+  "description": "A step's done is merged into the params of the slot done and replaced by the result: values the step does not set keep the slot's origin, a tightened value lists the slot's value above it, and loosening is a conflict at the step's pointer that names the step's layer.",
+  "packages": {
+    "sha256:41fe151051e9520ee3b8e932831338996125cbacfedc50a16877d78654e8d439": {
+      "manifest": {
+        "name": "acme/process",
+        "version": "1.0.0",
+        "protocol": 1,
+        "description": "A done rule with parameters in every direction.",
+        "authors": ["Acme"],
+        "license": "MIT",
+        "plugins": {
+          "gate": {
+            "description": "Decides whether a statement completes a step.",
+            "params": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "default": 1,
+                  "tighten": "higher"
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "default": 10,
+                  "tighten": "lower"
+                },
+                "strict": {
+                  "type": "boolean",
+                  "default": false,
+                  "tighten": true
+                },
+                "labels": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  },
+                  "tighten": "subset"
+                }
+              },
+              "additionalProperties": false
+            },
+            "capabilities": {
+              "fuel": {
+                "value": 1000000,
+                "reason": "Reads the statements of the step."
+              },
+              "memory": {
+                "value": 16777216,
+                "reason": "Holds the ticket's history."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "layers": [
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {
+        "packages": {
+          "acme/process": {
+            "version": "1.0.0",
+            "hash": "sha256:41fe151051e9520ee3b8e932831338996125cbacfedc50a16877d78654e8d439"
+          }
+        },
+        "slots": {
+          "done": {
+            "plugin": "acme/process/gate",
+            "params": {
+              "min": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01",
+      "configuration": {
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["reviewer"],
+            "done": {
+              "min": 3,
+              "max": 20
+            }
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {}
+    }
+  ],
+  "expected": {
+    "resolved": {
+      "kinds": {},
+      "fields": {},
+      "statuses": {},
+      "priorities": {},
+      "steps": {
+        "review": {
+          "title": "Review",
+          "works": ["reviewer"],
+          "inputs": [],
+          "outputs": [],
+          "requires": [],
+          "checks": {
+            "before-start": {},
+            "before-complete": {}
+          },
+          "done": {
+            "min": 3,
+            "max": 10,
+            "strict": false
+          },
+          "outcomes": {},
+          "skip": {
+            "allowed": true,
+            "reason": "optional"
+          },
+          "reject": {
+            "reason": "required"
+          },
+          "agent-completes": false
+        }
+      },
+      "profiles": {},
+      "select": [],
+      "required-steps": [],
+      "slots": {
+        "done": {
+          "plugin": "acme/process/gate",
+          "package": "sha256:41fe151051e9520ee3b8e932831338996125cbacfedc50a16877d78654e8d439",
+          "params": {
+            "min": 2,
+            "max": 10,
+            "strict": false
+          }
+        }
+      },
+      "languages": {},
+      "agents": {}
+    },
+    "origins": {
+      "/slots": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      },
+      "/steps": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01"
+      },
+      "/steps/review/done": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+      },
+      "/steps/review/done/min": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01",
+        "above": [
+          {
+            "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+            "value": 2
+          }
+        ]
+      }
+    },
+    "conflicts": [
+      {
+        "pointer": "/steps/review/done/max",
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01"
+      }
+    ]
+  }
+}

@@ -1,8 +1,9 @@
 //! The payload test cases (`schemas/tests/payloads/`), where every event type with a payload
 //! schema under `schemas/events/` has valid and invalid payloads, the event test cases
 //! (`schemas/tests/events/`) of `spec/history.md`, the values of the plugin formats
-//! (`schemas/tests/plugin/`), the shape of the state test cases (`schemas/tests/state/`) and of
-//! the content hash test cases (`schemas/tests/hash/`), the manifest of `hone/core`
+//! (`schemas/tests/plugin/`), the shape of the state test cases (`schemas/tests/state/`), of
+//! the content hash test cases (`schemas/tests/hash/`), and of the resolve test cases
+//! (`schemas/tests/resolve/`), the manifest of `hone/core`
 //! (`schemas/packages/hone/core/`), and the shape of its rule test cases
 //! (`schemas/tests/rules/`).
 
@@ -244,6 +245,8 @@ fn check_done_result(name: &str, result: &Value) {
 fn state_cases_are_well_formed() {
     let registry = registry();
     let objects = [
+        ("accounts", "account"),
+        ("layers", "layer"),
         ("tickets", "ticket"),
         ("documents", "document"),
         ("threads", "thread"),
@@ -599,6 +602,124 @@ fn check_cases_are_well_formed() {
             assert!(codes.iter().all(Value::is_string), "{name}: codes");
             if let Some(found) = expected.get("facts") {
                 assert!(facts.is_valid(found), "{name}: facts");
+            }
+        }
+    }
+}
+
+/// Checks the shape of the resolve test cases (`schemas/tests/resolve/`): packages as data, the
+/// configurations of a path and a personal layer, and either the resolution with its origins and
+/// conflicts or the codes of a failure. The resolution itself is computed by an implementation,
+/// not here.
+#[test]
+fn resolve_cases_are_well_formed() {
+    let registry = registry();
+    let reference = |file: &str, definition: &str| {
+        let id = json(&schemas().join(file))["$id"]
+            .as_str()
+            .expect("$id")
+            .to_owned();
+        jsonschema::draft202012::options()
+            .with_registry(&registry)
+            .build(&serde_json::json!({ "$ref": format!("{id}{definition}") }))
+            .unwrap_or_else(|error| panic!("{file}{definition}: {error}"))
+    };
+    let hash = reference("common.schema.json", "#/$defs/Hash");
+    let id = reference("common.schema.json", "#/$defs/Id");
+    let manifest = reference("plugin.schema.json", "#/$defs/Manifest");
+    let addition = reference("config/layer.schema.json", "#/$defs/Addition");
+    let configuration = reference("config/layer.schema.json", "");
+    let pointer = reference("config/layer.schema.json", "#/$defs/Pointer");
+    let resolved = reference("config/resolved.schema.json", "");
+    let origins = reference("config/resolved.schema.json", "#/$defs/Origins");
+    let cases = names(&schemas().join("tests/resolve"), ".json");
+    assert!(!cases.is_empty(), "no resolve cases");
+    for name in cases {
+        let case = json(&schemas().join(format!("tests/resolve/{name}.json")));
+        assert!(case["description"].is_string(), "{name}: description");
+        let empty = serde_json::Map::new();
+        let packages = case
+            .get("packages")
+            .map_or(&empty, |packages| packages.as_object().expect("packages"));
+        for (package_hash, package) in packages {
+            assert!(
+                hash.is_valid(&Value::from(package_hash.as_str())),
+                "{name}: {package_hash}"
+            );
+            assert!(
+                manifest.is_valid(&package["manifest"]),
+                "{name}: manifest of {package_hash}"
+            );
+            if let Some(package_configuration) = package.get("configuration") {
+                assert!(
+                    addition.is_valid(package_configuration),
+                    "{name}: configuration of {package_hash}"
+                );
+            }
+        }
+        let layers = case["layers"].as_array().expect("layers");
+        assert!(!layers.is_empty(), "{name}: layers");
+        let mut known = Vec::new();
+        for layer in layers.iter().chain(case.get("personal")) {
+            assert!(
+                id.is_valid(&layer["layer"]),
+                "{name}: layer {}",
+                layer["layer"]
+            );
+            assert!(
+                configuration.is_valid(&layer["configuration"]),
+                "{name}: configuration of {}",
+                layer["layer"]
+            );
+            for adoption in layer["configuration"]["packages"]
+                .as_object()
+                .unwrap_or(&empty)
+                .values()
+            {
+                let adopted = adoption["hash"].as_str().expect("hash");
+                assert!(
+                    packages.contains_key(adopted),
+                    "{name}: package {adopted} is missing"
+                );
+            }
+            known.push(layer["layer"].clone());
+        }
+        let expected = &case["expected"];
+        if let Some(codes) = expected.get("codes") {
+            let codes = codes.as_array().expect("codes");
+            assert!(
+                !codes.is_empty() && codes.iter().all(Value::is_string),
+                "{name}: codes"
+            );
+            assert_eq!(
+                expected.as_object().expect("expected").len(),
+                1,
+                "{name}: codes stand alone"
+            );
+            continue;
+        }
+        assert!(resolved.is_valid(&expected["resolved"]), "{name}: resolved");
+        assert!(origins.is_valid(&expected["origins"]), "{name}: origins");
+        for origin in expected["origins"].as_object().expect("origins").values() {
+            let above = origin["above"].as_array().map_or(&[][..], Vec::as_slice);
+            for entry in std::iter::once(origin).chain(above) {
+                assert!(
+                    known.contains(&entry["layer"]),
+                    "{name}: origin names {}, not a layer of the case",
+                    entry["layer"]
+                );
+            }
+        }
+        if let Some(conflicts) = expected.get("conflicts") {
+            let conflicts = conflicts.as_array().expect("conflicts");
+            assert!(!conflicts.is_empty(), "{name}: conflicts");
+            for conflict in conflicts {
+                assert!(pointer.is_valid(&conflict["pointer"]), "{name}: pointer");
+                assert!(
+                    known.contains(&conflict["layer"]),
+                    "{name}: conflict names {}, not a layer of the case",
+                    conflict["layer"]
+                );
             }
         }
     }

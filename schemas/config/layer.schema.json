@@ -221,7 +221,7 @@
         "submitted": {
           "description": "From the ticket's submission on.",
           "type": "boolean",
-          "tighten": "true"
+          "tighten": true
         },
         "before": {
           "description": "Before any of these steps completes.",
@@ -529,7 +529,7 @@
           "properties": {
             "allowed": {
               "type": "boolean",
-              "tighten": "false"
+              "tighten": false
             },
             "reason": {
               "enum": ["optional", "required"],
@@ -564,7 +564,7 @@
         "agent-completes": {
           "description": "Whether an agent may state that the step is done.",
           "type": "boolean",
-          "tighten": "false"
+          "tighten": false
         }
       },
       "description": "The definition of a step.",
@@ -591,7 +591,7 @@
             "properties": {
               "required": {
                 "type": "boolean",
-                "tighten": "true"
+                "tighten": true
               }
             },
             "patternProperties": {
