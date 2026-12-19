@@ -1,4 +1,4 @@
-// The standard gates that call language plugins (spec/gates.md, items 20 and 21):
+// The standard gates that call language plugins (spec/gates.md of the tag design-1, items 20 and 21):
 // `module-anchors-resolve` and `public-api-has-decision`.
 
 use std::collections::{BTreeMap, BTreeSet};

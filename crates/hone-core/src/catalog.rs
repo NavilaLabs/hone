@@ -264,7 +264,7 @@ fn external(record: &Map<String, Value>) -> Vec<ExternalTicket> {
         .collect()
 }
 
-// spec/gates.md item 4: the order follows from inputs and outputs, `requires` adds to it.
+// spec/gates.md of the tag design-1, item 4: the order follows from inputs and outputs, `requires` adds to it.
 // Steps that no order separates keep the order of their names, and a cycle of inputs and
 // outputs puts its steps at the end, in the order of their names.
 pub(crate) fn profile_steps(config: &Value, profile: &str) -> Vec<ProfileStep> {
