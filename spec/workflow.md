@@ -68,7 +68,7 @@ This chapter defines steps, profiles and their selection, the order of steps, ro
     - no answer that differs from its assumption was given to a question that arose in the ticket and names the step ([discussion](discussion.md), rule 20);
     - where the step's `done` sets `current` and the round closed by a completion, the step has not changed since completion ([discussion](discussion.md), rule 5).
 22. The standard plugin of `next` accepts a `step.started` of a step B when B is not settled and either every required step of the ticket that comes before B is settled, or B is the `next` of an outcome of a completion after B's latest round, or at any position when B has none. Optional steps hold up nothing. The standard plugins of `before-start` and `before-complete` judge only the recorded results of checks ([plugins](plugins.md), rule 36). A layer may replace any of them ([standard plugins](standard-plugins.md)).
-23. The **done rule** is the plugin of the slot `done`, with the step's `done` of the ticket's configuration as parameters. Its result for an accepted statement is either nothing, or that the statement completes the step with an outcome ([plugins](plugins.md)). The standard plugin decides, for a statement in a round:
+23. The **done rule** is the plugin of the slot `done`, with the step's `done` of the ticket's configuration as parameters. Its result for an accepted statement is either nothing, or that the statement completes the step with an outcome ([plugins](plugins.md)). Without a plugin in `done`, every accepted statement completes the step with its outcome. The standard plugin decides, for a statement in a round:
     - a statement with an outcome other than `done` completes the step with that outcome;
     - otherwise, with accounts assigned to the step, the statement completes the step with `done` when every assigned account has stated `done` in the round;
     - otherwise, with nobody assigned, the statement completes the step with `done`.
@@ -123,8 +123,8 @@ This chapter defines steps, profiles and their selection, the order of steps, ro
 | `step-unknown`           | A step that is not a step of the ticket                                 |
 | `role-missing`           | The account holds none of the step's roles                              |
 | `not-assigned`           | The step has assigned accounts and the account is not one of them       |
-| `assignment-exists`      | An account is assigned that is assigned                                 |
-| `assignment-unknown`     | An assignment is removed that does not exist                            |
+| `assignment-exists`      | A step or role assignment is made that exists                           |
+| `assignment-unknown`     | A step or role assignment is taken back that does not exist             |
 | `round-open`             | A step starts while a round of it is open                               |
 | `round-unknown`          | A statement names a round that was never opened                         |
 | `round-closed`           | A statement names a round that is closed                                |

@@ -1,6 +1,6 @@
 # Identity
 
-Level: Reader for the formats, Node for verifying signatures. Schemas: `schemas/events/account.*.schema.json`, `schemas/events/key.*.schema.json`, `schemas/events/device.*.schema.json`, `schemas/events/authority.changed.schema.json`. Test cases: `schemas/tests/payloads/` ([conformance](conformance.md)).
+Level: Reader for the formats, Node for verifying signatures. Schemas: `schemas/events/account.*.schema.json`, `schemas/events/key.*.schema.json`, `schemas/events/device.*.schema.json`, `schemas/events/authority.changed.schema.json`, `schemas/state/account.schema.json`. Test cases: `schemas/tests/payloads/` and `schemas/tests/state/` ([conformance](conformance.md)).
 
 This chapter defines who acts: accounts, their SSH keys, devices and their certificates, the signatures on every event, and agents acting for a person. The envelope of an event and its position are defined in [history](history.md); rights in [tenancy](tenancy.md).
 
@@ -34,7 +34,7 @@ This chapter defines who acts: accounts, their SSH keys, devices and their certi
 11. Every tenant has an **authority key**, an Ed25519 public key (RFC 8032) named in the event that creates the tenant ([history](history.md)). `authority.changed` replaces it; it carries the signature of the current authority key.
 12. A **device** is a node that writes events for one account. It has an ID and an Ed25519 key pair of its own. A device belongs to exactly one account.
 13. A device asks to act for an account with `device.requested`, naming the device, the account, and the device's public key. The event is signed with the new device key and with an SSH key of the account, which confirms that the device acts for the account.
-14. `device.certified` names a requested device with its account and its public key, and carries the signature of the authority key: that is the device's **certificate**. Account and key MUST equal those of the device's `device.requested`, otherwise the certificate MUST be rejected with the code `certificate-mismatch`. A device ID is requested once: a second `device.requested` with the same device ID MUST be rejected with the code `device-taken`. A device is valid from the position of its certificate until the position of its revocation. A certificate does not expire.
+14. `device.certified` names a requested device with its account and its public key, and carries the signature of the authority key: that is the device's **certificate**. Account and key MUST equal those of the device's `device.requested`, otherwise the certificate MUST be rejected with the code `certificate-mismatch`. A device ID is requested once: a second `device.requested` with the same device ID MUST be rejected with the code `device-taken`. A device is valid from the position of its certificate until the position of its revocation. A certificate does not expire. `tenant.created`, which carries the authority's signature, is both the request and the certificate of its first device ([tenancy](tenancy.md)).
 15. `device.revoked` revokes a device, with an OPTIONAL reason. The device's account writes it, or an account with `account.manage`. Events the device signed that are positioned before the revocation stay valid; events positioned after it MUST be rejected with the code `device-revoked`, whenever they were signed.
 
 ## Signatures
@@ -76,3 +76,13 @@ This chapter defines who acts: accounts, their SSH keys, devices and their certi
 22. An agent acts on behalf of a person, through a device of that person. An event an agent wrote names it in the member `agent`: `{ "product": …, "model"?: … }`, two non-empty strings. The event's `account` is the person.
 23. An agent never holds an SSH key. An event that names an agent and is of weight MUST be rejected with the code `agent-not-allowed`, unless a chapter allows it; the only such case is a statement that a step is done where the step allows an agent to complete it ([workflow](workflow.md)), which then carries no `account` signature.
 24. An event naming an agent MUST NOT grant or use an exception, whatever a layer allows.
+
+## State
+
+25. The **state** of an account at a position is computed from the accepted events of the scope `tenant` up to that position and matches `schemas/state/account.schema.json`:
+    - `account`, `kind`, and `name`, from `account.created`, or from the account of `tenant.created`, and its latest `account.renamed`;
+    - `active`: `false` from an accepted `account.deactivated` until an accepted `account.reactivated`;
+    - `keys`, the keys valid for it (rule 9), in the order of their positions, those of its creation first in their order;
+    - `devices`, each device requested for it and not revoked, by ID, with its `key`, its `name` where its request names one, and `certified`, whether a certificate of it counts (rule 14).
+
+    Revoked keys and devices are left out; they stay in the history. The account's personal layer is a layer ([tenancy](tenancy.md)).

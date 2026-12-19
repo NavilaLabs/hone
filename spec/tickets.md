@@ -136,21 +136,21 @@ This chapter defines tickets: drafts and submitting, fields and their configurat
 
 ## Codes
 
-| Code                | Meaning                                                                         |
-| ------------------- | ------------------------------------------------------------------------------- |
-| `ticket-submitted`  | `ticket.submitted` names a ticket that is already submitted                     |
-| `title-missing`     | A ticket is submitted without a title                                           |
-| `field-twice`       | A field is named in both `set` and `clear`                                      |
-| `field-unknown`     | A field has no definition in the ticket's configuration                         |
-| `field-invalid`     | A value does not match its field                                                |
-| `field-missing`     | A required field has no value where the configuration requires it               |
-| `link-exists`       | A link is added that exists                                                     |
-| `link-unknown`      | A link is removed that does not exist                                           |
-| `link-self`         | A link from an object to itself                                                 |
-| `link-type-invalid` | A ticket relation from an object that is not a ticket                           |
-| `ticket-draft`      | An event that needs a submitted ticket is written for a draft                   |
-| `project-invalid`   | A move names the ticket's own project or no project of the tenant               |
-| `move-missing`      | An arrival without a matching move, where the target reads the source's project |
-| `entry-unknown`     | An entry is removed or confirmed that does not exist or is removed              |
-| `entry-taken`       | An entry is recorded with an ID already recorded                                |
-| `person-required`   | An event that only a person may write is written by a bot                       |
+| Code                | Meaning                                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `ticket-submitted`  | `ticket.submitted` names a ticket that is already submitted                                                         |
+| `title-missing`     | A ticket is submitted without a title                                                                               |
+| `field-twice`       | A field is named in both `set` and `clear`                                                                          |
+| `field-unknown`     | A field has no definition in the ticket's configuration                                                             |
+| `field-invalid`     | A value does not match its field                                                                                    |
+| `field-missing`     | A required field has no value where the configuration requires it                                                   |
+| `link-exists`       | A link is added that exists                                                                                         |
+| `link-unknown`      | A link is removed that does not exist                                                                               |
+| `link-self`         | A link from an object to itself                                                                                     |
+| `link-type-invalid` | A ticket relation from an object that is not a ticket                                                               |
+| `ticket-draft`      | An event that needs a submitted ticket is written for a draft                                                       |
+| `project-invalid`   | A move names the ticket's own project or no project of the tenant                                                   |
+| `move-missing`      | An arrival of a ticket, layer, or project without a matching move, where the arriving side reads the side it leaves |
+| `entry-unknown`     | An entry is removed or confirmed that does not exist or is removed                                                  |
+| `entry-taken`       | An entry is recorded with an ID already recorded                                                                    |
+| `person-required`   | An event that only a person may write is written by a bot                                                           |

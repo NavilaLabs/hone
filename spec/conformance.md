@@ -15,6 +15,7 @@ An implementation proves its level ([README](README.md#conformance-levels)) with
 | `hash/`      | Reader | The content hash of documents                  |
 | `plugin/`    | Reader | The manifest and the JSON of plugins           |
 | `tree/`      | Node   | The tree hash of packages and working copies   |
+| `resolve/`   | Node   | The resolved configuration and its origins     |
 | `rules/`     | Node   | The verdicts of the standard plugins           |
 | `checks/`    | Full   | The results of the standard checks             |
 
@@ -45,7 +46,7 @@ An implementation of a level MUST pass every suite of that level and of the leve
 
 ## State
 
-`schemas/tests/state/<case>.json` holds an object with a `description`, a list `events`, and the expected states. Each entry of `events` is a positioned event ([history](history.md), rule 7) with its `verdict`, `accepted` or `rejected`, for a rejected one its `code`, and for an accepted one the `result` where its chapter defines one ([history](history.md), rule 11); positions count from 1 without gaps. A reader takes the verdicts and results as given. `tickets` maps the ID of every ticket the events name to its state after the last event, which MUST equal the state the implementation computes ([tickets](tickets.md)), compared as data, and matches `schemas/state/ticket.schema.json`; `documents`, `threads`, `questions`, `pages`, `sessions`, and `changes` do the same for every document, thread, question, page, session, and change the events name ([documents](documents.md), [discussion](discussion.md), [sources](sources.md), [agents](agents.md), [changes](changes.md)), with `schemas/state/document.schema.json`, `thread.schema.json`, `question.schema.json`, `page.schema.json`, `session.schema.json`, and `change.schema.json`. A case leaves out the member of a kind of object it does not name.
+`schemas/tests/state/<case>.json` holds an object with a `description`, a list `events`, and the expected states. Each entry of `events` is a positioned event ([history](history.md), rule 7) with its `verdict`, `accepted` or `rejected`, for a rejected one its `code`, and for an accepted one the `result` where its chapter defines one ([history](history.md), rule 11); positions count from 1 without gaps. A reader takes the verdicts and results as given. `tickets` maps the ID of every ticket the events name to its state after the last event, which MUST equal the state the implementation computes ([tickets](tickets.md)), compared as data, and matches `schemas/state/ticket.schema.json`; `accounts` and `layers` do the same for every account and every layer, project, and personal layer the events name ([identity](identity.md), [tenancy](tenancy.md)), with `schemas/state/account.schema.json` and `layer.schema.json`; `documents`, `threads`, `questions`, `pages`, `sessions`, and `changes` do the same for every document, thread, question, page, session, and change the events name ([documents](documents.md), [discussion](discussion.md), [sources](sources.md), [agents](agents.md), [changes](changes.md)), with `schemas/state/document.schema.json`, `thread.schema.json`, `question.schema.json`, `page.schema.json`, `session.schema.json`, and `change.schema.json`. A case leaves out the member of a kind of object it does not name.
 
 ## Content hash
 
@@ -54,6 +55,13 @@ An implementation of a level MUST pass every suite of that level and of the leve
 ## Plugin formats
 
 `schemas/tests/plugin/values.json` maps the name of every definition in `schemas/plugin.schema.json` to an object with two non-empty lists: every value of `valid` MUST conform to the definition, every value of `invalid` MUST NOT.
+
+## Resolving
+
+`schemas/tests/resolve/<case>.json` holds an object with a `description`; OPTIONALLY `packages`, a map from the hash of a package to the package as data: its `manifest` (`schemas/plugin.schema.json`, `#/$defs/Manifest`) and, where it has one, its `configuration` (`config.yaml`, [plugins](plugins.md), rule 6); `layers`, the layers of a project's path from the top layer down to the project, each `{ layer, configuration }` with its configuration as `layer.configured` writes it; OPTIONALLY `personal`, the personal layer of the account that created the ticket, in the same form; and `expected`. A reader takes the packages as given, without their files and without checking their hashes, and takes every plugin as of the kind its place needs. Resolving ([configuration](configuration.md), rules 13 to 17) MUST give one of:
+
+- `resolved` and `origins` of `expected`, compared as data, and the conflicts of `conflicts`, each `{ pointer, layer }` with the lower layer, in that order: by the place of the lower layer in the order of resolving, then by the UTF-8 bytes of the pointer. `expected` names `conflicts` only where there are any.
+- a failure with the codes of `codes`, in that order.
 
 ## Rules
 
