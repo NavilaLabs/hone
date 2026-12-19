@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/reason.added.schema.json",
+  "title": "Payload of reason.added",
+  "description": "Adds a reason to a recorded change, later than the change (spec/changes.md).",
+  "type": "object",
+  "required": ["text"],
+  "properties": {
+    "text": {
+      "$ref": "../common.schema.json#/$defs/Text"
+    },
+    "replaces": {
+      "description": "Earlier changes of the change's `overwrites` whose reasons this reason replaces.",
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      }
+    },
+    "adds-to": {
+      "description": "Earlier changes of the change's `overwrites` whose reasons this reason adds to.",
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      }
+    },
+    "sources": {
+      "$ref": "../common.schema.json#/$defs/Sources"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

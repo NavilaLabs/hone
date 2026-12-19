@@ -14,6 +14,10 @@
       "description": "The hash of the working copy the check ran over.",
       "$ref": "../common.schema.json#/$defs/Hash"
     },
+    "base": {
+      "description": "The hash of the base working copy the check compared with, where the caller gave one.",
+      "$ref": "../common.schema.json#/$defs/Hash"
+    },
     "findings": {
       "description": "The findings of the check; every finding fails it.",
       "type": "array",

@@ -1,0 +1,27 @@
+{
+  "description": "A new file without public declarations does not change the public API.",
+  "input": {
+    "protocol": 1,
+    "params": {},
+    "base": true
+  },
+  "work": {
+    "src/util.rs": "fn helper() {}\n"
+  },
+  "base": {},
+  "public_api": {
+    "work": {
+      "src/util.rs": {
+        "status": "ok",
+        "symbols": []
+      }
+    }
+  },
+  "expected": {
+    "codes": [],
+    "facts": {
+      "api-changed": [],
+      "api-unchecked": []
+    }
+  }
+}

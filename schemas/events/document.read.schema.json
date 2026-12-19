@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/document.read.schema.json",
+  "title": "Payload of document.read",
+  "description": "Records the content of a document stored in the repository, as read from its file (spec/documents.md).",
+  "type": "object",
+  "required": ["content"],
+  "properties": {
+    "content": {
+      "description": "The document's fields and body as read from its file.",
+      "type": "object",
+      "required": ["fields", "body"],
+      "properties": {
+        "fields": {
+          "$ref": "../common.schema.json#/$defs/DocumentFields"
+        },
+        "body": {
+          "type": "string"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/state/change.schema.json",
+  "title": "State of a change",
+  "description": "A change of a ticket at a position, computed from accepted events (spec/changes.md). Where it is cited and which later changes overwrite it are computed, never stored.",
+  "type": "object",
+  "required": ["change", "project", "ticket", "added"],
+  "properties": {
+    "change": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "project": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "ticket": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "step": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "variant": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "account": {
+      "description": "The account of its `change.recorded`.",
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "agent": {
+      "description": "The agent of its `change.recorded`, where one acted.",
+      "$ref": "../common.schema.json#/$defs/Agent"
+    },
+    "files": {
+      "$ref": "../events/change.recorded.schema.json#/properties/files"
+    },
+    "overwrites": {
+      "$ref": "../events/change.recorded.schema.json#/properties/overwrites"
+    },
+    "sources": {
+      "$ref": "../events/change.recorded.schema.json#/properties/sources"
+    },
+    "reason": {
+      "description": "The reason written with the change.",
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": {
+          "$ref": "../common.schema.json#/$defs/Text"
+        },
+        "replaces": {
+          "$ref": "../events/change.recorded.schema.json#/properties/replaces"
+        },
+        "adds-to": {
+          "$ref": "../events/change.recorded.schema.json#/properties/adds-to"
+        }
+      },
+      "additionalProperties": false
+    },
+    "added": {
+      "description": "The reasons added later, in the order of their positions.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["account", "text"],
+        "properties": {
+          "account": {
+            "$ref": "../common.schema.json#/$defs/Id"
+          },
+          "agent": {
+            "$ref": "../common.schema.json#/$defs/Agent"
+          },
+          "text": {
+            "$ref": "../common.schema.json#/$defs/Text"
+          },
+          "replaces": {
+            "$ref": "../events/reason.added.schema.json#/properties/replaces"
+          },
+          "adds-to": {
+            "$ref": "../events/reason.added.schema.json#/properties/adds-to"
+          },
+          "sources": {
+            "$ref": "../events/reason.added.schema.json#/properties/sources"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "dependentRequired": {
+    "files": ["account"],
+    "account": ["files"]
+  },
+  "additionalProperties": false
+}

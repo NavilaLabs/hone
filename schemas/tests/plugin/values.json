@@ -1349,7 +1349,8 @@
             "truncated": false
           }
         }
-      }
+      },
+      { "protocol": 1, "params": {}, "base": true }
     ],
     "invalid": [
       {
@@ -1364,7 +1365,8 @@
         "protocol": 1,
         "params": {},
         "working-copy": "sha256:671b1e5ee802894b9d37255b1226f21abcfc2be28cdc04d2c7fd2fa46cc55bad"
-      }
+      },
+      { "protocol": 1, "params": {}, "base": false }
     ]
   },
   "Facts": {
@@ -1501,7 +1503,8 @@
       {
         "protocol": 1,
         "paths": ["src/fee.rs"]
-      }
+      },
+      { "protocol": 1, "paths": ["src/fee.rs"], "base": true }
     ],
     "invalid": [
       {
@@ -1511,6 +1514,11 @@
       {
         "protocol": 1,
         "paths": ["src/fee.rs", "src/fee.rs"]
+      },
+      {
+        "protocol": 1,
+        "paths": ["src/fee.rs"],
+        "base": "sha256:671b1e5ee802894b9d37255b1226f21abcfc2be28cdc04d2c7fd2fa46cc55bad"
       }
     ]
   },
@@ -1542,7 +1550,8 @@
             "message": "unexpected token"
           }
         ]
-      }
+      },
+      { "results": [{ "status": "unsupported" }] }
     ],
     "invalid": [
       {
@@ -1573,7 +1582,8 @@
             ]
           }
         ]
-      }
+      },
+      { "results": [{ "status": "unsupported", "message": "No plugin." }] }
     ]
   },
   "PublicApiEntry": {

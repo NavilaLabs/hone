@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/change.created.schema.json",
+  "title": "Payload of change.created",
+  "description": "Creates a change of a ticket, without its content (spec/changes.md).",
+  "type": "object",
+  "required": ["change"],
+  "properties": {
+    "change": {
+      "$ref": "../common.schema.json#/$defs/Id"
+    },
+    "step": {
+      "description": "The step of the ticket the change was made in.",
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "variant": {
+      "description": "The variant of the ticket the change belongs to.",
+      "$ref": "../common.schema.json#/$defs/Id"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

@@ -173,6 +173,7 @@
             "page.copy",
             "session.write",
             "change.record",
+            "code.approve",
             "check.record",
             "scope.delete",
             "checkpoint.provide"
@@ -191,16 +192,17 @@
     "Scope": {
       "description": "The scope of an event (spec/history.md).",
       "type": "string",
-      "pattern": "^(tenant|layer/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|project/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(/(ticket/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(/session/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})?|(document|question|page)/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}))?)$"
+      "pattern": "^(tenant|layer/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|project/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(/(ticket/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(/(session|change)/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})?|(document|question|page)/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}))?)$"
     },
     "Source": {
-      "description": "A reference with a fixed state: a document at a content hash, a ticket, a comment by the event of its text, an answer by its event, a page, or a session (spec/sources.md).",
+      "description": "A reference with a fixed state: a document at a content hash, a ticket, a comment by the event of its text, an answer by its event, a page, a session, or code in a file at its content hash (spec/sources.md).",
       "type": "object",
       "properties": {
         "document": {
           "$ref": "#/$defs/Id"
         },
         "hash": {
+          "description": "The content hash of the document, or the SHA-256 of the file's bytes.",
           "$ref": "#/$defs/Hash"
         },
         "ticket": {
@@ -217,6 +219,14 @@
         },
         "session": {
           "$ref": "#/$defs/Id"
+        },
+        "code": {
+          "description": "The path of the file, for code.",
+          "$ref": "#/$defs/RepositoryPath"
+        },
+        "repository": {
+          "description": "The repository of the file, for code.",
+          "$ref": "#/$defs/Name"
         },
         "quote": {
           "description": "The passage relied on.",
@@ -258,6 +268,12 @@
           "required": ["session"],
           "propertyNames": {
             "enum": ["session"]
+          }
+        },
+        {
+          "required": ["code", "hash"],
+          "propertyNames": {
+            "enum": ["code", "repository", "hash", "quote"]
           }
         }
       ]

@@ -279,6 +279,11 @@
                 "plugin": "hone/core/template",
                 "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
                 "params": {}
+              },
+              "change": {
+                "plugin": "hone/core/reasons",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": { "agents": false, "people": false, "mark": false }
               }
             },
             "languages": {},
@@ -657,6 +662,11 @@
           "plugin": "hone/core/template",
           "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
           "params": {}
+        },
+        "change": {
+          "plugin": "hone/core/reasons",
+          "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+          "params": { "agents": false, "people": false, "mark": false }
         }
       },
       "languages": {},

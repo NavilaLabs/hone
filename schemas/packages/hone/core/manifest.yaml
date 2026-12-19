@@ -37,6 +37,7 @@ roles:
       - page.copy
       - session.write
       - change.record
+      - code.approve
       - check.record
       - scope.delete
       - checkpoint.provide
@@ -198,11 +199,16 @@ plugins:
           type: boolean
           default: false
           tighten: true
+        code:
+          description: Whether the code of the working copy the judged event names needs approvals too.
+          type: boolean
+          default: false
+          tighten: true
       additionalProperties: false
     capabilities:
       fuel:
         value: 100000000
-        reason: Reads the documents of the step, their edits, and their approvals, and the roles of the project.
+        reason: Reads the documents of the step, their edits, and their approvals, the reviews of the ticket's code, and the roles of the project.
       memory:
         value: 16777216
         reason: Holds the documents of the step and the roles of the project.
@@ -267,3 +273,110 @@ plugins:
       memory:
         value: 16777216
         reason: Holds the documents of the step.
+  reasons:
+    description: Rejects a recorded change without a written reason where its parameters require one, and an unmarked reason where marks are required.
+    params:
+      type: object
+      properties:
+        agents:
+          description: Whether a change made by an agent needs a written reason.
+          type: boolean
+          default: false
+          tighten: true
+        people:
+          description: Whether a change made by a person without an agent needs a written reason.
+          type: boolean
+          default: false
+          tighten: true
+        mark:
+          description: Whether the reason of a change marks every earlier change it overwrote that has a reason as replaced or added to.
+          type: boolean
+          default: false
+          tighten: true
+      additionalProperties: false
+    capabilities:
+      fuel:
+        value: 100000000
+        reason: Reads the earlier changes a change overwrote and their reasons.
+      memory:
+        value: 16777216
+        reason: Holds the earlier changes a change overwrote.
+  documents:
+    description: Holds up a step while it has fewer documents of a kind, with one of the given statuses, than required.
+    params:
+      type: object
+      required:
+        - kind
+      properties:
+        kind:
+          description: The document kind whose documents are counted.
+          type: string
+          maxLength: 64
+          pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        statuses:
+          description: The statuses a counted document has; absent, any status.
+          type: array
+          uniqueItems: true
+          minItems: 1
+          items:
+            type: string
+            maxLength: 64
+            pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          tighten: subset
+        min:
+          description: How many documents of the kind at least the step has.
+          type: integer
+          minimum: 1
+          default: 1
+          tighten: higher
+      additionalProperties: false
+    capabilities:
+      fuel:
+        value: 100000000
+        reason: Reads the documents of the step and their statuses.
+      memory:
+        value: 16777216
+        reason: Holds the documents of the step.
+  bound:
+    description: Holds up a step while code it changed lies under the anchors of a document of a kind and no binding document of another kind affects that document.
+    params:
+      type: object
+      required:
+        - anchored
+        - binding
+      properties:
+        anchored:
+          description: The kind of the documents whose anchors are watched, such as module.
+          type: string
+          maxLength: 64
+          pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        binding:
+          description: The kind of the binding documents that must affect them, such as adr.
+          type: string
+          maxLength: 64
+          pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        api:
+          description: Whether only files whose public API changed count, as the recorded result of hone/core/api for the event's working copy states.
+          type: boolean
+          default: false
+          tighten: false
+      additionalProperties: false
+    capabilities:
+      fuel:
+        value: 100000000
+        reason: Reads the changes of the step, the documents of the project, and recorded results of checks.
+      memory:
+        value: 16777216
+        reason: Holds the changes of the step and the documents of the project.
+  api:
+    description: Compares the public API of the files that differ between the base and the working copy, and states which changed.
+    params:
+      type: object
+      additionalProperties: false
+    capabilities:
+      time:
+        value: 600000
+        reason: Asks the language plugins for the public API of every file that differs.
+      memory:
+        value: 268435456
+        reason: Holds the public API of the files that differ.

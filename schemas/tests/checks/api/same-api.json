@@ -1,0 +1,65 @@
+{
+  "description": "A file whose body changed but whose public API did not is not stated.",
+  "input": {
+    "protocol": 1,
+    "params": {},
+    "base": true
+  },
+  "work": {
+    "src/fee.rs": "pub fn fee(amount: u64) -> u64 {\n    amount.div_ceil(100)\n}\n"
+  },
+  "base": {
+    "src/fee.rs": "pub fn fee(amount: u64) -> u64 {\n    amount / 100\n}\n"
+  },
+  "public_api": {
+    "work": {
+      "src/fee.rs": {
+        "status": "ok",
+        "symbols": [
+          {
+            "symbol": "fee",
+            "kind": "function",
+            "parameters": [
+              {
+                "name": "amount",
+                "type": "u64",
+                "passing": "positional"
+              }
+            ],
+            "returns": "u64",
+            "line": 1,
+            "text": "pub fn fee(amount: u64) -> u64"
+          }
+        ]
+      }
+    },
+    "base": {
+      "src/fee.rs": {
+        "status": "ok",
+        "symbols": [
+          {
+            "symbol": "fee",
+            "kind": "function",
+            "parameters": [
+              {
+                "name": "amount",
+                "type": "u64",
+                "passing": "positional"
+              }
+            ],
+            "returns": "u64",
+            "line": 1,
+            "text": "pub fn fee(amount: u64) -> u64"
+          }
+        ]
+      }
+    }
+  },
+  "expected": {
+    "codes": [],
+    "facts": {
+      "api-changed": [],
+      "api-unchecked": []
+    }
+  }
+}

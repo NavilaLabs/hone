@@ -238,7 +238,7 @@ fn check_done_result(name: &str, result: &Value) {
 }
 
 /// Checks the shape of a state test case: positioned events with verdicts and results, and the
-/// expected state of every ticket, document, thread, question, page, and session it names. The states themselves
+/// expected state of every ticket, document, thread, question, page, session, and change it names. The states themselves
 /// are computed by an implementation, not here.
 #[test]
 fn state_cases_are_well_formed() {
@@ -250,6 +250,7 @@ fn state_cases_are_well_formed() {
         ("questions", "question"),
         ("pages", "page"),
         ("sessions", "session"),
+        ("changes", "change"),
     ]
     .map(|(member, object)| {
         let state = jsonschema::draft202012::options()
@@ -322,6 +323,9 @@ fn hash_cases_are_well_formed() {
 
 /// The manifest of `hone/core`, checked against `#/$defs/Manifest` and the rules of a valid
 /// manifest that a schema cannot state.
+/// The plugins of `hone/core` that are checks over a working copy; every other one is a rule.
+const CHECKS: [&str; 1] = ["api"];
+
 fn core_manifest(registry: &jsonschema::Registry<'_>) -> Value {
     let path = schemas().join("packages/hone/core/manifest.yaml");
     let bytes = std::fs::read(&path).expect("manifest of hone/core");
@@ -344,7 +348,11 @@ fn core_manifest(registry: &jsonschema::Registry<'_>) -> Value {
             .keys()
             .collect();
         requested.sort();
-        assert_eq!(requested, ["fuel", "memory"], "{plugin}: a rule");
+        if CHECKS.contains(&plugin.as_str()) {
+            assert_eq!(requested, ["memory", "time"], "{plugin}: a check");
+        } else {
+            assert_eq!(requested, ["fuel", "memory"], "{plugin}: a rule");
+        }
         let params = &definition["params"];
         jsonschema::draft202012::new(params)
             .unwrap_or_else(|error| panic!("{plugin}: params schema: {error}"));
@@ -368,8 +376,9 @@ fn slots_of(plugin: &str) -> (&'static [&'static str], bool, bool) {
         "variants" => (&["variants"], false, false),
         "fields" => (&["fields"], false, false),
         "template" => (&["template"], false, false),
+        "reasons" => (&["change"], false, false),
         "recorded" => (&["before-start", "before-complete"], true, true),
-        "unblocked" | "approvals" | "threads" | "answered" | "sourced" => {
+        "unblocked" | "approvals" | "threads" | "answered" | "sourced" | "documents" | "bound" => {
             (&["before-start", "before-complete"], true, false)
         }
         other => panic!("no slots known for {other}"),
@@ -404,10 +413,17 @@ fn rule_cases_are_well_formed() {
         })
         .collect();
     tested.sort();
-    let mut defined: Vec<String> = plugins.keys().cloned().collect();
+    let mut defined: Vec<String> = plugins
+        .keys()
+        .filter(|plugin| !CHECKS.contains(&plugin.as_str()))
+        .cloned()
+        .collect();
     defined.sort();
     assert_eq!(defined, tested, "every plugin of hone/core has cases");
     for (plugin, definition) in plugins {
+        if CHECKS.contains(&plugin.as_str()) {
+            continue;
+        }
         let params_schema = &definition["params"];
         let params_validator = jsonschema::draft202012::new(params_schema).expect("params schema");
         let (slots, labelled, judges_check) = slots_of(plugin);
@@ -497,6 +513,92 @@ fn rule_cases_are_well_formed() {
                     assert!(codes.iter().all(Value::is_string), "{name}: codes");
                 }
                 _ => panic!("{name}: expected verdict"),
+            }
+        }
+    }
+}
+
+/// Checks the shape of the check test cases (`schemas/tests/checks/<plugin>/`): the input of
+/// `check`, the parameters against the manifest of `hone/core`, the files of the working copy and
+/// the base, the results of the language plugins, and the expected codes and facts. The results
+/// themselves are computed by the checks, not here.
+#[test]
+fn check_cases_are_well_formed() {
+    let registry = registry();
+    let manifest = core_manifest(&registry);
+    let id = json(&schemas().join("plugin.schema.json"))["$id"]
+        .as_str()
+        .expect("$id")
+        .to_owned();
+    let definition = |name: &str| {
+        jsonschema::draft202012::options()
+            .with_registry(&registry)
+            .build(&serde_json::json!({ "$ref": format!("{id}#/$defs/{name}") }))
+            .expect(name)
+    };
+    let check_input = definition("CheckInput");
+    let api_output = definition("PublicApiOutput");
+    let facts = definition("Facts");
+    let common = json(&schemas().join("common.schema.json"))["$id"]
+        .as_str()
+        .expect("$id")
+        .to_owned();
+    let path = jsonschema::draft202012::options()
+        .with_registry(&registry)
+        .build(&serde_json::json!({ "$ref": format!("{common}#/$defs/RepositoryPath") }))
+        .expect("RepositoryPath");
+    let directory = schemas().join("tests/checks");
+    let mut tested = names(&directory, "");
+    tested.sort();
+    assert_eq!(tested, CHECKS, "every check of hone/core has cases");
+    for plugin in CHECKS {
+        let params_validator = jsonschema::draft202012::new(&manifest["plugins"][plugin]["params"])
+            .expect("params schema");
+        let cases = names(&directory.join(plugin), ".json");
+        assert!(!cases.is_empty(), "{plugin}: no cases");
+        for case_name in cases {
+            let name = format!("{plugin}/{case_name}");
+            let case = json(&directory.join(plugin).join(format!("{case_name}.json")));
+            assert!(case["description"].is_string(), "{name}: description");
+            let input = &case["input"];
+            assert!(
+                check_input.is_valid(input),
+                "{name}: input is no CheckInput"
+            );
+            assert!(
+                params_validator.is_valid(&input["params"]),
+                "{name}: params"
+            );
+            assert_eq!(
+                input.get("base").is_some(),
+                case.get("base").is_some(),
+                "{name}: a base exactly when the input says so"
+            );
+            for tree in ["work", "base"] {
+                let Some(files) = case.get(tree) else {
+                    continue;
+                };
+                for (file, content) in files.as_object().expect(tree) {
+                    assert!(path.is_valid(&Value::from(file.as_str())), "{name}: {file}");
+                    assert!(content.is_string(), "{name}: {file} is text");
+                }
+                for (file, result) in case["public_api"][tree]
+                    .as_object()
+                    .unwrap_or(&serde_json::Map::new())
+                {
+                    assert!(
+                        files.get(file).is_some(),
+                        "{name}: a result for {file}, which {tree} lacks"
+                    );
+                    let output = serde_json::json!({ "results": [result] });
+                    assert!(api_output.is_valid(&output), "{name}: result for {file}");
+                }
+            }
+            let expected = &case["expected"];
+            let codes = expected["codes"].as_array().expect("codes");
+            assert!(codes.iter().all(Value::is_string), "{name}: codes");
+            if let Some(found) = expected.get("facts") {
+                assert!(facts.is_valid(found), "{name}: facts");
             }
         }
     }

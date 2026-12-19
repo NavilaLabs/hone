@@ -1,0 +1,56 @@
+{
+  "valid": [
+    {
+      "content": {
+        "fields": {
+          "title": "Rounding of fees"
+        },
+        "body": "## Decision\n\nFees round up.\n"
+      }
+    },
+    {
+      "content": {
+        "fields": {
+          "title": "Rounding of fees",
+          "anchors": [
+            {
+              "path": "src/fee.rs"
+            }
+          ]
+        },
+        "body": ""
+      }
+    }
+  ],
+  "invalid": [
+    {},
+    {
+      "content": {
+        "fields": {
+          "title": "Rounding of fees"
+        }
+      }
+    },
+    {
+      "content": {
+        "body": "text"
+      }
+    },
+    {
+      "content": {
+        "fields": {},
+        "body": "",
+        "links": {}
+      }
+    },
+    {
+      "content": {
+        "fields": {
+          "title": "A"
+        },
+        "body": ""
+      },
+      "hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  ]
+}

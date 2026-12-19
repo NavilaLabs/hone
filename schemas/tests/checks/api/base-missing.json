@@ -1,0 +1,14 @@
+{
+  "description": "Without a base working copy the check fails and states nothing.",
+  "input": {
+    "protocol": 1,
+    "params": {}
+  },
+  "work": {
+    "src/fee.rs": "pub fn fee(amount: u64) -> u64 {\n    amount / 100\n}\n"
+  },
+  "public_api": {},
+  "expected": {
+    "codes": ["base-missing"]
+  }
+}

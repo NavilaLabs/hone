@@ -1,0 +1,33 @@
+{
+  "description": "A differing file that no language plugin serves is stated as unchecked.",
+  "input": {
+    "protocol": 1,
+    "params": {},
+    "base": true
+  },
+  "work": {
+    "README.md": "# Fees\n\nRound up.\n"
+  },
+  "base": {
+    "README.md": "# Fees\n"
+  },
+  "public_api": {
+    "work": {
+      "README.md": {
+        "status": "unsupported"
+      }
+    },
+    "base": {
+      "README.md": {
+        "status": "unsupported"
+      }
+    }
+  },
+  "expected": {
+    "codes": [],
+    "facts": {
+      "api-changed": [],
+      "api-unchecked": ["README.md"]
+    }
+  }
+}

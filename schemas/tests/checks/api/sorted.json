@@ -1,0 +1,160 @@
+{
+  "description": "Paths are stated sorted by their bytes.",
+  "input": {
+    "protocol": 1,
+    "params": {},
+    "base": true
+  },
+  "work": {
+    "src/b.rs": "pub fn fee(amount: u64, rate: u64) -> u64 {\n    amount * rate / 100\n}\n",
+    "src/a.rs": "pub fn fee(amount: u64, rate: u64) -> u64 {\n    amount * rate / 100\n}\n",
+    "src/B.rs": "pub fn fee(amount: u64, rate: u64) -> u64 {\n    amount * rate / 100\n}\n"
+  },
+  "base": {
+    "src/b.rs": "pub fn fee(amount: u64) -> u64 {\n    amount / 100\n}\n",
+    "src/a.rs": "pub fn fee(amount: u64) -> u64 {\n    amount / 100\n}\n",
+    "src/B.rs": "pub fn fee(amount: u64) -> u64 {\n    amount / 100\n}\n"
+  },
+  "public_api": {
+    "work": {
+      "src/b.rs": {
+        "status": "ok",
+        "symbols": [
+          {
+            "symbol": "fee",
+            "kind": "function",
+            "parameters": [
+              {
+                "name": "amount",
+                "type": "u64",
+                "passing": "positional"
+              },
+              {
+                "name": "rate",
+                "type": "u64",
+                "passing": "positional"
+              }
+            ],
+            "returns": "u64",
+            "line": 1,
+            "text": "pub fn fee(amount: u64, rate: u64) -> u64"
+          }
+        ]
+      },
+      "src/a.rs": {
+        "status": "ok",
+        "symbols": [
+          {
+            "symbol": "fee",
+            "kind": "function",
+            "parameters": [
+              {
+                "name": "amount",
+                "type": "u64",
+                "passing": "positional"
+              },
+              {
+                "name": "rate",
+                "type": "u64",
+                "passing": "positional"
+              }
+            ],
+            "returns": "u64",
+            "line": 1,
+            "text": "pub fn fee(amount: u64, rate: u64) -> u64"
+          }
+        ]
+      },
+      "src/B.rs": {
+        "status": "ok",
+        "symbols": [
+          {
+            "symbol": "fee",
+            "kind": "function",
+            "parameters": [
+              {
+                "name": "amount",
+                "type": "u64",
+                "passing": "positional"
+              },
+              {
+                "name": "rate",
+                "type": "u64",
+                "passing": "positional"
+              }
+            ],
+            "returns": "u64",
+            "line": 1,
+            "text": "pub fn fee(amount: u64, rate: u64) -> u64"
+          }
+        ]
+      }
+    },
+    "base": {
+      "src/b.rs": {
+        "status": "ok",
+        "symbols": [
+          {
+            "symbol": "fee",
+            "kind": "function",
+            "parameters": [
+              {
+                "name": "amount",
+                "type": "u64",
+                "passing": "positional"
+              }
+            ],
+            "returns": "u64",
+            "line": 1,
+            "text": "pub fn fee(amount: u64) -> u64"
+          }
+        ]
+      },
+      "src/a.rs": {
+        "status": "ok",
+        "symbols": [
+          {
+            "symbol": "fee",
+            "kind": "function",
+            "parameters": [
+              {
+                "name": "amount",
+                "type": "u64",
+                "passing": "positional"
+              }
+            ],
+            "returns": "u64",
+            "line": 1,
+            "text": "pub fn fee(amount: u64) -> u64"
+          }
+        ]
+      },
+      "src/B.rs": {
+        "status": "ok",
+        "symbols": [
+          {
+            "symbol": "fee",
+            "kind": "function",
+            "parameters": [
+              {
+                "name": "amount",
+                "type": "u64",
+                "passing": "positional"
+              }
+            ],
+            "returns": "u64",
+            "line": 1,
+            "text": "pub fn fee(amount: u64) -> u64"
+          }
+        ]
+      }
+    }
+  },
+  "expected": {
+    "codes": [],
+    "facts": {
+      "api-changed": ["src/B.rs", "src/a.rs", "src/b.rs"],
+      "api-unchecked": []
+    }
+  }
+}

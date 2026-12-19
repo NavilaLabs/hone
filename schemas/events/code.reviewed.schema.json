@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/code.reviewed.schema.json",
+  "title": "Payload of code.reviewed",
+  "description": "Approves the code of a working copy or requests changes to it, in a ticket (spec/discussion.md).",
+  "type": "object",
+  "required": ["working-copy", "decision"],
+  "properties": {
+    "working-copy": {
+      "description": "The hash of the working copy the account judged.",
+      "$ref": "../common.schema.json#/$defs/Hash"
+    },
+    "decision": {
+      "enum": ["approved", "changes-requested"]
+    },
+    "step": {
+      "description": "The step of the ticket the review belongs to.",
+      "$ref": "../common.schema.json#/$defs/Name"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

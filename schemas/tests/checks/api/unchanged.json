@@ -1,0 +1,22 @@
+{
+  "description": "Files equal in both are not compared.",
+  "input": {
+    "protocol": 1,
+    "params": {},
+    "base": true
+  },
+  "work": {
+    "src/fee.rs": "pub fn fee(amount: u64) -> u64 {\n    amount / 100\n}\n"
+  },
+  "base": {
+    "src/fee.rs": "pub fn fee(amount: u64) -> u64 {\n    amount / 100\n}\n"
+  },
+  "public_api": {},
+  "expected": {
+    "codes": [],
+    "facts": {
+      "api-changed": [],
+      "api-unchecked": []
+    }
+  }
+}

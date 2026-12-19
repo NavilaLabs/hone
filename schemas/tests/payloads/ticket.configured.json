@@ -146,7 +146,8 @@
                   "params": {
                     "min": 2,
                     "others": false,
-                    "veto": false
+                    "veto": false,
+                    "code": false
                   }
                 }
               }
@@ -464,7 +465,8 @@
                   "params": {
                     "min": 2,
                     "others": false,
-                    "veto": false
+                    "veto": false,
+                    "code": false
                   }
                 }
               }
@@ -536,7 +538,8 @@
                   "params": {
                     "min": 2,
                     "others": false,
-                    "veto": false
+                    "veto": false,
+                    "code": false
                   }
                 }
               }
@@ -685,7 +688,8 @@
                   "params": {
                     "min": 2,
                     "others": false,
-                    "veto": false
+                    "veto": false,
+                    "code": false
                   }
                 }
               }
@@ -760,7 +764,8 @@
                   "params": {
                     "min": 2,
                     "others": false,
-                    "veto": false
+                    "veto": false,
+                    "code": false
                   }
                 }
               }

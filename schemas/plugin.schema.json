@@ -365,7 +365,8 @@
             "select",
             "variants",
             "fields",
-            "template"
+            "template",
+            "change"
           ]
         },
         "label": {
@@ -561,6 +562,10 @@
           "additionalProperties": {
             "$ref": "#/$defs/CommandOutput"
           }
+        },
+        "base": {
+          "description": "Present when a base working copy is readable at `/base`.",
+          "const": true
         }
       },
       "additionalProperties": false
@@ -690,6 +695,10 @@
           "items": {
             "$ref": "common.schema.json#/$defs/RepositoryPath"
           }
+        },
+        "base": {
+          "description": "Present to read the files of the base working copy instead of the working copy.",
+          "const": true
         }
       },
       "additionalProperties": false
@@ -730,6 +739,17 @@
                   },
                   "message": {
                     "$ref": "common.schema.json#/$defs/Text"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "description": "No language plugin serves the file; only the host gives this result.",
+                "type": "object",
+                "required": ["status"],
+                "properties": {
+                  "status": {
+                    "const": "unsupported"
                   }
                 },
                 "additionalProperties": false

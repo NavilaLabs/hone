@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/events/thread.opened.schema.json",
   "title": "Payload of thread.opened",
-  "description": "Opens a comment thread in the scope of its object, anchored by its scope and its members `step`, `hash`, and `quote` (spec/discussion.md).",
+  "description": "Opens a comment thread in the scope of its object, anchored by its scope and its members `step`, `hash`, `quote`, `code`, and `repository` (spec/discussion.md).",
   "type": "object",
   "required": ["thread", "text"],
   "properties": {
@@ -25,12 +25,20 @@
       "$ref": "../common.schema.json#/$defs/Name"
     },
     "hash": {
-      "description": "In a document's scope, the document's content hash at the event's position.",
+      "description": "In a document's scope, the document's content hash at the event's position; with `code`, the SHA-256 of the file's bytes.",
       "$ref": "../common.schema.json#/$defs/Hash"
     },
     "quote": {
       "description": "The passage it is anchored to, as it stands in the text.",
       "$ref": "../common.schema.json#/$defs/Text"
+    },
+    "code": {
+      "description": "In a ticket's scope, the path of the file of the code it is anchored to.",
+      "$ref": "../common.schema.json#/$defs/RepositoryPath"
+    },
+    "repository": {
+      "description": "The repository of that file.",
+      "$ref": "../common.schema.json#/$defs/Name"
     }
   },
   "patternProperties": {
@@ -39,5 +47,9 @@
   "additionalProperties": false,
   "not": {
     "required": ["step", "quote"]
+  },
+  "dependentRequired": {
+    "code": ["hash"],
+    "repository": ["code"]
   }
 }

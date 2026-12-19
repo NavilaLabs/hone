@@ -1,0 +1,1148 @@
+{
+  "description": "Changes with their content, reasons written with them and added later, marks, rejected recordings and reasons, threads anchored to a change and to code, and a document stored in the repository whose content hone learns by reading its file.",
+  "events": [
+    {
+      "position": 1,
+      "time": "2026-12-19T10:01:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000001",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "ticket.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 2,
+      "time": "2026-12-19T10:02:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000002",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "ticket.configured",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "configuration": {
+            "kinds": {
+              "decision": {
+                "label": "ADR",
+                "title": "Decision",
+                "lifecycle": "decided",
+                "statuses": {
+                  "proposed": {
+                    "title": "Proposed",
+                    "binding": false
+                  },
+                  "accepted": {
+                    "title": "Accepted",
+                    "binding": true
+                  }
+                },
+                "schema": {},
+                "template": {
+                  "strict": false,
+                  "fields": {},
+                  "sections": {}
+                },
+                "storage": "hone"
+              },
+              "note": {
+                "label": "Note",
+                "title": "Note",
+                "lifecycle": "living",
+                "statuses": {},
+                "schema": {},
+                "template": {
+                  "strict": false,
+                  "fields": {},
+                  "sections": {}
+                },
+                "storage": "hone"
+              }
+            },
+            "fields": {
+              "risk": {
+                "title": "Risk",
+                "type": "choice",
+                "options": {
+                  "low": {
+                    "title": "Low"
+                  },
+                  "high": {
+                    "title": "High"
+                  }
+                },
+                "required": {
+                  "submitted": false,
+                  "before": []
+                }
+              },
+              "reviewers": {
+                "title": "Reviewers",
+                "type": "account",
+                "multiple": true,
+                "required": {
+                  "submitted": false,
+                  "before": []
+                }
+              }
+            },
+            "statuses": {
+              "open": {
+                "title": "Open",
+                "rank": 10
+              },
+              "in-progress": {
+                "title": "In progress",
+                "rank": 20
+              },
+              "done": {
+                "title": "Done",
+                "rank": 30
+              }
+            },
+            "priorities": {
+              "normal": {
+                "title": "Normal",
+                "rank": 20
+              },
+              "high": {
+                "title": "High",
+                "rank": 30
+              }
+            },
+            "steps": {
+              "implementation": {
+                "title": "Implementation",
+                "works": ["developer"],
+                "inputs": [],
+                "outputs": [],
+                "requires": [],
+                "checks": {
+                  "before-start": {},
+                  "before-complete": {}
+                },
+                "done": {
+                  "min": 1,
+                  "current": false
+                },
+                "outcomes": {},
+                "skip": {
+                  "allowed": true,
+                  "reason": "optional"
+                },
+                "reject": {
+                  "reason": "required"
+                },
+                "agent-completes": false
+              },
+              "docs": {
+                "title": "Documentation",
+                "works": ["developer"],
+                "inputs": [],
+                "outputs": [],
+                "requires": ["implementation"],
+                "checks": {
+                  "before-start": {},
+                  "before-complete": {}
+                },
+                "done": {
+                  "min": 1,
+                  "current": false
+                },
+                "outcomes": {},
+                "skip": {
+                  "allowed": true,
+                  "reason": "optional"
+                },
+                "reject": {
+                  "reason": "required"
+                },
+                "agent-completes": false
+              },
+              "review": {
+                "title": "Review",
+                "works": ["architect"],
+                "inputs": ["decision"],
+                "outputs": [],
+                "requires": ["implementation"],
+                "checks": {
+                  "before-start": {},
+                  "before-complete": {
+                    "sourced": {
+                      "plugin": "hone/core/sourced",
+                      "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                      "params": {
+                        "kinds": ["decision"],
+                        "min": 1
+                      }
+                    }
+                  }
+                },
+                "done": {
+                  "min": 1,
+                  "current": false
+                },
+                "outcomes": {
+                  "changes-requested": {
+                    "next": "implementation"
+                  }
+                },
+                "skip": {
+                  "allowed": true,
+                  "reason": "optional"
+                },
+                "reject": {
+                  "reason": "required"
+                },
+                "agent-completes": false
+              },
+              "release": {
+                "title": "Release",
+                "works": ["developer"],
+                "inputs": [],
+                "outputs": [],
+                "requires": ["docs", "review"],
+                "checks": {
+                  "before-start": {},
+                  "before-complete": {}
+                },
+                "done": {
+                  "min": 1,
+                  "current": false
+                },
+                "outcomes": {},
+                "skip": {
+                  "allowed": true,
+                  "reason": "optional"
+                },
+                "reject": {
+                  "reason": "required"
+                },
+                "agent-completes": false
+              }
+            },
+            "profiles": {
+              "bugfix": {
+                "title": "Bug fix",
+                "steps": {
+                  "implementation": {
+                    "required": true
+                  },
+                  "docs": {
+                    "required": false
+                  },
+                  "review": {
+                    "required": true
+                  },
+                  "release": {
+                    "required": true
+                  }
+                }
+              },
+              "careful": {
+                "title": "Careful change",
+                "steps": {
+                  "implementation": {
+                    "required": true
+                  },
+                  "docs": {
+                    "required": true
+                  },
+                  "review": {
+                    "required": true
+                  },
+                  "release": {
+                    "required": true
+                  }
+                }
+              }
+            },
+            "select": [
+              {
+                "when": {
+                  "risk": "high"
+                },
+                "profile": "careful"
+              },
+              {
+                "profile": "bugfix"
+              }
+            ],
+            "required-steps": [],
+            "slots": {
+              "before-start": {
+                "plugin": "hone/core/recorded",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {}
+              },
+              "before-complete": {
+                "plugin": "hone/core/recorded",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {}
+              },
+              "done": {
+                "plugin": "hone/core/done",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {
+                  "min": 1,
+                  "current": false
+                }
+              },
+              "next": {
+                "plugin": "hone/core/next",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {}
+              },
+              "select": {
+                "plugin": "hone/core/select",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {}
+              },
+              "variants": {
+                "plugin": "hone/core/variants",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {}
+              },
+              "fields": {
+                "plugin": "hone/core/fields",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {}
+              },
+              "template": {
+                "plugin": "hone/core/template",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {}
+              },
+              "change": {
+                "plugin": "hone/core/reasons",
+                "package": "sha256:fb640da3009dfadc24e7f598c3c65d37620def9a33b25c0bc1ed744917e356c6",
+                "params": {
+                  "agents": false,
+                  "people": false,
+                  "mark": false
+                }
+              }
+            },
+            "languages": {},
+            "agents": {}
+          },
+          "origins": {}
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 3,
+      "time": "2026-12-19T10:03:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000003",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "ticket.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "set": {
+            "title": "Order storage"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 4,
+      "time": "2026-12-19T10:04:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000004",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "ticket.submitted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+          "profile": "bugfix"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 5,
+      "time": "2026-12-19T10:05:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000005",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "change.created",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "agent": {
+          "product": "Claude Code",
+          "model": "claude-opus-5-5"
+        },
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "change": "019b2c66-0000-7000-8000-000000000010",
+          "step": "implementation"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 6,
+      "time": "2026-12-19T10:06:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000006",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01/change/019b2c66-0000-7000-8000-000000000010",
+        "type": "change.recorded",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "agent": {
+          "product": "Claude Code",
+          "model": "claude-opus-5-5"
+        },
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "files": [
+            {
+              "path": "src/billing/fee.rs",
+              "from": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+              "to": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "pieces": [
+                {
+                  "before": "    amount / 100\n",
+                  "after": "    amount.div_ceil(100)\n",
+                  "above": "fn fee(amount: u64) -> u64 {\n",
+                  "below": "}\n"
+                }
+              ]
+            }
+          ],
+          "reason": "Integer division drops cents.",
+          "sources": [
+            {
+              "session": "019b2c66-0000-7000-8000-000000000001"
+            }
+          ]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 7,
+      "time": "2026-12-19T10:07:00.000Z",
+      "verdict": "rejected",
+      "code": "change-recorded",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000007",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01/change/019b2c66-0000-7000-8000-000000000010",
+        "type": "change.recorded",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "agent": {
+          "product": "Claude Code",
+          "model": "claude-opus-5-5"
+        },
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "files": [
+            {
+              "path": "src/billing/fee.rs",
+              "from": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+              "to": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "pieces": [
+                {
+                  "before": "    amount / 100\n",
+                  "after": "    amount.div_ceil(100)\n",
+                  "above": "fn fee(amount: u64) -> u64 {\n",
+                  "below": "}\n"
+                }
+              ]
+            }
+          ]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 8,
+      "time": "2026-12-19T10:08:00.000Z",
+      "verdict": "rejected",
+      "code": "entry-taken",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000008",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "change.created",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "change": "019b2c66-0000-7000-8000-000000000010"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 9,
+      "time": "2026-12-19T10:09:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000009",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "change.created",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "change": "019b2c66-0000-7000-8000-000000000011"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 10,
+      "time": "2026-12-19T10:10:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000010",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01/change/019b2c66-0000-7000-8000-000000000011",
+        "type": "change.recorded",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "files": [
+            {
+              "path": "src/billing/fee.rs",
+              "from": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "to": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "pieces": [
+                {
+                  "before": "    amount.div_ceil(100)\n",
+                  "after": "    (amount + 50) / 100\n",
+                  "above": "fn fee(amount: u64) -> u64 {\n",
+                  "below": "}\n"
+                }
+              ]
+            },
+            {
+              "path": "assets/fee-table.png",
+              "to": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+            },
+            {
+              "path": "src/billing/old.rs",
+              "from": "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+            }
+          ],
+          "overwrites": ["019b2c66-0000-7000-8000-000000000010"],
+          "reason": "Round half up, as the fee table says.",
+          "replaces": ["019b2c66-0000-7000-8000-000000000010"],
+          "sources": [
+            {
+              "code": "src/billing/fee.rs",
+              "hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "quote": "amount.div_ceil(100)"
+            }
+          ]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 11,
+      "time": "2026-12-19T10:11:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000011",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01/change/019b2c66-0000-7000-8000-000000000011",
+        "type": "reason.added",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "text": "Refunds keep rounding up.",
+          "adds-to": ["019b2c66-0000-7000-8000-000000000010"],
+          "sources": [
+            {
+              "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+            }
+          ]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 12,
+      "time": "2026-12-19T10:12:00.000Z",
+      "verdict": "rejected",
+      "code": "mark-invalid",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000012",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01/change/019b2c66-0000-7000-8000-000000000011",
+        "type": "reason.added",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "text": "Replaces an unrelated change.",
+          "replaces": ["019b2c66-0000-7000-8000-000000000015"]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 13,
+      "time": "2026-12-19T10:13:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000013",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "change.created",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "change": "019b2c66-0000-7000-8000-000000000012",
+          "step": "review"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 14,
+      "time": "2026-12-19T10:14:00.000Z",
+      "verdict": "rejected",
+      "code": "change-unrecorded",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000014",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01/change/019b2c66-0000-7000-8000-000000000012",
+        "type": "reason.added",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "text": "Too early."
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 15,
+      "time": "2026-12-19T10:15:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000015",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01/change/019b2c66-0000-7000-8000-000000000010",
+        "type": "reason.added",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d14",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a57",
+        "payload": {
+          "text": "The bank's fee table requires it."
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 16,
+      "time": "2026-12-19T10:16:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000016",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01/change/019b2c66-0000-7000-8000-000000000011",
+        "type": "thread.opened",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "thread": "019b2c90-0000-7000-8000-000000000101",
+          "text": "Does half up match the bank?",
+          "quote": "(amount + 50) / 100"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 17,
+      "time": "2026-12-19T10:17:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000017",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "thread.opened",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "thread": "019b2c90-0000-7000-8000-000000000102",
+          "text": "This file needs a test.",
+          "code": "src/billing/fee.rs",
+          "hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 18,
+      "time": "2026-12-19T10:18:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000018",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+        "type": "code.reviewed",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "working-copy": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "decision": "approved",
+          "step": "review"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    },
+    {
+      "position": 19,
+      "time": "2026-12-19T10:19:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000019",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "document.drafted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "document": "019b2c64-0000-7000-8000-000000000011",
+          "kind": "decision",
+          "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 20,
+      "time": "2026-12-19T10:20:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000020",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000011",
+        "type": "document.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "set": {
+            "title": "Round fees"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 21,
+      "time": "2026-12-19T10:21:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000021",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "document.submitted",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "document": "019b2c64-0000-7000-8000-000000000011",
+          "status": "proposed"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 22,
+      "time": "2026-12-19T10:22:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000022",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "documents.moved",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "kind": "decision",
+          "to": "repository",
+          "documents": {
+            "019b2c64-0000-7000-8000-000000000011": {
+              "hash": "sha256:edcfd4d57f7c80cf7648f11f05403fbc0b2a4c5e36a04686d94b4cda08d545b3"
+            }
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 23,
+      "time": "2026-12-19T10:23:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000023",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000011",
+        "type": "document.read",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "content": {
+            "fields": {
+              "title": "Round fees",
+              "anchors": [
+                {
+                  "path": "src/billing"
+                }
+              ]
+            },
+            "body": "## Decision\n\nFees round half up.\n"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 24,
+      "time": "2026-12-19T10:24:00.000Z",
+      "verdict": "rejected",
+      "code": "document-in-repository",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000024",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000011",
+        "type": "document.updated",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "set": {
+            "title": "Other"
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 25,
+      "time": "2026-12-19T10:25:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c71-0000-7000-8000-050000000025",
+        "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000011",
+        "type": "document.reviewed",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
+        "payload": {
+          "hash": "sha256:b1707fba51f4a082d0b507b1cd7b1cc7f200c17a15d68cddf13387814ec84721",
+          "decision": "approved"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lH"
+          }
+        }
+      }
+    }
+  ],
+  "tickets": {
+    "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01": {
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "stage": "submitted",
+      "number": 1,
+      "profile": "bugfix",
+      "fields": {
+        "title": "Order storage"
+      },
+      "links": [],
+      "time": [],
+      "context": [],
+      "steps": {},
+      "variants": {}
+    }
+  },
+  "documents": {
+    "019b2c64-0000-7000-8000-000000000011": {
+      "document": "019b2c64-0000-7000-8000-000000000011",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "kind": "decision",
+      "stage": "submitted",
+      "number": 1,
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "status": "proposed",
+      "storage": "repository",
+      "content": {
+        "fields": {
+          "title": "Round fees",
+          "anchors": [
+            {
+              "path": "src/billing"
+            }
+          ]
+        },
+        "links": {},
+        "body": "## Decision\n\nFees round half up.\n"
+      },
+      "links": [],
+      "approvals": {
+        "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13": {
+          "decision": "approved",
+          "hash": "sha256:b1707fba51f4a082d0b507b1cd7b1cc7f200c17a15d68cddf13387814ec84721"
+        }
+      }
+    }
+  },
+  "threads": {
+    "019b2c90-0000-7000-8000-000000000101": {
+      "thread": "019b2c90-0000-7000-8000-000000000101",
+      "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01/change/019b2c66-0000-7000-8000-000000000011",
+      "quote": "(amount + 50) / 100",
+      "blocking": false,
+      "status": "open",
+      "texts": [
+        {
+          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+          "text": "Does half up match the bank?"
+        }
+      ]
+    },
+    "019b2c90-0000-7000-8000-000000000102": {
+      "thread": "019b2c90-0000-7000-8000-000000000102",
+      "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/ticket/019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "code": "src/billing/fee.rs",
+      "blocking": false,
+      "status": "open",
+      "texts": [
+        {
+          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+          "text": "This file needs a test."
+        }
+      ]
+    }
+  },
+  "changes": {
+    "019b2c66-0000-7000-8000-000000000010": {
+      "change": "019b2c66-0000-7000-8000-000000000010",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "step": "implementation",
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "agent": {
+        "product": "Claude Code",
+        "model": "claude-opus-5-5"
+      },
+      "files": [
+        {
+          "path": "src/billing/fee.rs",
+          "from": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "to": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+          "pieces": [
+            {
+              "before": "    amount / 100\n",
+              "after": "    amount.div_ceil(100)\n",
+              "above": "fn fee(amount: u64) -> u64 {\n",
+              "below": "}\n"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "session": "019b2c66-0000-7000-8000-000000000001"
+        }
+      ],
+      "reason": {
+        "text": "Integer division drops cents."
+      },
+      "added": [
+        {
+          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d14",
+          "text": "The bank's fee table requires it."
+        }
+      ]
+    },
+    "019b2c66-0000-7000-8000-000000000011": {
+      "change": "019b2c66-0000-7000-8000-000000000011",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "files": [
+        {
+          "path": "src/billing/fee.rs",
+          "from": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+          "to": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+          "pieces": [
+            {
+              "before": "    amount.div_ceil(100)\n",
+              "after": "    (amount + 50) / 100\n",
+              "above": "fn fee(amount: u64) -> u64 {\n",
+              "below": "}\n"
+            }
+          ]
+        },
+        {
+          "path": "assets/fee-table.png",
+          "to": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+        },
+        {
+          "path": "src/billing/old.rs",
+          "from": "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+        }
+      ],
+      "overwrites": ["019b2c66-0000-7000-8000-000000000010"],
+      "sources": [
+        {
+          "code": "src/billing/fee.rs",
+          "hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+          "quote": "amount.div_ceil(100)"
+        }
+      ],
+      "reason": {
+        "text": "Round half up, as the fee table says.",
+        "replaces": ["019b2c66-0000-7000-8000-000000000010"]
+      },
+      "added": [
+        {
+          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
+          "text": "Refunds keep rounding up.",
+          "adds-to": ["019b2c66-0000-7000-8000-000000000010"],
+          "sources": [
+            {
+              "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
+            }
+          ]
+        }
+      ]
+    },
+    "019b2c66-0000-7000-8000-000000000012": {
+      "change": "019b2c66-0000-7000-8000-000000000012",
+      "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "step": "review",
+      "added": []
+    }
+  }
+}

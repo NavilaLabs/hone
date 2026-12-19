@@ -22,6 +22,12 @@
     "quote": {
       "$ref": "../common.schema.json#/$defs/Text"
     },
+    "code": {
+      "$ref": "../common.schema.json#/$defs/RepositoryPath"
+    },
+    "repository": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
     "kind": {
       "$ref": "../common.schema.json#/$defs/Name"
     },

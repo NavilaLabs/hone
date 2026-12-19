@@ -645,7 +645,8 @@
           "select",
           "variants",
           "fields",
-          "template"
+          "template",
+          "change"
         ]
       },
       "additionalProperties": {

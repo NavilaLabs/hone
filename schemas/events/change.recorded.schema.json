@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/change.recorded.schema.json",
+  "title": "Payload of change.recorded",
+  "description": "Records the content of a change: the files it changed, anchored by content, and optionally its reason (spec/changes.md).",
+  "type": "object",
+  "required": ["files"],
+  "properties": {
+    "files": {
+      "description": "The files the change changed, each once.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/File"
+      }
+    },
+    "overwrites": {
+      "description": "The earlier changes whose text this change overwrote, as the recording client found them.",
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      }
+    },
+    "reason": {
+      "description": "The written reason, given with the change.",
+      "$ref": "../common.schema.json#/$defs/Text"
+    },
+    "replaces": {
+      "description": "Earlier changes of `overwrites` whose reasons the reason replaces.",
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      }
+    },
+    "adds-to": {
+      "description": "Earlier changes of `overwrites` whose reasons the reason adds to.",
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      }
+    },
+    "sources": {
+      "$ref": "../common.schema.json#/$defs/Sources"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "dependentRequired": {
+    "replaces": ["reason"],
+    "adds-to": ["reason"]
+  },
+  "$defs": {
+    "File": {
+      "description": "A changed file: its content hash before and after the change, absent where the file did not exist, and the pieces of text changed.",
+      "type": "object",
+      "required": ["path"],
+      "anyOf": [
+        {
+          "required": ["from"]
+        },
+        {
+          "required": ["to"]
+        }
+      ],
+      "properties": {
+        "path": {
+          "$ref": "../common.schema.json#/$defs/RepositoryPath"
+        },
+        "repository": {
+          "$ref": "../common.schema.json#/$defs/Name"
+        },
+        "from": {
+          "description": "The SHA-256 of the file's bytes before the change; absent for a file the change created.",
+          "$ref": "../common.schema.json#/$defs/Hash"
+        },
+        "to": {
+          "description": "The SHA-256 of the file's bytes after the change; absent for a file the change removed.",
+          "$ref": "../common.schema.json#/$defs/Hash"
+        },
+        "pieces": {
+          "description": "The pieces of text changed, for a text file.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Piece"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "Piece": {
+      "description": "A piece of text changed, anchored by content: the text before and after, and unchanged lines above and below it.",
+      "type": "object",
+      "required": ["before", "after"],
+      "properties": {
+        "before": {
+          "description": "The text before the change; empty where text was inserted.",
+          "type": "string"
+        },
+        "after": {
+          "description": "The text after the change; empty where text was removed.",
+          "type": "string"
+        },
+        "above": {
+          "description": "Unchanged lines directly above the piece.",
+          "type": "string"
+        },
+        "below": {
+          "description": "Unchanged lines directly below the piece.",
+          "type": "string"
+        }
+      },
+      "not": {
+        "properties": {
+          "before": {
+            "const": ""
+          },
+          "after": {
+            "const": ""
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    }
+  }
+}
