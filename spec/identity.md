@@ -64,7 +64,7 @@ This chapter defines who acts: accounts, their SSH keys, devices and their certi
     - a statement that a step is done,
     - changing roles, role assignments, members, or groups,
     - changing a layer's configuration,
-    - deleting a scope, and moving a ticket to another project,
+    - deleting a scope, moving a layer or project, and moving a ticket to another project,
     - creating, deactivating, or reactivating an account, registering or revoking a key, requesting, certifying, or revoking a device, and changing the authority key.
 
     Each chapter marks the event types that are of weight.

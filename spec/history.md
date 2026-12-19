@@ -85,7 +85,9 @@ Everything that happens in hone is an event. This chapter defines the envelope o
 
 ## Moving scopes
 
-22. Moving a ticket to another project ([tickets](tickets.md)) moves the events of its scope and of every scope below it, such as its sessions and changes, and of the scopes of the questions that arose in it, to scopes of the target project. From the position at which the move completes, the store MUST deliver these events to the readers of the target scope and MUST remove them at the old place as rule 20 removes a deleted scope. An event is not rewritten by moving: its `scope` member still names the old scope, and its signatures stay valid. A node judges an event that names the old scope of a moved scope as an event of the new scope. A node that cannot read the old project MUST NOT judge the moved events again; it takes their verdicts from the store, as from a checkpoint (rule 21).
+22. Moving a layer or project ([tenancy](tenancy.md), rule 8) moves no event. From the position at which the move completes, the path of the moved layer and of everything below it holds the new parent's path: the store MUST deliver the scopes of that path to their readers and MUST stop delivering the scopes of the old path that are not on the new one.
+
+    Moving a ticket to another project ([tickets](tickets.md)) moves the events of its scope and of every scope below it, such as its sessions and changes, and of the scopes of the questions that arose in it, to scopes of the target project. From the position at which the move completes, the store MUST deliver these events to the readers of the target scope and MUST remove them at the old place as rule 20 removes a deleted scope. An event is not rewritten by moving: its `scope` member still names the old scope, and its signatures stay valid. A node judges an event that names the old scope of a moved scope as an event of the new scope. A node that cannot read the old project MUST NOT judge the moved events again; it takes their verdicts from the store, as from a checkpoint (rule 21).
 
 ## Protocol version
 
