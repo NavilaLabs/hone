@@ -40,8 +40,6 @@ An implementation claims one level and proves it with the test cases of that lev
 | [Agents](agents.md)                     | Sessions, their parts and references, the full conversation, agent documents     | 13      | Written |
 | [Changes](changes.md)                   | Changes, anchors by content, reasons, marks, code as a source                    | 14      | Written |
 
-The chapter `replication.md` still describes the previous design (tag `design-1`) and is removed as the chapters above replace it.
-
 ## License
 
 This specification is dedicated to the public domain under CC0 1.0 Universal ([LICENSE-CC0](../LICENSE-CC0)).
