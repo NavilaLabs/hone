@@ -1,39 +1,41 @@
 ---
 name: hone-step
-description: Run one step of hone's concept Section 16 (for example "step 9: replication") from design to commits. Use when a task or handover names a step of Section 16, or asks to decide and build a part of the protocol.
+description: Run one step of the concept's Section 16, or decide and specify a part of the protocol or product, from reading to approved commits. Use when a task or handover names a step of Section 16 or asks to design or build a part of hone.
 ---
 
 # hone step
 
-A step turns open parts of `docs/protocol-concept.md` into decided text and working code. The rules in `CLAUDE.md` apply throughout; this skill gives the order.
+A step turns an open part of hone into decided text and working code. The rules in `CLAUDE.md` apply throughout; this skill gives the order. Nothing is committed before the user approves it.
 
 ## 1. Read
 
-Read the concept sections the step touches, the related Section 15 questions, and the code paths involved. Done when you can name, for the step, every data format, command, and error it adds.
+Read the concept sections and specification chapters the step touches, the decisions in `.scratch/comparison.md`, and the code involved. Done when you can name every format, rule, and error the step adds or changes, and every rule that is still open.
 
-## 2. Smoke-test dependencies
+For each rule, check that every node that judges it can read what it needs (`spec/history.md`, rule 16). A rule only some nodes can check is an open question, not a detail.
 
-For every new dependency or runtime behaviour the step relies on, write a tiny program in the scratchpad and run it through the real binary: errors, limits, timeouts, what happens inside a tokio runtime, what leaks to stdout. Done when every behaviour the design will assume has been observed, not read.
+## 2. Try out dependencies
 
-## 3. Grill
+For every new dependency or runtime behaviour the step relies on, write a tiny program in the scratchpad and run it: errors, limits, behaviour inside a tokio runtime. Done when every behaviour the design assumes was observed, not read.
 
-List every rule the concept leaves open, including small ones (an empty input, a missing file, a torn line, a malformed config). Ask them with AskUserQuestion in rounds of at most four, numbered. Each question:
+## 3. Ask
 
-- names one concrete situation in plain language, as an example ("ticket tk-9f2x4a8m was started with plugin 1.0, now 1.1 lies there"),
-- puts the recommended option first, marked "(Recommended)",
-- says what an existing term was meant for when an option stretches it, and recommends the clean split,
-- points out fields that another field already implies, and recommends dropping them.
+List every open rule, including small ones, and ask with AskUserQuestion in rounds of at most four, numbered. Each question:
 
-When the user answers with a counter-question, answer it honestly with evidence (run a check if needed), then ask again. Done when every listed rule has an answer.
+- names one concrete situation in plain language, as an example,
+- puts the recommended option first, marked "(Recommended)": the cleanest and most powerful design, with its cost named but not deciding,
+- says when an option stretches the meaning of an existing term, and recommends the clean split,
+- points out a field that another field already implies, and recommends dropping it.
 
-## 4. Write the concept
+Answer a counter-question honestly, with evidence, then ask again. If writing reveals a gap later, stop and ask a short follow-up. Done when every listed rule has an answer.
 
-Write the decisions into the concept: the normative sections, Section 12 for tool-level choices, and Section 15 as the next numbered question with a one-paragraph summary. Run Prettier and commit as `docs(concept): …`. Done when the concept answers every rule from step 3.
+## 4. Show the design
+
+Show the design in chat: interfaces, formats, what is deleted, and the order of commits, each of which builds. Wait for approval before writing Rust.
 
 ## 5. Build
 
-Implement in `hone-core` behind a narrow interface, then the thin adapters in `hone-cli` and `hone-mcp`. Write the test cases as `spec/conformance.md` prescribes. Whenever building reveals a rule the concept does not state, note it for the report rather than deciding it silently; ask if it changes behaviour others rely on. Done when the four checks of `CLAUDE.md` pass and every negative and positive case behaves as `CLAUDE.md` "Tests and fixtures" requires.
+Change the concept, then the specification, schemas, and test cases as `spec/conformance.md` prescribes, then the code. Note every rule you decide on the way; ask when it changes behaviour others rely on. Done when the checks of `CLAUDE.md` pass and every test case behaves as its section "Tests and fixtures" requires.
 
-## 6. Commit and report
+## 6. Report, then commit
 
-Split into feat, test, and docs commits, each passing on its own; mark the step as done in Section 16 in the docs commit. Report to the user: the commits, what the tests cover, and every rule you decided while building, numbered, for confirmation. Then offer a handover with the skill `handover`.
+Report before committing: the planned commits, what the tests cover and what they do not, every change to committed files, and every rule decided while building, numbered. Record the decisions in `.scratch/comparison.md`. Commit only after an explicit yes, split as `CLAUDE.md` says, each commit passing on its own. Then offer a handover with the skill `handover`.
