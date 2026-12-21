@@ -4,11 +4,11 @@ use std::io::{ErrorKind, Read, Write};
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
+use hone_protocol::canonical_json;
 use regex::Regex;
 use serde::Serialize;
 use serde_json::Value;
 
-use crate::canonical;
 use crate::event;
 use crate::manifest;
 
@@ -613,7 +613,7 @@ pub(crate) fn parse_line(raw: &[u8]) -> Option<Value> {
 }
 
 pub(crate) fn line_problem(event: &Value, line: &str) -> Option<String> {
-    if canonical::to_canonical(event) != line {
+    if canonical_json(event) != line {
         return Some("the line is not in the canonical form of RFC 8785".to_owned());
     }
     event::schema_violations(event)

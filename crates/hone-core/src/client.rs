@@ -3,9 +3,9 @@ use std::future::Future;
 use std::path::Path;
 use std::time::Duration;
 
+use hone_protocol::canonical_json;
 use serde_json::Value;
 
-use crate::canonical;
 use crate::log::{self, Cursor};
 use crate::process::ProcessError;
 use crate::replication::{self, Origin, SyncCode, SyncReport};
@@ -213,7 +213,7 @@ impl<'a> Session<'a> {
             .after(&Cursor::from([(own.to_owned(), own_end)]))
             .iter()
             .filter(|event| event["device"] == own)
-            .map(canonical::to_canonical)
+            .map(canonical_json)
             .collect();
         let url = format!("{}/events", self.base);
         let mut stored = own_end;

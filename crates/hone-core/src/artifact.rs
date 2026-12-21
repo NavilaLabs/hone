@@ -1,7 +1,6 @@
+use hone_protocol::{Hash, canonical_json, parse_yaml};
 use serde_json::{Map, Value, json};
 use unicode_normalization::UnicodeNormalization;
-
-use crate::{canonical, yaml};
 
 #[derive(Debug, Clone)]
 pub(crate) struct Content {
@@ -14,7 +13,7 @@ impl Content {
         let mut meta = self.data.clone();
         meta.remove("review");
         let document = json!({ "meta": meta, "body": normalize_body(&self.body) });
-        canonical::sha256(canonical::to_canonical(&document).as_bytes())
+        Hash::of(canonical_json(&document).as_bytes()).to_string()
     }
 }
 
@@ -32,18 +31,9 @@ pub(crate) fn parse(path: &str, bytes: &[u8]) -> Result<Content, Vec<String>> {
     } else {
         (text, String::new())
     };
-    let lines_before_front_matter = usize::from(markdown);
-    let value = yaml::parse_str(&front).map_err(|violations| {
-        violations
-            .into_iter()
-            .map(|mut violation| {
-                if violation.line > 0 {
-                    violation.line += lines_before_front_matter;
-                }
-                violation.to_string()
-            })
-            .collect::<Vec<_>>()
-    })?;
+    // The added line stands for the opening `---`, so violations name the lines of the file.
+    let value = parse_yaml(format!("{}{front}", if markdown { "\n" } else { "" }).as_bytes())
+        .map_err(|error| error.violations)?;
     match value {
         Value::Object(data) => Ok(Content { data, body }),
         _ => Err(vec!["the data model must be a map".into()]),

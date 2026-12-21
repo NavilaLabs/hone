@@ -27,7 +27,7 @@ static NUMBER_LIKE: LazyLock<Regex> = LazyLock::new(|| {
 static PLAIN_INTEGER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^-?(?:0|[1-9][0-9]*)$").expect("valid regex"));
 
-/// A document that violates the strict YAML profile (concept Section 5).
+/// A document that violates the strict YAML profile (`spec/data.md`).
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 pub struct YamlProfileError {
     /// The violations, each with its line where known, never empty.
@@ -42,13 +42,24 @@ impl std::fmt::Display for YamlProfileError {
 
 impl std::error::Error for YamlProfileError {}
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct ProfileViolation {
-    pub(crate) line: usize,
-    pub(crate) message: String,
+/// Parses one YAML document in the strict YAML profile into the JSON data model.
+///
+/// # Errors
+///
+/// Returns every violation of the profile that was found.
+pub fn parse_yaml(bytes: &[u8]) -> Result<Value, YamlProfileError> {
+    parse(bytes).map_err(|violations| YamlProfileError {
+        violations: violations.iter().map(ToString::to_string).collect(),
+    })
 }
 
-impl std::fmt::Display for ProfileViolation {
+#[derive(Debug)]
+struct Violation {
+    line: usize,
+    message: String,
+}
+
+impl std::fmt::Display for Violation {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         if self.line == 0 {
             formatter.write_str(&self.message)
@@ -58,7 +69,7 @@ impl std::fmt::Display for ProfileViolation {
     }
 }
 
-pub(crate) fn parse(bytes: &[u8]) -> Result<Value, Vec<ProfileViolation>> {
+fn parse(bytes: &[u8]) -> Result<Value, Vec<Violation>> {
     if bytes.starts_with(b"\xef\xbb\xbf") {
         return Err(vec![violation(0, "BOM not allowed")]);
     }
@@ -67,7 +78,7 @@ pub(crate) fn parse(bytes: &[u8]) -> Result<Value, Vec<ProfileViolation>> {
     parse_str(text)
 }
 
-pub(crate) fn parse_str(text: &str) -> Result<Value, Vec<ProfileViolation>> {
+fn parse_str(text: &str) -> Result<Value, Vec<Violation>> {
     let mut builder = Builder::default();
     builder.check_directives(text);
     for result in Parser::new_from_str(text) {
@@ -89,8 +100,8 @@ pub(crate) fn parse_str(text: &str) -> Result<Value, Vec<ProfileViolation>> {
     builder.finish()
 }
 
-fn violation(line: usize, message: impl Into<String>) -> ProfileViolation {
-    ProfileViolation {
+fn violation(line: usize, message: impl Into<String>) -> Violation {
+    Violation {
         line,
         message: message.into(),
     }
@@ -110,7 +121,7 @@ struct Builder {
     stack: Vec<Frame>,
     documents: usize,
     root: Option<Value>,
-    violations: Vec<ProfileViolation>,
+    violations: Vec<Violation>,
 }
 
 impl Builder {
@@ -253,7 +264,7 @@ impl Builder {
         }
     }
 
-    fn finish(mut self) -> Result<Value, Vec<ProfileViolation>> {
+    fn finish(mut self) -> Result<Value, Vec<Violation>> {
         if self.violations.is_empty() && self.root.is_none() {
             self.violations.push(violation(0, "empty document"));
         }

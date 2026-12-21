@@ -1,0 +1,21 @@
+[package]
+name = "hone-protocol"
+description = "The data of the hone protocol: canonical form, YAML profile, IDs, scopes, and events."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+getrandom.workspace = true
+jsonschema.workspace = true
+regex.workspace = true
+ryu-js.workspace = true
+saphyr-parser.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

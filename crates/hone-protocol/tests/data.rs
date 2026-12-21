@@ -4,9 +4,10 @@
 
 use std::path::{Path, PathBuf};
 
-use hone_core::{canonical_json, parse_yaml};
-use jsonschema::Registry;
-use serde_json::{Value, json};
+use hone_protocol::{
+    Hash, Id, Malformed, Scope, Time, canonical_json, check_schema, parse_json, parse_yaml,
+};
+use serde_json::Value;
 
 fn tests() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas/tests")
@@ -75,7 +76,7 @@ fn invalid_yaml_violates_the_profile() {
 #[test]
 fn canonical_form_matches_byte_for_byte() {
     for case in files(&tests().join("canonical"), "json") {
-        let value: Value = serde_json::from_slice(&read(&case)).expect("input is JSON");
+        let value = parse_json(&read(&case)).expect("input is data");
         let expected = read(&case.with_extension("canonical"));
         assert_eq!(
             canonical_json(&value).as_bytes(),
@@ -91,12 +92,6 @@ fn common_values_follow_their_definitions() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../schemas");
     let common: Value = serde_json::from_slice(&read(&root.join("common.schema.json")))
         .expect("common.schema.json is JSON");
-    let id = common["$id"].as_str().expect("$id").to_owned();
-    let registry = Registry::new()
-        .add(&id, &common)
-        .expect("valid resource")
-        .prepare()
-        .expect("registry resolves");
     let cases: Value = serde_json::from_slice(&read(&tests().join("common/values.json")))
         .expect("values.json is JSON");
     let definitions = common["$defs"].as_object().expect("$defs");
@@ -107,16 +102,43 @@ fn common_values_follow_their_definitions() {
         "every definition has values"
     );
     for (name, values) in cases {
-        let validator = jsonschema::draft202012::options()
-            .with_registry(&registry)
-            .should_validate_formats(true)
-            .build(&json!({ "$ref": format!("{id}#/$defs/{name}") }))
-            .expect("valid schema");
+        let accepts =
+            |value| check_schema(&format!("common.schema.json#/$defs/{name}"), value).is_ok();
         for value in values["valid"].as_array().expect("valid") {
-            assert!(validator.is_valid(value), "{name}: {value} is rejected");
+            assert!(accepts(value), "{name}: {value} is rejected");
         }
         for value in values["invalid"].as_array().expect("invalid") {
-            assert!(!validator.is_valid(value), "{name}: {value} is accepted");
+            assert!(!accepts(value), "{name}: {value} is accepted");
         }
     }
+}
+
+/// The types of the crate accept the same texts as the definitions they stand for, and write
+/// them back unchanged.
+#[test]
+fn types_agree_with_the_definitions() {
+    fn agrees<T>(cases: &Value, name: &str)
+    where
+        T: std::str::FromStr<Err = Malformed> + ToString,
+    {
+        let texts = |list: &str| {
+            let values = cases[name][list].as_array().expect(list);
+            values.iter().filter_map(Value::as_str).collect::<Vec<_>>()
+        };
+        let (valid, invalid) = (texts("valid"), texts("invalid"));
+        assert!(!valid.is_empty() && !invalid.is_empty(), "{name}: texts");
+        for text in valid {
+            let read: T = text.parse().unwrap_or_else(|error| panic!("{error}"));
+            assert_eq!(read.to_string(), text, "{name}");
+        }
+        for text in invalid {
+            assert!(text.parse::<T>().is_err(), "{name}: {text} is accepted");
+        }
+    }
+    let cases: Value = serde_json::from_slice(&read(&tests().join("common/values.json")))
+        .expect("values.json is JSON");
+    agrees::<Hash>(&cases, "Hash");
+    agrees::<Id>(&cases, "Id");
+    agrees::<Scope>(&cases, "Scope");
+    agrees::<Time>(&cases, "Time");
 }

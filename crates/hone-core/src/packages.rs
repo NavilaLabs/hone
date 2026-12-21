@@ -1,10 +1,10 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
+use hone_protocol::{Hash, canonical_json};
 use serde_json::{Map, Value};
 use unicode_normalization::UnicodeNormalization;
 
-use crate::canonical::{sha256, to_canonical};
 use crate::error::{Category, Origin, Problem, file_problem};
 use crate::manifest::{Lock, Reference, read_package_config};
 use crate::source::PackageSource;
@@ -123,7 +123,7 @@ impl Walk<'_> {
 fn package_hash(root: &Path) -> std::io::Result<String> {
     let mut files = Map::new();
     collect_files(root, "", &mut files)?;
-    Ok(sha256(to_canonical(&Value::Object(files)).as_bytes()))
+    Ok(Hash::of(canonical_json(&Value::Object(files)).as_bytes()).to_string())
 }
 
 fn collect_files(
@@ -147,7 +147,10 @@ fn collect_files(
         if path.is_dir() {
             collect_files(&path, &relative, files)?;
         } else {
-            files.insert(relative, Value::String(sha256(&std::fs::read(&path)?)));
+            files.insert(
+                relative,
+                Value::String(Hash::of(&std::fs::read(&path)?).to_string()),
+            );
         }
     }
     Ok(())

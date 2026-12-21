@@ -1,6 +1,7 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
+use hone_protocol::parse_yaml;
 use serde::Serialize;
 use serde_json::Value;
 
@@ -100,15 +101,7 @@ impl Contexts {
         let malformed = |message: String| ProcessError::Invalid {
             message: format!("{}: {message}", path.display()),
         };
-        let document = crate::yaml::parse(&bytes).map_err(|violations| {
-            malformed(
-                violations
-                    .iter()
-                    .map(ToString::to_string)
-                    .collect::<Vec<_>>()
-                    .join("; "),
-            )
-        })?;
+        let document = parse_yaml(&bytes).map_err(|error| malformed(error.to_string()))?;
         let Value::Object(document) = document else {
             return Err(malformed("the file must be a map".into()));
         };

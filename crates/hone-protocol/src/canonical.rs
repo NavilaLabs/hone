@@ -2,21 +2,12 @@ use std::cmp::Ordering;
 use std::fmt::Write as _;
 
 use serde_json::Value;
-use sha2::{Digest, Sha256};
 
-pub(crate) fn to_canonical(value: &Value) -> String {
+/// Serializes data in its canonical form, the JSON Canonicalization Scheme of RFC 8785.
+#[must_use]
+pub fn canonical_json(value: &Value) -> String {
     let mut out = String::new();
     write_value(&mut out, value);
-    out
-}
-
-pub(crate) fn sha256(bytes: &[u8]) -> String {
-    let digest = Sha256::digest(bytes);
-    let mut out = String::with_capacity(71);
-    out.push_str("sha256:");
-    for byte in digest {
-        write!(out, "{byte:02x}").expect("writing to a String never fails");
-    }
     out
 }
 
@@ -88,7 +79,7 @@ fn write_string(out: &mut String, text: &str) {
 mod tests {
     use serde_json::json;
 
-    use super::{sha256, to_canonical};
+    use super::canonical_json;
 
     #[test]
     fn sorts_keys_by_utf16_code_units() {
@@ -96,7 +87,7 @@ mod tests {
         let value =
             json!({"\u{fb33}": 1, "\u{1f600}": 2, "\r": 3, "1": 4, "\u{80}": 5, "a": 6, "ö": 7});
         assert_eq!(
-            to_canonical(&value),
+            canonical_json(&value),
             "{\"\\r\":3,\"1\":4,\"a\":6,\"\u{80}\":5,\"ö\":7,\"\u{1f600}\":2,\"\u{fb33}\":1}"
         );
     }
@@ -105,7 +96,7 @@ mod tests {
     fn escapes_like_ecmascript() {
         let value = json!("\u{0}\u{8}\t\n\u{b}\u{c}\r\u{1f}\"\\/\u{7f}\u{2028}é");
         assert_eq!(
-            to_canonical(&value),
+            canonical_json(&value),
             "\"\\u0000\\b\\t\\n\\u000b\\f\\r\\u001f\\\"\\\\/\u{7f}\u{2028}é\""
         );
     }
@@ -117,7 +108,7 @@ mod tests {
         )
         .expect("valid JSON");
         assert_eq!(
-            to_canonical(&value),
+            canonical_json(&value),
             "[0,0,1,-1,9007199254740991,1.5,0.000001,1e-7,1e+21,123456789012345680000,4.5e-10,1]"
         );
     }
@@ -126,16 +117,8 @@ mod tests {
     fn nests_without_whitespace() {
         let value = json!({"b": [true, false, null, {"d": "e", "c": []}], "a": {}});
         assert_eq!(
-            to_canonical(&value),
+            canonical_json(&value),
             r#"{"a":{},"b":[true,false,null,{"c":[],"d":"e"}]}"#
-        );
-    }
-
-    #[test]
-    fn hashes_with_prefix() {
-        assert_eq!(
-            sha256(b""),
-            "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         );
     }
 }

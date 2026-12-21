@@ -1,9 +1,9 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
+use hone_protocol::Hash;
 use serde_json::{Map, Value, json};
 
-use crate::canonical::sha256;
 use crate::error::{Category, Origin, Problem, file_problem, pointer_problem};
 use crate::manifest::Lock;
 use crate::pointer::Pointer;
@@ -50,7 +50,7 @@ pub(crate) fn complete_plugins(
 
         let wasm = format!("plugins/{name}.wasm");
         let hash = match std::fs::read(hone.join(&wasm)) {
-            Ok(bytes) => sha256(&bytes),
+            Ok(bytes) => Hash::of(&bytes).to_string(),
             Err(_) => {
                 problems.push(file_problem(
                     Category::PluginHash,

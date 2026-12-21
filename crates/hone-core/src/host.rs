@@ -5,10 +5,10 @@ use std::sync::LazyLock;
 use std::time::Duration;
 
 use extism::{CompiledPlugin, Manifest, Plugin, PluginBuilder, Wasm};
+use hone_protocol::Hash;
 use jsonschema::{Registry, Validator};
 use serde_json::{Map, Value};
 
-use crate::canonical::sha256;
 use crate::complete::unapproved_capabilities;
 use crate::exec;
 use crate::finding::{Code, Finding, Level};
@@ -200,7 +200,7 @@ impl<'a> Host<'a> {
         let mismatch = |message: String| Finding::error(Code::PluginHash, message).at_path(wasm);
         let bytes = std::fs::read(self.project_root.join(wasm))
             .map_err(|error| mismatch(format!("`{name}` cannot be read: {error}")))?;
-        let actual = sha256(&bytes);
+        let actual = Hash::of(&bytes).to_string();
         if actual != hash {
             return Err(mismatch(format!(
                 "`{name}` has the hash {actual}, the configuration names {hash}"

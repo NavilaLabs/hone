@@ -1591,13 +1591,12 @@ version = "0.1.0"
 dependencies = [
  "extism",
  "getrandom 0.4.3",
+ "hone-protocol",
  "jsonschema",
  "libc",
  "regex",
  "reqwest",
  "rustix",
- "ryu-js",
- "saphyr-parser",
  "serde",
  "serde_json",
  "sha2 0.11.1",
@@ -1614,6 +1613,20 @@ dependencies = [
  "serde",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "hone-protocol"
+version = "0.1.0"
+dependencies = [
+ "getrandom 0.4.3",
+ "jsonschema",
+ "regex",
+ "ryu-js",
+ "saphyr-parser",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
 ]
 
 [[package]]

@@ -4,11 +4,11 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Component, Path};
 
+use hone_protocol::canonical_json;
 use serde_json::{Value, json};
 
 use super::{Scope, TicketCall, id_list};
 use crate::anchor;
-use crate::canonical;
 use crate::finding::{Code, Finding};
 use crate::host::LanguageCall;
 use crate::log;
@@ -452,7 +452,7 @@ fn project(entry: &Value) -> Option<(String, String)> {
             }
         }
     }
-    Some((symbol, canonical::to_canonical(&Value::Object(entry))))
+    Some((symbol, canonical_json(&Value::Object(entry))))
 }
 
 fn difference(checked: &Api, base: &Api) -> String {

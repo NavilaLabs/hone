@@ -2,10 +2,10 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::io::{ErrorKind, Read, Write};
 use std::path::{Path, PathBuf};
 
+use hone_protocol::canonical_json;
 use serde::Serialize;
 use serde_json::Value;
 
-use crate::canonical;
 use crate::log::{self, Log};
 use crate::manifest;
 
@@ -282,11 +282,11 @@ pub(crate) fn pull(
         for event in chain {
             let id = event["id"].as_str().unwrap_or_default();
             let seq = event["seq"].as_u64().unwrap_or_default();
-            let line = canonical::to_canonical(event);
+            let line = canonical_json(event);
             let (path, line_number) = origin.locate(remote_log, id);
             let held = slots.get(&(device, seq));
             let conflict = match held {
-                Some(held) if canonical::to_canonical(held) == line => continue,
+                Some(held) if canonical_json(held) == line => continue,
                 Some(held) if held["id"] == id => Some((
                     SyncCode::IdConflict,
                     format!("the local event `{id}` has other content"),

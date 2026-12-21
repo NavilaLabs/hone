@@ -4,10 +4,10 @@ use std::fs::File;
 use std::future::Future;
 use std::path::{Path, PathBuf};
 
+use hone_protocol::{canonical_json, parse_yaml};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 
-use crate::canonical;
 use crate::check::load_ticket;
 use crate::client::{self, Server, Session};
 use crate::condense;
@@ -782,17 +782,8 @@ impl ProcessStore {
                 let bytes = std::fs::read(path).map_err(|error| ProcessError::IoError {
                     message: format!("{}: {error}", path.display()),
                 })?;
-                let value = crate::yaml::parse(&bytes).map_err(|violations| {
-                    invalid(format!(
-                        "{}: {}",
-                        path.display(),
-                        violations
-                            .iter()
-                            .map(ToString::to_string)
-                            .collect::<Vec<_>>()
-                            .join("; ")
-                    ))
-                })?;
+                let value = parse_yaml(&bytes)
+                    .map_err(|error| invalid(format!("{}: {error}", path.display())))?;
                 Some(condense::summary(&value).map_err(invalid)?)
             }
         };
@@ -906,7 +897,7 @@ impl ProcessStore {
             &self.directory.join("log"),
             &device,
             &mut open,
-            &[canonical::to_canonical(&event)],
+            &[canonical_json(&event)],
         )
         .map_err(|error| self.io(&error))?;
         let thread = thread.or_else(|| (kind == THREAD_OPENED).then(|| event::thread_of(&id)));

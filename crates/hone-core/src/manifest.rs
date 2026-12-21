@@ -2,11 +2,11 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 use std::sync::LazyLock;
 
+use hone_protocol::parse_yaml;
 use regex::Regex;
 use serde_json::{Map, Value};
 
 use crate::error::{Category, Origin, Problem, file_problem};
-use crate::yaml;
 
 static PACKAGE_NAME: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*(/[a-z][a-z0-9]*(-[a-z0-9]+)*)*$")
@@ -387,14 +387,13 @@ fn read_map(
     }
     let bytes = std::fs::read(&path)
         .map_err(|error| vec![manifest(origin, file, format!("cannot be read: {error}"))])?;
-    match yaml::parse(&bytes) {
+    match parse_yaml(&bytes) {
         Ok(Value::Object(map)) => Ok(Some(map)),
         Ok(_) => Err(vec![manifest(origin, file, "must be a map")]),
-        Err(violations) => Err(violations
+        Err(error) => Err(error
+            .violations
             .into_iter()
-            .map(|violation| {
-                file_problem(Category::YamlProfile, origin, file, violation.to_string())
-            })
+            .map(|violation| file_problem(Category::YamlProfile, origin, file, violation))
             .collect()),
     }
 }

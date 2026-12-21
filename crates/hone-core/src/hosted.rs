@@ -1,10 +1,10 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
+use hone_protocol::canonical_json;
 use serde::Serialize;
 use serde_json::Value;
 
-use crate::canonical;
 use crate::log::{self, Cursor, Log};
 use crate::manifest;
 use crate::process::ProcessError;
@@ -96,7 +96,7 @@ impl HostedStore {
             .load()?
             .after(cursor)
             .iter()
-            .map(canonical::to_canonical)
+            .map(canonical_json)
             .collect())
     }
 
@@ -153,7 +153,7 @@ impl HostedStore {
             })
             .collect();
         for event in &log.events {
-            let line = canonical::to_canonical(event);
+            let line = canonical_json(event);
             slots.insert(
                 (
                     event["device"].as_str().unwrap_or_default().to_owned(),

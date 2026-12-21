@@ -1,11 +1,11 @@
 use std::collections::BTreeMap;
 use std::path::{Component, Path};
 
+use hone_protocol::parse_yaml;
 use serde_json::{Map, Value};
 
 use crate::error::{Category, Origin, Problem, file_problem};
 use crate::packages::Layer;
-use crate::yaml;
 
 pub(crate) const DEFINITION_DIRECTORIES: [&str; 5] =
     ["kinds", "roles", "steps", "profiles", "plugins"];
@@ -187,10 +187,7 @@ impl Loader<'_> {
         let path = self.layer.root.join(relative);
         let result = std::fs::read(&path)
             .map_err(|error| vec![format!("cannot be read: {error}")])
-            .and_then(|bytes| {
-                yaml::parse(&bytes)
-                    .map_err(|violations| violations.iter().map(ToString::to_string).collect())
-            });
+            .and_then(|bytes| parse_yaml(&bytes).map_err(|error| error.violations));
         match result {
             Ok(value) => Some(value),
             Err(messages) => {

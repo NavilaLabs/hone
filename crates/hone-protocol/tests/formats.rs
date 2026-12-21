@@ -9,7 +9,7 @@
 
 use std::path::{Path, PathBuf};
 
-use jsonschema::Registry;
+use hone_protocol::{Event, check_schema, parse_yaml};
 use serde_json::Value;
 
 fn schemas() -> PathBuf {
@@ -39,7 +39,6 @@ fn names(directory: &Path, suffix: &str) -> Vec<String> {
 
 #[test]
 fn payloads_follow_their_schemas() {
-    let registry = registry();
     let types = names(&schemas().join("events"), ".schema.json");
     assert!(!types.is_empty(), "no payload schemas");
     assert_eq!(
@@ -48,11 +47,7 @@ fn payloads_follow_their_schemas() {
         "every payload schema has test cases, and every test case a schema"
     );
     for event_type in types {
-        let schema = json(&schemas().join(format!("events/{event_type}.schema.json")));
-        let validator = jsonschema::draft202012::options()
-            .with_registry(&registry)
-            .build(&schema)
-            .unwrap_or_else(|error| panic!("{event_type}: {error}"));
+        let validator = definition(format!("events/{event_type}.schema.json"));
         let cases = json(&schemas().join(format!("tests/payloads/{event_type}.json")));
         let valid = cases["valid"].as_array().expect("valid");
         let invalid = cases["invalid"].as_array().expect("invalid");
@@ -75,34 +70,22 @@ fn payloads_follow_their_schemas() {
     }
 }
 
-/// The schemas that other schemas refer to: the common definitions, the envelope, the plugin
-/// formats, the configuration, the payloads, and the states.
-fn registry() -> jsonschema::Registry<'static> {
-    let mut paths: Vec<PathBuf> = ["common", "event", "plugin"]
-        .iter()
-        .map(|name| schemas().join(format!("{name}.schema.json")))
-        .collect();
-    for directory in ["config", "events", "state"] {
-        paths.extend(
-            names(&schemas().join(directory), ".schema.json")
-                .into_iter()
-                .map(|name| schemas().join(format!("{directory}/{name}.schema.json"))),
-        );
+/// A schema of the protocol, by its reference.
+struct Definition(String);
+
+impl Definition {
+    fn is_valid(&self, value: &Value) -> bool {
+        check_schema(&self.0, value).is_ok()
     }
-    let mut registry = Registry::new();
-    for path in paths {
-        let schema = json(&path);
-        let id = schema["$id"].as_str().expect("$id").to_owned();
-        registry = registry.add(id, schema).expect("valid resource");
-    }
-    registry.prepare().expect("registry resolves")
+}
+
+fn definition(reference: impl Into<String>) -> Definition {
+    Definition(reference.into())
 }
 
 #[test]
 fn plugin_values_follow_their_definitions() {
-    let registry = registry();
     let plugin = json(&schemas().join("plugin.schema.json"));
-    let id = plugin["$id"].as_str().expect("$id");
     let cases = json(&schemas().join("tests/plugin/values.json"));
     let cases = cases.as_object().expect("an object of definitions");
     let mut definitions: Vec<&String> =
@@ -112,11 +95,7 @@ fn plugin_values_follow_their_definitions() {
     tested.sort();
     assert_eq!(definitions, tested, "every definition has values");
     for (name, values) in cases {
-        let validator = jsonschema::draft202012::options()
-            .with_registry(&registry)
-            .should_validate_formats(true)
-            .build(&serde_json::json!({ "$ref": format!("{id}#/$defs/{name}") }))
-            .unwrap_or_else(|error| panic!("{name}: {error}"));
+        let validator = definition(format!("plugin.schema.json#/$defs/{name}"));
         let valid = values["valid"].as_array().expect("valid");
         let invalid = values["invalid"].as_array().expect("invalid");
         assert!(
@@ -133,38 +112,21 @@ fn plugin_values_follow_their_definitions() {
 }
 
 /// The code of `spec/history.md`, rule 3, for an event, or `None` for a valid one.
-fn check_event(registry: &jsonschema::Registry<'_>, event: &Value) -> Option<&'static str> {
-    let envelope = jsonschema::draft202012::options()
-        .with_registry(registry)
-        .build(&json(&schemas().join("event.schema.json")))
-        .expect("event.schema.json is valid");
-    if !envelope.is_valid(event) {
-        return Some("invalid-envelope");
-    }
-    let event_type = event["type"].as_str().expect("type is a string");
-    if event_type.starts_with("x-") {
-        return None;
-    }
-    let path = schemas().join(format!("events/{event_type}.schema.json"));
-    if !path.exists() {
-        return Some("type-unknown");
-    }
-    let payload = jsonschema::draft202012::options()
-        .with_registry(registry)
-        .build(&json(&path))
-        .expect("payload schema is valid");
-    (!payload.is_valid(&event["payload"])).then_some("invalid-payload")
+fn check_event(event: &Value) -> Option<&'static str> {
+    Event::from_value(event.clone())
+        .and_then(|event| event.check())
+        .err()
+        .map(|invalid| invalid.code)
 }
 
 #[test]
 fn events_follow_the_envelope_and_their_payload() {
-    let registry = registry();
     let directory = schemas().join("tests/events");
     let valid = names(&directory.join("valid"), ".json");
     assert!(!valid.is_empty(), "no valid events");
     for name in valid {
         let event = json(&directory.join(format!("valid/{name}.json")));
-        assert_eq!(check_event(&registry, &event), None, "{name}");
+        assert_eq!(check_event(&event), None, "{name}");
     }
     let expected = std::fs::read_to_string(directory.join("invalid/expected.txt"))
         .expect("invalid/expected.txt");
@@ -172,7 +134,7 @@ fn events_follow_the_envelope_and_their_payload() {
     for line in expected.lines() {
         let (file, code) = line.split_once(' ').expect("`<file> <code>`");
         let event = json(&directory.join("invalid").join(file));
-        assert_eq!(check_event(&registry, &event), Some(code), "{file}");
+        assert_eq!(check_event(&event), Some(code), "{file}");
         listed.push(file.trim_end_matches(".json").to_owned());
     }
     assert_eq!(
@@ -184,11 +146,7 @@ fn events_follow_the_envelope_and_their_payload() {
 
 /// Checks a list of positioned events with verdicts, as state and rule test cases hold them, and
 /// returns the time of the last one.
-fn check_history<'a>(
-    registry: &jsonschema::Registry<'_>,
-    name: &str,
-    events: &'a Value,
-) -> &'a str {
+fn check_history<'a>(name: &str, events: &'a Value) -> &'a str {
     let mut previous_time = "";
     let mut ids = std::collections::BTreeSet::new();
     for (index, positioned) in events.as_array().expect("events").iter().enumerate() {
@@ -227,7 +185,7 @@ fn check_history<'a>(
             check_done_result(name, result);
         }
         assert_eq!(
-            check_event(registry, &positioned["event"]),
+            check_event(&positioned["event"]),
             None,
             "{name}: event at {}",
             index + 1
@@ -249,7 +207,6 @@ fn check_done_result(name: &str, result: &Value) {
 /// are computed by an implementation, not here.
 #[test]
 fn state_cases_are_well_formed() {
-    let registry = registry();
     let objects = [
         ("accounts", "account"),
         ("layers", "layer"),
@@ -262,12 +219,7 @@ fn state_cases_are_well_formed() {
         ("changes", "change"),
     ]
     .map(|(member, object)| {
-        let state = jsonschema::draft202012::options()
-            .with_registry(&registry)
-            .build(&json(
-                &schemas().join(format!("state/{object}.schema.json")),
-            ))
-            .expect("state schema is valid");
+        let state = definition(format!("state/{object}.schema.json"));
         (member, object, state)
     });
     let cases = names(&schemas().join("tests/state"), ".json");
@@ -275,7 +227,7 @@ fn state_cases_are_well_formed() {
     for name in cases {
         let case = json(&schemas().join(format!("tests/state/{name}.json")));
         assert!(case["description"].is_string(), "{name}: description");
-        check_history(&registry, &name, &case["events"]);
+        check_history(&name, &case["events"]);
         let mut named = 0;
         for (member, object, state) in &objects {
             let Some(expected_states) = case.get(*member) else {
@@ -297,35 +249,30 @@ fn state_cases_are_well_formed() {
 /// and its hash. The hashes themselves are computed by an implementation, not here.
 #[test]
 fn hash_cases_are_well_formed() {
-    let registry = registry();
-    let id = json(&schemas().join("common.schema.json"))["$id"]
-        .as_str()
-        .expect("$id")
-        .to_owned();
-    let content = jsonschema::draft202012::options()
-        .with_registry(&registry)
-        .build(&serde_json::json!({
-            "type": "object",
-            "required": ["fields", "links", "body"],
-            "properties": {
-                "fields": { "$ref": format!("{id}#/$defs/DocumentFields") },
-                "links": { "$ref": format!("{id}#/$defs/StatementLinks") },
-                "sources": { "$ref": format!("{id}#/$defs/Sources"), "minItems": 1 },
-                "body": { "type": "string" }
-            },
-            "additionalProperties": false
-        }))
-        .expect("content schema");
-    let hash = jsonschema::draft202012::options()
-        .with_registry(&registry)
-        .build(&serde_json::json!({ "$ref": format!("{id}#/$defs/Hash") }))
-        .expect("Hash");
+    let fields = definition("common.schema.json#/$defs/DocumentFields");
+    let links = definition("common.schema.json#/$defs/StatementLinks");
+    let sources = definition("common.schema.json#/$defs/Sources");
+    let hash = definition("common.schema.json#/$defs/Hash");
     let cases = names(&schemas().join("tests/hash"), ".json");
     assert!(!cases.is_empty(), "no hash cases");
     for name in cases {
         let case = json(&schemas().join(format!("tests/hash/{name}.json")));
         assert!(case["description"].is_string(), "{name}: description");
-        assert!(content.is_valid(&case["content"]), "{name}: content");
+        let content = case["content"].as_object().expect("content");
+        assert!(fields.is_valid(&content["fields"]), "{name}: fields");
+        assert!(links.is_valid(&content["links"]), "{name}: links");
+        assert!(content["body"].is_string(), "{name}: body");
+        if let Some(named) = content.get("sources") {
+            assert!(
+                sources.is_valid(named) && named != &serde_json::json!([]),
+                "{name}: sources"
+            );
+        }
+        assert_eq!(
+            content.len(),
+            3 + usize::from(content.contains_key("sources")),
+            "{name}: members of the content"
+        );
         assert!(hash.is_valid(&case["hash"]), "{name}: hash");
     }
 }
@@ -335,19 +282,12 @@ fn hash_cases_are_well_formed() {
 /// The plugins of `hone/core` that are checks over a working copy; every other one is a rule.
 const CHECKS: [&str; 1] = ["api"];
 
-fn core_manifest(registry: &jsonschema::Registry<'_>) -> Value {
+fn core_manifest() -> Value {
     let path = schemas().join("packages/hone/core/manifest.yaml");
     let bytes = std::fs::read(&path).expect("manifest of hone/core");
-    let manifest = hone_core::parse_yaml(&bytes)
-        .unwrap_or_else(|error| panic!("manifest: {:?}", error.violations));
-    let id = json(&schemas().join("plugin.schema.json"))["$id"]
-        .as_str()
-        .expect("$id")
-        .to_owned();
-    let validator = jsonschema::draft202012::options()
-        .with_registry(registry)
-        .build(&serde_json::json!({ "$ref": format!("{id}#/$defs/Manifest") }))
-        .expect("Manifest");
+    let manifest =
+        parse_yaml(&bytes).unwrap_or_else(|error| panic!("manifest: {:?}", error.violations));
+    let validator = definition("plugin.schema.json#/$defs/Manifest");
     assert!(validator.is_valid(&manifest), "manifest of hone/core");
     assert_eq!(manifest["name"], "hone/core");
     for (plugin, definition) in manifest["plugins"].as_object().expect("plugins") {
@@ -372,7 +312,7 @@ fn core_manifest(registry: &jsonschema::Registry<'_>) -> Value {
 
 #[test]
 fn core_manifest_is_valid() {
-    core_manifest(&registry());
+    core_manifest();
 }
 
 /// The slots a standard plugin is called in, and whether it judges a recorded check (`check`)
@@ -399,16 +339,8 @@ fn slots_of(plugin: &str) -> (&'static [&'static str], bool, bool) {
 /// verdict. The verdicts themselves are computed by the plugins, not here.
 #[test]
 fn rule_cases_are_well_formed() {
-    let registry = registry();
-    let manifest = core_manifest(&registry);
-    let id = json(&schemas().join("plugin.schema.json"))["$id"]
-        .as_str()
-        .expect("$id")
-        .to_owned();
-    let rule_input = jsonschema::draft202012::options()
-        .with_registry(&registry)
-        .build(&serde_json::json!({ "$ref": format!("{id}#/$defs/RuleInput") }))
-        .expect("RuleInput");
+    let manifest = core_manifest();
+    let rule_input = definition("plugin.schema.json#/$defs/RuleInput");
     let plugins = manifest["plugins"].as_object().expect("plugins");
     let directory = schemas().join("tests/rules");
     let mut tested: Vec<String> = std::fs::read_dir(&directory)
@@ -442,7 +374,7 @@ fn rule_cases_are_well_formed() {
             let name = format!("{plugin}/{case_name}");
             let case = json(&directory.join(plugin).join(format!("{case_name}.json")));
             assert!(case["description"].is_string(), "{name}: description");
-            let last_time = check_history(&registry, &name, &case["events"]);
+            let last_time = check_history(&name, &case["events"]);
             let input = &case["input"];
             assert!(rule_input.is_valid(input), "{name}: input is no RuleInput");
             let judged = &input["event"];
@@ -455,11 +387,7 @@ fn rule_cases_are_well_formed() {
                 judged["time"].as_str().expect("time") >= last_time,
                 "{name}: time of the judged event"
             );
-            assert_eq!(
-                check_event(&registry, &judged["event"]),
-                None,
-                "{name}: judged event"
-            );
+            assert_eq!(check_event(&judged["event"]), None, "{name}: judged event");
             let slot = input["slot"].as_str().expect("slot");
             assert!(slots.contains(&slot), "{name}: slot {slot}");
             assert_eq!(input.get("label").is_some(), labelled, "{name}: label");
@@ -533,29 +461,11 @@ fn rule_cases_are_well_formed() {
 /// themselves are computed by the checks, not here.
 #[test]
 fn check_cases_are_well_formed() {
-    let registry = registry();
-    let manifest = core_manifest(&registry);
-    let id = json(&schemas().join("plugin.schema.json"))["$id"]
-        .as_str()
-        .expect("$id")
-        .to_owned();
-    let definition = |name: &str| {
-        jsonschema::draft202012::options()
-            .with_registry(&registry)
-            .build(&serde_json::json!({ "$ref": format!("{id}#/$defs/{name}") }))
-            .expect(name)
-    };
-    let check_input = definition("CheckInput");
-    let api_output = definition("PublicApiOutput");
-    let facts = definition("Facts");
-    let common = json(&schemas().join("common.schema.json"))["$id"]
-        .as_str()
-        .expect("$id")
-        .to_owned();
-    let path = jsonschema::draft202012::options()
-        .with_registry(&registry)
-        .build(&serde_json::json!({ "$ref": format!("{common}#/$defs/RepositoryPath") }))
-        .expect("RepositoryPath");
+    let manifest = core_manifest();
+    let check_input = definition("plugin.schema.json#/$defs/CheckInput");
+    let api_output = definition("plugin.schema.json#/$defs/PublicApiOutput");
+    let facts = definition("plugin.schema.json#/$defs/Facts");
+    let path = definition("common.schema.json#/$defs/RepositoryPath");
     let directory = schemas().join("tests/checks");
     let mut tested = names(&directory, "");
     tested.sort();
@@ -619,17 +529,7 @@ fn check_cases_are_well_formed() {
 /// not here.
 #[test]
 fn resolve_cases_are_well_formed() {
-    let registry = registry();
-    let reference = |file: &str, definition: &str| {
-        let id = json(&schemas().join(file))["$id"]
-            .as_str()
-            .expect("$id")
-            .to_owned();
-        jsonschema::draft202012::options()
-            .with_registry(&registry)
-            .build(&serde_json::json!({ "$ref": format!("{id}{definition}") }))
-            .unwrap_or_else(|error| panic!("{file}{definition}: {error}"))
-    };
+    let reference = |file: &str, part: &str| definition(format!("{file}{part}"));
     let hash = reference("common.schema.json", "#/$defs/Hash");
     let id = reference("common.schema.json", "#/$defs/Id");
     let manifest = reference("plugin.schema.json", "#/$defs/Manifest");

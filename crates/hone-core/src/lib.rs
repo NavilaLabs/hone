@@ -11,7 +11,6 @@
 mod anchor;
 mod artifact;
 mod below;
-mod canonical;
 mod catalog;
 mod check;
 mod client;
@@ -45,11 +44,11 @@ mod ticket;
 mod ticket_list;
 mod transport;
 mod validate;
-mod yaml;
 
 use std::collections::BTreeMap;
 use std::path::Path;
 
+use hone_protocol::Hash;
 use serde_json::{Map, Value};
 
 pub use catalog::{
@@ -69,6 +68,7 @@ pub use editing::{
 };
 pub use error::{Category, Location, Origin, Problem, ResolveError};
 pub use finding::{Code, Finding, Level};
+pub use hone_protocol::{YamlProfileError, canonical_json, parse_yaml};
 pub use hosted::{AppendError, Appender, HostedStore, Rejection};
 pub use log::{Cursor, InvalidEvent};
 pub use process::{
@@ -86,7 +86,6 @@ pub use ticket_list::{
     LastRun, Started, ThreadCounts, TicketList, TicketStep, TicketSummary, Waiting, ticket_list,
 };
 pub use transport::{ServerCode, is_project_id, parse_cursor_query};
-pub use yaml::YamlProfileError;
 
 use crate::error::pointer_problem;
 use crate::packages::Layer;
@@ -125,7 +124,7 @@ impl Resolved {
     /// by one `\n`.
     #[must_use]
     pub fn file_contents(&self) -> Vec<u8> {
-        let mut bytes = canonical::to_canonical(&self.document).into_bytes();
+        let mut bytes = canonical_json(&self.document).into_bytes();
         bytes.push(b'\n');
         bytes
     }
@@ -133,27 +132,8 @@ impl Resolved {
     /// The identity of the content: `sha256:` plus the SHA-256 of the canonical form.
     #[must_use]
     pub fn hash(&self) -> String {
-        canonical::sha256(canonical::to_canonical(&self.document).as_bytes())
+        Hash::of(canonical_json(&self.document).as_bytes()).to_string()
     }
-}
-
-/// Parses one YAML document in the strict YAML profile (concept Section 5) into the JSON data
-/// model, for example the `overrides` of a ticket record.
-///
-/// # Errors
-///
-/// Returns every violation of the profile that was found.
-pub fn parse_yaml(bytes: &[u8]) -> Result<Value, YamlProfileError> {
-    yaml::parse(bytes).map_err(|violations| YamlProfileError {
-        violations: violations.iter().map(ToString::to_string).collect(),
-    })
-}
-
-/// Serializes data in its canonical form, the JSON Canonicalization Scheme of RFC 8785
-/// (`spec/data.md`).
-#[must_use]
-pub fn canonical_json(value: &Value) -> String {
-    canonical::to_canonical(value)
 }
 
 /// Resolves the configuration of the project in `project_root` (the directory that contains
