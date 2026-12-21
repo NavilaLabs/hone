@@ -1,6 +1,6 @@
 [package]
-name = "hone-server"
-description = "Reference replication server of the hone protocol."
+name = "hone-server-design-1"
+description = "Reference replication server of the previous design (design-1)."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -1818,7 +1818,7 @@ dependencies = [
  "clap",
  "hone-core",
  "hone-mcp",
- "hone-server",
+ "hone-server-design-1",
  "keyring",
  "serde",
  "serde_json",
@@ -1882,7 +1882,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "hone-server"
+name = "hone-server-design-1"
 version = "0.1.0"
 dependencies = [
  "axum",

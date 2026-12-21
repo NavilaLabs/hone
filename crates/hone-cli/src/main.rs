@@ -157,8 +157,8 @@ fn main() -> ExitCode {
         Command::Forget(arguments) => process::run_forget(&arguments),
         Command::Sync(arguments) => process::run_sync(&arguments),
         Command::Context(command) => process::run_context(command),
-        Command::Serve { config } => match hone_server::Config::load(&config) {
-            Ok(config) => match hone_server::serve(config) {
+        Command::Serve { config } => match hone_server_design_1::Config::load(&config) {
+            Ok(config) => match hone_server_design_1::serve(config) {
                 Ok(()) => ExitCode::SUCCESS,
                 Err(error) => {
                     eprintln!("hone serve: {error}");

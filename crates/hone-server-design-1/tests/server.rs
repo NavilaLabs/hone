@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use hone_core::{Author, Change, Peer, ProcessError, ProcessStore, Server, StepStatus, SyncCode};
-use hone_server::{Config, Handle};
+use hone_server_design_1::{Config, Handle};
 use serde_json::{Value, json};
 
 const PROJECT: &str = "prj-8m2k4d7q";
@@ -64,7 +64,7 @@ impl Scratch {
         let path = self.root.join("server.yaml");
         std::fs::write(&path, config).expect("writable");
         let config = Config::load(&path).expect("a valid configuration");
-        let handle = hone_server::start(config).expect("starts");
+        let handle = hone_server_design_1::start(config).expect("starts");
         Running {
             base: format!("http://{}", handle.address()),
             handle: Some(handle),

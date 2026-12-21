@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/hone-core", "crates/hone-cli", "crates/hone-mcp", "crates/hone-node", "crates/hone-protocol", "crates/hone-server", "crates/hone-store"]
+members = ["crates/hone-core", "crates/hone-cli", "crates/hone-mcp", "crates/hone-node", "crates/hone-protocol", "crates/hone-server-design-1", "crates/hone-store"]
 
 [workspace.package]
 version = "0.1.0"
@@ -14,7 +14,7 @@ axum = { version = "0.8.9", default-features = false, features = ["http1", "toki
 hone-core = { path = "crates/hone-core" }
 hone-mcp = { path = "crates/hone-mcp" }
 hone-protocol = { path = "crates/hone-protocol" }
-hone-server = { path = "crates/hone-server" }
+hone-server-design-1 = { path = "crates/hone-server-design-1" }
 hone-store = { path = "crates/hone-store" }
 base64 = "0.22.1"
 clap = { version = "4.6.8", features = ["derive", "env"] }
