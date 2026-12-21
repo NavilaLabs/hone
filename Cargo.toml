@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/hone-core", "crates/hone-cli", "crates/hone-mcp", "crates/hone-protocol", "crates/hone-server"]
+members = ["crates/hone-core", "crates/hone-cli", "crates/hone-mcp", "crates/hone-protocol", "crates/hone-server", "crates/hone-store"]
 
 [workspace.package]
 version = "0.1.0"
@@ -24,6 +24,7 @@ libc = "0.2.191"
 regex = "1.13.1"
 reqwest = "0.13.5"
 rmcp = { version = "3.11.0", default-features = false }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
 rustix = "1.1.6"
 ryu-js = "1.0.3"
 saphyr-parser = "0.3.4"

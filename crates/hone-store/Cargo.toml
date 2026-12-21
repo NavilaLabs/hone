@@ -1,0 +1,16 @@
+[package]
+name = "hone-store"
+description = "The event store of hone: one ordered history per tenant, in one file."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+hone-protocol.workspace = true
+rusqlite.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
