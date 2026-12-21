@@ -8,7 +8,7 @@ This chapter defines what agents leave in a project: sessions and agent document
 
 1. A **session** is the shared context of agent work on a ticket. It belongs to one ticket, OPTIONALLY to one step of it, and to one account, the person the agent worked for. It holds the agents it ran with, decisions made, questions raised, files touched, sources, and, unless a layer forbids it (rule 11), the full conversation.
 2. A session stays on the person's device until it is shared. hone knows a session only from its first sharing on: a session that was not shared is lost with its device. That the product shares a session at the latest when its step completes is the product's duty; no rule can check it.
-3. `session.created`, in the ticket's scope, names the session's ID and creates the scope `project/<project>/ticket/<ticket>/session/<session>` ([history](history.md)). The ID MUST NOT be the ID of a session of the ticket (`entry-taken`). It names OPTIONALLY:
+3. `session.created`, in the ticket's scope, creates a session and its scope `project/<project>/ticket/<ticket>/session/<session>` ([history](history.md)). It names OPTIONALLY:
    - `step`, a step of the ticket's configuration (`step-unknown`), so the ticket MUST be submitted (`ticket-draft`) and have a configuration (`configuration-missing`);
    - `continues`, a session of the same ticket whose `session.created` was accepted (`object-unknown`).
 

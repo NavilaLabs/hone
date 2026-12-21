@@ -7,7 +7,7 @@ This chapter defines who acts: accounts, their SSH keys, devices and their certi
 ## Accounts
 
 1. An **account** is an identity of a tenant. It has an ID ([data](data.md)), a kind, `person` or `bot`, and a name for display, a non-empty string. Rights always belong to an account.
-2. An account is created by the event `account.created` in the scope `tenant`. Its payload names the new account, its kind, its name, and at least one SSH public key. Writing it needs the right `account.create`.
+2. An account is created by the event `account.created` in the scope `tenant`. Its payload names the kind of the new account, its name, and at least one SSH public key. Writing it needs the right `account.create`.
 3. `account.renamed` changes the name. The account itself or an account with `account.manage` writes it.
 4. `account.deactivated` deactivates an account, with an OPTIONAL reason; `account.reactivated` undoes it. Both need `account.manage`. An event whose `account` is deactivated at the event's position MUST be rejected with the code `account-deactivated`.
 5. Whether an event was written by a person or a bot follows from the kind of its account. It is never stored on the event.
@@ -86,3 +86,20 @@ This chapter defines who acts: accounts, their SSH keys, devices and their certi
     - `devices`, each device requested for it and not revoked, by ID, with its `key`, its `name` where its request names one, and `certified`, whether a certificate of it counts (rule 14).
 
     Revoked keys and devices are left out; they stay in the history. The account's personal layer is a layer ([tenancy](tenancy.md)).
+
+## Codes
+
+| Code                        | Meaning                                                              |
+| --------------------------- | -------------------------------------------------------------------- |
+| `signature-invalid`         | A signature does not verify                                          |
+| `device-unknown`            | The device is not certified                                          |
+| `device-revoked`            | The device is revoked                                                |
+| `device-foreign`            | The device belongs to another account than the event's               |
+| `account-signature-missing` | An event of weight lacks the signature of an SSH key of its account  |
+| `algorithm-not-allowed`     | A signature uses a key type that is not allowed                      |
+| `account-deactivated`       | The event's account is deactivated                                   |
+| `key-unknown`               | The SSH key of a signature is not valid for the event's account      |
+| `key-taken`                 | A key is registered to another account                               |
+| `device-taken`              | A device ID is requested a second time                               |
+| `certificate-mismatch`      | A certificate names another account or key than the device's request |
+| `agent-not-allowed`         | An event names an agent where only a person may act                  |

@@ -35,7 +35,7 @@ This chapter defines the building blocks every other format uses: the data model
 ## IDs
 
 12. Every object and every event has an **ID**: a UUIDv7 (RFC 9562) created by the writing device. It is written as 36 characters in lowercase, the hexadecimal groups of 8, 4, 4, 4, and 12 digits separated by hyphens. The version digit MUST be `7` and the variant bits MUST be `10`.
-13. An ID never changes and is never given to another object or event. References store IDs. An ID has no prefix for the type of the object; which type an ID refers to follows from the field or the event that holds it.
+13. An object that an event creates has the ID of that event, so the payload does not name it; only `tenant.created` ([tenancy](tenancy.md)) and `device.requested` ([identity](identity.md)) name IDs of further objects they create. No two events have the same ID ([history](history.md), rule 9), and so no two objects have. An ID never changes and is never given to anything else. References store IDs. An ID has no prefix for the type of the object; which type an ID refers to follows from the field or the event that holds it.
 14. The time in a UUIDv7 is the time at which the writing device claims to have created it. No rule of the protocol depends on it ([history](history.md)).
 
 ## Numbers

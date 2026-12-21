@@ -6,7 +6,7 @@ This chapter defines tickets: drafts and submitting, fields and their configurat
 
 ## Drafts and submitting
 
-1. A ticket begins as a **draft**. `ticket.drafted`, in the project's scope, names the ticket's ID and creates its scope `project/<project>/ticket/<ticket>` ([history](history.md)). It needs `ticket.create` on the project.
+1. A ticket begins as a **draft**. `ticket.drafted`, in the project's scope, creates the ticket and its scope `project/<project>/ticket/<ticket>` ([history](history.md)). It needs `ticket.create` on the project.
 2. `ticket.submitted`, in the project's scope, submits a draft. It is the ticket's **number record**: the ticket's number follows from it ([history](history.md)). It needs `ticket.create` on the project. It MUST name a ticket of the project whose draft was accepted (`object-unknown`) and that is not submitted yet (`ticket-submitted`). The ticket MUST have a title (`title-missing`). It is judged by the ticket's configuration: without a snapshot it is rejected with `configuration-missing` ([configuration](configuration.md)), and the plugin of the slot `fields` judges every field of the ticket (rule 16). It names the ticket's profile, judged by the slot `select` ([workflow](workflow.md)).
 3. Creating a ticket directly is `ticket.drafted`, the first `ticket.configured`, the ticket's first fields, and `ticket.submitted`, written one after another. A draft that is never submitted takes no number; it is removed with `scope.deleted` ([history](history.md)).
 4. A draft is readable by everyone who may read its project ([tenancy](tenancy.md)). Comments and questions about it are written as about any ticket.
@@ -96,7 +96,7 @@ This chapter defines tickets: drafts and submitting, fields and their configurat
 ## Moving a ticket
 
 21. Moving a submitted ticket to another project of the tenant writes two events:
-    - `ticket.moved`, in the scope of the ticket's project, names the ticket, the target project, and a REQUIRED reason. It needs `ticket.move` on the project. A draft cannot be moved (`ticket-draft`); the target MUST be another project of the tenant (`project-invalid`).
+    - `ticket.moved`, in the scope of the ticket's project, names the ticket, the target project, and a REQUIRED reason. It needs `ticket.move` on the project. A draft cannot be moved (`ticket-draft`); the target MUST be another project for which a key is claimed ([tenancy](tenancy.md), rule 6) (`project-invalid`).
     - `ticket.arrived`, in the scope of the target project, names the ticket, the project it comes from, and the questions that arose in it, in an order of the mover's choice. It needs `ticket.create` on the target project. It is the number record of the ticket and of each of the listed questions in the target project, in that order ([history](history.md)). It creates the ticket's scope in the target project, in which the ticket's later events are written.
 
     Both are events of weight and are not judged by the ticket's configuration.
@@ -107,19 +107,19 @@ This chapter defines tickets: drafts and submitting, fields and their configurat
 
 ## Time
 
-25. `time.recorded`, in the ticket's scope, records a **time entry**: its ID, the account the time is for, the day, the minutes (at least 1), and OPTIONALLY the name of the step. `time.removed` removes an entry; the entry MUST exist and not be removed (`entry-unknown`). A correction is a removal and a new entry. Both events need `time.record` on the project and are not judged by the ticket's configuration; a step name is shown, never checked.
+25. `time.recorded`, in the ticket's scope, records a **time entry**: the account the time is for, the day, the minutes (at least 1), and OPTIONALLY the name of the step. `time.removed` removes an entry; the entry MUST exist and not be removed (`entry-unknown`). A correction is a removal and a new entry. Both events need `time.record` on the project and are not judged by the ticket's configuration; a step name is shown, never checked.
 26. Sums per ticket, per step, or per account are computed, never stored.
 
 ## Observed context
 
-27. `context.observed`, in the ticket's scope, records an **observed context** entry: its ID, the code the ticket will likely touch, either a module document's ID or an anchor (rule 28), and OPTIONALLY `source`: a source ([sources](sources.md)), such as the session it was observed in, judged as that chapter defines. Without a source, the event's account is the source.
+27. `context.observed`, in the ticket's scope, records an **observed context** entry: the code the ticket will likely touch, either a module document's ID or an anchor (rule 28), and OPTIONALLY `source`: a source ([sources](sources.md)), such as the session it was observed in, judged as that chapter defines. Without a source, the event's account is the source.
 28. An **anchor** names code in a repository: a `path`, a `glob`, or a `path` with a `symbol`, OPTIONALLY with the name of a `repository`. Paths use `/` and are relative to the repository's root: no part is empty, `.`, or `..`, none holds a backslash or a control character, and the first is not a drive letter such as `C:`. An implementation that opens a path of an anchor MUST still resolve it and check that it stays below the repository's root; which repository location a name means is bound on the device.
 29. `context.confirmed` confirms an entry; an event naming an agent MUST NOT confirm (`agent-not-allowed`), and the account MUST be a person (`person-required`). `context.removed` removes an entry. Both need an entry that exists and is not removed (`entry-unknown`).
 30. The three events need `ticket.edit` on the project and are not judged by the ticket's configuration. Observed context is context, not input: no rule of the protocol reads it.
 
 ## Entries
 
-31. A time entry and an observed context entry have an ID ([data](data.md)). An event that records an entry with an ID already recorded MUST be rejected (`entry-taken`).
+31. A time entry and an observed context entry have the ID of the event that records them ([data](data.md)), by which `time.removed`, `context.confirmed`, and `context.removed` name them.
 
 ## State
 
@@ -149,8 +149,7 @@ This chapter defines tickets: drafts and submitting, fields and their configurat
 | `link-self`         | A link from an object to itself                                                                                     |
 | `link-type-invalid` | A ticket relation from an object that is not a ticket                                                               |
 | `ticket-draft`      | An event that needs a submitted ticket is written for a draft                                                       |
-| `project-invalid`   | A move names the ticket's own project or no project of the tenant                                                   |
+| `project-invalid`   | A move names the ticket's own project or no project with a claimed key                                              |
 | `move-missing`      | An arrival of a ticket, layer, or project without a matching move, where the arriving side reads the side it leaves |
 | `entry-unknown`     | An entry is removed or confirmed that does not exist or is removed                                                  |
-| `entry-taken`       | An entry is recorded with an ID already recorded                                                                    |
 | `person-required`   | An event that only a person may write is written by a bot                                                           |

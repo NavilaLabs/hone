@@ -29,7 +29,7 @@ This chapter defines sources, how an event that lists them is judged, pages, the
 
 ## Pages
 
-8. A **page** is a copy of a web page, an object of its project. `page.created`, in the project's scope, names the page's ID and creates its scope `project/<project>/page/<page>` ([history](history.md)). `page.copied`, in the page's scope, holds its content:
+8. A **page** is a copy of a web page, an object of its project. `page.created`, in the project's scope, creates the page and its scope `project/<project>/page/<page>` ([history](history.md)). `page.copied`, in the page's scope, holds its content:
    - `url`, an absolute URL with the scheme `http` or `https`;
    - `fetched`, the time at which the citing machine says it fetched the page, which is shown, never checked;
    - `text`, the page as plain text. How a machine turns a page into plain text is the product's business.

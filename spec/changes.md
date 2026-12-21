@@ -7,7 +7,7 @@ This chapter defines changes, their anchors by content, reasons and their marks,
 ## Changes
 
 1. A **change** records pieces of text changed in files at one go, across any lines and files. It belongs to one ticket and OPTIONALLY to one step and one variant of it. Its account and its agent ([identity](identity.md), rule 22) are those of its `change.recorded`; a change without an agent is a person's change. A reason belongs to a change, never to a commit: the protocol knows no commits. A change has no draft and no number.
-2. `change.created`, in the ticket's scope, names the change's ID and creates its scope `project/<project>/ticket/<ticket>/change/<change>` ([history](history.md)). The ID MUST NOT be the ID of a change of the ticket (`entry-taken`). It names OPTIONALLY:
+2. `change.created`, in the ticket's scope, creates a change and its scope `project/<project>/ticket/<ticket>/change/<change>` ([history](history.md)). It names OPTIONALLY:
    - `step`, a step of the ticket's configuration (`step-unknown`), so the ticket MUST be submitted (`ticket-draft`) and have a configuration (`configuration-missing`);
    - `variant`, a variant of the ticket ([workflow](workflow.md), rule 24) (`entry-unknown`).
 

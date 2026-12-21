@@ -75,7 +75,7 @@ This chapter defines steps, profiles and their selection, the order of steps, ro
 
 ## Variants
 
-24. A **variant** is one of several alternatives in a step of a ticket. `variant.created`, in the ticket's scope, names the variant's ID, the step, and a title; it needs `step.complete` on the project, the account MUST work on the step (rule 13), and the step MUST have an open round (`round-missing`). An ID already given to a variant is rejected (`entry-taken`).
+24. A **variant** is one of several alternatives in a step of a ticket. `variant.created`, in the ticket's scope, creates a variant, naming the step and a title; it needs `step.complete` on the project, the account MUST work on the step (rule 13), and the step MUST have an open round (`round-missing`).
 25. What belongs to a variant (documents, changes) names the variant's ID in its own events ([documents](documents.md), [changes](changes.md)). Who writes into a variant is not recorded as a member of it.
 26. A variant is **open** until it is chosen or rejected. `variant.chosen`, in the ticket's scope, chooses a variant: the variant becomes **chosen**, and every other variant of the step that is not rejected becomes **rejected**. It names the variant, OPTIONALLY a reason that holds for every variant it rejects, and OPTIONALLY `reasons`, a map from the ID of a variant it rejects to a reason of its own, which takes the place of the common one. It needs `variant.approve` on the project and is an event of weight ([identity](identity.md)).
 27. The chosen variant MUST be a variant of the ticket (`entry-unknown`) that is not rejected (`variant-rejected`); every key of `reasons` MUST be a variant the event rejects (`entry-unknown`).

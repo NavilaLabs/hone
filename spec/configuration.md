@@ -19,7 +19,7 @@ This chapter defines the configuration a layer carries, the settings that count 
    - the limits of plugins of X are the `capabilities` of the layers of its path ([plugins](plugins.md));
    - storing the full conversation of a session is forbidden in X when a layer of its path sets `sessions.conversation` to `false` ([agents](agents.md)).
 5. `reads` MAY be set only in a project's configuration, `signatures` only in the top layer's; a personal layer holds no settings. A configuration that sets a setting elsewhere MUST be rejected with the code `setting-misplaced`.
-6. Each entry of `reads` MUST name another project of the tenant that exists at the event's position (`reads-invalid`). Reading is not transitive: a project that a named project reads is not read.
+6. Each entry of `reads` MUST name another project for which a key is claimed at the event's position ([tenancy](tenancy.md), rule 6) (`reads-invalid`); whether that project was created or deleted is not checked, because not every node can read it, and a project that is not there holds nothing to read. Reading is not transitive: a project that a named project reads is not read.
 
 ## Directions
 
@@ -48,11 +48,11 @@ This chapter defines the configuration a layer carries, the settings that count 
 12. A package suggests roles at most. Adopting it defines no role and grants no right; roles are defined by events of the layer ([tenancy](tenancy.md)). When a tenant is created, the events after `tenant.created` adopt `hone/core` in the top layer's configuration and define the role `member`; the product writes them.
 13. The **effective configuration** of a layer is built from its packages and its own process configuration:
     1. For each adopted package, its configuration with the value at every pointer of `omit` removed. A pointer of `omit` that names no value MUST be rejected (`omit-without-target`).
-    2. The packages of one layer MUST NOT set values at the same pointer or where one pointer is a prefix of the other (`package-conflict`); a layer settles such a conflict with `omit`.
+    2. The configurations of the packages are joined in the order of the packages' names by their UTF-8 bytes: objects marked `add` and objects without `tighten` key by key, and arrays marked `add` as rule 15.3 joins them. Two packages of one layer MUST NOT set the same key of an object marked `add`, nor any other value that is not joined, even with equal content (`package-conflict`); a layer settles such a conflict with `omit`.
     3. The layer's own process configuration is merged over the packages without any direction: objects key by key, every other value replaced.
     4. Every plugin the result names takes its resolved form, with the hash of its package ([plugins](plugins.md)); a name that resolves to no plugin is rejected there.
 
-    A layer may thereby change anything a package sets. The **source** of a value of the effective configuration is the package whose configuration set it at its pointer, or the layer itself where no package set it or where the layer's own configuration replaced it; the source is part of the value's origin (rule 17).
+    A layer may thereby change anything a package sets. The **source** of a value of the effective configuration is the package whose configuration set it at its pointer, for an object or array that several packages set the first of them in their order, or the layer itself where no package set it or where the layer's own configuration replaced it; the source is part of the value's origin (rule 17).
 
 ## Resolving
 
@@ -89,13 +89,13 @@ This chapter defines the configuration a layer carries, the settings that count 
 
 ## Codes
 
-| Code                    | Meaning                                                                  |
-| ----------------------- | ------------------------------------------------------------------------ |
-| `setting-misplaced`     | A setting in a configuration that may not hold it                        |
-| `reads-invalid`         | `reads` names the project itself or no project of the tenant             |
-| `package-invalid`       | The files of an adopted package are not a valid package                  |
-| `omit-without-target`   | A pointer of `omit` names no value of the package's configuration        |
-| `package-conflict`      | Two packages of one layer set values at the same or an enclosing pointer |
-| `loosens`               | A configuration or an addition changes a fixed value or loosens a value  |
-| `snapshot-mismatch`     | A snapshot differs from the resolution at its position                   |
-| `configuration-missing` | An event needs the configuration of a ticket that has no snapshot        |
+| Code                    | Meaning                                                                 |
+| ----------------------- | ----------------------------------------------------------------------- |
+| `setting-misplaced`     | A setting in a configuration that may not hold it                       |
+| `reads-invalid`         | `reads` names the project itself or no project with a claimed key       |
+| `package-invalid`       | The files of an adopted package are not a valid package                 |
+| `omit-without-target`   | A pointer of `omit` names no value of the package's configuration       |
+| `package-conflict`      | Two packages of one layer set the same entry or value                   |
+| `loosens`               | A configuration or an addition changes a fixed value or loosens a value |
+| `snapshot-mismatch`     | A snapshot differs from the resolution at its position                  |
+| `configuration-missing` | An event needs the configuration of a ticket that has no snapshot       |

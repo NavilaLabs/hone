@@ -31,7 +31,7 @@ Everything that happens in hone is an event. This chapter defines the envelope o
 6. One place assigns positions: the server once several people work together, or the machine of a single person while they work alone. When a server takes over, the whole history moves to it with its positions unchanged.
 7. The position and its time are not part of the event and not covered by its signatures. A **positioned event** is the object `{ "position": …, "time": …, "event": … }`.
 8. The events of one device get positions in the order in which the device submitted them.
-9. An event ID MUST NOT be positioned twice. A second event with an ID already positioned MUST be rejected (`id-taken`).
+9. An event ID MUST NOT be positioned twice: the store MUST refuse an event whose ID it has positioned, and answers the same event submitted again with the position it has. Because an object has the ID of the event that creates it ([data](data.md)), this keeps the IDs of objects and thereby scopes apart, also where no node can read both. A node that holds two events with the same ID rejects the later one (`id-taken`); it rejects with the same code an event whose ID `tenant.created` names for the account it creates.
 10. The time inside an event's ID is the device's claim. Rules use only the time of the position.
 
 ## Judging
@@ -50,36 +50,36 @@ Everything that happens in hone is an event. This chapter defines the envelope o
 
 14. Every event belongs to exactly one **scope**:
 
-    | Scope                                                 | Holds                                                                      |
-    | ----------------------------------------------------- | -------------------------------------------------------------------------- |
-    | `tenant`                                              | The tenant, accounts, keys, devices, the authority, the protocol version   |
-    | `layer/<layer>`                                       | A layer's configuration, members, groups, roles, and the layers below it   |
-    | `project/<project>`                                   | The creation of its drafts and the number records of its objects           |
-    | `project/<project>/ticket/<ticket>`                   | A ticket with its steps, exceptions, comments, sessions, changes, and time |
-    | `project/<project>/document/<document>`               | A document with its edits, approvals, and comment threads                  |
-    | `project/<project>/question/<question>`               | A question with its answers and its thread                                 |
-    | `project/<project>/page/<page>`                       | A copy of a web page ([sources](sources.md))                               |
-    | `project/<project>/ticket/<ticket>/session/<session>` | A session of agent work on the ticket ([agents](agents.md))                |
-    | `project/<project>/ticket/<ticket>/change/<change>`   | A change of the ticket with its reasons ([changes](changes.md))            |
+    | Scope                                                 | Holds                                                                                  |
+    | ----------------------------------------------------- | -------------------------------------------------------------------------------------- |
+    | `tenant`                                              | The tenant, accounts, keys, devices, project keys, the authority, the protocol version |
+    | `layer/<layer>`                                       | A layer's configuration, members, groups, roles, and the layers below it               |
+    | `project/<project>`                                   | The creation of its drafts and the number records of its objects                       |
+    | `project/<project>/ticket/<ticket>`                   | A ticket with its steps, exceptions, comments, sessions, changes, and time             |
+    | `project/<project>/document/<document>`               | A document with its edits, approvals, and comment threads                              |
+    | `project/<project>/question/<question>`               | A question with its answers and its thread                                             |
+    | `project/<project>/page/<page>`                       | A copy of a web page ([sources](sources.md))                                           |
+    | `project/<project>/ticket/<ticket>/session/<session>` | A session of agent work on the ticket ([agents](agents.md))                            |
+    | `project/<project>/ticket/<ticket>/change/<change>`   | A change of the ticket with its reasons ([changes](changes.md))                        |
 
     `<…>` is the ID of the layer, project, or object. A personal layer has the scope `layer/<account>`. Each chapter names the scope of every event type it defines.
 
 15. A scope belongs to the layer or project it names or lies below. An event in the scope of a layer, ticket, document, question, page, session, or change concerns that layer or object; its payload does not name it again, unless a chapter says so.
 16. A rule judging an event reads, up to the position before the event:
-    - for an event in `tenant`: the scope `tenant`;
-    - for an event in a layer's scope: `tenant` and the scopes of the layers of its path ([tenancy](tenancy.md));
-    - for an event in a project or below it: `tenant`, the scopes of the layers of the project's path, the project's scope and every scope below it, and the same of each project it names to read ([configuration](configuration.md)).
+    - for every event: the scope `tenant` and the scope of the top layer, which hold the accounts, the rights of the tenant, and the allowed key types;
+    - for an event in a layer's scope, also the scopes of the layers of its path ([tenancy](tenancy.md)), and for an event in the scope of a personal layer, that scope;
+    - for an event in a project or below it, also the scopes of the layers of the project's path, the project's scope and every scope below it, the same of each project it names to read ([configuration](configuration.md)), and the scopes of the personal layers, which a ticket's snapshot is resolved from.
 
     It reads nothing else. A reference to anything outside is shown, never checked.
 
 ## Numbers
 
-17. A ticket, a question, and a document begin as a **draft**: an event in the project's scope that names the object's ID creates its scope, without a number. Everything else about the object is written in the object's own scope. **Submitting** it writes the **number record**, an event in the project's scope that names the object's ID; a document's kind is the one its draft names. Each chapter names the events that are number records of its objects. A draft is never judged by the configuration of its object, except that a document's draft names a kind of it ([documents](documents.md)); submitting it is.
+17. A ticket, a question, and a document begin as a **draft**: an event in the project's scope creates the object and its scope, without a number. Everything else about the object is written in the object's own scope. **Submitting** it writes the **number record**, an event in the project's scope that names the object's ID; a document's kind is the one its draft names. Each chapter names the events that are number records of its objects. A draft is never judged by the configuration of its object, except that a document's draft names a kind of it ([documents](documents.md)); submitting it is.
 18. The number of an object is 1 plus the number of accepted number records of the same counter before its record's position: tickets and questions per project, documents per project and document kind ([data](data.md)). A record that is rejected gets no number and takes none. A number is never given again, also after the object is deleted or moved. An object that arrives from another project gets a number of the target's counter by its arrival record ([tickets](tickets.md)).
 
 ## Deleting
 
-19. `scope.deleted` deletes a scope at its position, with a REQUIRED reason. It names a ticket, document, question, page, session, or change scope and is written in the project's scope, or it names a project scope and is written in the scope of the project's layer. It needs `scope.delete` on the project, or on that layer for a whole project, and is an event of weight.
+19. `scope.deleted` deletes a scope at its position, with a REQUIRED reason. It names a ticket, document, question, page, session, or change scope and is written in the project's scope, or it names a project scope and is written in the scope of the project's layer. It needs `scope.delete` on the project, or on that layer for a whole project, and is an event of weight. Deleting a project's scope also deletes the scope `layer/<project>` with its configuration, members, groups, and roles; the key of the project stays taken ([tenancy](tenancy.md)).
 20. From the position of `scope.deleted` on, every node MUST remove the payloads of the events of the deleted scope and of every scope below it; their positions, IDs, and verdicts remain. A later event in a deleted scope MUST be rejected (`scope-deleted`). The deletion event itself is never deleted.
 21. A node that joins after a deletion cannot judge the events before it again. It starts from a **checkpoint**: the state of the objects and the verdicts of every position up to a position after the deletion, provided by a node whose account holds `checkpoint.provide` on the top layer. The joining node MUST check the checkpoint against the hashes the store keeps of the deleted records, and judges every later event itself. The format of a checkpoint belongs to the wire between nodes and is defined with it.
 
@@ -105,4 +105,22 @@ Everything that happens in hone is an event. This chapter defines the envelope o
     6. scopes with rights to read and to write, enforced by the store (rules 14 to 16 and [tenancy](tenancy.md));
     7. deleting a scope at a position, keeping a hash of every deleted record (rules 19 to 21);
     8. for each rule, reading the scopes of rule 16;
-    9. moving the events of named scopes, and of every scope below them, to other scopes at a position, unchanged and with their positions and verdicts, and removing them at the old place (rule 22).
+    9. moving the events of named scopes, and of every scope below them, to other scopes at a position, unchanged and with their positions and verdicts, and removing them at the old place (rule 22);
+    10. changing at a position which scopes the readers of a moved layer or project receive (rule 22);
+    11. refusing an event whose ID is positioned (rule 9);
+    12. fetching content by its hash, such as the files of a package ([configuration](configuration.md)), which events name but do not carry;
+    13. taking over a history with its positions, times, and events unchanged (rule 6);
+    14. removing what a node holds of a scope once its account loses the right to read it, as far as the node cooperates ([tenancy](tenancy.md)).
+
+## Codes
+
+| Code                  | Meaning                                                       |
+| --------------------- | ------------------------------------------------------------- |
+| `invalid-envelope`    | An event does not match the schema of the envelope            |
+| `type-unknown`        | An event has a type that is neither defined nor an extension  |
+| `invalid-payload`     | A payload does not match the schema of its event type         |
+| `id-taken`            | An event has an ID that is already given                      |
+| `scope-mismatch`      | An event's type does not belong in a scope of this kind       |
+| `object-unknown`      | A scope's object, or an object an event names, does not exist |
+| `scope-deleted`       | An event is written in a deleted scope                        |
+| `protocol-not-raised` | A protocol version is not higher than the current one         |
