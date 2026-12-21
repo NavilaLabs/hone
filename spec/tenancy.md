@@ -14,9 +14,11 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 ## Layers and projects
 
 5. Layers form a tree below the top layer. Every event of rules 5 to 22 except `project-key.claimed` is written in the scope of a layer or project, `layer/<layer>` ([history](history.md)), and concerns that layer; its payload does not name it again. `layer.created`, in the scope of the parent layer, creates a layer below it, with a name; it needs `layer.create` on the parent. `layer.renamed`, in the layer's scope, changes the name and needs `layer.configure` on the layer.
-6. A **project** is a leaf of the tree: no layer or project hangs below it, and an event that would hang one below it MUST be rejected (`project-leaf`). `project.created`, in the scope of a layer, creates a project at that layer, with a name and a **key**; it needs `project.create` on that layer. The key is a name ([data](data.md)) that MUST be claimed for the project before (`project-key-unclaimed`). `project.renamed`, in the project's layer scope `layer/<project>`, changes the name, or takes another key claimed for the project (`project-key-unclaimed`), and needs `layer.configure` on the project.
+6. A **project** is a leaf of the tree: no layer or project hangs below it, and an event that would hang one below it MUST be rejected (`project-leaf`). `project.created`, in the scope of a layer, creates a project at that layer, with a name; it needs `project.create` on that layer. A project has no **key** until it takes one. `project.renamed`, in the project's layer scope `layer/<project>`, changes the name, or takes a key claimed for the project (`project-key-unclaimed`), its first one or another, and needs `layer.configure` on the project.
 
-   `project-key.claimed`, in the scope `tenant`, gives a key to a project, which need not exist yet: it names the `key` and the ID of the `project`. Every account MAY write it, without a right, because the scope `tenant` does not tell who may create a project at a layer. A key is claimed once in a tenant (`project-key-taken`) and belongs to its project for good, whether the project uses it, takes another key, is never created, or is deleted: a displayed key such as `webshop#42` thereby never means two things. Every account sees every key, but not the name of a project it may not read.
+   `project-key.claimed`, in the scope `tenant`, gives a key to a project: it names the `key`, a name ([data](data.md)), and the ID of the `project`. It needs `project-key.claim`, which counts only on the top layer (rule 25), because the scope `tenant` does not tell who may create a project at a layer. A key is claimed once in a tenant (`project-key-taken`) and belongs to its project for good, whether the project uses it, takes another key, does not exist, or is deleted: a displayed key such as `webshop#42` thereby never means two things. Every account sees every key, but not the name of a project it may not read.
+
+   A writer MUST submit `project.created` before it submits a claim for the project, from the same device, so that the claim gets the later position ([history](history.md), rule 8). Every account reads a claim, so an earlier one would reveal the project's ID while another event can still take it ([history](history.md), rule 9), and the key would be lost. No node checks this, and a claim for a project that does not exist is accepted, because not every node can read whether it exists.
 
 7. A project has configuration, members, groups, and roles like a layer, and it is the only node of the tree that owns data: tickets, documents, questions, and their history.
 8. Moving a layer or project L to another parent writes two events, each judged by what its own side reads ([history](history.md), rule 16):
@@ -47,11 +49,11 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 ## Roles and rights
 
 18. A **right** is a qualified name `<object>.<action>` of the list in rule 24, or an extension `x-<name>` ([data](data.md)). The core judges the rights of rule 24; it never interprets an extension right, which rule plugins MAY read.
-19. `role.defined` defines a role at the layer or project of its scope: a name and a list of rights. It replaces the rights of a role the same layer defined earlier. `role.removed` removes a role the same layer defined (`role-unknown`). A lower layer MUST NOT define a role with the name of a role of its path (`role-defined-above`).
+19. `role.defined` defines a role at the layer or project of its scope: a name and a list of rights. It replaces the rights of a role the same layer defined earlier. `role.removed` removes a role the same layer defined (`role-unknown`). A lower layer MUST NOT define a role with the name of a role of its path (`role-defined-above`). The role `account` (rule 23) MUST be defined only by the top layer and MUST contain only rights that count only there (rule 25); any other `role.defined` of it MUST be rejected with the code `account-role-invalid`, also where the top layer defines the role.
 20. `role.restricted` takes rights away from a role that a layer above defines (`role-unknown`), for the layer that writes it and everything below. It never adds a right. It replaces what the same layer took away from the role before; an empty list takes nothing away.
 21. `role.assigned` assigns a role of the path (`role-unknown`) to an account or a group of the path (`group-unknown`); an assignment that the same layer made and did not take back MUST NOT be made again (`assignment-exists`). `role.unassigned` takes back an assignment the same layer made (`assignment-unknown`). Both need `layer.manage-members`.
 22. The events of rules 19 to 21 need `layer.manage-members` at the layer that writes them and are events of weight.
-23. **Holding a right.** At a position, an account holds right R on a layer or project X when it is a member of X (rule 14) and a layer Y of the path of X assigns it, directly or through a group it belongs to, a role whose rights include R after every `role.restricted` written for that role at the layers from the role's defining layer down to X. Every account that is a member of X also holds the role named `member` if a layer of the path defines it. An assignment or restriction that names a role, or an assignment that names a group, that no layer of the path of X defines at the position gives and takes nothing; it counts again from the position at which a layer of the path defines it. Rights always count as they are at the event's position; they are never frozen with a ticket.
+23. **Holding a right.** At a position, an account holds right R on a layer or project X when it is a member of X (rule 14) and a layer Y of the path of X assigns it, directly or through a group it belongs to, a role whose rights include R after every `role.restricted` written for that role at the layers from the role's defining layer down to X. Every account that is a member of X also holds the role named `member` if a layer of the path defines it. Every account, member or not, holds the role named `account` on the top layer if the top layer defines it. An assignment or restriction that names a role, or an assignment that names a group, that no layer of the path of X defines at the position gives and takes nothing; it counts again from the position at which a layer of the path defines it. Rights always count as they are at the event's position; they are never frozen with a ticket.
 24. The rights the core judges:
 
 | Right                         | Allows                                                                                            |
@@ -66,6 +68,7 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 | `exception.grant`             | Granting an exception to the rules of a layer                                                     |
 | `project.create`              | Creating a project at a layer                                                                     |
 | `project.read`                | Reading a project                                                                                 |
+| `project-key.claim`           | Claiming a key for a project                                                                      |
 | `ticket.create`               | Starting a ticket                                                                                 |
 | `ticket.edit`                 | Changing a ticket's title, description, fields, status, and relations                             |
 | `ticket.move`                 | Moving a ticket to another project                                                                |
@@ -90,10 +93,10 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 | `scope.delete`                | Deleting a scope                                                                                  |
 | `checkpoint.provide`          | Providing checkpoints to nodes that join after a deletion ([history](history.md))                 |
 
-25. `account.create`, `account.manage`, and `checkpoint.provide` count only on the top layer.
+25. `account.create`, `account.manage`, `project-key.claim`, and `checkpoint.provide` count only on the top layer.
 26. `exception.grant` counts only where it is assigned: an account holds it for the rules a layer L set when a role containing it is assigned to the account (directly or through a group) by L itself. An assignment at a lower layer never gives it, and the role `member` MUST NOT contain it (`member-grants-exceptions`).
 27. An event that needs a right the account does not hold at the event's position MUST be rejected with the code `right-missing`, naming the right.
-28. **Default.** The package `hone/core` suggests the role `member` with every right of rule 24 except `exception.grant`. When a tenant is created, the top layer adopts `hone/core` and defines `member` with `role.defined`, in the events after `tenant.created` ([configuration](configuration.md)). The top layer MAY change or remove it; lower layers only restrict it (rule 20).
+28. **Default.** The package `hone/core` suggests the role `member` with every right of rule 24 except `exception.grant` and `project-key.claim`, and the role `account` with `project-key.claim`. When a tenant is created, the top layer adopts `hone/core` and defines both with `role.defined`, in the events after `tenant.created` ([configuration](configuration.md)). The top layer MAY change or remove them; lower layers only restrict `member` (rule 20).
 
 ## Seeing
 
@@ -113,14 +116,14 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 
 37. The **state** of a layer, project, or personal layer at a position is computed from the accepted events up to that position and matches `schemas/state/layer.schema.json`:
     - `layer` and `kind`: `tenant` for the top layer, `layer`, `project`, or `personal`;
-    - `name`, absent for a personal layer; for a project `key`, the one its creation or its latest `project.renamed` with a key names;
+    - `name`, absent for a personal layer; for a project `key`, the one its latest `project.renamed` with a key names, absent before one;
     - `parent`, absent for the top layer and a personal layer: the layer whose `layer.created` or `project.created` created it, or the new parent of the latest move that completed (rule 8);
     - `leaving`, the `parent` of a `layer.moved` of it that counts and whose move did not complete, and `arrivals`, the layers in whose scopes accepted `layer.arrived` of it stand after its latest completed move whose moves did not complete, in the order of their positions; both are absent where there is none;
     - for the top layer, `protocol`, from `tenant.created` and the latest `protocol.changed` ([history](history.md)), and `authority`, from `tenant.created` and the latest `authority.changed` ([identity](identity.md)), and `project-keys`, every claimed key with its project (rule 6);
     - `configuration`, that of its latest accepted `layer.configured`, the empty object before one ([configuration](configuration.md));
     - except for a personal layer: `members`, the accounts it added and did not remove since, sorted; `groups`, each group it defines with the accounts of its latest `group.set`; `roles`, each role it defines with the rights of its latest `role.defined`; `restrictions`, for each role, the rights of its latest `role.restricted` of the role where that list is not empty; and `assignments`, the assignments it made and did not take back, each `{ role, account }` or `{ role, group }`, sorted by role, then those to accounts before those to groups, each by its account or group.
 
-    A deleted project ([history](history.md), rule 19) keeps only `layer`, `kind`, `key`, and `parent`, and has `deleted`, `true`.
+    A deleted project ([history](history.md), rule 19) keeps only `layer`, `kind`, `key` where it has one, and `parent`, and has `deleted`, `true`.
 
     `tenant.created` counts as defining `owner` with every right of rule 24, assigning it to the creating account, and adding that account as a member. An assignment, restriction, or group stays in the state of its layer when the role or group it names is no longer defined (rule 23). The children of a layer, its path, memberships from above, and the rights an account holds are computed, never stored.
 
@@ -141,6 +144,7 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 | `group-unknown`            | A group is removed that the layer does not define, or assigned that the path does not                     |
 | `role-defined-above`       | A role has the name of a role of the path                                                                 |
 | `role-unknown`             | A role is removed that the layer does not define, or restricted or assigned that the path does not define |
+| `account-role-invalid`     | The role `account` is defined below the top layer or contains a right that does not count only there      |
 | `member-grants-exceptions` | The role `member` contains `exception.grant`                                                              |
 | `right-missing`            | The account does not hold the right the event needs                                                       |
 | `exception-without-origin` | An exception loosens a value without an origin                                                            |

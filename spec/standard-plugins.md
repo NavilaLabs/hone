@@ -6,7 +6,7 @@ This chapter defines the plugins of the package `hone/core`: their names, the sl
 
 ## The package
 
-1. `hone/core` is a package ([plugins](plugins.md)) whose manifest is `schemas/packages/hone/core/manifest.yaml`. Its names, plugins, parameter schemas with their defaults and directions, and the role it suggests are normative; its `fuel` and `memory` are provisional until its modules are built, and its version and hash follow from the package as published.
+1. `hone/core` is a package ([plugins](plugins.md)) whose manifest is `schemas/packages/hone/core/manifest.yaml`. Its names, plugins, parameter schemas with their defaults and directions, and the roles it suggests are normative; its `fuel` and `memory` are provisional until its modules are built, and its version and hash follow from the package as published.
 2. Every plugin of `hone/core` is a rule, except `api`, a check over a working copy. A rule reads only what the query returns ([plugins](plugins.md), rule 24) and the input of its call, so every node reaches the same verdict.
 3. The plugins and where a layer names them:
 
