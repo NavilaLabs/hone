@@ -88,7 +88,8 @@ pub struct Batch {
 }
 
 /// Holds while no event other than those of the batch was added to the selection after the
-/// position.
+/// position, and no scope of it was moved since. An entry that names the old scope of an earlier
+/// move stands for the new one.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Condition {
     /// The scopes that must stay as they are.

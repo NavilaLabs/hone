@@ -36,6 +36,11 @@ const TABLES: &str = "
         new_scope TEXT NOT NULL,
         PRIMARY KEY (position, old_scope)
     ) STRICT;
+    CREATE TABLE erasures (
+        position INTEGER NOT NULL,
+        scope    TEXT NOT NULL,
+        PRIMARY KEY (position, scope)
+    ) STRICT;
     CREATE TABLE contents (hash TEXT PRIMARY KEY, bytes BLOB NOT NULL) STRICT;
     CREATE TABLE revision (changes INTEGER NOT NULL, insertions INTEGER NOT NULL) STRICT;
     INSERT INTO revision VALUES (0, 0);
@@ -228,23 +233,33 @@ impl File {
     }
 
     fn erase(&self, scope: Scope, at: Position, remains: &Value) -> Result<(), StoreError> {
+        let text = canonical_json(remains);
+        if parse_json(text.as_bytes()).as_ref() != Ok(remains) {
+            return Err(StoreError::Storage(
+                "`remains` lies outside the data model".into(),
+            ));
+        }
         self.write(|transaction| {
             let scope = scope.to_string();
             let (below, end) = range_below(&scope);
-            let erased = transaction.execute(
+            // A repeat must not write `remains` again: a wider erasure may have removed it since.
+            let new = transaction.execute(
+                "INSERT OR IGNORE INTO erasures VALUES (?1, ?2)",
+                params![at.cast_signed(), scope],
+            )?;
+            if new == 0 {
+                return Ok(());
+            }
+            transaction.execute(
                 "UPDATE records SET event = NULL, remains = NULL
-                 WHERE (scope = ?1 OR (scope > ?2 AND scope < ?3)) AND position <= ?4
-                   AND event IS NOT NULL",
+                 WHERE (scope = ?1 OR (scope > ?2 AND scope < ?3)) AND position <= ?4",
                 params![scope, below, end, at.cast_signed()],
             )?;
-            let kept = transaction.execute(
-                "UPDATE records SET remains = ?1 WHERE position = ?2 AND remains IS NOT ?1",
-                params![canonical_json(remains), at.cast_signed()],
+            transaction.execute(
+                "UPDATE records SET remains = ?1 WHERE position = ?2",
+                params![text, at.cast_signed()],
             )?;
-            if erased + kept > 0 {
-                changed(transaction)?;
-            }
-            Ok(())
+            changed(transaction)
         })?;
         self.empty_write_ahead_log()
     }
@@ -363,7 +378,10 @@ fn holds(
     condition: &Condition,
     own: &[Event],
 ) -> Result<bool, StoreError> {
-    let (matching, mut values) = matching(&condition.unchanged);
+    let Some(unchanged) = selection_now(transaction, condition)? else {
+        return Ok(false);
+    };
+    let (matching, mut values) = matching(&unchanged);
     values.push(Column::from(condition.after.cast_signed()));
     values.extend(own.iter().map(|event| Column::from(event.id().to_string())));
     let own = vec!["?"; own.len()].join(", ");
@@ -376,6 +394,44 @@ fn holds(
         |row| row.get(0),
     )?;
     Ok(!changed)
+}
+
+/// The selection of a condition with the scopes its entries lie in now, or `None` when a move the
+/// writer does not know touched one of them.
+fn selection_now(
+    transaction: &Transaction<'_>,
+    condition: &Condition,
+) -> Result<Option<Selection>, StoreError> {
+    let mut statement =
+        transaction.prepare_cached("SELECT old_scope, new_scope FROM moves WHERE position > ?1")?;
+    let mut rows = statement.query([condition.after.cast_signed()])?;
+    let mut unknown: Vec<Scope> = Vec::new();
+    while let Some(row) = rows.next()? {
+        for index in [0, 1] {
+            unknown.push(parsed(&row.get::<_, String>(index)?)?);
+        }
+    }
+    let Selection::Of(entries) = &condition.unchanged else {
+        return Ok(unknown.is_empty().then_some(Selection::All));
+    };
+    let mut now = Vec::new();
+    for entry in entries {
+        let (Selected::Only(named) | Selected::Within(named)) = entry;
+        let current: Scope = parsed(&scope_now(transaction, *named)?)?;
+        let touched = |scope: &Scope| {
+            [named, &current]
+                .iter()
+                .any(|known| known.contains(scope) || scope.contains(known))
+        };
+        if unknown.iter().any(touched) {
+            return Ok(None);
+        }
+        now.push(match entry {
+            Selected::Only(_) => Selected::Only(current),
+            Selected::Within(_) => Selected::Within(current),
+        });
+    }
+    Ok(Some(Selection::Of(now)))
 }
 
 fn scope_now(transaction: &Transaction<'_>, named: Scope) -> Result<String, StoreError> {

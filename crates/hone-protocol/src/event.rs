@@ -2,7 +2,7 @@ use std::fmt::{Display, Formatter, Result as Written};
 
 use serde_json::Value;
 
-use crate::{Id, Scope, canonical_json, check_schema, schema};
+use crate::{Id, Scope, canonical_json, check_schema, parse_json, schema};
 
 /// An event with a valid envelope. Its type and payload may still be invalid, see
 /// [`Event::check`].
@@ -37,7 +37,8 @@ impl Event {
     ///
     /// # Errors
     ///
-    /// Fails with `invalid-envelope` where the envelope does not match its schema.
+    /// Fails with `invalid-envelope` where the envelope does not match its schema or any part of
+    /// the event lies outside the data model, such as a number with a fraction.
     pub fn from_value(document: Value) -> Result<Self, InvalidEvent> {
         let invalid = |message| InvalidEvent {
             code: "invalid-envelope",
@@ -45,6 +46,13 @@ impl Event {
         };
         check_schema("event.schema.json", &document)
             .map_err(|violations| invalid(violations.join("; ")))?;
+        // Data built in memory never went through `parse_json`. What it would refuse could be
+        // signed and stored, but never read again.
+        let read_back = parse_json(canonical_json(&document).as_bytes())
+            .map_err(|error| invalid(error.to_string()))?;
+        if read_back != document {
+            return Err(invalid("a number has a fraction or an exponent".into()));
+        }
         let id = |member: &str| {
             text(&document, member)
                 .parse::<Id>()
@@ -146,6 +154,31 @@ mod tests {
     use serde_json::json;
 
     use super::Event;
+
+    #[test]
+    fn data_outside_the_model_makes_no_event() {
+        let deep = (0..200).fold(json!(1), |inner, _| json!([inner]));
+        for (value, valid) in [
+            (json!(1), true),
+            (json!(1.5), false),
+            (json!(1.0), false),
+            (json!(-0.0), false),
+            (json!(9_007_199_254_740_992_u64), false),
+            (deep, false),
+        ] {
+            let event = json!({
+                "type": "x-measured",
+                "scope": "tenant",
+                "payload": { "value": value },
+                "id": "019b2c70-0000-7000-8000-000000000001",
+                "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+                "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+                "signatures": { "device": { "algorithm": "ed25519", "value": format!("{}==", "A".repeat(86)) } }
+            });
+            let code = Event::from_value(event).err().map(|error| error.code);
+            assert_eq!(code, (!valid).then_some("invalid-envelope"), "{value}");
+        }
+    }
 
     #[test]
     fn signs_everything_but_the_signatures() {

@@ -26,7 +26,7 @@ type Case<F> = (&'static str, fn(&F));
 
 /// Runs the suite, each case with a fixture of its own.
 pub fn run<F: Fixture>(name: &str, new: impl Fn(&str) -> F) {
-    let cases: [Case<F>; 11] = [
+    let cases: [Case<F>; 13] = [
         ("positions", positions_follow_without_gaps),
         ("repeated", repeating_gives_the_same_position),
         ("taken", an_id_is_taken_once),
@@ -36,6 +36,8 @@ pub fn run<F: Fixture>(name: &str, new: impl Fn(&str) -> F) {
         ("pages", pages_say_how_far_they_reach),
         ("waiting", waiting_ends_with_a_change),
         ("erasing", erasing_leaves_the_positions),
+        ("nested", a_wider_erasure_is_final),
+        ("moved-condition", a_condition_follows_a_move),
         ("moving", moving_takes_later_events_along),
         ("content", content_is_found_by_its_hash),
     ];
@@ -328,6 +330,90 @@ fn erasing_leaves_the_positions(fixture: &impl Fixture) {
         .expect("wait");
     store.apply(&effect).expect("apply again");
     assert_eq!(store.wait(seen, Duration::ZERO), Ok(seen), "no change");
+}
+
+fn a_wider_erasure_is_final(fixture: &impl Fixture) {
+    let store = fixture.store();
+    let project = Scope::Project(fixture.projects()[0]);
+    let inner = ticket(fixture.projects()[0]);
+    place(fixture, &fixture.note(inner, json!({})));
+    let first = place(fixture, &fixture.note(project, json!({})));
+    let late = place(fixture, &fixture.note(inner, json!({})));
+    let second = place(fixture, &fixture.note(Scope::Tenant, json!({})));
+    let effect = |scope, at, remains: &str| Effect::Erase {
+        scope,
+        at,
+        remains: json!(remains),
+    };
+    let narrow = [
+        effect(inner, first, "secret"),
+        effect(inner, late, "secret too"),
+    ];
+    let wide = effect(project, second, "deleted");
+    let remains = || -> Vec<Option<Value>> {
+        read(fixture, &Selection::All, first - 1, usize::MAX)
+            .records
+            .into_iter()
+            .map(|record| record.remains)
+            .collect()
+    };
+    for erase in &narrow {
+        store.apply(erase).expect("apply");
+    }
+    let kept = [Some(json!("secret")), Some(json!("secret too")), None];
+    assert_eq!(remains(), kept);
+    let unreadable = Effect::Erase {
+        scope: project,
+        at: second,
+        remains: json!(1.5),
+    };
+    assert!(store.apply(&unreadable).is_err());
+    assert_eq!(remains(), kept, "a refused effect changes nothing");
+    store.apply(&wide).expect("apply");
+    for erase in &narrow {
+        store.apply(erase).expect("apply again");
+    }
+    assert_eq!(remains(), [None, None, Some(json!("deleted"))]);
+}
+
+fn a_condition_follows_a_move(fixture: &impl Fixture) {
+    let store = fixture.store();
+    let [from, to] = fixture.projects();
+    let old = ticket(from);
+    let Scope::Part { part, .. } = old else {
+        unreachable!("a ticket")
+    };
+    let new = Scope::Part { project: to, part };
+    let known = place(fixture, &fixture.note(old, json!({})));
+    let at = place(fixture, &fixture.note(Scope::Project(to), json!({})));
+    let guarded = |scope, after| {
+        let batch = Batch {
+            condition: Some(Condition {
+                unchanged: Selection::Of(vec![Selected::Only(scope)]),
+                after,
+            }),
+            ..batch(&[&fixture.note(Scope::Tenant, json!({}))])
+        };
+        settle(store, &batch)
+    };
+    store
+        .apply(&Effect::Move {
+            from: old,
+            to: new,
+            at,
+        })
+        .expect("apply");
+    let failed = Outcome::Refused(Refusal::ConditionFailed);
+    for scope in [old, new] {
+        assert_eq!(guarded(scope, known), failed, "the move is unknown");
+        assert!(matches!(guarded(scope, at), Outcome::Positioned(_)));
+    }
+    assert!(matches!(
+        guarded(ticket(from), known),
+        Outcome::Positioned(_)
+    ));
+    place(fixture, &fixture.note(old, json!({})));
+    assert_eq!(guarded(old, at), failed, "the event lies in the new scope");
 }
 
 fn moving_takes_later_events_along(fixture: &impl Fixture) {
