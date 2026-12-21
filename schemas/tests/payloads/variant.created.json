@@ -1,29 +1,22 @@
 {
   "valid": [
     {
-      "variant": "019b2c80-0000-7000-8000-000000000001",
       "step": "design",
       "title": "Event-sourced store"
     }
   ],
   "invalid": [
     {
-      "variant": "019b2c80-0000-7000-8000-000000000001",
+      "variant": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "step": "design",
+      "title": "Event-sourced store"
+    },
+    {
       "step": "design"
     },
     {
       "step": "design",
-      "title": "A"
-    },
-    {
-      "variant": "019b2c80-0000-7000-8000-000000000001",
-      "step": "design",
       "title": "two\nlines"
-    },
-    {
-      "variant": "v1",
-      "step": "design",
-      "title": "A"
     }
   ]
 }

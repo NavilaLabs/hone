@@ -4,7 +4,7 @@
   "title": "State of a layer",
   "description": "The top layer, a layer, a project, or a personal layer at a position, computed from accepted events (spec/tenancy.md). It holds what events of the layer itself wrote; children, paths, inherited memberships, and rights held are computed, never stored.",
   "type": "object",
-  "required": ["layer", "kind", "configuration"],
+  "required": ["layer", "kind"],
   "properties": {
     "layer": {
       "$ref": "../common.schema.json#/$defs/Id"
@@ -20,10 +20,6 @@
       "description": "A project's key.",
       "$ref": "../common.schema.json#/$defs/Name"
     },
-    "reserved": {
-      "description": "The key a project gave up, reserved for it until its next `project.renamed`.",
-      "$ref": "../common.schema.json#/$defs/Name"
-    },
     "parent": {
       "description": "The parent the layer hangs below; it changes when a move completes.",
       "$ref": "../common.schema.json#/$defs/Id"
@@ -32,9 +28,17 @@
       "description": "The new parent of a `layer.moved` that counts and whose move did not complete.",
       "$ref": "../common.schema.json#/$defs/Id"
     },
-    "arrival": {
-      "description": "The new parent of an accepted `layer.arrived` whose move did not complete.",
-      "$ref": "../common.schema.json#/$defs/Id"
+    "arrivals": {
+      "description": "The layers in whose scopes accepted `layer.arrived` of it stand since its latest completed move whose moves did not complete, in the order of their positions.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      }
+    },
+    "deleted": {
+      "description": "Present when the project is deleted.",
+      "const": true
     },
     "protocol": {
       "description": "The tenant's protocol version.",
@@ -43,6 +47,16 @@
     "authority": {
       "description": "The tenant's authority key.",
       "$ref": "../common.schema.json#/$defs/Ed25519Key"
+    },
+    "project-keys": {
+      "description": "Every key claimed in the tenant, with the project it belongs to.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "../common.schema.json#/$defs/Name"
+      },
+      "additionalProperties": {
+        "$ref": "../common.schema.json#/$defs/Id"
+      }
     },
     "configuration": {
       "description": "The configuration of its latest accepted `layer.configured`, the empty object before one.",
@@ -127,19 +141,36 @@
         }
       },
       "then": {
+        "required": ["configuration"],
         "propertyNames": {
           "enum": ["layer", "kind", "configuration"]
         }
       },
       "else": {
-        "required": [
-          "name",
-          "members",
-          "groups",
-          "roles",
-          "restrictions",
-          "assignments"
-        ]
+        "if": {
+          "required": ["deleted"]
+        },
+        "then": {
+          "properties": {
+            "kind": {
+              "const": "project"
+            }
+          },
+          "propertyNames": {
+            "enum": ["layer", "kind", "key", "parent", "deleted"]
+          }
+        },
+        "else": {
+          "required": [
+            "name",
+            "configuration",
+            "members",
+            "groups",
+            "roles",
+            "restrictions",
+            "assignments"
+          ]
+        }
       }
     },
     {
@@ -151,7 +182,7 @@
         }
       },
       "then": {
-        "required": ["protocol", "authority"],
+        "required": ["protocol", "authority", "project-keys"],
         "not": {
           "anyOf": [
             {
@@ -161,7 +192,7 @@
               "required": ["leaving"]
             },
             {
-              "required": ["arrival"]
+              "required": ["arrivals"]
             },
             {
               "required": ["restrictions"],
@@ -182,6 +213,9 @@
             },
             {
               "required": ["authority"]
+            },
+            {
+              "required": ["project-keys"]
             }
           ]
         }
@@ -215,9 +249,6 @@
           "anyOf": [
             {
               "required": ["key"]
-            },
-            {
-              "required": ["reserved"]
             }
           ]
         }

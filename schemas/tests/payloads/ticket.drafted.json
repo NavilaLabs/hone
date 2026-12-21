@@ -1,20 +1,15 @@
 {
   "valid": [
+    {},
     {
-      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
-    },
-    {
-      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
       "x-origin": "import"
     }
   ],
   "invalid": [
-    {},
     {
-      "ticket": "tk-1"
+      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01"
     },
     {
-      "ticket": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
       "number": 1
     }
   ]

@@ -2,13 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/events/tenant.created.schema.json",
   "title": "Payload of tenant.created",
-  "description": "The first event of a tenant (spec/tenancy.md): the tenant, its protocol version and authority key, the creating account, and its first device. Of weight.",
+  "description": "The first event of a tenant, whose ID is the tenant's (spec/tenancy.md): its name, its protocol version and authority key, the creating account, and its first device. Of weight.",
   "type": "object",
-  "required": ["tenant", "name", "protocol", "authority", "account", "device"],
+  "required": ["name", "protocol", "authority", "account", "device"],
   "properties": {
-    "tenant": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "name": {
       "$ref": "../common.schema.json#/$defs/Text"
     },

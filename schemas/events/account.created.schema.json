@@ -4,11 +4,8 @@
   "title": "Payload of account.created",
   "description": "Creates an account in the scope tenant (spec/identity.md). Of weight.",
   "type": "object",
-  "required": ["account", "kind", "name", "keys"],
+  "required": ["kind", "name", "keys"],
   "properties": {
-    "account": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "kind": {
       "enum": ["person", "bot"]
     },

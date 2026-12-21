@@ -4,11 +4,7 @@
   "title": "Payload of session.created",
   "description": "Creates a session of agent work on a ticket, without its content (spec/agents.md).",
   "type": "object",
-  "required": ["session"],
   "properties": {
-    "session": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "step": {
       "description": "The step of the ticket the session works on.",
       "$ref": "../common.schema.json#/$defs/Name"

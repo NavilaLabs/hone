@@ -4,11 +4,8 @@
   "title": "Payload of thread.opened",
   "description": "Opens a comment thread in the scope of its object, anchored by its scope and its members `step`, `hash`, `quote`, `code`, and `repository` (spec/discussion.md).",
   "type": "object",
-  "required": ["thread", "text"],
+  "required": ["text"],
   "properties": {
-    "thread": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "text": {
       "$ref": "../common.schema.json#/$defs/Text"
     },

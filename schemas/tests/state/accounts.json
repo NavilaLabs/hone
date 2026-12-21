@@ -6,13 +6,12 @@
       "time": "2026-12-19T09:01:00.000Z",
       "verdict": "accepted",
       "event": {
-        "id": "019b2c70-0000-7000-8000-000000090001",
+        "id": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
         "scope": "tenant",
         "type": "tenant.created",
         "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
         "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
         "payload": {
-          "tenant": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
           "name": "Acme",
           "protocol": 1,
           "authority": "V33xGOW1cm3n4A3YP5EL0p2sxeXS8huuchbgYsL1BgU=",
@@ -50,13 +49,12 @@
       "time": "2026-12-19T09:02:00.000Z",
       "verdict": "accepted",
       "event": {
-        "id": "019b2c70-0000-7000-8000-000000090002",
+        "id": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
         "scope": "tenant",
         "type": "account.created",
         "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
         "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
         "payload": {
-          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
           "kind": "person",
           "name": "Bob",
           "keys": [
@@ -377,13 +375,12 @@
       "time": "2026-12-19T09:14:00.000Z",
       "verdict": "accepted",
       "event": {
-        "id": "019b2c70-0000-7000-8000-000000090014",
+        "id": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d14",
         "scope": "tenant",
         "type": "account.created",
         "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
         "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
         "payload": {
-          "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d14",
           "kind": "bot",
           "name": "Build bot",
           "keys": [
@@ -507,6 +504,7 @@
       "name": "Acme",
       "protocol": 1,
       "authority": "V33xGOW1cm3n4A3YP5EL0p2sxeXS8huuchbgYsL1BgU=",
+      "project-keys": {},
       "configuration": {},
       "members": ["019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12"],
       "groups": {},

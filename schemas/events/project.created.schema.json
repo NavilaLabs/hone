@@ -4,11 +4,8 @@
   "title": "Payload of project.created",
   "description": "Creates a project at a layer.",
   "type": "object",
-  "required": ["project", "key", "name"],
+  "required": ["key", "name"],
   "properties": {
-    "project": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "key": {
       "$ref": "../common.schema.json#/$defs/Name"
     },

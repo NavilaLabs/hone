@@ -1,7 +1,6 @@
 {
   "valid": [
     {
-      "exception": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
       "step": "review",
       "pointer": "/steps/review/checks/before-complete/approved/params/min",
       "value": 1,
@@ -12,14 +11,21 @@
   ],
   "invalid": [
     {
-      "exception": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+      "exception": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "step": "review",
+      "pointer": "/steps/review/checks/before-complete/approved/params/min",
+      "value": 1,
+      "account": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "reason": "hotfix, second architect on leave",
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
+    },
+    {
       "pointer": "/steps/review",
       "value": 1,
       "account": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
       "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
     },
     {
-      "exception": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
       "pointer": "steps/review",
       "value": 1,
       "account": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
@@ -27,7 +33,6 @@
       "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
     },
     {
-      "exception": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
       "step": "review",
       "pointer": "/steps/review/checks/before-complete/approved/params/min",
       "value": 1,
@@ -35,7 +40,6 @@
       "reason": "hotfix, second architect on leave"
     },
     {
-      "exception": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
       "step": "review",
       "pointer": "/steps/review/checks/before-complete/approved/params/min",
       "value": 1,

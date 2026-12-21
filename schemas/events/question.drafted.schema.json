@@ -4,11 +4,8 @@
   "title": "Payload of question.drafted",
   "description": "Creates a question as a draft, without a number (spec/discussion.md).",
   "type": "object",
-  "required": ["question", "text"],
+  "required": ["text"],
   "properties": {
-    "question": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "text": {
       "$ref": "../common.schema.json#/$defs/Text"
     },

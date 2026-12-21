@@ -4,12 +4,7 @@
   "title": "Payload of ticket.drafted",
   "description": "Creates a ticket as a draft, without a number (spec/tickets.md).",
   "type": "object",
-  "required": ["ticket"],
-  "properties": {
-    "ticket": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    }
-  },
+  "properties": {},
   "patternProperties": {
     "^x-": true
   },

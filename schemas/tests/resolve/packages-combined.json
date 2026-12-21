@@ -1,0 +1,177 @@
+{
+  "description": "Two packages of one layer fill the same collections with entries of their own: maps gain the entries of both, and arrays marked add join in the order of the packages' names, each entry once; every entry keeps its package as its source.",
+  "packages": {
+    "sha256:e53be422c402b2e2f840231e6fe69539ca25152704fd8076a2f53cf3821b1f4a": {
+      "manifest": {
+        "name": "acme/basics",
+        "version": "1.0.0",
+        "protocol": 1,
+        "description": "Statuses and a review.",
+        "authors": ["Acme"],
+        "license": "MIT"
+      },
+      "configuration": {
+        "statuses": {
+          "open": {
+            "title": "Open",
+            "rank": 1
+          },
+          "closed": {
+            "title": "Closed",
+            "rank": 9
+          }
+        },
+        "steps": {
+          "review": {
+            "title": "Review",
+            "works": ["developer"]
+          }
+        },
+        "required-steps": ["review"]
+      }
+    },
+    "sha256:7c52d2cc8f45146d22e6fc039de667f06ed46bcee2a45655ed56c14c4ccc4e95": {
+      "manifest": {
+        "name": "acme/more",
+        "version": "1.0.0",
+        "protocol": 1,
+        "description": "A blocked status and documentation.",
+        "authors": ["Acme"],
+        "license": "MIT"
+      },
+      "configuration": {
+        "statuses": {
+          "blocked": {
+            "title": "Blocked",
+            "rank": 5
+          }
+        },
+        "steps": {
+          "docs": {
+            "title": "Documentation",
+            "works": ["developer"]
+          }
+        },
+        "required-steps": ["docs", "review"]
+      }
+    }
+  },
+  "layers": [
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {
+        "packages": {
+          "acme/more": {
+            "version": "1.0.0",
+            "hash": "sha256:7c52d2cc8f45146d22e6fc039de667f06ed46bcee2a45655ed56c14c4ccc4e95"
+          },
+          "acme/basics": {
+            "version": "1.0.0",
+            "hash": "sha256:e53be422c402b2e2f840231e6fe69539ca25152704fd8076a2f53cf3821b1f4a"
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {}
+    }
+  ],
+  "expected": {
+    "resolved": {
+      "kinds": {},
+      "fields": {},
+      "statuses": {
+        "open": {
+          "title": "Open",
+          "rank": 1
+        },
+        "closed": {
+          "title": "Closed",
+          "rank": 9
+        },
+        "blocked": {
+          "title": "Blocked",
+          "rank": 5
+        }
+      },
+      "priorities": {},
+      "steps": {
+        "review": {
+          "title": "Review",
+          "works": ["developer"],
+          "inputs": [],
+          "outputs": [],
+          "requires": [],
+          "checks": {
+            "before-start": {},
+            "before-complete": {}
+          },
+          "done": {},
+          "outcomes": {},
+          "skip": {
+            "allowed": true,
+            "reason": "optional"
+          },
+          "reject": {
+            "reason": "required"
+          },
+          "agent-completes": false
+        },
+        "docs": {
+          "title": "Documentation",
+          "works": ["developer"],
+          "inputs": [],
+          "outputs": [],
+          "requires": [],
+          "checks": {
+            "before-start": {},
+            "before-complete": {}
+          },
+          "done": {},
+          "outcomes": {},
+          "skip": {
+            "allowed": true,
+            "reason": "optional"
+          },
+          "reject": {
+            "reason": "required"
+          },
+          "agent-completes": false
+        }
+      },
+      "profiles": {},
+      "select": [],
+      "required-steps": ["review", "docs"],
+      "slots": {},
+      "languages": {},
+      "agents": {}
+    },
+    "origins": {
+      "/statuses": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "package": "acme/basics"
+      },
+      "/statuses/blocked": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "package": "acme/more"
+      },
+      "/steps": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "package": "acme/basics"
+      },
+      "/steps/docs": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "package": "acme/more"
+      },
+      "/required-steps": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "package": "acme/basics"
+      },
+      "/required-steps/1": {
+        "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+        "package": "acme/more"
+      }
+    }
+  }
+}

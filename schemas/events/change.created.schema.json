@@ -4,11 +4,7 @@
   "title": "Payload of change.created",
   "description": "Creates a change of a ticket, without its content (spec/changes.md).",
   "type": "object",
-  "required": ["change"],
   "properties": {
-    "change": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "step": {
       "description": "The step of the ticket the change was made in.",
       "$ref": "../common.schema.json#/$defs/Name"

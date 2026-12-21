@@ -1,5 +1,5 @@
 {
-  "description": "Two packages of one layer set a value at the same pointer.",
+  "description": "Two packages of one layer set the same entry of a collection.",
   "packages": {
     "sha256:1e2ee07da0a8a99d2182209be07b7b6f1f413eb4217376d0ea2dc307236096a8": {
       "manifest": {

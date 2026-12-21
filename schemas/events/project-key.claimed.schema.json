@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hone.invalid/schema/1/events/project-key.claimed.schema.json",
+  "title": "Payload of project-key.claimed",
+  "description": "Gives a key to a project for good, in the scope tenant (spec/tenancy.md).",
+  "type": "object",
+  "required": ["key", "project"],
+  "properties": {
+    "key": {
+      "$ref": "../common.schema.json#/$defs/Name"
+    },
+    "project": {
+      "description": "The project, which need not exist yet.",
+      "$ref": "../common.schema.json#/$defs/Id"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

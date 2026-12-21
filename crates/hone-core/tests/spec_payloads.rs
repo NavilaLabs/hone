@@ -190,11 +190,17 @@ fn check_history<'a>(
     events: &'a Value,
 ) -> &'a str {
     let mut previous_time = "";
+    let mut ids = std::collections::BTreeSet::new();
     for (index, positioned) in events.as_array().expect("events").iter().enumerate() {
         assert_eq!(
             positioned["position"],
             index + 1,
             "{name}: positions from 1 without gaps"
+        );
+        assert!(
+            ids.insert(positioned["event"]["id"].as_str().expect("id")),
+            "{name}: the event ID at {} is positioned twice",
+            index + 1
         );
         let time = positioned["time"].as_str().expect("time");
         assert!(

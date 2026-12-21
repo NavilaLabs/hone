@@ -1,13 +1,15 @@
 {
   "valid": [
     {
-      "layer": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "name": "Payments"
     }
   ],
   "invalid": [
     {
-      "layer": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "layer": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "name": "Payments"
+    },
+    {
       "name": "Payments",
       "parent": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
     }

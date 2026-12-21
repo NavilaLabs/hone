@@ -6,7 +6,7 @@
       "time": "2026-12-18T12:01:00.000Z",
       "verdict": "accepted",
       "event": {
-        "id": "019b2c70-0000-7000-8000-000000000501",
+        "id": "019b2ca0-0000-7000-8000-000000000001",
         "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
         "type": "question.drafted",
         "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
@@ -16,7 +16,6 @@
         },
         "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
         "payload": {
-          "question": "019b2ca0-0000-7000-8000-000000000001",
           "text": "Must orders be kept for ten years?",
           "assumption": "Ten years."
         },
@@ -220,13 +219,12 @@
       "time": "2026-12-18T12:10:00.000Z",
       "verdict": "accepted",
       "event": {
-        "id": "019b2c70-0000-7000-8000-000000000510",
+        "id": "019b2ca0-0000-7000-8000-000000000002",
         "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
         "type": "question.drafted",
         "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
         "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
         "payload": {
-          "question": "019b2ca0-0000-7000-8000-000000000002",
           "text": "Which currency do invoices use?"
         },
         "signatures": {
@@ -266,13 +264,12 @@
       "time": "2026-12-18T12:12:00.000Z",
       "verdict": "accepted",
       "event": {
-        "id": "019b2c70-0000-7000-8000-000000000512",
+        "id": "019b2ca0-0000-7000-8000-000000000003",
         "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
         "type": "question.drafted",
         "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
         "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
         "payload": {
-          "question": "019b2ca0-0000-7000-8000-000000000003",
           "text": "Do we need an audit log?"
         },
         "signatures": {

@@ -1,0 +1,65 @@
+{
+  "description": "Two packages of one layer that set the same entry conflict, even with equal content.",
+  "packages": {
+    "sha256:eead9686180fa42877d5a8b0896bf7a66af21884d3c39d4d33569268c3293b4d": {
+      "manifest": {
+        "name": "acme/basics",
+        "version": "1.0.0",
+        "protocol": 1,
+        "description": "A status.",
+        "authors": ["Acme"],
+        "license": "MIT"
+      },
+      "configuration": {
+        "statuses": {
+          "open": {
+            "title": "Open",
+            "rank": 1
+          }
+        }
+      }
+    },
+    "sha256:ebf35ad1ff67e9143843ac7daf9a066fef6a42e59eae1445c764905f5d83a490": {
+      "manifest": {
+        "name": "acme/more",
+        "version": "1.0.0",
+        "protocol": 1,
+        "description": "The same status.",
+        "authors": ["Acme"],
+        "license": "MIT"
+      },
+      "configuration": {
+        "statuses": {
+          "open": {
+            "title": "Open",
+            "rank": 1
+          }
+        }
+      }
+    }
+  },
+  "layers": [
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {
+        "packages": {
+          "acme/basics": {
+            "version": "1.0.0",
+            "hash": "sha256:eead9686180fa42877d5a8b0896bf7a66af21884d3c39d4d33569268c3293b4d"
+          },
+          "acme/more": {
+            "version": "1.0.0",
+            "hash": "sha256:ebf35ad1ff67e9143843ac7daf9a066fef6a42e59eae1445c764905f5d83a490"
+          }
+        }
+      }
+    },
+    {
+      "layer": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+      "configuration": {}
+    }
+  ],
+  "expected": {
+    "codes": ["package-conflict"]
+  }
+}

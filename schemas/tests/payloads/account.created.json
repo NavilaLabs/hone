@@ -1,7 +1,6 @@
 {
   "valid": [
     {
-      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "kind": "person",
       "name": "Anna",
       "keys": [
@@ -9,7 +8,6 @@
       ]
     },
     {
-      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "kind": "bot",
       "name": "CI",
       "keys": [
@@ -21,13 +19,19 @@
   ],
   "invalid": [
     {
-      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+      "account": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "kind": "person",
+      "name": "Anna",
+      "keys": [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD6Hhb4TpM5q9qSJNR52TWIc6B7sfUOSD4MFxuMaVur"
+      ]
+    },
+    {
       "kind": "person",
       "name": "Anna",
       "keys": []
     },
     {
-      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "kind": "user",
       "name": "Anna",
       "keys": [
@@ -35,7 +39,6 @@
       ]
     },
     {
-      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "kind": "person",
       "name": "Anna",
       "keys": [
@@ -43,7 +46,6 @@
       ]
     },
     {
-      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "kind": "person",
       "name": "Anna",
       "keys": [
@@ -52,7 +54,6 @@
       ]
     },
     {
-      "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
       "kind": "person",
       "name": "Anna",
       "keys": [

@@ -4,11 +4,8 @@
   "title": "Payload of document.drafted",
   "description": "Creates a document as a draft, without a number; OPTIONALLY names the ticket and the variant it was created in (spec/documents.md).",
   "type": "object",
-  "required": ["document", "kind"],
+  "required": ["kind"],
   "properties": {
-    "document": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "kind": {
       "$ref": "../common.schema.json#/$defs/Name"
     },

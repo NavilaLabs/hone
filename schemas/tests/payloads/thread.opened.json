@@ -1,36 +1,30 @@
 {
   "valid": [
     {
-      "thread": "019b2c90-0000-7000-8000-000000000001",
       "text": "Why Postgres?"
     },
     {
-      "thread": "019b2c90-0000-7000-8000-000000000001",
       "text": "This breaks the API.",
       "kind": "concern",
       "blocking": true,
       "step": "review"
     },
     {
-      "thread": "019b2c90-0000-7000-8000-000000000001",
       "text": "Which store?",
       "hash": "sha256:abababababababababababababababababababababababababababababababab",
       "quote": "Use Postgres."
     },
     {
-      "thread": "019b2c90-0000-7000-8000-000000000001",
       "text": "Typo.",
       "quote": "recieve"
     },
     {
-      "thread": "019b2c66-0000-7000-8000-000000000031",
       "text": "Why round up here?",
       "code": "src/fee.rs",
       "hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
       "quote": "amount.div_ceil(100)"
     },
     {
-      "thread": "019b2c66-0000-7000-8000-000000000031",
       "text": "This file needs a test.",
       "code": "src/fee.rs",
       "repository": "backend",
@@ -39,51 +33,42 @@
   ],
   "invalid": [
     {
-      "thread": "019b2c90-0000-7000-8000-000000000001"
+      "thread": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
+      "text": "Why Postgres?"
     },
+    {},
     {
-      "text": "Why?"
-    },
-    {
-      "thread": "019b2c90-0000-7000-8000-000000000001",
       "text": ""
     },
     {
-      "thread": "019b2c90-0000-7000-8000-000000000001",
       "text": "Why?",
       "step": "review",
       "quote": "x"
     },
     {
-      "thread": "019b2c90-0000-7000-8000-000000000001",
       "text": "Why?",
       "blocking": "yes"
     },
     {
-      "thread": "019b2c90-0000-7000-8000-000000000001",
       "text": "Why?",
       "kind": "Concern"
     },
     {
-      "thread": "019b2c90-0000-7000-8000-000000000001",
       "text": "Why?",
       "anchor": {
         "step": "review"
       }
     },
     {
-      "thread": "019b2c66-0000-7000-8000-000000000031",
       "text": "Why?",
       "code": "src/fee.rs"
     },
     {
-      "thread": "019b2c66-0000-7000-8000-000000000031",
       "text": "Why?",
       "repository": "backend",
       "hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
     },
     {
-      "thread": "019b2c66-0000-7000-8000-000000000031",
       "text": "Why?",
       "code": "../fee.rs",
       "hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111"

@@ -4,11 +4,7 @@
   "title": "Payload of context.observed",
   "description": "Records code a ticket will likely touch: a module document or an anchor (spec/tickets.md).",
   "type": "object",
-  "required": ["entry"],
   "properties": {
-    "entry": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "module": {
       "$ref": "../common.schema.json#/$defs/Id"
     },

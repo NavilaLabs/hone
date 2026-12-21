@@ -4,11 +4,8 @@
   "title": "Payload of variant.created",
   "description": "Creates a variant in a step of the ticket (spec/workflow.md).",
   "type": "object",
-  "required": ["variant", "step", "title"],
+  "required": ["step", "title"],
   "properties": {
-    "variant": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "step": {
       "$ref": "../common.schema.json#/$defs/Name"
     },

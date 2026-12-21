@@ -4,12 +4,7 @@
   "title": "Payload of page.created",
   "description": "Creates a page, the copy of a web page, without its content (spec/sources.md).",
   "type": "object",
-  "required": ["page"],
-  "properties": {
-    "page": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    }
-  },
+  "properties": {},
   "patternProperties": {
     "^x-": true
   },

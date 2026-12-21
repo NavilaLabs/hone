@@ -6,13 +6,12 @@
       "time": "2026-12-18T12:01:00.000Z",
       "verdict": "accepted",
       "event": {
-        "id": "019b2c70-0000-7000-8000-000000000501",
+        "id": "019b2c64-0000-7000-8000-000000000001",
         "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
         "type": "document.drafted",
         "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
         "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
         "payload": {
-          "document": "019b2c64-0000-7000-8000-000000000001",
           "kind": "decision"
         },
         "signatures": {
@@ -97,13 +96,12 @@
       "time": "2026-12-18T12:05:00.000Z",
       "verdict": "accepted",
       "event": {
-        "id": "019b2c70-0000-7000-8000-000000000505",
+        "id": "019b2c90-0000-7000-8000-000000000001",
         "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
         "type": "thread.opened",
         "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
         "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
         "payload": {
-          "thread": "019b2c90-0000-7000-8000-000000000001",
           "text": "Why not SQLite?",
           "kind": "question",
           "hash": "sha256:8ca465c52f3499f408924dbc785498c0440f5b598a176b92c17a186538466c2f",
@@ -209,13 +207,12 @@
       "time": "2026-12-18T12:10:00.000Z",
       "verdict": "accepted",
       "event": {
-        "id": "019b2c70-0000-7000-8000-000000000510",
+        "id": "019b2c90-0000-7000-8000-000000000002",
         "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
         "type": "thread.opened",
         "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
         "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
         "payload": {
-          "thread": "019b2c90-0000-7000-8000-000000000002",
           "text": "The title is misleading.",
           "hash": "sha256:8ca465c52f3499f408924dbc785498c0440f5b598a176b92c17a186538466c2f",
           "blocking": true
@@ -256,13 +253,12 @@
       "verdict": "rejected",
       "code": "anchor-invalid",
       "event": {
-        "id": "019b2c70-0000-7000-8000-000000000512",
+        "id": "019b2c90-0000-7000-8000-000000000003",
         "scope": "project/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f/document/019b2c64-0000-7000-8000-000000000001",
         "type": "thread.opened",
         "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d13",
         "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a56",
         "payload": {
-          "thread": "019b2c90-0000-7000-8000-000000000003",
           "text": "Typo."
         },
         "signatures": {

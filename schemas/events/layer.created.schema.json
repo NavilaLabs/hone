@@ -4,11 +4,8 @@
   "title": "Payload of layer.created",
   "description": "Creates a layer below a parent layer.",
   "type": "object",
-  "required": ["layer", "name"],
+  "required": ["name"],
   "properties": {
-    "layer": {
-      "$ref": "../common.schema.json#/$defs/Id"
-    },
     "name": {
       "$ref": "../common.schema.json#/$defs/Text"
     }
