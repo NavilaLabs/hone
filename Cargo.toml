@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/hone-core", "crates/hone-cli", "crates/hone-mcp", "crates/hone-node", "crates/hone-protocol", "crates/hone-server", "crates/hone-server-design-1", "crates/hone-store"]
+members = ["crates/hone-core", "crates/hone-cli", "crates/hone-mcp", "crates/hone-next", "crates/hone-node", "crates/hone-protocol", "crates/hone-server", "crates/hone-server-design-1", "crates/hone-store"]
 
 [workspace.package]
 version = "0.1.0"

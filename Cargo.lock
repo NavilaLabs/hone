@@ -1857,6 +1857,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "hone-next"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "clap",
+ "ed25519-dalek",
+ "getrandom 0.4.3",
+ "hone-node",
+ "hone-protocol",
+ "hone-server",
+ "hone-store",
+ "serde_json",
+]
+
+[[package]]
 name = "hone-node"
 version = "0.1.0"
 dependencies = [
