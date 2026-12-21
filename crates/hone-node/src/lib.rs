@@ -14,6 +14,7 @@ mod signature;
 mod tenant;
 mod verdict;
 
-pub use node::{Node, View};
-pub use signature::verify_device;
+pub use judge::judge_creation;
+pub use node::{Device, Node, View};
+pub use signature::{signer, verify_device};
 pub use verdict::Verdict;

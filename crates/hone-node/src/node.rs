@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 use std::time::Duration;
 
-use hone_protocol::{Id, Scope};
+use hone_protocol::{Event, Id, Scope};
 use hone_store::{Effect, EventStore, Position, Record, Revision, Selected, Selection, StoreError};
 use serde_json::{Map, Value, json};
 
@@ -21,6 +21,17 @@ pub enum View {
     Whole,
     /// The scopes one account may read.
     Partial,
+}
+
+/// A device that acts for an account.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Device {
+    /// The account.
+    pub account: Id,
+    /// The device's public key.
+    pub key: String,
+    /// Whether the device may write. Without a certificate it can only wait for one.
+    pub certified: bool,
 }
 
 /// The judged history of one tenant.
@@ -243,13 +254,21 @@ impl Node {
         self.tenant.readable(account)
     }
 
-    /// The account and the public key of a device that may write now: certified, not revoked, and
-    /// of an active account.
+    /// A device that was requested, unless it is revoked or its account deactivated.
     #[must_use]
-    pub fn device(&self, device: Id) -> Option<(Id, &str)> {
+    pub fn device(&self, device: Id) -> Option<Device> {
         let device = self.tenant.devices.get(&device)?;
         let active = self.tenant.accounts.get(&device.account)?.active;
-        (device.certified && !device.revoked && active)
-            .then_some((device.account, device.key.as_str()))
+        (active && !device.revoked).then(|| Device {
+            account: device.account,
+            key: device.key.clone(),
+            certified: device.certified,
+        })
+    }
+
+    /// The verdict an event would get at the next position.
+    #[must_use]
+    pub fn judge(&self, event: &Event) -> Verdict {
+        judge(&self.tenant, self.view, event)
     }
 }

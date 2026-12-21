@@ -1,6 +1,7 @@
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
 use ed25519_dalek::{Signature, VerifyingKey};
+use hone_protocol::Event;
 use serde_json::Value;
 use ssh_key::encoding::{Decode, Decoder};
 use ssh_key::{Algorithm, HashAlg, PublicKey, SshSig};
@@ -21,6 +22,14 @@ pub fn verify_device(key: &str, message: &[u8], signature: &str) -> bool {
     // Strict: other verifiers disagree about keys of small order, and nodes must not.
     key.zip(signature)
         .is_some_and(|(key, signature)| key.verify_strict(message, &signature).is_ok())
+}
+
+/// The SSH key, in the form of the protocol, whose signature an event carries, or `None` where it
+/// carries none that verifies. Whether the key belongs to an account is not checked.
+#[must_use]
+pub fn signer(event: &Event) -> Option<String> {
+    let signature = event.document()["signatures"].get("account")?;
+    verify_account(signature, &event.signed_message()).ok()
 }
 
 /// Verifies the member `account` of an event's signatures and returns the SSH key that signed, in

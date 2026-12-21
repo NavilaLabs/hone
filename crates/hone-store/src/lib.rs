@@ -7,6 +7,7 @@
 mod file;
 mod local;
 mod port;
+pub mod wire;
 
 pub use local::Local;
 pub use port::{

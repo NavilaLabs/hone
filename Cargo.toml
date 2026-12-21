@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/hone-core", "crates/hone-cli", "crates/hone-mcp", "crates/hone-node", "crates/hone-protocol", "crates/hone-server-design-1", "crates/hone-store"]
+members = ["crates/hone-core", "crates/hone-cli", "crates/hone-mcp", "crates/hone-node", "crates/hone-protocol", "crates/hone-server", "crates/hone-server-design-1", "crates/hone-store"]
 
 [workspace.package]
 version = "0.1.0"
@@ -10,9 +10,10 @@ repository = "https://github.com/NavilaLabs/hone"
 publish = false
 
 [workspace.dependencies]
-axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio", "query"] }
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "tokio", "query"] }
 hone-core = { path = "crates/hone-core" }
 hone-mcp = { path = "crates/hone-mcp" }
+hone-node = { path = "crates/hone-node" }
 hone-protocol = { path = "crates/hone-protocol" }
 hone-server-design-1 = { path = "crates/hone-server-design-1" }
 hone-store = { path = "crates/hone-store" }
