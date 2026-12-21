@@ -2,13 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/events/project.created.schema.json",
   "title": "Payload of project.created",
-  "description": "Creates a project at a layer.",
+  "description": "Creates a project at a layer, without a key.",
   "type": "object",
-  "required": ["key", "name"],
+  "required": ["name"],
   "properties": {
-    "key": {
-      "$ref": "../common.schema.json#/$defs/Name"
-    },
     "name": {
       "$ref": "../common.schema.json#/$defs/Text"
     }

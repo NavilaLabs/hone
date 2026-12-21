@@ -6,8 +6,12 @@ authors:
   - hone contributors
 license: MIT OR Apache-2.0
 roles:
+  account:
+    description: What every account may do, member or not.
+    rights:
+      - project-key.claim
   member:
-    description: Every right except granting exceptions.
+    description: Every right except granting exceptions and claiming project keys, which the role account gives.
     rights:
       - account.create
       - account.manage

@@ -520,6 +520,7 @@
           "exception.grant",
           "project.create",
           "project.read",
+          "project-key.claim",
           "ticket.create",
           "ticket.edit",
           "ticket.move",

@@ -10,7 +10,7 @@
       "$ref": "../common.schema.json#/$defs/Name"
     },
     "project": {
-      "description": "The project, which need not exist yet.",
+      "description": "The ID of the project. Whether the project exists is not checked.",
       "$ref": "../common.schema.json#/$defs/Id"
     }
   },

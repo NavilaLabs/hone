@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hone.invalid/schema/1/events/project.renamed.schema.json",
   "title": "Payload of project.renamed",
-  "description": "Changes the key or the name of a project.",
+  "description": "Gives a project a key claimed for it, or changes its key or its name.",
   "type": "object",
   "properties": {
     "key": {

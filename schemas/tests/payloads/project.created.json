@@ -1,25 +1,27 @@
 {
   "valid": [
     {
-      "key": "webshop",
       "name": "Webshop"
+    },
+    {
+      "name": "Webshop",
+      "x-origin": "import"
     }
   ],
   "invalid": [
+    {},
+    {
+      "name": ""
+    },
+    {
+      "key": "webshop",
+      "name": "Webshop"
+    },
     {
       "project": "019b2c60-1a2b-7c3d-8e4f-5a6b7c8d9e01",
-      "key": "webshop",
       "name": "Webshop"
     },
     {
-      "key": "Webshop",
-      "name": "Webshop"
-    },
-    {
-      "name": "Webshop"
-    },
-    {
-      "key": "webshop",
       "name": "Webshop",
       "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b"
     }

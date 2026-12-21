@@ -315,6 +315,27 @@
       "time": "2026-12-19T10:11:30.000Z",
       "verdict": "accepted",
       "event": {
+        "id": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01",
+        "type": "project.created",
+        "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+        "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
+        "payload": {
+          "name": "Website"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 13,
+      "time": "2026-12-19T10:12:00.000Z",
+      "verdict": "accepted",
+      "event": {
         "id": "019b2c70-0000-7000-8000-000000100030",
         "scope": "tenant",
         "type": "project-key.claimed",
@@ -333,18 +354,17 @@
       }
     },
     {
-      "position": 13,
-      "time": "2026-12-19T10:12:00.000Z",
+      "position": 14,
+      "time": "2026-12-19T10:12:15.000Z",
       "verdict": "accepted",
       "event": {
-        "id": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
-        "scope": "layer/019b2c50-1c22-7e44-a1b2-3c4d5e6f7a01",
-        "type": "project.created",
+        "id": "019b2c70-0000-7000-8000-000000100032",
+        "scope": "layer/019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "type": "project.renamed",
         "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
         "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
         "payload": {
-          "key": "web",
-          "name": "Website"
+          "key": "web"
         },
         "signatures": {
           "device": {
@@ -355,7 +375,7 @@
       }
     },
     {
-      "position": 14,
+      "position": 15,
       "time": "2026-12-19T10:12:30.000Z",
       "verdict": "accepted",
       "event": {
@@ -377,7 +397,7 @@
       }
     },
     {
-      "position": 15,
+      "position": 16,
       "time": "2026-12-19T10:13:00.000Z",
       "verdict": "accepted",
       "event": {
@@ -398,7 +418,7 @@
       }
     },
     {
-      "position": 16,
+      "position": 17,
       "time": "2026-12-19T10:14:00.000Z",
       "verdict": "accepted",
       "event": {
@@ -424,7 +444,7 @@
       }
     },
     {
-      "position": 17,
+      "position": 18,
       "time": "2026-12-19T10:15:00.000Z",
       "verdict": "rejected",
       "code": "assignment-exists",
@@ -451,7 +471,7 @@
       }
     },
     {
-      "position": 18,
+      "position": 19,
       "time": "2026-12-19T10:16:00.000Z",
       "verdict": "accepted",
       "event": {
@@ -477,7 +497,7 @@
       }
     },
     {
-      "position": 19,
+      "position": 20,
       "time": "2026-12-19T10:17:00.000Z",
       "verdict": "accepted",
       "event": {
@@ -503,7 +523,7 @@
       }
     },
     {
-      "position": 20,
+      "position": 21,
       "time": "2026-12-19T10:18:00.000Z",
       "verdict": "accepted",
       "event": {
@@ -528,7 +548,7 @@
       }
     },
     {
-      "position": 21,
+      "position": 22,
       "time": "2026-12-19T10:19:00.000Z",
       "verdict": "rejected",
       "code": "member-unknown",
@@ -554,7 +574,7 @@
       }
     },
     {
-      "position": 22,
+      "position": 23,
       "time": "2026-12-19T10:20:00.000Z",
       "verdict": "rejected",
       "code": "group-unknown",
@@ -580,7 +600,7 @@
       }
     },
     {
-      "position": 23,
+      "position": 24,
       "time": "2026-12-19T10:21:00.000Z",
       "verdict": "accepted",
       "event": {
@@ -605,7 +625,7 @@
       }
     },
     {
-      "position": 24,
+      "position": 25,
       "time": "2026-12-19T10:22:00.000Z",
       "verdict": "accepted",
       "event": {
@@ -634,7 +654,7 @@
       }
     },
     {
-      "position": 25,
+      "position": 26,
       "time": "2026-12-19T10:23:00.000Z",
       "verdict": "accepted",
       "event": {
@@ -655,7 +675,7 @@
       }
     },
     {
-      "position": 26,
+      "position": 27,
       "time": "2026-12-19T10:24:00.000Z",
       "verdict": "accepted",
       "event": {
@@ -747,6 +767,7 @@
           "exception.grant",
           "project.create",
           "project.read",
+          "project-key.claim",
           "ticket.create",
           "ticket.edit",
           "ticket.move",

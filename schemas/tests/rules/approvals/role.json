@@ -6,14 +6,13 @@
       "time": "2026-12-18T12:00:30.000Z",
       "verdict": "accepted",
       "event": {
-        "id": "019b2c70-0000-7000-8000-000000000530",
-        "scope": "tenant",
-        "type": "project-key.claimed",
+        "id": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
+        "scope": "layer/019b2c50-0000-7000-8000-000000000001",
+        "type": "project.created",
         "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
         "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
         "payload": {
-          "key": "shop",
-          "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
+          "name": "Shop"
         },
         "signatures": {
           "device": {
@@ -28,14 +27,14 @@
       "time": "2026-12-18T12:01:00.000Z",
       "verdict": "accepted",
       "event": {
-        "id": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f",
-        "scope": "layer/019b2c50-0000-7000-8000-000000000001",
-        "type": "project.created",
+        "id": "019b2c70-0000-7000-8000-000000000530",
+        "scope": "tenant",
+        "type": "project-key.claimed",
         "account": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
         "device": "019b2c4f-0b44-7c01-8e6a-2f9d3c1b7a55",
         "payload": {
           "key": "shop",
-          "name": "Shop"
+          "project": "019b2c51-3d10-7a2c-8b4e-6f1a2c3d4e5f"
         },
         "signatures": {
           "device": {

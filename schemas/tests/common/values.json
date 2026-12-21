@@ -324,6 +324,7 @@
       "document.approve",
       "x-deploy",
       "checkpoint.provide",
+      "project-key.claim",
       "code.approve"
     ],
     "invalid": ["document.publish", "user.create", "Document.approve"]
