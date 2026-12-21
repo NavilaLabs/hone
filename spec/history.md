@@ -23,7 +23,7 @@ Everything that happens in hone is an event. This chapter defines the envelope o
 
 2. Events are never changed. A correction, an undo, or a deletion is a later event.
 3. An event is checked in this order, the first failure deciding the code: its envelope MUST match `schemas/event.schema.json` (`invalid-envelope`); its type MUST be defined by this specification or be an extension (`type-unknown`); the payload of a defined type MUST match the schema of its type (`invalid-payload`). An invalid event is rejected at its position like any other rejected event.
-4. An **extension event** (type `x-…`) is stored, ordered, and verified ([identity](identity.md)) like any event, and its account MUST be a member of the layer or project its scope belongs to (`right-missing`). Its payload is not checked, and no rule of the protocol depends on it.
+4. An **extension event** (type `x-…`) is stored, ordered, and verified ([identity](identity.md)) like any event, and its account MUST be a member of the layer or project its scope belongs to, for the scope `tenant` of the top layer, and for a personal layer be its account (`right-missing`). Its payload is not checked, and no rule of the protocol depends on it.
 
 ## Order
 

@@ -1,6 +1,6 @@
 # Identity
 
-Level: Reader for the formats, Node for verifying signatures. Schemas: `schemas/events/account.*.schema.json`, `schemas/events/key.*.schema.json`, `schemas/events/device.*.schema.json`, `schemas/events/authority.changed.schema.json`, `schemas/state/account.schema.json`. Test cases: `schemas/tests/payloads/` and `schemas/tests/state/` ([conformance](conformance.md)).
+Level: Reader for the formats, Node for verifying signatures. Schemas: `schemas/events/account.*.schema.json`, `schemas/events/key.*.schema.json`, `schemas/events/device.*.schema.json`, `schemas/events/authority.changed.schema.json`, `schemas/state/account.schema.json`. Test cases: `schemas/tests/payloads/`, `schemas/tests/state/`, and `schemas/tests/judge/` ([conformance](conformance.md)).
 
 This chapter defines who acts: accounts, their SSH keys, devices and their certificates, the signatures on every event, and agents acting for a person. The envelope of an event and its position are defined in [history](history.md); rights in [tenancy](tenancy.md).
 
@@ -14,7 +14,7 @@ This chapter defines who acts: accounts, their SSH keys, devices and their certi
 
 ## SSH keys
 
-6. An SSH public key is written in the OpenSSH form `<type> <base64>`, one line, without a comment. The Base64 is canonical: with padding, and the unused bits of its last character are zero. Keys are compared by their decoded blob; the type in the text MUST equal the type inside the blob, otherwise the key MUST be rejected.
+6. An SSH public key is written in the OpenSSH form `<type> <base64>`, one line, without a comment. The Base64 is canonical: with padding, and the unused bits of its last character are zero. Keys are compared by their decoded blob; the type in the text MUST equal the type inside the blob. An event that names a key that is not well-formed or, for `ssh-rsa`, too short (rule 7) MUST be rejected with the code `key-invalid`.
 7. The protocol knows these key types. A key of any other type MUST be rejected.
 
    | Key type                     | Signature algorithm used                         |
@@ -26,7 +26,7 @@ This chapter defines who acts: accounts, their SSH keys, devices and their certi
    | `ssh-rsa`                    | `rsa-sha2-512` only; the modulus has ≥ 3072 bits |
 
 8. The **allowed key types** are the list `signatures.ssh` of the top layer's configuration ([configuration](configuration.md)). Without such a list, every type of rule 7 is allowed. The top layer MAY remove types (tightening); it MUST NOT add types beyond rule 7. A signature by a key whose type is not allowed at the event's position MUST be rejected with the code `algorithm-not-allowed`, also for keys registered while the type was still allowed.
-9. `key.registered` adds a key to an account; `key.revoked` revokes it, with an OPTIONAL reason. The account itself writes them, or an account with `account.manage`. A key is valid for an account from the position of its registration (or of `account.created`) until the position of its revocation.
+9. `key.registered` adds a key to an account; `key.revoked` revokes it, with an OPTIONAL reason. The account itself writes them, or an account with `account.manage`. Registering a key the account already has changes nothing; revoking one that is not registered to the account MUST be rejected with the code `key-unregistered`. Deactivating an account and revoking a key MUST leave the top layer managed ([tenancy](tenancy.md), rule 4). A key is valid for an account from the position of its registration (or of `account.created`) until the position of its revocation.
 10. One key MAY be registered to one account only. Registering a key that is registered to another account and not revoked MUST be rejected with the code `key-taken`.
 
 ## Authority and devices
@@ -46,12 +46,12 @@ This chapter defines who acts: accounts, their SSH keys, devices and their certi
 17. The **signed message** is the UTF-8 bytes of the canonical form ([data](data.md)) of the event without its member `signatures`. The position of an event is not part of it.
 18. Signature values:
     1. `ed25519`: the 64-byte signature of RFC 8032 over the signed message, in Base64 (RFC 4648, Section 4, with padding).
-    2. `account`: the binary SSHSIG blob of OpenSSH (`PROTOCOL.sshsig`), in Base64, over the signed message, with the namespace `hone` and the hash algorithm `sha512`. Its `algorithm` is the key type. The public key inside the blob MUST be a key valid for the event's account at the event's position (rule 9), otherwise the event MUST be rejected with the code `key-unknown`.
+    2. `account`: the binary SSHSIG blob of OpenSSH (`PROTOCOL.sshsig`), in Base64, over the signed message, with the namespace `hone` and the hash algorithm `sha512`. Its `algorithm` is the key type. A signature of a `sk-ssh-ed25519@openssh.com` key verifies only when its flags say that a person was present (bit 0, the touch of the key). The public key inside the blob MUST be a key valid for the event's account at the event's position (rule 9), otherwise the event MUST be rejected with the code `key-unknown`.
 
 ## Verifying an event
 
 19. A node verifies every event at its position, before any other rule judges it. The event MUST be rejected when:
-    1. a signature does not verify: `signature-invalid`;
+    1. a signature it carries does not verify, or the `authority` signature its type requires is missing: `signature-invalid`; an event whose device was never requested has no key to verify it with: `device-unknown`;
     2. the device is not certified at the position, except for its own `device.requested`: `device-unknown`;
     3. the device is revoked at the position: `device-revoked`;
     4. the device belongs to another account than the event's `account`: `device-foreign`;
@@ -101,5 +101,7 @@ This chapter defines who acts: accounts, their SSH keys, devices and their certi
 | `key-unknown`               | The SSH key of a signature is not valid for the event's account      |
 | `key-taken`                 | A key is registered to another account                               |
 | `device-taken`              | A device ID is requested a second time                               |
+| `key-invalid`               | A key is not well-formed or too short                                |
+| `key-unregistered`          | A key to revoke is not registered to the account                     |
 | `certificate-mismatch`      | A certificate names another account or key than the device's request |
 | `agent-not-allowed`         | An event names an agent where only a person may act                  |

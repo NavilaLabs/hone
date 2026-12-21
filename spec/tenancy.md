@@ -1,6 +1,6 @@
 # Tenancy
 
-Level: Reader for the formats and the state, Node for judging rights. Schemas: `schemas/events/tenant.*`, `layer.created`, `layer.renamed`, `layer.moved`, `layer.arrived`, `project.*`, `member.*`, `group.*`, `role.*`, and `exception.*` (`.schema.json`), and `schemas/state/layer.schema.json`. Test cases: `schemas/tests/payloads/` and `schemas/tests/state/` ([conformance](conformance.md)).
+Level: Reader for the formats and the state, Node for judging rights. Schemas: `schemas/events/tenant.*`, `layer.created`, `layer.renamed`, `layer.moved`, `layer.arrived`, `project.*`, `member.*`, `group.*`, `role.*`, and `exception.*` (`.schema.json`), and `schemas/state/layer.schema.json`. Test cases: `schemas/tests/payloads/`, `schemas/tests/state/`, and `schemas/tests/judge/` ([conformance](conformance.md)).
 
 This chapter defines the tree of layers and projects, membership, groups, roles, rights, seeing, and exceptions. Accounts and signatures are defined in [identity](identity.md), scopes and positions in [history](history.md), the configuration a layer carries in [configuration](configuration.md).
 
@@ -9,11 +9,11 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 1. A **tenant** is one isolated world. No reference, configuration, or event crosses tenants.
 2. `tenant.created` is the first event of a tenant's history, in the scope `tenant`. The tenant has the event's ID. Its payload names the tenant's name, the protocol version, the authority key, the creating account with an ID of its own (otherwise as `account.created` does), and its first device (as `device.requested` does). It carries the signatures `device`, `account`, and `authority`; it is the only event that is valid without a certified device ([identity](identity.md)).
 3. The tenant is the **top layer**; its layer ID is the tenant's ID. `tenant.created` defines the role `owner` on the top layer with every right of rule 24, `exception.grant` included, assigns it to the creating account, and makes that account a member of the top layer. `owner` is afterwards an ordinary role.
-4. An event that would leave the top layer without any account holding `layer.manage-members` there MUST be rejected with the code `last-manager`.
+4. An event that would leave the top layer without any active account that has a valid SSH key and holds `layer.manage-members` there MUST be rejected with the code `last-manager`. That includes deactivating an account and revoking a key ([identity](identity.md)). `tenant.created` at a later position than an accepted one MUST be rejected with the code `tenant-exists`.
 
 ## Layers and projects
 
-5. Layers form a tree below the top layer. Every event of rules 5 to 22 except `project-key.claimed` is written in the scope of a layer or project, `layer/<layer>` ([history](history.md)), and concerns that layer; its payload does not name it again. `layer.created`, in the scope of the parent layer, creates a layer below it, with a name; it needs `layer.create` on the parent. `layer.renamed`, in the layer's scope, changes the name and needs `layer.configure` on the layer.
+5. Layers form a tree below the top layer. Every event of rules 5 to 22 except `project-key.claimed` is written in the scope of a layer or project, `layer/<layer>` ([history](history.md)), and concerns that layer; its payload does not name it again. `layer.created`, in the scope of the parent layer, creates a layer below it, with a name; it needs `layer.create` on the parent. `layer.renamed`, in the layer's scope, changes the name and needs `layer.configure` on the layer. `layer.renamed` in the scope of a project and `project.renamed` in the scope of a layer that is no project MUST be rejected with the code `scope-mismatch`.
 6. A **project** is a leaf of the tree: no layer or project hangs below it, and an event that would hang one below it MUST be rejected (`project-leaf`). `project.created`, in the scope of a layer, creates a project at that layer, with a name; it needs `project.create` on that layer. A project has no **key** until it takes one. `project.renamed`, in the project's layer scope `layer/<project>`, changes the name, or takes a key claimed for the project (`project-key-unclaimed`), its first one or another, and needs `layer.configure` on the project.
 
    `project-key.claimed`, in the scope `tenant`, gives a key to a project: it names the `key`, a name ([data](data.md)), and the ID of the `project`. It needs `project-key.claim`, which counts only on the top layer (rule 25), because the scope `tenant` does not tell who may create a project at a layer. A key is claimed once in a tenant (`project-key-taken`) and belongs to its project for good, whether the project uses it, takes another key, does not exist, or is deleted: a displayed key such as `webshop#42` thereby never means two things. Every account sees every key, but not the name of a project it may not read.
@@ -31,7 +31,7 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 
 ## Personal layers
 
-10. Every account has a **personal layer**. Its layer ID is the account's ID. It holds configuration only, no members, groups, roles, or data, and it hangs nowhere in the tree.
+10. Every account has a **personal layer**. Its layer ID is the account's ID. It holds configuration only, no members, groups, roles, or data, and it hangs nowhere in the tree: an event in its scope other than `layer.configured` or an extension event MUST be rejected with the code `scope-mismatch`.
 11. Only its account changes the configuration of its personal layer; that needs no right and is an event of weight like every configuration change.
 12. A personal layer applies to the tickets its account starts and nowhere else ([configuration](configuration.md)).
 
@@ -131,7 +131,8 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 
 | Code                       | Meaning                                                                                                   |
 | -------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `last-manager`             | No account would hold `layer.manage-members` on the top layer                                             |
+| `tenant-exists`            | A second event creates the tenant                                                                         |
+| `last-manager`             | No active account with a key would hold `layer.manage-members` on the top layer                           |
 | `project-leaf`             | A layer or project would hang below a project                                                             |
 | `project-key-taken`        | A project key is claimed that is claimed already                                                          |
 | `project-key-unclaimed`    | A project takes a key that is not claimed for it                                                          |

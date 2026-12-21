@@ -16,6 +16,7 @@ An implementation proves its level ([README](README.md#conformance-levels)) with
 | `plugin/`    | Reader | The manifest and the JSON of plugins           |
 | `tree/`      | Node   | The tree hash of packages and working copies   |
 | `resolve/`   | Node   | The resolved configuration and its origins     |
+| `judge/`     | Node   | The verdicts on events with real signatures    |
 | `rules/`     | Node   | The verdicts of the standard plugins           |
 | `checks/`    | Full   | The results of the standard checks             |
 
@@ -38,11 +39,11 @@ An implementation of a level MUST pass every suite of that level and of the leve
 
 ## Payloads
 
-`schemas/tests/payloads/<type>.json` exists for every payload schema `schemas/events/<type>.schema.json`. It holds an object with two non-empty lists: every payload of `valid` MUST conform to the schema of the event type, every payload of `invalid` MUST NOT. Signatures are verified by the test cases of the Node level.
+`schemas/tests/payloads/<type>.json` exists for every payload schema `schemas/events/<type>.schema.json`. It holds an object with two non-empty lists: every payload of `valid` MUST conform to the schema of the event type, every payload of `invalid` MUST NOT. Signatures are verified by the test cases of `judge/`.
 
 ## Events
 
-`schemas/tests/events/valid/<case>.json` is an event that MUST pass the checks of [history](history.md), rule 3. `schemas/tests/events/invalid/<case>.json` MUST fail them; `invalid/expected.txt` has one line per file, sorted: the file name, a space, and the code of the first failing check. Signatures in these cases are well-formed but not real; they are verified by the test cases of the Node level.
+`schemas/tests/events/valid/<case>.json` is an event that MUST pass the checks of [history](history.md), rule 3. `schemas/tests/events/invalid/<case>.json` MUST fail them; `invalid/expected.txt` has one line per file, sorted: the file name, a space, and the code of the first failing check. Signatures in these cases are well-formed but not real; they are verified by the test cases of `judge/`.
 
 ## State
 
@@ -62,6 +63,10 @@ An implementation of a level MUST pass every suite of that level and of the leve
 
 - `resolved` and `origins` of `expected`, compared as data, and the conflicts of `conflicts`, each `{ pointer, layer }` with the lower layer, in that order: by the place of the lower layer in the order of resolving, then by the UTF-8 bytes of the pointer. `expected` names `conflicts` only where there are any.
 - a failure with the codes of `codes`, in that order.
+
+## Judging
+
+`schemas/tests/judge/<case>.json` holds an object with a `description`, a list `events`, and the states `accounts` and `layers`, all in the form of the state test cases. Unlike there, every signature is real, and `accounts` and `layers` name every account and every layer and project of the tenant. A node that is given only the positioned events MUST reach the verdict of every event, for a rejected one with its `code`, and the states after the last event. Messages are not compared.
 
 ## Rules
 
