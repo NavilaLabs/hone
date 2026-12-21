@@ -15,6 +15,7 @@ hone-core = { path = "crates/hone-core" }
 hone-mcp = { path = "crates/hone-mcp" }
 hone-node = { path = "crates/hone-node" }
 hone-protocol = { path = "crates/hone-protocol" }
+hone-server = { path = "crates/hone-server" }
 hone-server-design-1 = { path = "crates/hone-server-design-1" }
 hone-store = { path = "crates/hone-store" }
 base64 = "0.22.1"

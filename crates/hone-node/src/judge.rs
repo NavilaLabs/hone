@@ -90,12 +90,6 @@ pub(crate) fn judge(tenant: &Tenant, view: View, event: &Event) -> Verdict {
     }
 }
 
-/// Judges an event as the first one of a history. Only a valid `tenant.created` is accepted.
-#[must_use]
-pub fn judge_creation(event: &Event) -> Verdict {
-    judge(&Tenant::default(), View::Whole, event)
-}
-
 struct Judge<'a> {
     tenant: &'a Tenant,
     view: View,

@@ -18,11 +18,13 @@ impl Local {
     ///
     /// # Errors
     ///
-    /// Fails when the file cannot be used or is no history.
+    /// Fails when the file cannot be used, is no history, or was handed over to a server.
     pub fn open(path: &Path) -> Result<Self, StoreError> {
-        Ok(Self {
-            file: File::open(path)?,
-        })
+        let file = File::open(path)?;
+        if file.is_replica()? {
+            return Err(StoreError::HandedOver);
+        }
+        Ok(Self { file })
     }
 }
 

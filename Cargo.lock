@@ -1895,6 +1895,7 @@ dependencies = [
  "hone-store",
  "reqwest",
  "serde_json",
+ "ssh-key",
  "tokio",
 ]
 
@@ -1916,9 +1917,16 @@ dependencies = [
 name = "hone-store"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
+ "ed25519-dalek",
+ "hone-node",
  "hone-protocol",
+ "hone-server",
+ "reqwest",
  "rusqlite",
  "serde_json",
+ "ssh-key",
+ "tokio",
 ]
 
 [[package]]

@@ -291,36 +291,190 @@ fn anna_key(history: &History) -> &str {
         .expect("a key")
 }
 
-#[test]
-fn only_a_listed_key_creates_a_tenant() {
-    let history = History::new("identity");
-    let scratch = Scratch::new("creating");
-    let created = json!({ "events": [history.event(1)] });
-    let strangers = scratch.start(&[]);
-    assert_eq!(error(&strangers.post("", &created)), (403, "not-allowed"));
-    drop(strangers);
-    let server = scratch.start(&[anna_key(&history)]);
-    let mut forged = created.clone();
-    forged["events"][0]["payload"]["name"] = json!("Other");
-    assert_eq!(error(&server.post("", &forged)), (403, "not-allowed"));
-    let mut without_authority = created.clone();
-    without_authority["events"][0]["signatures"]
-        .as_object_mut()
-        .expect("signatures")
-        .remove("authority");
-    assert_eq!(
-        error(&server.post("", &without_authority)),
-        (422, "rejected")
-    );
-    let other = json!({ "events": [history.event(history.find("key.registered", |_| true))] });
-    assert_eq!(error(&server.post("", &other)), (422, "rejected"));
-    let files = || std::fs::read_dir(&scratch.root).expect("readable").count();
-    assert_eq!(files(), 0, "a refused creation leaves no file");
-    for _ in 0..2 {
-        let answer = server.post("", &created);
-        assert_eq!(answer, (200, json!({ "positions": [1] })));
+/// The key of the person who runs the server.
+fn creator() -> ssh_key::PrivateKey {
+    ssh_key::private::Ed25519Keypair::from_seed(&[7; 32]).into()
+}
+
+fn creator_key() -> String {
+    creator().public_key().to_openssh().expect("a key")
+}
+
+/// Positioned records of a history as one part, changed by `change`.
+fn part(history: &History, events: usize, change: impl Fn(&mut Vec<Value>)) -> String {
+    let record = |entry: &Value| {
+        let event = &entry["event"];
+        json!({
+            "position": entry["position"],
+            "time": entry["time"],
+            "id": event["id"],
+            "hash": Hash::of(canonical_json(event).as_bytes()).to_string(),
+            "scope": event["scope"],
+            "event": event,
+        })
+    };
+    let mut records: Vec<Value> = history.entries[..events].iter().map(record).collect();
+    change(&mut records);
+    let through = records.last().map(|record| record["position"].clone());
+    json!({ "records": records, "through": through }).to_string()
+}
+
+fn announcement(key: &ssh_key::PrivateKey, url: &str, tenant: &str, parts: &[&str]) -> Value {
+    let hashes: Vec<Hash> = parts.iter().map(|part| Hash::of(part.as_bytes())).collect();
+    let message = wire::history_message(url, tenant.parse().expect("ID"), &hashes);
+    let signature = key.sign("hone", ssh_key::HashAlg::Sha512, &message);
+    let blob = signature.expect("signs").to_pem(Default::default());
+    let blob = blob.expect("a text");
+    let blob: String = blob.lines().filter(|line| !line.starts_with('-')).collect();
+    wire::from_announcement(
+        &hashes,
+        &json!({ "algorithm": "ssh-ed25519", "value": blob }),
+    )
+}
+
+impl Server {
+    fn announce(&self, tenant: &str, announcement: &Value) -> (u16, Value) {
+        self.post(&format!("/{tenant}/history"), announcement)
     }
-    Session::new(&server, &history, "device-anna");
+
+    fn part(&self, tenant: &str, part: &str) -> (u16, Value) {
+        let url = format!("{}/{tenant}/history", self.base);
+        self.send(self.http.put(url).body(part.to_owned()))
+    }
+}
+
+/// Whoever knows a history, or a part of it, cannot place it without a fresh signature of a
+/// listed key for exactly this server and these parts.
+#[test]
+fn only_a_listed_key_brings_a_history() {
+    let history = History::new("identity");
+    let tenant = history.tenant();
+    let scratch = Scratch::new("arriving");
+    let server = scratch.start(&[&creator_key()]);
+    let whole = part(&history, 20, |_| {});
+    let shortened = part(&history, 5, |_| {});
+    let refused = (403, "not-allowed");
+    let stranger = ssh_key::private::Ed25519Keypair::from_seed(&[8; 32]).into();
+    let by_stranger = announcement(&stranger, URL, tenant, &[&whole]);
+    assert_eq!(error(&server.announce(tenant, &by_stranger)), refused);
+    let elsewhere = announcement(&creator(), "https://other.example", tenant, &[&whole]);
+    assert_eq!(error(&server.announce(tenant, &elsewhere)), refused);
+    let valid = announcement(&creator(), URL, tenant, &[&whole]);
+    let mut exchanged = valid.clone();
+    exchanged["parts"] = announcement(&stranger, URL, tenant, &[&shortened])["parts"].clone();
+    assert_eq!(error(&server.announce(tenant, &exchanged)), refused);
+    let other = Id::generate().to_string();
+    assert_eq!(error(&server.announce(&other, &valid)), refused);
+    assert_eq!(error(&server.part(tenant, &whole)), (404, "not-found"));
+    let files = || std::fs::read_dir(&scratch.root).expect("readable").count();
+    assert_eq!(files(), 0, "a refused announcement leaves no file");
+
+    let missing = |part: usize| (200, json!({ "missing": part }));
+    let complete = (200, json!({ "complete": true }));
+    assert_eq!(server.announce(tenant, &valid), missing(0));
+    assert_eq!(error(&server.part(tenant, &shortened)), (404, "not-found"));
+    let challenge = format!("/{tenant}/challenge");
+    let hidden = server.post(&challenge, &json!({}));
+    assert_eq!(error(&hidden), (404, "not-found"), "not before it is whole");
+    assert_eq!(server.part(tenant, &whole), complete);
+    assert_eq!(files(), 1, "only the tenant is left");
+    let anna = Session::new(&server, &history, "device-anna");
+    assert_eq!(anna.read_all().len(), 20);
+    anna.submit(&history.device("device-anna").note("tenant"));
+
+    assert_eq!(server.announce(tenant, &valid), complete, "a lost answer");
+    let another = announcement(&creator(), URL, tenant, &[&shortened]);
+    assert_eq!(
+        error(&server.announce(tenant, &another)),
+        (409, "tenant-exists")
+    );
+    assert_eq!(anna.read_all().len(), 21);
+}
+
+#[test]
+fn a_history_arrives_in_parts_also_after_a_restart() {
+    let history = History::new("identity");
+    let tenant = history.tenant();
+    let scratch = Scratch::new("parts");
+    let first = part(&history, 9, |_| {});
+    let second = part(&history, 20, |records| drop(records.drain(..9)));
+    let announced = announcement(&creator(), URL, tenant, &[&first, &second]);
+    let missing = |part: usize| (200, json!({ "missing": part }));
+    let server = scratch.start(&[&creator_key()]);
+    assert_eq!(server.announce(tenant, &announced), missing(0));
+    assert_eq!(error(&server.part(tenant, &second)), (404, "not-found"));
+    assert_eq!(server.part(tenant, &first), missing(1));
+    assert_eq!(server.part(tenant, &first), missing(1), "a lost answer");
+    assert_eq!(server.announce(tenant, &announced), missing(1));
+    drop(server);
+    let server = scratch.start(&[&creator_key()]);
+    assert_eq!(server.announce(tenant, &announced), missing(0));
+    assert_eq!(server.part(tenant, &first), missing(1));
+    let complete = (200, json!({ "complete": true }));
+    assert_eq!(server.part(tenant, &second), complete);
+    let anna = Session::new(&server, &history, "device-anna");
+    let found = anna.read_all();
+    assert_eq!(found.len(), 20);
+    for (record, entry) in found.iter().zip(&history.entries) {
+        assert_eq!(record["position"], entry["position"]);
+        assert_eq!(record["time"], entry["time"]);
+        assert_eq!(record["event"], entry["event"]);
+    }
+}
+
+type Change = fn(&mut Vec<Value>);
+
+#[test]
+fn a_history_that_cannot_be_continued_is_rejected() {
+    let history = History::new("identity");
+    let tenant = history.tenant();
+    let scratch = Scratch::new("unfit");
+    let server = scratch.start(&[&creator_key()]);
+    let changes: [(&str, Change); 7] = [
+        ("position 2 follows 0", |records| drop(records.remove(0))),
+        ("position 5 follows 3", |records| drop(records.remove(3))),
+        ("the time goes back at position 6", |records| {
+            records[5]["time"] = records[0]["time"].clone();
+        }),
+        ("comes twice", |records| {
+            let position = records[7]["position"].clone();
+            records[7] = records[6].clone();
+            records[7]["position"] = position;
+        }),
+        ("is not the one named", |records| {
+            records[2]["event"]["payload"]["name"] = json!("Other");
+        }),
+        ("the event at position 9 is missing", |records| {
+            records[8]
+                .as_object_mut()
+                .expect("a record")
+                .remove("event");
+        }),
+        ("creates no tenant", |records| {
+            let forged = &mut records[0]["event"];
+            forged["payload"]["name"] = json!("Other");
+            let hash = Hash::of(canonical_json(forged).as_bytes()).to_string();
+            records[0]["hash"] = json!(hash);
+        }),
+    ];
+    for (reason, change) in changes {
+        let part = part(&history, 20, change);
+        let announced = announcement(&creator(), URL, tenant, &[&part]);
+        assert_eq!(server.announce(tenant, &announced).0, 200);
+        let (status, answer) = server.part(tenant, &part);
+        assert_eq!((status, &answer["error"]), (422, &json!("rejected")));
+        let message = answer["message"].as_str().expect("a message");
+        assert!(message.contains(reason), "{reason}: {message}");
+        let files = std::fs::read_dir(&scratch.root).expect("readable").count();
+        assert_eq!(files, 0, "{reason}");
+    }
+    let other = History::new("tenancy");
+    let part = part(&other, 5, |_| {});
+    let announced = announcement(&creator(), URL, tenant, &[&part]);
+    assert_eq!(server.announce(tenant, &announced).0, 200);
+    let (_, answer) = server.part(tenant, &part);
+    let message = answer["message"].as_str().expect("a message");
+    assert!(message.contains("another tenant"), "{message}");
 }
 
 #[test]
@@ -593,7 +747,7 @@ fn a_waiting_device_hears_of_a_change_and_of_its_revocation() {
                 let known = anna.read_all().last().expect("a record")["position"].clone();
                 wait(usize::try_from(known.as_u64().expect("a position")).expect("small"))
             });
-            std::thread::sleep(Duration::from_millis(700));
+            std::thread::sleep(Duration::from_millis(1500));
             let writer = if event["account"] == history.device("device-dan").account.as_str() {
                 Session::new(&server, &history, "device-dan")
             } else {
@@ -728,4 +882,34 @@ fn a_batch_may_write_in_the_project_it_creates() {
     };
     let (_, answer) = bob.post("submit", &wire::from_batch(&batch));
     assert_eq!(answer, json!({ "positions": [created, created + 1] }));
+
+    // Later the project hangs below a layer that Bob does not read. Naming its creation again
+    // gives no way back in.
+    let scratch = Scratch::new("no-way-back").holding(&history, 73);
+    let server = scratch.start(&[]);
+    let bob = Session::new(&server, &history, "device-bob6");
+    let (_, answer) = bob.post("submit", &wire::from_batch(&batch));
+    let refused = json!({ "code": "not-allowed", "event": batch.events[1].id().to_string() });
+    assert_eq!(answer, json!({ "refused": refused }));
+}
+
+#[test]
+fn a_device_that_knows_another_history_is_declined() {
+    let history = History::new("identity");
+    let scratch = Scratch::new("restored").holding(&history, 5);
+    let server = scratch.start(&[]);
+    let anna = Session::new(&server, &history, "device-anna");
+    let hash = |position: usize| {
+        let event = canonical_json(history.event(position));
+        Hash::of(event.as_bytes()).to_string()
+    };
+    let read = |position: usize, hash: String| {
+        let latest = json!({ "position": position, "hash": hash });
+        anna.post("read", &json!({ "latest": latest }))
+    };
+    assert_eq!(read(5, hash(5)).0, 200);
+    let declined = (409, "another-history");
+    for (position, hash) in [(5, hash(4)), (6, hash(6)), (0, hash(1))] {
+        assert_eq!(error(&read(position, hash)), declined, "{position}");
+    }
 }

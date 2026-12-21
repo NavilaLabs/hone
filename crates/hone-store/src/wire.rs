@@ -45,6 +45,44 @@ pub fn request_message(
     canonical_json(&message).into_bytes()
 }
 
+/// What an SSH key signs to hand over a history: the server, the tenant, and the hash of every
+/// part of the history, in order. Whoever holds only the events of a history, or a part of it,
+/// cannot place it on a server.
+#[must_use]
+pub fn history_message(server: &str, tenant: Id, parts: &[Hash]) -> Vec<u8> {
+    let message = json!({
+        "purpose": "hone history",
+        "server": server,
+        "tenant": tenant.to_string(),
+        "parts": texts(parts),
+    });
+    canonical_json(&message).into_bytes()
+}
+
+/// The announcement of a history, with the signature of an SSH key over [`history_message`] in
+/// the form of the member `account` of an event's signatures.
+#[must_use]
+pub fn from_announcement(parts: &[Hash], signature: &Value) -> Value {
+    json!({ "parts": texts(parts), "signature": signature })
+}
+
+/// Reads the parts of an announcement.
+///
+/// # Errors
+///
+/// Fails with a message where the JSON is no announcement.
+pub fn to_parts(value: &Value) -> Result<Vec<Hash>, String> {
+    let parts = list(value, "parts")?.iter();
+    parts
+        .map(|part| part.as_str()?.parse().ok())
+        .collect::<Option<_>>()
+        .ok_or_else(|| "a part is no hash".into())
+}
+
+fn texts(parts: &[Hash]) -> Vec<String> {
+    parts.iter().map(ToString::to_string).collect()
+}
+
 /// A batch as JSON.
 #[must_use]
 pub fn from_batch(batch: &Batch) -> Value {

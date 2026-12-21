@@ -4,6 +4,7 @@
 //! [`Node`](hone_node::Node), and hands each device only what its account may read. Devices log in
 //! with their device key. Requests carry plain HTTP; a proxy in front provides TLS.
 
+mod arrivals;
 mod config;
 mod login;
 mod routes;

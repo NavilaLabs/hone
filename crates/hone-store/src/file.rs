@@ -14,8 +14,11 @@ use crate::port::{
 };
 
 const APPLICATION: i64 = 0x686f_6e65;
-const FORMAT: i64 = 1;
+const FORMAT: i64 = 2;
 const LARGEST_EVENT: usize = 1 << 20;
+// A server takes 16 MiB per request, and JSON around the events needs some of it.
+const LARGEST_BATCH: usize = 15 << 20;
+const LARGEST_CONTENT: usize = 16 << 20;
 const BUSY: Duration = Duration::from_secs(10);
 const POLL: Duration = Duration::from_millis(20);
 
@@ -41,7 +44,37 @@ const TABLES: &str = "
         scope    TEXT NOT NULL,
         PRIMARY KEY (position, scope)
     ) STRICT;
-    CREATE TABLE contents (hash TEXT PRIMARY KEY, bytes BLOB NOT NULL) STRICT;
+    CREATE TABLE contents (
+        hash     TEXT PRIMARY KEY,
+        bytes    BLOB NOT NULL,
+        outgoing INTEGER NOT NULL
+    ) STRICT;
+    CREATE TABLE replica (
+        tenant  TEXT NOT NULL,
+        through INTEGER NOT NULL,
+        stage   TEXT NOT NULL
+    ) STRICT;
+    CREATE TABLE scopes (
+        scope   TEXT NOT NULL,
+        below   INTEGER NOT NULL,
+        arrived INTEGER,
+        PRIMARY KEY (scope, below)
+    ) STRICT;
+    CREATE TABLE arriving (
+        position INTEGER PRIMARY KEY,
+        time     TEXT NOT NULL,
+        id       TEXT NOT NULL,
+        hash     TEXT NOT NULL,
+        scope    TEXT NOT NULL,
+        event    TEXT
+    ) STRICT;
+    CREATE TABLE outbox (
+        number     INTEGER PRIMARY KEY AUTOINCREMENT,
+        batch      TEXT NOT NULL UNIQUE,
+        positioned INTEGER,
+        refusal    TEXT
+    ) STRICT;
+    CREATE TABLE origin (announcement TEXT NOT NULL) STRICT;
     CREATE TABLE revision (changes INTEGER NOT NULL, insertions INTEGER NOT NULL) STRICT;
     INSERT INTO revision VALUES (0, 0);
 ";
@@ -52,12 +85,12 @@ pub(crate) struct File {
 }
 
 /// An event of a batch that may get a position.
-struct Checked {
+pub(crate) struct Checked {
     id: Id,
     scope: Scope,
     hash: Hash,
     text: String,
-    earlier: Option<Position>,
+    pub(crate) earlier: Option<Position>,
 }
 
 impl From<rusqlite::Error> for StoreError {
@@ -87,7 +120,7 @@ impl File {
             .unwrap_or_else(PoisonError::into_inner)
     }
 
-    fn write<T>(
+    pub(crate) fn write<T>(
         &self,
         work: impl FnOnce(&Transaction<'_>) -> Result<T, StoreError>,
     ) -> Result<T, StoreError> {
@@ -98,35 +131,24 @@ impl File {
         Ok(result)
     }
 
+    pub(crate) fn look<T>(
+        &self,
+        work: impl FnOnce(&Transaction<'_>) -> Result<T, StoreError>,
+    ) -> Result<T, StoreError> {
+        work(&self.connection().transaction()?)
+    }
+
     /// Gives the events of a batch the next positions with the time `now`, or the time of the
     /// last position where the clock went back.
     pub(crate) fn append(&self, batch: &Batch, now: Time) -> Result<Outcome, StoreError> {
         self.write(|transaction| {
-            let mut checked: Vec<Checked> = Vec::new();
-            for event in &batch.events {
-                let text = canonical_json(event.document());
-                if text.len() > LARGEST_EVENT {
-                    return Ok(Outcome::Refused(Refusal::TooLarge(event.id())));
-                }
-                let hash = Hash::of(text.as_bytes());
-                let earlier = position_of(transaction, event.id())?;
-                let repeated = checked.iter().any(|other| other.id == event.id());
-                if repeated || earlier.is_some_and(|(_, known)| known != hash) {
-                    return Ok(Outcome::Refused(Refusal::IdTaken(event.id())));
-                }
-                checked.push(Checked {
-                    id: event.id(),
-                    scope: event.scope(),
-                    hash,
-                    text,
-                    earlier: earlier.map(|(position, _)| position),
-                });
+            if replica(transaction)?.is_some() {
+                return Err(StoreError::HandedOver);
             }
-            if let Some(condition) = &batch.condition
-                && !holds(transaction, condition, &batch.events)?
-            {
-                return Ok(Outcome::Refused(Refusal::ConditionFailed));
-            }
+            let checked = match check(transaction, batch)? {
+                Ok(checked) => checked,
+                Err(refusal) => return Ok(Outcome::Refused(refusal)),
+            };
             let (last, time) = head(transaction)?;
             let time = time.map_or(now, |time| time.max(now));
             let mut next = last + 1;
@@ -167,7 +189,10 @@ impl File {
     ) -> Result<Page, StoreError> {
         let mut connection = self.connection();
         let transaction = connection.transaction()?;
-        let (last, _) = head(&transaction)?;
+        let last = match replica(&transaction)? {
+            Some(replica) => replica.through,
+            None => head(&transaction)?.0,
+        };
         let (matching, mut values) = matching(selection);
         values.push(Column::from(after.cast_signed()));
         values.push(Column::from(i64::try_from(limit).unwrap_or(i64::MAX)));
@@ -266,7 +291,7 @@ impl File {
 
     // `secure_delete` overwrites the content in the file, but the log still holds the pages as
     // they were. Truncating needs a moment without readers in other processes.
-    fn empty_write_ahead_log(&self) -> Result<(), StoreError> {
+    pub(crate) fn empty_write_ahead_log(&self) -> Result<(), StoreError> {
         let deadline = Instant::now() + BUSY;
         loop {
             let busy: i64 =
@@ -296,25 +321,123 @@ impl File {
     }
 
     pub(crate) fn keep(&self, content: &[u8]) -> Result<Hash, StoreError> {
+        if content.len() > LARGEST_CONTENT {
+            return Err(StoreError::Storage(format!(
+                "content of {} bytes is larger than {LARGEST_CONTENT}",
+                content.len()
+            )));
+        }
         let hash = Hash::of(content);
         self.connection().execute(
-            "INSERT OR IGNORE INTO contents VALUES (?1, ?2)",
+            "INSERT OR IGNORE INTO contents
+             VALUES (?1, ?2, EXISTS (SELECT 1 FROM replica))",
             params![hash.to_string(), content],
         )?;
         Ok(hash)
     }
 }
 
-// SQLite gives its side files the permissions of the main file, so that one is created first.
+// SQLite gives its side files the permissions of the main file, so that one is created first. An
+// existing file is not opened: closing it would drop the locks that this process holds on it
+// (https://www.sqlite.org/howtocorrupt.html, Section 2.2).
 fn create_private(path: &Path) -> Result<(), StoreError> {
     let mut options = std::fs::OpenOptions::new();
-    options.append(true).create(true);
+    options.append(true).create_new(true);
     #[cfg(unix)]
     std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
-    options
-        .open(path)
-        .map(drop)
-        .map_err(|error| StoreError::Storage(format!("{}: {error}", path.display())))
+    match options.open(path) {
+        Err(error) if error.kind() != std::io::ErrorKind::AlreadyExists => {
+            Err(StoreError::Storage(format!("{}: {error}", path.display())))
+        }
+        _ => Ok(()),
+    }
+}
+
+/// How a file that is no longer the place where positions are given relates to the server.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Stage {
+    /// The history is on its way to the server and must not grow meanwhile.
+    Leaving,
+    /// The file holds the whole history, whatever its reader may read.
+    Whole,
+    /// The file holds the scopes its reader may read.
+    Partial,
+}
+
+impl Stage {
+    pub(crate) fn name(self) -> &'static str {
+        match self {
+            Self::Leaving => "leaving",
+            Self::Whole => "whole",
+            Self::Partial => "partial",
+        }
+    }
+}
+
+pub(crate) struct Replica {
+    pub(crate) tenant: Id,
+    pub(crate) through: Position,
+    pub(crate) stage: Stage,
+}
+
+/// What the file says about the server its history lives on, or `None` where it gives the
+/// positions itself.
+pub(crate) fn replica(transaction: &Transaction<'_>) -> Result<Option<Replica>, StoreError> {
+    let row = transaction
+        .query_row("SELECT tenant, through, stage FROM replica", [], |row| {
+            let text = |index: usize| row.get::<_, String>(index);
+            Ok((text(0)?, row.get::<_, i64>(1)?, text(2)?))
+        })
+        .optional()?;
+    row.map(|(tenant, through, stage)| {
+        let stage = [Stage::Leaving, Stage::Whole, Stage::Partial]
+            .into_iter()
+            .find(|known| known.name() == stage);
+        Ok(Replica {
+            tenant: parsed(&tenant)?,
+            through: through.cast_unsigned(),
+            stage: stage.ok_or_else(|| damaged("the stage is unknown"))?,
+        })
+    })
+    .transpose()
+}
+
+/// Checks a batch against the records of the file: the IDs, the sizes, and the condition.
+pub(crate) fn check(
+    transaction: &Transaction<'_>,
+    batch: &Batch,
+) -> Result<Result<Vec<Checked>, Refusal>, StoreError> {
+    let mut checked: Vec<Checked> = Vec::new();
+    let mut size = 0;
+    for event in &batch.events {
+        let text = canonical_json(event.document());
+        size += text.len();
+        if text.len() > LARGEST_EVENT || size > LARGEST_BATCH {
+            return Ok(Err(Refusal::TooLarge(event.id())));
+        }
+        let hash = Hash::of(text.as_bytes());
+        let earlier = position_of(transaction, event.id())?;
+        let repeated = checked.iter().any(|other| other.id == event.id());
+        if repeated || earlier.is_some_and(|(_, known)| known != hash) {
+            return Ok(Err(Refusal::IdTaken(event.id())));
+        }
+        checked.push(Checked {
+            id: event.id(),
+            scope: event.scope(),
+            hash,
+            text,
+            earlier: earlier.map(|(position, _)| position),
+        });
+    }
+    // A batch that has its positions keeps them, whatever was added since.
+    let settled = checked.iter().all(|event| event.earlier.is_some());
+    if let Some(condition) = &batch.condition
+        && !settled
+        && !holds(transaction, condition, &batch.events)?
+    {
+        return Ok(Err(Refusal::ConditionFailed));
+    }
+    Ok(Ok(checked))
 }
 
 fn prepare(connection: &mut Connection) -> Result<(), StoreError> {
@@ -344,7 +467,7 @@ fn prepare(connection: &mut Connection) -> Result<(), StoreError> {
     Ok(transaction.commit()?)
 }
 
-fn head(transaction: &Transaction<'_>) -> Result<(Position, Option<Time>), StoreError> {
+pub(crate) fn head(transaction: &Transaction<'_>) -> Result<(Position, Option<Time>), StoreError> {
     let last = transaction
         .query_row(
             "SELECT position, time FROM records ORDER BY position DESC LIMIT 1",
@@ -358,7 +481,7 @@ fn head(transaction: &Transaction<'_>) -> Result<(Position, Option<Time>), Store
     }
 }
 
-fn position_of(
+pub(crate) fn position_of(
     transaction: &Transaction<'_>,
     id: Id,
 ) -> Result<Option<(Position, Hash)>, StoreError> {
@@ -434,7 +557,7 @@ fn selection_now(
     Ok(Some(Selection::Of(now)))
 }
 
-fn scope_now(transaction: &Transaction<'_>, named: Scope) -> Result<String, StoreError> {
+pub(crate) fn scope_now(transaction: &Transaction<'_>, named: Scope) -> Result<String, StoreError> {
     let mut scope = named.to_string();
     let mut statement = transaction
         .prepare_cached("SELECT old_scope, new_scope FROM moves ORDER BY position, old_scope")?;
@@ -450,7 +573,7 @@ fn scope_now(transaction: &Transaction<'_>, named: Scope) -> Result<String, Stor
     Ok(scope)
 }
 
-fn changed(transaction: &Transaction<'_>) -> Result<(), StoreError> {
+pub(crate) fn changed(transaction: &Transaction<'_>) -> Result<(), StoreError> {
     transaction.execute("UPDATE revision SET changes = changes + 1", [])?;
     Ok(())
 }
@@ -461,7 +584,7 @@ fn range_below(scope: &str) -> (String, String) {
     (format!("{scope}/"), format!("{scope}0"))
 }
 
-fn matching(selection: &Selection) -> (String, Vec<Column>) {
+pub(crate) fn matching(selection: &Selection) -> (String, Vec<Column>) {
     let Selection::Of(entries) = selection else {
         return ("TRUE".into(), Vec::new());
     };
@@ -501,10 +624,10 @@ fn record(row: &Row<'_>) -> Result<Record, StoreError> {
     })
 }
 
-fn parsed<T: FromStr<Err: std::fmt::Display>>(text: &str) -> Result<T, StoreError> {
+pub(crate) fn parsed<T: FromStr<Err: std::fmt::Display>>(text: &str) -> Result<T, StoreError> {
     text.parse().map_err(damaged)
 }
 
-fn damaged(error: impl std::fmt::Display) -> StoreError {
+pub(crate) fn damaged(error: impl std::fmt::Display) -> StoreError {
     StoreError::Unreadable(format!("the file is damaged: {error}"))
 }

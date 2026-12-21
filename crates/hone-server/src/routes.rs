@@ -14,6 +14,7 @@ use hone_store::{EventStore, Outcome, StoreError, wire};
 use serde_json::{Value, json};
 use tokio::sync::watch;
 
+use crate::arrivals::{Arrivals, Progress};
 use crate::config::Config;
 use crate::login::Logins;
 use crate::tenants::{Tenant, Tenants};
@@ -24,6 +25,7 @@ const LONGEST_WAIT: u64 = 30;
 struct Server {
     config: Config,
     tenants: Tenants,
+    arrivals: Arrivals,
     logins: Logins,
     stopped: watch::Receiver<bool>,
 }
@@ -73,12 +75,13 @@ pub(crate) async fn serve(
 ) -> std::io::Result<()> {
     let server = Arc::new(Server {
         tenants: Tenants::new(config.data.clone()),
+        arrivals: Arrivals::default(),
         logins: Logins::new(),
         stopped: stopped.clone(),
         config,
     });
     let routes = Router::new()
-        .route("/v1/tenants", post(create))
+        .route("/v1/tenants/{tenant}/history", post(announce).put(arrive))
         .route("/v1/tenants/{tenant}/challenge", post(challenge))
         .route("/v1/tenants/{tenant}/session", post(log_in))
         .route("/v1/tenants/{tenant}/request", post(request))
@@ -204,16 +207,60 @@ fn text<'a>(value: &'a Value, member: &str) -> Result<&'a str, Failure> {
     found.ok_or_else(|| malformed(format!("`{member}` is missing or no text")))
 }
 
-async fn create(State(server): State<Arc<Server>>, bytes: Bytes) -> Answer {
+/// Announces a history that is to move here, signed by a key that may create tenants.
+async fn announce(
+    State(server): State<Arc<Server>>,
+    Path(tenant): Path<String>,
+    bytes: Bytes,
+) -> Answer {
     blocking(move || {
-        let event = single_event(&body(&bytes)?)?;
-        let allowed = signer(&event).is_some_and(|key| server.config.creators.contains(&key));
-        if !allowed {
+        let tenant: Id = tenant.parse().map_err(|_| not_found())?;
+        let body = body(&bytes)?;
+        let parts = wire::to_parts(&body).map_err(malformed)?;
+        let message = wire::history_message(&server.config.url, tenant, &parts);
+        let key = signer(&body["signature"], &message);
+        if !key.is_some_and(|key| server.config.creators.contains(&key)) {
             return Err(not_allowed("this SSH key may not create a tenant here"));
         }
-        judged(server.tenants.create(event)?)
+        let announcement = Hash::of(&message);
+        arrived(
+            server
+                .arrivals
+                .announce(&server.tenants, tenant, announcement, parts)?,
+        )
     })
     .await
+}
+
+/// Takes the next part of an announced history. Whoever sends it, the announcement names it.
+async fn arrive(
+    State(server): State<Arc<Server>>,
+    Path(tenant): Path<String>,
+    bytes: Bytes,
+) -> Answer {
+    blocking(move || {
+        let tenant: Id = tenant.parse().map_err(|_| not_found())?;
+        arrived(server.arrivals.take(&server.tenants, tenant, &bytes)?)
+    })
+    .await
+}
+
+fn arrived(progress: Progress) -> Answer {
+    match progress {
+        Progress::Missing(part) => answer(json!({ "missing": part })),
+        Progress::Complete => answer(json!({ "complete": true })),
+        Progress::Unexpected => Err(not_found()),
+        Progress::Exists => Err(Failure(
+            StatusCode::CONFLICT,
+            "tenant-exists",
+            "the server has another history of this tenant".into(),
+        )),
+        Progress::Rejected(message) => Err(Failure(
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "rejected",
+            message,
+        )),
+    }
 }
 
 async fn challenge(State(server): State<Arc<Server>>, Path(tenant): Path<String>) -> Answer {
@@ -296,7 +343,11 @@ async fn read(
     // Judges what is not judged yet, too, so that waiting starts from the present.
     let sender = tokio::task::spawn_blocking(move || {
         let (tenant, sender) = signed.sender(&name, &parts, &bytes)?;
-        Ok::<_, Failure>((tenant, sender.device, body(&bytes)?))
+        let body = body(&bytes)?;
+        if let Some(latest) = body.get("latest") {
+            continues(&tenant, latest)?;
+        }
+        Ok::<_, Failure>((tenant, sender.device, body))
     });
     let (tenant, device, body) = sender.await.map_err(|_| login_needed())??;
     let number = |member: &str, otherwise: u64| match body.get(member) {
@@ -332,6 +383,23 @@ async fn read(
         answer(value)
     })
     .await
+}
+
+/// Declines a device that knows another record than this server has.
+fn continues(tenant: &Tenant, latest: &Value) -> Result<(), Failure> {
+    let position = latest["position"].as_u64();
+    let hash = latest["hash"].as_str().and_then(|text| text.parse().ok());
+    let (Some(position), Some(hash)) = (position, hash) else {
+        return Err(malformed("`latest` names no position and hash"));
+    };
+    if tenant.continues(position, hash)? {
+        return Ok(());
+    }
+    Err(Failure(
+        StatusCode::CONFLICT,
+        "another-history",
+        "the server's history is not the one the device knows".into(),
+    ))
 }
 
 async fn keep(

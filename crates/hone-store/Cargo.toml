@@ -9,8 +9,17 @@ publish.workspace = true
 
 [dependencies]
 hone-protocol.workspace = true
+reqwest.workspace = true
 rusqlite.workspace = true
 serde_json.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "sync", "time"] }
+
+[dev-dependencies]
+base64.workspace = true
+ed25519-dalek.workspace = true
+hone-node.workspace = true
+hone-server.workspace = true
+ssh-key.workspace = true
 
 [lints]
 workspace = true

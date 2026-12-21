@@ -170,6 +170,39 @@ fn erased_content_stands_in_no_file() {
     assert!(!holds_secret());
 }
 
+/// Closing any other handle of the file would drop the locks SQLite holds for this process.
+#[cfg(target_os = "linux")]
+#[test]
+fn opening_again_keeps_the_locks() {
+    use std::os::unix::fs::MetadataExt as _;
+
+    let scratch = Scratch::new("locks");
+    let store = Local::open(&scratch.history()).expect("a new history");
+    store
+        .submit(&batch(&[&note(Scope::Tenant, json!({}))]))
+        .expect("submit");
+    let inode = format!(
+        ":{} ",
+        std::fs::metadata(scratch.history())
+            .expect("metadata")
+            .ino()
+    );
+    let locks = || {
+        let all = std::fs::read_to_string("/proc/locks").expect("readable");
+        all.lines().filter(|line| line.contains(&inode)).count()
+    };
+    let before = locks();
+    assert!(before > 0, "the open history is locked");
+    let again = Local::open(&scratch.history()).expect("the same history");
+    // A lost lock stays lost, but the list can lack one while other processes change it.
+    let kept = (0..100).any(|_| {
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        locks() >= before
+    });
+    assert!(kept);
+    drop((store, again));
+}
+
 const WRITER: &str = "HONE_STORE_TEST_HISTORY";
 const EVENTS: usize = 50;
 

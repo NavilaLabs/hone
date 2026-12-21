@@ -2,8 +2,8 @@ use std::collections::{BTreeSet, HashMap};
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, PoisonError};
 
-use hone_node::{Device, Node, Verdict, View, judge_creation};
-use hone_protocol::{Event, Id, Scope};
+use hone_node::{Device, Node, Verdict, View};
+use hone_protocol::{Event, Hash, Id, Scope};
 use hone_store::{
     Batch, Condition, EventStore, Local, Outcome, Page, Position, Refusal, Selected, Selection,
     StoreError,
@@ -58,22 +58,7 @@ impl Tenants {
         Ok(Some(found))
     }
 
-    /// Creates a tenant from its first event, or says why not.
-    pub(crate) fn create(&self, event: Event) -> Result<Result<Outcome, Verdict>, StoreError> {
-        let verdict = judge_creation(&event);
-        if verdict != Verdict::Accepted {
-            return Ok(Err(verdict));
-        }
-        let store = Local::open(&self.path(event.id()))?;
-        store
-            .submit(&Batch {
-                events: vec![event],
-                condition: None,
-            })
-            .map(Ok)
-    }
-
-    fn path(&self, tenant: Id) -> PathBuf {
+    pub(crate) fn path(&self, tenant: Id) -> PathBuf {
         self.data.join(format!("{tenant}.hone"))
     }
 }
@@ -169,7 +154,10 @@ impl Tenant {
                 if !own || !may_write(node, &readable, &created, event) {
                     return Ok(Some(Outcome::Refused(Refusal::NotAllowed(event.id()))));
                 }
-                if matches!(event.event_type(), "layer.created" | "project.created") {
+                // One created before may lie where the account reads no more.
+                if matches!(event.event_type(), "layer.created" | "project.created")
+                    && node.layer(event.id()).is_none()
+                {
                     created.insert(event.id());
                 }
             }
@@ -182,6 +170,18 @@ impl Tenant {
             node.advance()?;
             Ok(Some(outcome))
         })
+    }
+
+    /// Whether the history has a record with this hash at a position.
+    pub(crate) fn continues(&self, position: Position, hash: Hash) -> Result<bool, StoreError> {
+        let Some(before) = position.checked_sub(1) else {
+            return Ok(false);
+        };
+        let page = self.store.read(&Selection::All, before, 1)?;
+        Ok(page
+            .records
+            .first()
+            .is_some_and(|record| record.hash == hash))
     }
 
     /// Reads scopes for a device, all it may read or some of them. `None` where the device may not

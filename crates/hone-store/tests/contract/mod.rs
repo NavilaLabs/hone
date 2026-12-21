@@ -154,6 +154,13 @@ fn repeating_gives_the_same_position(fixture: &impl Fixture) {
         );
     }
     assert_eq!(last(fixture), position + 1);
+    let later = place(fixture, &fixture.note(Scope::Tenant, json!({})));
+    assert_eq!(
+        settle(fixture.store(), &guarded),
+        Outcome::Positioned(vec![position, position + 1]),
+        "what came later does not take the positions back"
+    );
+    assert_eq!(last(fixture), later);
 }
 
 fn an_id_is_taken_once(fixture: &impl Fixture) {
@@ -184,6 +191,16 @@ fn a_batch_is_placed_whole_or_not_at_all(fixture: &impl Fixture) {
     assert_eq!(
         settle(fixture.store(), &batch(&[&small, &small])),
         Outcome::Refused(Refusal::IdTaken(small.id()))
+    );
+    let nearly_large =
+        || fixture.note(Scope::Tenant, json!({"text": "a".repeat((1 << 20) - 1000)}));
+    let many: Vec<Event> = (0..16).map(|_| nearly_large()).collect();
+    assert!(
+        matches!(
+            settle(fixture.store(), &batch(&many.iter().collect::<Vec<_>>())),
+            Outcome::Refused(Refusal::TooLarge(_))
+        ),
+        "a batch fits in one request"
     );
     assert_eq!(last(fixture), before);
 }
@@ -491,4 +508,5 @@ fn content_is_found_by_its_hash(fixture: &impl Fixture) {
     assert_eq!(store.keep(content), Ok(hash));
     assert_eq!(store.keep(content), Ok(hash));
     assert_eq!(store.content(&hash), Ok(Some(content.to_vec())));
+    assert!(store.keep(&vec![0; (16 << 20) + 1]).is_err());
 }

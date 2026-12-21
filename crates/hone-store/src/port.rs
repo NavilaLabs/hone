@@ -141,7 +141,7 @@ pub enum Selection {
 }
 
 /// An entry of a [`Selection`].
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Selected {
     /// The scope alone.
     Only(Scope),
@@ -186,8 +186,8 @@ pub struct Revision {
 }
 
 impl Revision {
-    /// Whether every record that came since `earlier` lies after those the store held then.
-    /// Otherwise older records came in, and a reader starts again from the beginning.
+    /// Whether the store still holds every record it held at `earlier`, and every record that came
+    /// since lies after those. Otherwise a reader starts again from the beginning.
     #[must_use]
     pub fn continues(&self, earlier: Self) -> bool {
         self.insertions == earlier.insertions
@@ -226,6 +226,10 @@ pub enum StoreError {
     Storage(String),
     /// The file is no history this version reads.
     Unreadable(String),
+    /// The history lives on a server now, or is on its way there. This file gives no positions.
+    HandedOver,
+    /// What was asked for is on the server only, which does not answer.
+    Unreachable(String),
 }
 
 impl Display for StoreError {
@@ -233,6 +237,8 @@ impl Display for StoreError {
         match self {
             Self::Storage(message) => write!(formatter, "the store failed: {message}"),
             Self::Unreadable(message) => write!(formatter, "no readable history: {message}"),
+            Self::HandedOver => formatter.write_str("the history was handed over to a server"),
+            Self::Unreachable(message) => write!(formatter, "the server is needed: {message}"),
         }
     }
 }
