@@ -1,6 +1,6 @@
 # hone protocol: concept
 
-Status: draft, as of 2026-12-15. This concept replaces the design tagged `design-1`. It is the source for the normative specification in `spec/` and the schemas in `schemas/`. Their chapters still describe the previous design and are rewritten from this concept; until a chapter is rewritten, this concept wins.
+Status: draft, as of 2026-12-21. This concept replaces the design tagged `design-1`. It is the source for the normative specification in `spec/` and the schemas in `schemas/`. Where a chapter exists, it wins over this concept.
 
 ## 1. Goal
 
@@ -55,7 +55,7 @@ Everything is open source: the specification, the reference implementation, the 
 
 ### IDs and numbers
 
-Every object (a ticket, a document, a question, a comment thread, a variant, a change, and so on) has an **ID**: a UUIDv7 (RFC 9562) created by the writing device, like the ID of an event. It is the internal key; references store it, and it never changes. Its length rules out collisions, so no check for duplicates is needed, and nobody has to read or type it.
+Every object (a ticket, a document, a question, a comment thread, a variant, a change, and so on) has an **ID**: the ID of the event that creates it, a UUIDv7 (RFC 9562) created by the writing device. It is the internal key; references store it, and it never changes, and nobody has to read or type it. The store refuses a second event with the same ID without reading its content, so no two objects ever share an ID or a scope, not even where someone copies the ID of a project they may not read. Only the creation of a tenant names further IDs, of the first account and its device.
 
 People refer to objects by **number**. A rule assigns the next number at the object's position (Section 5), so numbers are unique without coordination. Each kind of object counts on its own:
 
@@ -95,6 +95,8 @@ The rule behind the line: whatever two implementations or two nodes must agree o
 A **tenant** is one isolated world: a company, a client, or a single person. It has its own accounts, layers, projects, and history. Nothing crosses tenants: no reference, no configuration, no event.
 
 Within a tenant, **layers** form a tree of any depth, for example Acme → department Payments → team A. The tenant itself is the top layer. A layer carries configuration (Section 6), members, groups, and roles. A **project** is the lowest layer of its branch: it hangs at exactly one layer and has configuration, members, groups, and roles like any layer, and it is the only layer that owns data. Tickets, documents, and their history belong to exactly one project. Configuration and agent documents flow down from the layers above a project; data does not flow anywhere.
+
+A project has a **key** for display (`webshop#42`). Because no layer reads the projects of another branch, a key is first claimed for a project in the scope `tenant`, which every account reads, and only then taken. It belongs to that project for good, also after the project takes another key or is deleted, so an old `webshop#42` never means another project's ticket. Everyone in the tenant sees every key, but not what the project is called or holds.
 
 Every person also has a **personal layer**. It applies to the tickets that person starts, is frozen with them like every other layer (Section 6), and is shown in the ticket as a layer of its own ("personal: Ben"). It may only tighten, like any layer ("always a test step for me"). It does not apply to steps the person works on in other people's tickets, because a running ticket would then change with whoever happens to work on it.
 
@@ -240,7 +242,7 @@ Every event belongs to exactly one **scope**, a hierarchical name. A scope decid
 
 | Scope                                                 | Holds                                                      |
 | ----------------------------------------------------- | ---------------------------------------------------------- |
-| `tenant`                                              | Accounts, devices, the protocol version                    |
+| `tenant`                                              | Accounts, devices, project keys, the protocol version      |
 | `layer/<layer>`                                       | A layer's configuration, members, groups, roles, plugins   |
 | `project/<project>`                                   | The project itself and the records of its numbered objects |
 | `project/<project>/ticket/<ticket>`                   | A ticket with its steps, comments, sessions, and changes   |
@@ -249,11 +251,11 @@ Every event belongs to exactly one **scope**, a hierarchical name. A scope decid
 | `project/<project>/page/<page>`                       | A copy of a web page                                       |
 | `project/<project>/ticket/<ticket>/session/<session>` | A session of agent work on the ticket                      |
 
-A **rule reads** the scope of the event it judges, the scopes below it, and the project's scope above it, for example the accepted decisions of the project when judging a step of a ticket. It reads another project only where its project names that project to read (Section 7); every other reference across projects is shown, never checked. The configuration a rule applies is written into the ticket's scope as a frozen snapshot (Section 6), so no plugin has to read a layer. Rights are the exception: members, groups, roles, and their assignment always count as they are at the event's position, never frozen, so taking a role away reaches running tickets at once. The core therefore reads the scopes of the layers on the project's path, and every member of a layer may read the scopes of the layers above it; `layer.read` is needed only for layers off one's own path.
+A **rule reads** the scope of the event it judges, the scopes below it, and the project's scope above it, for example the accepted decisions of the project when judging a step of a ticket. It reads another project only where its project names that project to read (Section 7); every other reference across projects is shown, never checked. The configuration a rule applies is written into the ticket's scope as a frozen snapshot (Section 6), so no plugin has to read a layer. Rights are the exception: members, groups, roles, and their assignment always count as they are at the event's position, never frozen, so taking a role away reaches running tickets at once. The core therefore reads the scopes of the layers on the project's path, and every member of a layer may read the scopes of the layers above it; `layer.read` is needed only for layers off one's own path. Every account reads the scope `tenant`, the top layer, and the personal layers: accounts need rights of the top layer, and a ticket's snapshot holds what the personal layer of the person who started it adds.
 
 ### Deleting
 
-Nothing is deleted automatically. Deleting is explicit: an account with `scope.delete` deletes a named scope (one ticket, document, question, page, or session, or a whole project) with a reason. That it was deleted, by whom, when, and why stays in the history; the content is gone. This is how data protection is served ("forget this customer's ticket"). Archiving, that is not loading old data on a device, is the product's business and deletes nothing.
+Nothing is deleted automatically. Deleting is explicit: an account with `scope.delete` deletes a named scope (one ticket, document, question, page, session, or change, or a whole project with its configuration, members, and roles) with a reason. That it was deleted, by whom, when, and why stays in the history; the content is gone. This is how data protection is served ("forget this customer's ticket"). Archiving, that is not loading old data on a device, is the product's business and deletes nothing.
 
 Deleting takes away what later nodes would need to judge earlier events again: an event of a ticket may have relied on a document that is gone. A node that joins after a deletion therefore starts from a **checkpoint**: the state and the verdicts at a position, provided by a node with `checkpoint.provide`, which it checks against the hashes the store keeps of deleted records. From there on, it judges every event itself. For the time before the deletion it trusts the provider: by default the server, with end-to-end encryption a node the tenant runs. This is the same model as es-dcb's snapshots; hone says checkpoint, because a snapshot is the frozen configuration of a ticket (Section 6).
 
@@ -276,6 +278,8 @@ hone does not define its own store or wire. It needs the following properties fr
 - scopes with rights to see and to write, enforced by the store,
 - deleting a scope at a position,
 - for each rule, reading the scopes listed above,
+- refusing a second event with the ID of an earlier one,
+- taking over a whole history with its positions and times, when a server comes later,
 - fetching content by its hash, such as the files of a package (Section 6), which events name but do not carry.
 
 hone's target for this layer is es-dcb, whose wire format becomes the protocol's wire once it is stable. Until then the wire between nodes and the server belongs to the reference implementation and is not normative. The reference implementation reaches its store through a port shaped after es-dcb, with two adapters before es-dcb is ready: the local store of a single person and a simple server that assigns positions in trusted mode.
@@ -320,9 +324,11 @@ A layer **adopts** a package by name, version, and hash. It may change anything 
 
 A package may suggest roles; adopting it never defines a role or grants a right. Whoever adopts it defines the roles they want as roles of the layer (Section 4).
 
+A layer may adopt several packages. Each may add entries of its own to the same collection, for example statuses; where two set the same entry, the layer leaves one of them out.
+
 hone defines two packages:
 
-- **`hone/core`** holds the standard plugins of every slot (Section 9): how hone decides when a step is done, what follows it, and so on; and suggests the role `member` (Section 4). Without it nothing can be decided, so when a tenant is created, its top layer adopts it and defines the role `member`, in the events that follow the tenant's creation. A layer may replace any of its plugins like any other configuration.
+- **`hone/core`** holds the standard plugins of every slot (Section 9): how hone decides when a step is done, what follows it, and so on; and suggests the role `member` (Section 4). A slot without a plugin accepts every event, so without it nothing is enforced: every accepted statement completes its step, for example. So that hone's defaults apply from the start, when a tenant is created, its top layer adopts it and defines the role `member`, in the events that follow the tenant's creation. A layer may replace any of its plugins like any other configuration.
 - **`hone/standard`** holds the presets a team works with: the document kinds spec, decision, test plan, module, and research, and steps and profiles that use them. Nothing in it is required, so adopting it changes nothing that is enforced. The product offers it when a tenant is created; adopting it is a choice.
 
 This separates how hone decides from what a team works with.
@@ -829,7 +835,7 @@ The specification includes JSON Schemas for every format (objects, events, the r
 
 ### Next steps
 
-1. Rewrite `spec/`, `schemas/`, and `CLAUDE.md` from this concept, deleting what it no longer contains in explicit commits.
+1. Done: rewrite `spec/`, `schemas/`, and `CLAUDE.md` from this concept, deleting what it no longer contains in explicit commits.
 2. Build the port to event store and sync (Section 5) with its two adapters: the local store of a single person and a simple server in trusted mode.
 3. Redesign the GUI completely: calm, clear, and accessible, starting from a design direction before code (product concept).
 
