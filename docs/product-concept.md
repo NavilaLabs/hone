@@ -24,7 +24,7 @@ A single person backs up through an export, one event per line (NDJSON), or the 
 
 Per tenant, a device keeps a **context**: the server address, the account, a reference to the SSH key (or the SSH agent that holds it), and the device key. It lives in the platform's configuration directory, never in a project. A person working for several clients has one context per client. Who holds a tenant's authority key stays invisible to a single person.
 
-A device logs in to a server with its device key: the server sends a random challenge, and the device signs it. There are no passwords and no tokens, so there is no second secret to lose, and revoking a device shuts it out at once. A device that is not certified yet can only ask to be: it submits its request and reads only the accounts and keys of the tenant. The server's configuration lists the SSH keys that may create a tenant on it.
+A device logs in to a server with its device key: the server sends a random challenge, and the device signs it, and then every request. There are no passwords and no tokens, so there is no second secret to lose, and revoking a device shuts it out at once. A device that is not certified yet can only ask to be: it submits its request and reads only the accounts and keys of the tenant. The server's configuration lists the SSH keys that may create a tenant on it.
 
 Company login (SSO) can be added as an extension that ends in the same keys.
 
