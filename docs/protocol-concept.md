@@ -96,7 +96,7 @@ A **tenant** is one isolated world: a company, a client, or a single person. It 
 
 Within a tenant, **layers** form a tree of any depth, for example Acme → department Payments → team A. The tenant itself is the top layer. A layer carries configuration (Section 6), members, groups, and roles. A **project** is the lowest layer of its branch: it hangs at exactly one layer and has configuration, members, groups, and roles like any layer, and it is the only layer that owns data. Tickets, documents, and their history belong to exactly one project. Configuration and agent documents flow down from the layers above a project; data does not flow anywhere.
 
-A project has a **key** for display (`webshop#42`). Because no layer reads the projects of another branch, a key is first claimed for a project in the scope `tenant`, which every account reads, and only then taken. It belongs to that project for good, also after the project takes another key or is deleted, so an old `webshop#42` never means another project's ticket. Everyone in the tenant sees every key, but not what the project is called or holds.
+A project has a **key** for display (`webshop#42`). Because no layer reads the projects of another branch, a key is claimed in the scope `tenant`, which every account reads. A project is first created without a key, then a key is claimed for it, then the project takes it. The other way around, a claim would tell everyone the project's ID before the project exists, and someone else could take that ID and leave the key lost. A key belongs to its project for good, also after the project takes another key or is deleted, so an old `webshop#42` never means another project's ticket. Claiming needs the right `project-key.claim`, which every account holds until the top layer restricts it. Everyone in the tenant sees every key, but not what the project is called or holds.
 
 Every person also has a **personal layer**. It applies to the tickets that person starts, is frozen with them like every other layer (Section 6), and is shown in the ticket as a layer of its own ("personal: Ben"). It may only tighten, like any layer ("always a test step for me"). It does not apply to steps the person works on in other people's tickets, because a running ticket would then change with whoever happens to work on it.
 
@@ -155,6 +155,7 @@ Whoever creates a tenant holds every right on the top layer, including naming wh
 | `exception.grant`             | Granting an exception to the rules of a layer                                                  |
 | `project.create`              | Creating a project at a layer                                                                  |
 | `project.read`                | Reading a project: its tickets, documents, comments, questions, sessions, and changes          |
+| `project-key.claim`           | Claiming a key for a project, which it keeps for good                                          |
 | `ticket.create`               | Starting a ticket                                                                              |
 | `ticket.edit`                 | Changing a ticket's title, description, fields, status, and relations                          |
 | `ticket.move`                 | Moving a ticket to another project (Section 7)                                                 |
@@ -183,7 +184,9 @@ Custom rights live in the namespace `x-<name>` (for example `x-deploy`). The cor
 
 A **role** bundles rights (for example "architect": `project.read`, `document.edit`, `document.approve`). A layer defines roles and assigns them to accounts or groups for itself and everything below it. A lower layer may take rights away from a role defined above, never add any. It may assign roles to its own members for its own subtree, with `layer.manage-members`: if Acme says "only architects approve", team A may still decide that Ben is an architect in team A, and Acme's rule holds unchanged. `exception.grant` is the one right a lower layer can never assign: only the layer whose rule it concerns names who holds it.
 
-**Default.** The package `hone/core` (Section 6) ships the role `member` with every right except `exception.grant`, which always needs someone named for it, and every member holds it. That is what "loose by default" means for permissions. The top layer adopting `hone/core` may change `member` or replace it with roles of its own; below, layers may only take rights away from it. Without `member`, a member holds only the roles assigned to them.
+**Default.** The package `hone/core` (Section 6) ships the role `member` with every right except `exception.grant`, which always needs someone named for it, and `project-key.claim`, and every member holds it. That is what "loose by default" means for permissions. The top layer adopting `hone/core` may change `member` or replace it with roles of its own; below, layers may only take rights away from it. Without `member`, a member holds only the roles assigned to them.
+
+`hone/core` also ships the role `account`, which every account of the tenant holds, member of the top layer or not. It may contain only rights that count for the whole tenant (`account.create`, `account.manage`, `project-key.claim`, `checkpoint.provide`), so it never lets anyone see a project, and only the top layer defines it. It ships with `project-key.claim`: whoever may create a project in a team can also give it a key. A top layer that wants fewer people to claim keys takes the right out of it; keys claimed before stay claimed.
 
 ### Seeing
 
@@ -328,7 +331,7 @@ A layer may adopt several packages. Each may add entries of its own to the same 
 
 hone defines two packages:
 
-- **`hone/core`** holds the standard plugins of every slot (Section 9): how hone decides when a step is done, what follows it, and so on; and suggests the role `member` (Section 4). A slot without a plugin accepts every event, so without it nothing is enforced: every accepted statement completes its step, for example. So that hone's defaults apply from the start, when a tenant is created, its top layer adopts it and defines the role `member`, in the events that follow the tenant's creation. A layer may replace any of its plugins like any other configuration.
+- **`hone/core`** holds the standard plugins of every slot (Section 9): how hone decides when a step is done, what follows it, and so on; and suggests the roles `member` and `account` (Section 4). A slot without a plugin accepts every event, so without it nothing is enforced: every accepted statement completes its step, for example. So that hone's defaults apply from the start, when a tenant is created, its top layer adopts it and defines both roles, in the events that follow the tenant's creation. A layer may replace any of its plugins like any other configuration.
 - **`hone/standard`** holds the presets a team works with: the document kinds spec, decision, test plan, module, and research, and steps and profiles that use them. Nothing in it is required, so adopting it changes nothing that is enforced. The product offers it when a tenant is created; adopting it is a choice.
 
 This separates how hone decides from what a team works with.
