@@ -1,0 +1,2584 @@
+{
+  "description": "Members, groups, roles, restrictions, projects, keys, moves, and a deletion, each judged by the rights at its position.",
+  "events": [
+    {
+      "position": 1,
+      "time": "2026-12-21T12:01:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000001",
+        "scope": "tenant",
+        "type": "tenant.created",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "name": "Acme",
+          "protocol": 1,
+          "authority": "aCz3dGMnLpxuaWku+oYgv4kBMOLq58hOM92ernYOHy0=",
+          "account": {
+            "account": "019b2c01-0000-7000-8000-000000000001",
+            "kind": "person",
+            "name": "Anna",
+            "keys": [
+              "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFbaDWlX5SukdlsIbneFA9ilXYCI3hT6a8elP6YBXWFG"
+            ]
+          },
+          "device": {
+            "device": "019b2c02-0000-7000-8000-000000000001",
+            "key": "wESTBPoHuiEykLRf75e2Vg0ETzmkWg0y37dnEx4NLHg="
+          }
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "xaQSUoAE5tEKKLJV7JgSCLOStpX1j+D4XvdidYznjwVEUF/SC2YegqGQuVje/TxuqrRooOrS0cW0VPiuI2cwAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECbUo16t4Kx7ZvzmikivivX/3CakzOkwfXiUnOBX93Qq53OK/3YxZyyDkMUnIHu+7p57N1guxq9OVMl1LocaLID"
+          },
+          "authority": {
+            "algorithm": "ed25519",
+            "value": "Au5wZ98AlgHVdcWstPCZfU6sJxXwvSNTI8Tsx5ofZY2pL8szctLG09OrpUD+5JihkZrnrg+Uvxi4je9I/mqdCQ=="
+          }
+        }
+      }
+    },
+    {
+      "position": 2,
+      "time": "2026-12-21T12:02:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000002",
+        "scope": "tenant",
+        "type": "account.created",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "kind": "person",
+          "name": "Bob",
+          "keys": [
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICpcx2iS72rKnmN8oG2s/KF5sVqc92wJZVt0ZKcg60ee"
+          ]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "qJQucpHmn8N2HMtQELa5WSeR/L7H6HdOgsegKLdKOj7sOFhaNhiVxgsLk2OSk9OuiUXP+LTOaXRTHhBN9qxMBw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDhkkBH9bG2f/F09krTbJ4cs+dpqi1hIvmQK8F1sILRc8lSvMjxeQJZ6A6YL1uhhmRls3gWm7hIfylezSc2vV4C"
+          }
+        }
+      }
+    },
+    {
+      "position": 3,
+      "time": "2026-12-21T12:03:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000003",
+        "scope": "tenant",
+        "type": "device.requested",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "device": "019b2c02-0000-7000-8000-000000000002",
+          "account": "019b2c82-0000-7000-8000-000000000002",
+          "key": "SZuMUL/Wk/BlQ/kG+N2Yv9p5aOa4Z4mpMDIj9vS0dY8="
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "C+xTI1QeKq/3nteCEeSqi9hvOocIqPXcvNEySao1XUlWVNA82e+Obr3ilmGQVFN46iGuj+gpwsEZFZFg1CmUBA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEB3wJ4HwocmQab6pPyV8cwmVFyW3iCkGjkbPNZ3f1ITSgs1xJiOc/uzKwtS08WDEykAESbJhkwDolvLoyl/uKQC"
+          }
+        }
+      }
+    },
+    {
+      "position": 4,
+      "time": "2026-12-21T12:04:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000004",
+        "scope": "tenant",
+        "type": "device.certified",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "device": "019b2c02-0000-7000-8000-000000000002",
+          "account": "019b2c82-0000-7000-8000-000000000002",
+          "key": "SZuMUL/Wk/BlQ/kG+N2Yv9p5aOa4Z4mpMDIj9vS0dY8="
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "LtfHWZ45IlWqs/jXBam6AcjZaYhrV+yy/qmtmAxCvaiLKYuzkcXvYC00lAojaBaJjSLH+Y8q+aMo75gGeOd9Dg=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDngu+MRrtrmmpCOo14cKbBA3K2RtJIfoxoQHFcZGwJsrdJ6DhxPOCKF5dtEWT+Y0w0zuUCDFYEPfLIvjLAzwME"
+          },
+          "authority": {
+            "algorithm": "ed25519",
+            "value": "WpGU4eJHui93JYHdUFOI27pvvBtIgUm4XrRmRVjVvSM/K4OW63xSSHom5bukBOzOdCl1q4R76VZlYycIBEVXBQ=="
+          }
+        }
+      }
+    },
+    {
+      "position": 5,
+      "time": "2026-12-21T12:05:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000005",
+        "scope": "tenant",
+        "type": "account.created",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "kind": "person",
+          "name": "Carl",
+          "keys": [
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPHvaWER1IfYQVVuFOs3cJreQ/Kr/yswc1Ik+bLcav87"
+          ]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "SgvdMBkNUEmvnq3AMlFa3QObZp4sfxUuxO1btN/COLkcUio8keduf/3cR13qyO3BkISExZ+97aQP58zQTDz3Dw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBeYu/nrigK9ul1x46bqOJFEEncmT/8xhnR+NuI2TNaiOKNCXKQe/iJd9wrm4sIBVuoYSj9mL1FeJs2al0WOqAJ"
+          }
+        }
+      }
+    },
+    {
+      "position": 6,
+      "time": "2026-12-21T12:06:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000006",
+        "scope": "tenant",
+        "type": "device.requested",
+        "account": "019b2c82-0000-7000-8000-000000000005",
+        "device": "019b2c02-0000-7000-8000-000000000003",
+        "payload": {
+          "device": "019b2c02-0000-7000-8000-000000000003",
+          "account": "019b2c82-0000-7000-8000-000000000005",
+          "key": "1OjgXlrX8qS49ifinbrGVQ+ucXaqhDxZHJaACCc034k="
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "a03RhHiFsfeVzfpOXC57agDNbLY/x2t6lkk9Do+p6Yy8HmkegQsWa8sB5KIW9R5MVYy5MNd+G/g0dq850zJ6AQ=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg8e9pYRHUh9hBVW4U6zdwmt5D8qv/KzBzUiT5stxq/zsAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEAk9Hutaco4yaMfQAGLHK/dhbJFsiQZM88N2W8ORDUgy2qiSEXewU9Z6PigX9f8Fo06yjaglUm2hXeUb9hqIZ8G"
+          }
+        }
+      }
+    },
+    {
+      "position": 7,
+      "time": "2026-12-21T12:07:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000007",
+        "scope": "tenant",
+        "type": "device.certified",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "device": "019b2c02-0000-7000-8000-000000000003",
+          "account": "019b2c82-0000-7000-8000-000000000005",
+          "key": "1OjgXlrX8qS49ifinbrGVQ+ucXaqhDxZHJaACCc034k="
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "bF6O5xj6dZCX81czjbdFjR/pOPws+5bs20z+rVOttrBlA+5zH6KVJf0inTxTqia6LLXZ+IpbB/yShpJb8huFCg=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECyPhFusmP3kMh4EGY33AFkOCNEZgUJ8AgzoQsO73E2z7sBGdHeJKxdYYk5eFXxx8kWshpsPW7hzSB/WW/EEhsA"
+          },
+          "authority": {
+            "algorithm": "ed25519",
+            "value": "AQ7fV/giLCEZ/dT9NyJQodEg31DxhfUGuWAa46uSG1l5Fh1PH5g7YPBAcIaGTEMtf14R/KjlekQ0xN04ArxiCQ=="
+          }
+        }
+      }
+    },
+    {
+      "position": 8,
+      "time": "2026-12-21T12:08:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000008",
+        "scope": "tenant",
+        "type": "account.created",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "kind": "person",
+          "name": "Mallory",
+          "keys": [
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIII8MmSCLumJ+/I1xC3Apdmr7N/ick+x0MoxjccBx6jA"
+          ]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "LTTqAGncmmYK8zFre/e3u44DxKbF0sIjFHx3TupX2ME5rtYSdKxSqw+FYuuYqIVgN+UQmEEJNDJ9+VWrq4W9DA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEB+hQGDWK/QaTU0KwiVGtZC0yr+GBsKKo0T2+Oorc40FpNz1+GD3b5n4FKlspHsodTR3wCbCBAPpsLox0lSJ6YD"
+          }
+        }
+      }
+    },
+    {
+      "position": 9,
+      "time": "2026-12-21T12:09:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000009",
+        "scope": "tenant",
+        "type": "device.requested",
+        "account": "019b2c82-0000-7000-8000-000000000008",
+        "device": "019b2c02-0000-7000-8000-000000000004",
+        "payload": {
+          "device": "019b2c02-0000-7000-8000-000000000004",
+          "account": "019b2c82-0000-7000-8000-000000000008",
+          "key": "QoZj685ZHGo7d4NMH5e85c97TPhjdIlZBqY/laGSBak="
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "tp60ddr8dIpvGG5gReO6EXs09biLYnm4xMWbq6vQK2ZQ6pso+qe5lLEe/bRV3beWrKH7w9IuU3xDgmvcZNTMAg=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAggjwyZIIu6Yn78jXELcCl2avs3+JyT7HQyjGNxwHHqMAAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDeGrVZ4ZbZVLaS2p3RV8dq7pje1fT8xRjhJSpo5/Nd3ro76QA00JYQ38K/6TLlRIcAxmZh2M+nn/8mieu5/poB"
+          }
+        }
+      }
+    },
+    {
+      "position": 10,
+      "time": "2026-12-21T12:10:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000000a",
+        "scope": "tenant",
+        "type": "device.certified",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "device": "019b2c02-0000-7000-8000-000000000004",
+          "account": "019b2c82-0000-7000-8000-000000000008",
+          "key": "QoZj685ZHGo7d4NMH5e85c97TPhjdIlZBqY/laGSBak="
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "SXjgL9PaZ/bihjBjzUkj0EpcwvCs1G3c+u5bAOP3qXKlNLgkwtD1NjI7Xs/qZdKa0KTSeYhY42sfvtzYMf2YCQ=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECM15E5ZWn7QbQbWUwBlh/9RVSrXnsaqjKyO0ZDpYChvQPhIiigPH1uFECBZpKIcKnKYPEVRB5fHiH4AiFjH4MJ"
+          },
+          "authority": {
+            "algorithm": "ed25519",
+            "value": "unaxxmG5OrqulLFhK+wbtPr5i/wDuISM6KmKd1zVg7/mUopg/ivDTAP/Bdlr2+CeD7OZM05XmowxLji18t1bDw=="
+          }
+        }
+      }
+    },
+    {
+      "position": 11,
+      "time": "2026-12-21T12:11:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000000b",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "role.defined",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "role": "account",
+          "rights": ["project-key.claim"]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "htUEnMG/WF/Zojp5xRWUkVwQeyMI2XdhtqOOxTdQKFY8ErYJZjaIDa3Z2nXSOJS9m5QoT+mWqnlpPe4NEwJgCQ=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDPRP4GOJrKioiLUoxOjWDEaiHfbjR6rzg3DlL+5hBZ8356arWLkIk8GF+nhAF6UpY8PVME40VLq3LN5pzwgRgE"
+          }
+        }
+      }
+    },
+    {
+      "position": 12,
+      "time": "2026-12-21T12:12:00.000Z",
+      "verdict": "rejected",
+      "code": "member-grants-exceptions",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000000c",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "role.defined",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "role": "member",
+          "rights": [
+            "layer.create",
+            "project.create",
+            "layer.configure",
+            "exception.grant"
+          ]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "lGNf9gnq6q1DTvbjtSQTqRtuQmpU9XD1F4oICqjSjdc7/On7Om+RNSkiFvO2RyjTNcs31VpOwv0YMMMTPS0VAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBRpSVUZbsfFLKEu/3+LtwoXHYQlccRwbiqJ6F6OlJ9hCsA2eOGd61QEGQ8qfD4zvxCa6+60iw/TZj+yUh8ciYG"
+          }
+        }
+      }
+    },
+    {
+      "position": 13,
+      "time": "2026-12-21T12:13:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000000d",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "role.defined",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "role": "member",
+          "rights": [
+            "layer.create",
+            "project.create",
+            "layer.configure",
+            "project.read",
+            "scope.delete"
+          ]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "d5l7zWGHSJ0rQu/zdHdRg8f1Wojf6FVGGITbknxQ3fodNrFRAGX/gu+X0VnwkE7+H0qwOsBIBQjXF7LeRXhSBw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBHgqnudgmhq4BQnqdvk+6HiC3UxelO6zYhUo544mKYrMC9YrPBq6eimYa/AMyR439JdtPkmWu3ONNRx6EVFc4M"
+          }
+        }
+      }
+    },
+    {
+      "position": 14,
+      "time": "2026-12-21T12:14:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000000e",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "role.defined",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "role": "lead",
+          "rights": ["layer.manage-members"]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "kdEX7vPCTc8xCiEsHftl2gZTekcIZ67OIRGmR1OOiWa5XgmncXBv/RvqKw1dyGVQqzbiSxdXGfNlw0mWrvXaDw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBhX0PUKNcv58vO4mopVGQissSwRDzaQcWvk+fb8FfvyoAE2VLtTC3IAVZ9xq3Y5vMRyHJiahqGanZHy+0KitIO"
+          }
+        }
+      }
+    },
+    {
+      "position": 15,
+      "time": "2026-12-21T12:15:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000000f",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "layer.created",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "name": "Mine"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "ZOhwF6V2CGIrbRBi2D79gBJBTLiCyzV6eEX9hy7/7grQb3HViglY6OavSyBEYRd1nURBPjt6bvMWhyjQ4ugrDQ=="
+          }
+        }
+      }
+    },
+    {
+      "position": 16,
+      "time": "2026-12-21T12:16:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000010",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "layer.created",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "name": "Team A"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "ZR7HIm6ZE6frcKtetU8raAVsUoq2vHUk9Wy7ewJx10wA9qNLi7ti/B8tOQ+3iefm8lxTE/tHyPLOKDdrchXUDQ=="
+          }
+        }
+      }
+    },
+    {
+      "position": 17,
+      "time": "2026-12-21T12:17:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000011",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "layer.created",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "name": "Team B"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "BVEwgAseLLdnhtJe6G6GueXLMf4iCQUYpq5GbALxWvMdxTmwDR8g2S8BhRJYRMnLdvVaWkmipfvPb4PN8/JlDA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 18,
+      "time": "2026-12-21T12:18:00.000Z",
+      "verdict": "rejected",
+      "code": "object-unknown",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000012",
+        "scope": "layer/019b2c09-0000-7000-8000-000000000009",
+        "type": "layer.created",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "name": "Nowhere"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "AeI3m+2V0aLXfnOKOiL+2/oswLQdwkSHGA/dRO8Zzx5V1aA1mOMeeXZCpX1P5pG3IHiXUw1mOTr23ZjkyoeyDw=="
+          }
+        }
+      }
+    },
+    {
+      "position": 19,
+      "time": "2026-12-21T12:19:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000013",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "member.added",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "account": "019b2c82-0000-7000-8000-000000000002"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "trTcKXmTrTKEe/UwujTnbrnlw5wXsyPWof49589sNZDezd5pFWXlhmNNK/SnND3ImdYJVPUeo6quINtlxiDEBA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEA4WjARGEAFTfH+UhJRWnoP+GUKwktNNExoKlhek0xPWzwzVVlbFjm+f21ElbGtB49E/OOIuPpyohR4CUWPT+kI"
+          }
+        }
+      }
+    },
+    {
+      "position": 20,
+      "time": "2026-12-21T12:20:00.000Z",
+      "verdict": "rejected",
+      "code": "object-unknown",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000014",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "member.added",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "account": "019b2c09-0000-7000-8000-000000000009"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "bY79gYEgZGUnGsqRp5GTOolGug9EP14p9eWLlSLP93gh3/oGefyFvx6GDTuP12lvhG8aVg0cbHHNNPfQ9G1nDQ=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEByQ+RwfzsR7I7yoLw3C6DtHsRhrrSkdaVArPfy2rPA/YT664aVXMQ79qNcYeVldvruKvdt/3gO+SxnX7bVWjsF"
+          }
+        }
+      }
+    },
+    {
+      "position": 21,
+      "time": "2026-12-21T12:21:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000015",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "member.added",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "account": "019b2c82-0000-7000-8000-000000000002"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "Xplp1HNNQpzk7Ofu2BXITromlDffZLq67CkgohdT30XFpK+QxxBCZ9j4zlJEjoO7tXnmuuEl7c9bpgjheyTjAg=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBa4gE1ZOI8wZVClwOeRRJSFnJ4rbLyZsYickA8abRTrVh+5ZoW4N8DNReFt3EKq9iDfG1EUiymcN3mOLBBuUUA"
+          }
+        }
+      }
+    },
+    {
+      "position": 22,
+      "time": "2026-12-21T12:22:00.000Z",
+      "verdict": "rejected",
+      "code": "member-exists",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000016",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "member.added",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "account": "019b2c82-0000-7000-8000-000000000002"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "YzWzxwAcL8SzyIg2UHfDTy1cggs8uWI0kU/5rP2JqGSH3OYEhpZ2663pyi0C0ePLJ7/gpu5GnPzcs5vlHLO6CA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEAmnybqmrvbsdHXeOUvWi14mDQ8ZR9DyMPu9JgnPHTaOE3UJJjfuCZyAKZY5hnpFgwi0AbKKJckfQhnjA/YxZYK"
+          }
+        }
+      }
+    },
+    {
+      "position": 23,
+      "time": "2026-12-21T12:23:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000017",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000011",
+        "type": "member.added",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "account": "019b2c82-0000-7000-8000-000000000005"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "25hR3s9+6cCtOA0jMmN4WFElp6224vrdxgKocQcBRWfX5H83BPxRv71Po29OQTX8WTZmuQo1FhMwPdSV7eZYBw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEABpgsEGXFTeAl5nIY8jgO+wxTWArYqFgm2RNGSzRpSXX8ZbHtszTPLaydxwV8etfb/kghEXEp5ZhArVfC/5YsJ"
+          }
+        }
+      }
+    },
+    {
+      "position": 24,
+      "time": "2026-12-21T12:24:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000018",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000011",
+        "type": "member.added",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "account": "019b2c82-0000-7000-8000-000000000008"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "DhEAMdG3i6POzpzc4vXheNB2r7mflVYi+FGvzLE4Nlvl8YsxGnJk2j17NXTNZc85HT0rAs21GDcvrrcafpI4Bg=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAED+pkfDbEIz1l8Pfx7QzqLV5YriQHbcI3oGwf7x6ZPt8IgqJcg8lAQnUpeeaymieTfLrChejBHZQLq2QtaE03YG"
+          }
+        }
+      }
+    },
+    {
+      "position": 25,
+      "time": "2026-12-21T12:25:00.000Z",
+      "verdict": "rejected",
+      "code": "member-unknown",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000019",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000011",
+        "type": "member.removed",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "account": "019b2c82-0000-7000-8000-000000000002"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "X5MDekAhOAXbK7SImUetodTbMx4mj9f3b+smrI8C388JcpHvrVwan03Gr+F6E4o/qsUDouSuPVcq0XGu3cDHAw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDZM+epBdpdLBj5CQe/JK2krZuJitc4nLUwdpt7UQhv6dHGFlF28SwSLReIy0CWtPD/I7uFwS/l0Q4Eg8W76YoL"
+          }
+        }
+      }
+    },
+    {
+      "position": 26,
+      "time": "2026-12-21T12:26:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000001a",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "member.added",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "account": "019b2c82-0000-7000-8000-000000000005"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "t1GGtvszGBqVFv7jVLzn8dhjRnPpDmBha/XzZmxOI5c+fNsV52wL3xASt1lqaA+QimCo0uMjgs/J08igFpA3Dg=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEAe2szwZHNHePQk71StlZHsysi+WHFtf5eMGad0CRYFc1SOSU0nxrpOOGUEWfl2E/e3pc8HDc+ZpCE2WfTCAtoL"
+          }
+        }
+      }
+    },
+    {
+      "position": 27,
+      "time": "2026-12-21T12:27:00.000Z",
+      "verdict": "rejected",
+      "code": "role-unknown",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000001b",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "role.assigned",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "role": "boss",
+          "account": "019b2c82-0000-7000-8000-000000000002"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "DllY1rwz10g7KfYUNj2+y1XbiJUfSfZbO0bGS+Kjc0+YJFGVL5NK2CgRiK+jxo5Iyyww5je5iSxt/jWsNN23Cg=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDJqWJSS3VYtxase+SNAYRsIwDPWvA6efqQHvQI4pL1euNlMVf+fRUJUAEPT8YzpfyfI+rB6qQsdJUQsOZh5e4A"
+          }
+        }
+      }
+    },
+    {
+      "position": 28,
+      "time": "2026-12-21T12:28:00.000Z",
+      "verdict": "rejected",
+      "code": "group-unknown",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000001c",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "role.assigned",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "role": "lead",
+          "group": "leads"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "4ntfqE0iiNkVT28TnFfN59JM9cbOaj6S4Oq3yIjPgkJrDt/xQsmVAXKfrh+b74e6CE53kKCMNreubT9ib6xQCA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEAX0c626AdMMl+5zu/XZ0ZPFiSAGqcHR5BJnmVFM9zMrhkUSbAxdqVdqYywOhgSORcwtJ0MnBOyIgL3+vQCkKwP"
+          }
+        }
+      }
+    },
+    {
+      "position": 29,
+      "time": "2026-12-21T12:29:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000001d",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "group.set",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "group": "leads",
+          "accounts": [
+            "019b2c82-0000-7000-8000-000000000002",
+            "019b2c82-0000-7000-8000-000000000008"
+          ]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "mNJ4CMWqnTV0GczSuzp2NiQ9Z3/D2FqLveZM1Kw3x3FDt7joEk/6LEE4ni70Nw6GQDDbVNGbhckJ/QQGqoQMCw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBwBP3L4l9gs5kwfPFYVskWGzQagmJztlQbMYzG4UD42qfM2ZfOqaicvf7Ut7lGT02Ixa7iJ36OANUvFdP+i/UH"
+          }
+        }
+      }
+    },
+    {
+      "position": 30,
+      "time": "2026-12-21T12:30:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000001e",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "role.assigned",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "role": "lead",
+          "group": "leads"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "jnCOx7IUJnGgC26fQ4amk1dTQ6cuIHD1IRmhVzMmk1cRA10A2Fwv12JiaJ6ZOlVxCKCR03SEm8dbYW1I+zATAw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECcmQsM3Qm+ZC9IozDB27f2s56Pr4GqW8dD8xla4JsrV/NP8VNUAUibcMbxjp4MxjuesJ1Wd2v/prBbcLn2UbkD"
+          }
+        }
+      }
+    },
+    {
+      "position": 31,
+      "time": "2026-12-21T12:31:00.000Z",
+      "verdict": "rejected",
+      "code": "assignment-exists",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000001f",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "role.assigned",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "role": "lead",
+          "group": "leads"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "KotGwh95L0dQDTLst5P7Rax1G6CBQf7pxbZ+wo6/p7O7AK0cJ0tts9kuvtJIElMAmN+H06rf13kXpUO/LLR+AQ=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDl+YpiVSw0Up3E6Syj4V9kjPZ4AVDrYl8cYaNQcT3yBqoTdCAn6+5NNROI5karHwAOvangZV1hjROEp8f4Dt8A"
+          }
+        }
+      }
+    },
+    {
+      "position": 32,
+      "time": "2026-12-21T12:32:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000020",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "member.added",
+        "account": "019b2c82-0000-7000-8000-000000000008",
+        "device": "019b2c02-0000-7000-8000-000000000004",
+        "payload": {
+          "account": "019b2c82-0000-7000-8000-000000000008"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "Y5zATlIhTIgjlGk36vmqrN1Cx55O0BYTXjSR63Q4cU5u3xFSgixnJWjtcbzGgLjI+TR9PjbavTg8qWMlDwwxBA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAggjwyZIIu6Yn78jXELcCl2avs3+JyT7HQyjGNxwHHqMAAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBjBC1Yg0WGLDLmZo6e6uFjkAMb4CqSnwiorFPGLq2ryquZiAk0mbRo/Skk/fMCDkRSXWN79sGo3sqenowlPQkM"
+          }
+        }
+      }
+    },
+    {
+      "position": 33,
+      "time": "2026-12-21T12:33:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000021",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "member.added",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "account": "019b2c82-0000-7000-8000-000000000005"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "4Of+/IXQjMX0529qwqjnoVoP7OzxhE6IXOUnbFABDXFAIw5VEsxku/TPLmS6/j9uAWFRb4ge4qj1+eoO6AYTDA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECIEkMXetia7PO4pawgXed+22WFc+fyt2DwEA0dR2tBgS/u0qRLgahrm2hzEZK8tPRomNfczsta+0j3en8/zXsH"
+          }
+        }
+      }
+    },
+    {
+      "position": 34,
+      "time": "2026-12-21T12:34:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000022",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "member.removed",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "account": "019b2c82-0000-7000-8000-000000000005"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "i6TOu3s08x2PulawsXu0L1GLhgrQSqYfziPXSRpYJDHsVgFIDFdUJS+sgjPNXVlKFK14IEAM2W5VsbgZoZzeDw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBhhtGH5gRX3GibhbCSMns1EVpf1abXFHDX0hL/1jWaQRupAtDH8bhmX7Rww5YalC7QEyThNazeTuCyH9wTC5kK"
+          }
+        }
+      }
+    },
+    {
+      "position": 35,
+      "time": "2026-12-21T12:35:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000023",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000011",
+        "type": "member.added",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "account": "019b2c82-0000-7000-8000-000000000002"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "+mAe4CrKumHdjsMftKbXlT6y48avFF7nk7nE6ktOJUyuFvuvoMNHEPqZ1oTdo/Yop/AB3Wy8HDpnG480PaOLDA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEAAytWcJ3S8CxZOYc6t3pipgyCtnXMET3kXhw7CuLkpDnIbhlo8sYXmyTk7KdD7s8fTJ41ph09wUcSNk1/RZWsA"
+          }
+        }
+      }
+    },
+    {
+      "position": 36,
+      "time": "2026-12-21T12:36:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000024",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "member.added",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "account": "019b2c82-0000-7000-8000-000000000002"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "7b8UQVOBdPLEzZKO0M5tNxzUcnJJmURUp+/uMNZPDWOLtsanS8M4zvD5RudI8bpsWQJo3B6TELg3MpuIxQMaDg=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECrKDINQGUOMObnfhLa28dlK/Gmx3fHDVzEkN5b5e+TApoCqGPCrHE7GlmWMlXUcjDF4Y3WLJ9H87yyOWEaAJwH"
+          }
+        }
+      }
+    },
+    {
+      "position": 37,
+      "time": "2026-12-21T12:37:00.000Z",
+      "verdict": "rejected",
+      "code": "role-defined-above",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000025",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "role.defined",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "role": "member",
+          "rights": ["layer.create"]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "9BbETekA9eKH7CkMkBQq2zbmkdGGNZJYp9IMpOSxbL5bKBHzKlYe8mKRW42FZWVl7vUnwIR2M/vWYVD6D+LMAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECJvghPeCfgT7B5/3lIPqHR4yY+rbN0cG4oRJDGXczX9FU/x8xVGxpKTYL7RLTEi/hcFsuuTrvX5eLUH+YIlQMF"
+          }
+        }
+      }
+    },
+    {
+      "position": 38,
+      "time": "2026-12-21T12:38:00.000Z",
+      "verdict": "rejected",
+      "code": "account-role-invalid",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000026",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "role.defined",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "role": "account",
+          "rights": ["project-key.claim"]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "fAuVOR3uoPSTF8WruwcFm9Nusj2G0IYvdJoDbfwb1qWw3y5ULTRJENaO0NJne3HeydnLu0qgyEH8J6effzzoAw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBxCmu+IE7+JiRpkqz5GShdPl1yNvQwenCp9RsywZ2KArS63x+NY7eeBs4/jgQwAGSgXG4xt5fde+sI/8EKzvsK"
+          }
+        }
+      }
+    },
+    {
+      "position": 39,
+      "time": "2026-12-21T12:39:00.000Z",
+      "verdict": "rejected",
+      "code": "account-role-invalid",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000027",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "role.defined",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "role": "account",
+          "rights": ["project.read"]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "f7C97v50zJH4cg3Bvz4MpMDxz0HC3Uo5XGh4rbAAlTdPAWUXK41iGU/hvxQSjMU3JGbnGmERTZOvl6QyoliECQ=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECS9Uz0N2QnnuIBOl5UE7BI58hqgd/UupaKKkBbOGUTJc6WU8EYDNGidcT+n9zomte67aF4aNsNfzV1XGOZ+KcK"
+          }
+        }
+      }
+    },
+    {
+      "position": 40,
+      "time": "2026-12-21T12:40:00.000Z",
+      "verdict": "rejected",
+      "code": "role-unknown",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000028",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "role.restricted",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "role": "nobody",
+          "rights": ["project.create"]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "n9YCiO+D/4dtpQfaWlW+zlmBIGY0FaasSQi74kQmBw+DcmaY4hQbFDQEKjl9F/Biusj8dMKeDBmYXMW48r5NCQ=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEB6O/LFKQz4evqL7UqpuRDtPVXDrAQVsU8Bjr0B28r0qMDWV0wInqcFZDfRgMBd7mz4ySji1Cq8ORY72gPFBwkO"
+          }
+        }
+      }
+    },
+    {
+      "position": 41,
+      "time": "2026-12-21T12:41:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000029",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "layer.created",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "name": "Squad"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "fCxYCWFLnQGGNIr1gqWQwOrKwmMR3zlu/gaO3YPH6o2g/5Sx3gyLRRb7jOLVUzgRnDZE/wwoydVBYw7jjtLhDA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 42,
+      "time": "2026-12-21T12:42:00.000Z",
+      "verdict": "rejected",
+      "code": "group-defined-above",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000002a",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000029",
+        "type": "group.set",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "group": "leads",
+          "accounts": ["019b2c82-0000-7000-8000-000000000002"]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "37bb2zfJsmeeLLyArM2tifG0jquM3XSHGGagpDczTBhpnlW/D852ZYcz+T2oyH80MmucyOkY4KUMtRIwcPiCCA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBh/21KZMmcSp6TYyZki8hrMZX48NJKoupLM7Hk3NOZefUcQu0HN0y+XJAABiAg/fNLXVaOsSZ610yQbnBvPJIO"
+          }
+        }
+      }
+    },
+    {
+      "position": 43,
+      "time": "2026-12-21T12:43:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000002b",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "role.restricted",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "role": "member",
+          "rights": ["project.create"]
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "0/KGwNeVAiFq0x5B3/UycINbbPSP0vWAJ606/tp+KiE6rzYTbCQUNYEKkVbgnqORBwjxqPWUzoau6lvOGRKiAg=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEAK1ll4Pi95+4l7aFCaG3hPjGHiq608UJtGvSv5r9f/6+vFaqMi3LIW5JpAZIseNlvVnVdkwu31nY/X+4prRDoG"
+          }
+        }
+      }
+    },
+    {
+      "position": 44,
+      "time": "2026-12-21T12:44:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000002c",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000029",
+        "type": "project.created",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "name": "Shop"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "E3vu9aPjNjrz1r5nzAAihOkIb54eOogPlZ9WDF1J5WDrnN/dmlmeBD4JOzi9hw9Fv4pXgYXqliXdCaUg3kzBAw=="
+          }
+        }
+      }
+    },
+    {
+      "position": 45,
+      "time": "2026-12-21T12:45:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000002d",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "role.restricted",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "role": "member",
+          "rights": []
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "0w/p0xy8Qk4geSzSxqzZ2Rb6I2GQA7RIpQ42P/qejJWEYy7M19Lgj681v0yqneIiaesVBGBJErxiyP6i6IOgCQ=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBoUhhh0QHR8dwxlUjDFDmzMokzcLbp2dSRC5gMiVuyW94jgpO9jlwZ1tSQT+m4bvNPpEsMfznFziLdkYdqxSoO"
+          }
+        }
+      }
+    },
+    {
+      "position": 46,
+      "time": "2026-12-21T12:46:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000002e",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000029",
+        "type": "project.created",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "name": "Shop"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "GWvvWuT3eg6y9sre4HranNau0XyojKUIJvyxABxLLCUsFMA8o8TDGIkmxyLVNv+O0LoAPL0su7OnrEniPYT8CQ=="
+          }
+        }
+      }
+    },
+    {
+      "position": 47,
+      "time": "2026-12-21T12:47:00.000Z",
+      "verdict": "rejected",
+      "code": "project-key-unclaimed",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000002f",
+        "scope": "layer/019b2c82-0000-7000-8000-00000000002e",
+        "type": "project.renamed",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "key": "shop"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "vpty7FcquHvj8io7S6V+j4bIi85X9AHLIqIpAejE427QB3dip6HNB6Yo97ZT9OqgIy7PIcZRxZkKeEB0FN4eBQ=="
+          }
+        }
+      }
+    },
+    {
+      "position": 48,
+      "time": "2026-12-21T12:48:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000030",
+        "scope": "tenant",
+        "type": "project-key.claimed",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "key": "shop",
+          "project": "019b2c82-0000-7000-8000-00000000002e"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "RiTLGcKWaaUUwYOK2RiSmTeihehnQD8GPBNccuwKbtoHFQ/M55kmlDbdCD+40nab41asYT9R+lnoKrtW7vySAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 49,
+      "time": "2026-12-21T12:49:00.000Z",
+      "verdict": "rejected",
+      "code": "project-key-taken",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000031",
+        "scope": "tenant",
+        "type": "project-key.claimed",
+        "account": "019b2c82-0000-7000-8000-000000000008",
+        "device": "019b2c02-0000-7000-8000-000000000004",
+        "payload": {
+          "key": "shop",
+          "project": "019b2c09-0000-7000-8000-000000000001"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "u4EwUxXgGFziNSzYZwYZ55JOVjk/WZmHkU9Xpjg3F5kPrsqa+aD39DEmYlCEvyosz/9cW65hp2x34+e2ZXEbBw=="
+          }
+        }
+      }
+    },
+    {
+      "position": 50,
+      "time": "2026-12-21T12:50:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000032",
+        "scope": "layer/019b2c82-0000-7000-8000-00000000002e",
+        "type": "project.renamed",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "key": "shop"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "Zcie7BQUE9iM9qfteWGOX9HFMewPbrCM+V9gwHKIfD+KpZyjsjPPZCZv639+j/wWR27AECeVgeBpY+/chZ3lAA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 51,
+      "time": "2026-12-21T12:51:00.000Z",
+      "verdict": "rejected",
+      "code": "scope-mismatch",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000033",
+        "scope": "layer/019b2c82-0000-7000-8000-00000000002e",
+        "type": "layer.renamed",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "name": "Shop"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "I2ww6yUwklFcPSDYIJa5Wh7CdH/04Fzxk+9iz0HngdfKQqujDNnMhbJJUCTJWlz1zRpO0xtup/ayOiJw5l1UDg=="
+          }
+        }
+      }
+    },
+    {
+      "position": 52,
+      "time": "2026-12-21T12:52:00.000Z",
+      "verdict": "rejected",
+      "code": "scope-mismatch",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000034",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "project.renamed",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "name": "Team"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "CGLj6kOyQYSgMfL2B3QL305OkxOLBSghz67Dp6diyq5Z8OAw7++v5xDtsxrc95q/CQpJxH7n5NhJxeSmkIoRDw=="
+          }
+        }
+      }
+    },
+    {
+      "position": 53,
+      "time": "2026-12-21T12:53:00.000Z",
+      "verdict": "rejected",
+      "code": "project-leaf",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000035",
+        "scope": "layer/019b2c82-0000-7000-8000-00000000002e",
+        "type": "layer.created",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "name": "Below"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "Enn5kVCNcSvpSixNGihs7OBH9Yv2GdFU34zc13ettmWHo7BpcF8N3zch2Aqoq+CQyMqL0o1Cye3yzbhHiPReDw=="
+          }
+        }
+      }
+    },
+    {
+      "position": 54,
+      "time": "2026-12-21T12:54:00.000Z",
+      "verdict": "rejected",
+      "code": "project-leaf",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000036",
+        "scope": "layer/019b2c82-0000-7000-8000-00000000002e",
+        "type": "project.created",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "name": "Below"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "luqjgPva1gpH1M7PLkeWJ4BSSsa4FipY3/NN0GpVTA3pvoODRaJwTb84FjnJdHOlVuN6lEkXMH6/yr/b1HKMDA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 55,
+      "time": "2026-12-21T12:55:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000037",
+        "scope": "layer/019b2c82-0000-7000-8000-00000000002e",
+        "type": "project.renamed",
+        "account": "019b2c82-0000-7000-8000-000000000005",
+        "device": "019b2c02-0000-7000-8000-000000000003",
+        "payload": {
+          "name": "Hijacked"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "h0HhO4VBPtjKR0ntdLLtjf7Kdio1MGR1T6rA/ChkaZzdXHBORcnG3GfHGZl0ag1xzSk/QtlJOFf7ySF5OyNUCg=="
+          }
+        }
+      }
+    },
+    {
+      "position": 56,
+      "time": "2026-12-21T12:56:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000038",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "role.defined",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "role": "account",
+          "rights": []
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "jr+1EnUHLp4WLeCQeEKwyPbnF7UuHIeCi6qMqElBGMU2yFrRfK7Y0FbUtsDJ+wJcoRSiTFGyYNQDK2oM0gPQDg=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBOdYPPcvhKtDvp7UWaQ6ke+GNTUMqDRzsOn1fLoc/pcVBCM2p/mNZsjNRysxmUK+CcDTsRXTWry4dvL+8gyMYC"
+          }
+        }
+      }
+    },
+    {
+      "position": 57,
+      "time": "2026-12-21T12:57:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000039",
+        "scope": "tenant",
+        "type": "project-key.claimed",
+        "account": "019b2c82-0000-7000-8000-000000000008",
+        "device": "019b2c02-0000-7000-8000-000000000004",
+        "payload": {
+          "key": "api",
+          "project": "019b2c82-0000-7000-8000-00000000002e"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "/F597Wylfbj+Z62o7NHNnm2Uwhm8L6fn6L9Ze/5Y1EVzhVXt6H3kOMl6eBZ4sxaVA3FnhhDclme95+UgH2n7DQ=="
+          }
+        }
+      }
+    },
+    {
+      "position": 58,
+      "time": "2026-12-21T12:58:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000003a",
+        "scope": "project/019b2c82-0000-7000-8000-00000000002e",
+        "type": "x-note",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "text": "note"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "B80uDlPUwsZk5YufcIJ3hW9KrIJEiIoD0x1b3WtnDQVAvq2mrYOOaVCnMkxPkmv53HH4/p7iUY2Ic+Xh9pWKBw=="
+          }
+        }
+      }
+    },
+    {
+      "position": 59,
+      "time": "2026-12-21T12:59:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000003b",
+        "scope": "project/019b2c82-0000-7000-8000-00000000002e",
+        "type": "x-note",
+        "account": "019b2c82-0000-7000-8000-000000000005",
+        "device": "019b2c02-0000-7000-8000-000000000003",
+        "payload": {},
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "gs++5i5J0wjN9XCibFP8yKr1zo/o+dYVVXc0HwRhMylOSTBn9TLkHvU6/j9O7deWX4EjVhoA29wfJUpQUIGpCw=="
+          }
+        }
+      }
+    },
+    {
+      "position": 60,
+      "time": "2026-12-21T13:00:00.000Z",
+      "verdict": "rejected",
+      "code": "object-unknown",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000003c",
+        "scope": "project/019b2c82-0000-7000-8000-000000000010",
+        "type": "x-note",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {},
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "/3Vt3vZUPf+SHnNdvA6j2EYarMXo9/WimSfwbeObQ9EyGBekhzLIvHAjFtQypNNLazRj3E5IL7gilOh/bG1NAQ=="
+          }
+        }
+      }
+    },
+    {
+      "position": 61,
+      "time": "2026-12-21T13:01:00.000Z",
+      "verdict": "rejected",
+      "code": "layer-same",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000003d",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000029",
+        "type": "layer.moved",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "layer": "019b2c82-0000-7000-8000-00000000002e",
+          "parent": "019b2c82-0000-7000-8000-000000000029",
+          "reason": "No change"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "awd6jwY0Lp/Hf1dn77L2dbv4L2EdLb3pY8VoZ3sxl4vq19fXxsh59S9Jv1vbHrecjNuNGs0bFmDYGWSet4MpBQ=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECdNYJm7Z6018Wy63aLPeICwash+p5HM5Fj6nmIjmh0MDl+d/Cc8J51mU8kBSSe0Q5PHowTkBnT1LbZHoHGWwMN"
+          }
+        }
+      }
+    },
+    {
+      "position": 62,
+      "time": "2026-12-21T13:02:00.000Z",
+      "verdict": "rejected",
+      "code": "layer-unknown",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000003e",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "layer.moved",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "layer": "019b2c82-0000-7000-8000-00000000002e",
+          "parent": "019b2c82-0000-7000-8000-000000000011",
+          "reason": "Not its parent"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "q0ZLejirc9u8M6acp2HJcLqDVntNGymx91VG6CtMazY+InmGoSgXid1cNliwni4G5ALHeKXTCTqKWgiRFDF6CQ=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECIEFxp3uirgXtqFcfzZodsBiCSGWDhfDG9kqtLKlc6u7p8anfUlZaM5SevSmf6tSr7xFPjzoLRrLYQCF0J+SAK"
+          }
+        }
+      }
+    },
+    {
+      "position": 63,
+      "time": "2026-12-21T13:03:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000003f",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000011",
+        "type": "layer.arrived",
+        "account": "019b2c82-0000-7000-8000-000000000005",
+        "device": "019b2c02-0000-7000-8000-000000000003",
+        "payload": {
+          "layer": "019b2c82-0000-7000-8000-00000000002e",
+          "kind": "project",
+          "from": "019b2c82-0000-7000-8000-000000000029"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "kAB0xiXoz4NVCxb7vptuHa1xpV8febXDPWgYeMKcvaN2D0q2VABlpmIiIJOrd06pdzY6Loy1si9421hvpLnoCA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg8e9pYRHUh9hBVW4U6zdwmt5D8qv/KzBzUiT5stxq/zsAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBpEBfm1oSLYY+6YgtH6j4YOttfnw4xBE5PJRauxXPxLNTkXnfD+onItwv/y9MfWshNpmpxUB1k4XvGcaNIFm4L"
+          }
+        }
+      }
+    },
+    {
+      "position": 64,
+      "time": "2026-12-21T13:04:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000040",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000029",
+        "type": "layer.moved",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "layer": "019b2c82-0000-7000-8000-00000000002e",
+          "parent": "019b2c82-0000-7000-8000-000000000011",
+          "reason": "Team B owns the shop"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "fau2T3fiLKElJfjK/yVacNPLrLn8TBX409Z95faTv2rUydqILfGDdKsapu7CDPVgBHEWOMf3DSjUpxPAEy/TCQ=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECknyR/4hM/e40YCkTIGMSTBvVjnDrXDzIBHnGFeQ6M4viPVnos/p/Rqg6PYSsSbagHJ0cD/Tysryp8PxhRaSoH"
+          }
+        }
+      }
+    },
+    {
+      "position": 65,
+      "time": "2026-12-21T13:05:00.000Z",
+      "verdict": "rejected",
+      "code": "layer-unknown",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000041",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000029",
+        "type": "layer.moved",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "layer": "019b2c82-0000-7000-8000-00000000002e",
+          "parent": "019b2c82-0000-7000-8000-000000000010",
+          "reason": "Changed my mind"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "5/RHvCkEfW4m+ukvuDyABDGS4/264LM0kGVJ3Cs6Y1UvFFIFyIlIy2CP8cUpuFGzLntI455fzgZMmOvPiBw4Dw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEACXx9DayTIhNxQNk6FAp1cpuGf6yKmr7RI9mXFHqgJcQiNFUfvswvOUkmc0S0rT892TwpztBVHQo6JjLDaUU8D"
+          }
+        }
+      }
+    },
+    {
+      "position": 66,
+      "time": "2026-12-21T13:06:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000042",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000011",
+        "type": "layer.created",
+        "account": "019b2c82-0000-7000-8000-000000000008",
+        "device": "019b2c02-0000-7000-8000-000000000004",
+        "payload": {
+          "name": "Trap"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "YosFR2okL8DgHcdogO91dAtklDmuELNbw5TBdoT627ALMdqblqu2DE8aP7EhPW5Sm/jcmvjDubtj5AofhCCMAw=="
+          }
+        }
+      }
+    },
+    {
+      "position": 67,
+      "time": "2026-12-21T13:07:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000043",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000042",
+        "type": "layer.arrived",
+        "account": "019b2c82-0000-7000-8000-000000000008",
+        "device": "019b2c02-0000-7000-8000-000000000004",
+        "payload": {
+          "layer": "019b2c82-0000-7000-8000-00000000002e",
+          "kind": "project",
+          "from": "019b2c82-0000-7000-8000-000000000029"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "P4bZM5l1dYV74j/5zPlWo0dr2A4ThQVbzU6uqqbUccO1OPjW8REu4sUGcnUXYvlavKx2u+Kt53Zf30lAKVnUDg=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAggjwyZIIu6Yn78jXELcCl2avs3+JyT7HQyjGNxwHHqMAAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEACsA+elTVP20e9FoQHkva+DOjiJOsSFythpc7ZtGUL9C6UsQMcSbU0hGS6JaCSR9anBq7Gqb8wPaF6NxbDhv0J"
+          }
+        }
+      }
+    },
+    {
+      "position": 68,
+      "time": "2026-12-21T13:08:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000044",
+        "scope": "layer/019b2c82-0000-7000-8000-00000000002e",
+        "type": "project.renamed",
+        "account": "019b2c82-0000-7000-8000-000000000005",
+        "device": "019b2c02-0000-7000-8000-000000000003",
+        "payload": {
+          "name": "Too early"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "6QGak/LfpGK/Bqr9fCnVGw+1kxevUKl8r+lp05a3PzDW01OfNd/wMa0Ra5D2zouQ6Oi2mdKO8MFwX43Be0loDw=="
+          }
+        }
+      }
+    },
+    {
+      "position": 69,
+      "time": "2026-12-21T13:09:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000045",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000011",
+        "type": "layer.arrived",
+        "account": "019b2c82-0000-7000-8000-000000000005",
+        "device": "019b2c02-0000-7000-8000-000000000003",
+        "payload": {
+          "layer": "019b2c82-0000-7000-8000-00000000002e",
+          "kind": "layer",
+          "from": "019b2c82-0000-7000-8000-000000000029"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "0kfKgMmHT8e26KkWCCpJFrqxtBbpB1rYiELEgbhvpMaSLeHL9RM/oJh/vs8bkwZzl7XRvcrEFgi7xwVF5z6LBA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg8e9pYRHUh9hBVW4U6zdwmt5D8qv/KzBzUiT5stxq/zsAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBMzrQ/NkabF5aN1IW30to/+xcTKWL1MvZnFO7lzKd4l0LdabpoFaR2VKlI3TGB4YGVoYiKjaTSACn1vrHowvgG"
+          }
+        }
+      }
+    },
+    {
+      "position": 70,
+      "time": "2026-12-21T13:10:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000046",
+        "scope": "layer/019b2c82-0000-7000-8000-00000000002e",
+        "type": "project.renamed",
+        "account": "019b2c82-0000-7000-8000-000000000005",
+        "device": "019b2c02-0000-7000-8000-000000000003",
+        "payload": {
+          "name": "Too early"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "jJMCSuGjyqGovI9AgvLc98wZO6Y/bDy5CXlm4UmvDJMqZy5RP4N7RVaIFy0k6nTAYVviZ60Y23yhFuIZSp3/DA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 71,
+      "time": "2026-12-21T13:11:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000047",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000011",
+        "type": "layer.arrived",
+        "account": "019b2c82-0000-7000-8000-000000000005",
+        "device": "019b2c02-0000-7000-8000-000000000003",
+        "payload": {
+          "layer": "019b2c82-0000-7000-8000-00000000002e",
+          "kind": "project",
+          "from": "019b2c82-0000-7000-8000-000000000010"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "TSSlNZXnpIJlwqihDXFeqZ6VQiL66RY3fvpXWsTUFBGrqn5bNOwQyxioJdET7+h8cGLZkqSsJVp4Zc7G5kM9Dw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg8e9pYRHUh9hBVW4U6zdwmt5D8qv/KzBzUiT5stxq/zsAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEAirNFWjgXu0ZgYcbJ/nL5BgiMWYjyy5/s1lAgYygwpBn0w21hF+5VcWbPjcpB4QHkoFTt//pTAGm+2JfgbILwI"
+          }
+        }
+      }
+    },
+    {
+      "position": 72,
+      "time": "2026-12-21T13:12:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000048",
+        "scope": "layer/019b2c82-0000-7000-8000-00000000002e",
+        "type": "project.renamed",
+        "account": "019b2c82-0000-7000-8000-000000000005",
+        "device": "019b2c02-0000-7000-8000-000000000003",
+        "payload": {
+          "name": "Too early"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "fzYNujGiSnz7beA/4B4D3kWn4XWvjaC7K+2bsA9n6cElp7F2UV2rE/5neTxFdOzxdUDwZ0BbAjXp9jCWC55WBw=="
+          }
+        }
+      }
+    },
+    {
+      "position": 73,
+      "time": "2026-12-21T13:13:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000049",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000011",
+        "type": "layer.arrived",
+        "account": "019b2c82-0000-7000-8000-000000000005",
+        "device": "019b2c02-0000-7000-8000-000000000003",
+        "payload": {
+          "layer": "019b2c82-0000-7000-8000-00000000002e",
+          "kind": "project",
+          "from": "019b2c82-0000-7000-8000-000000000029"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "Hc/0rzorlNbo/xrBtJN8L/XLyXoqOkEVi9Umqsvsi7uwHBXURpqlLO3W/DfdwCZ6Hc5OeJzzRSfJXU/2vkSuAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg8e9pYRHUh9hBVW4U6zdwmt5D8qv/KzBzUiT5stxq/zsAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECDA0RWfqXz5WF3h5F8no5JlprGr8EcsW3ZMSRU4l7vnBJec3iVtSZ8mNA66U9opRnBFq/6QDz/k0QX5ZAqiAQH"
+          }
+        }
+      }
+    },
+    {
+      "position": 74,
+      "time": "2026-12-21T13:14:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000004a",
+        "scope": "layer/019b2c82-0000-7000-8000-00000000002e",
+        "type": "project.renamed",
+        "account": "019b2c82-0000-7000-8000-000000000005",
+        "device": "019b2c02-0000-7000-8000-000000000003",
+        "payload": {
+          "name": "Webshop"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "CJWOyqWuVIM/JeMESz27+LQaaz5lFzSNgIkJ70WeSPDeF4zuY3Ilgl6DnSn27g1DDr+bEhb+KWV28PdNYps5Cg=="
+          }
+        }
+      }
+    },
+    {
+      "position": 75,
+      "time": "2026-12-21T13:15:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000004b",
+        "scope": "layer/019b2c82-0000-7000-8000-00000000002e",
+        "type": "project.renamed",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "name": "Lost"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "Fst5yZtxdyib2l70zj1ePDagmoWHir59GjDsLhNEAbzIFa9LMXIHH23Vh5ywZM/1PWFhWOTgOoITobcPJx2CBQ=="
+          }
+        }
+      }
+    },
+    {
+      "position": 76,
+      "time": "2026-12-21T13:16:00.000Z",
+      "verdict": "rejected",
+      "code": "layer-cycle",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000004c",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "layer.arrived",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "layer": "019b2c82-0000-7000-8000-000000000010",
+          "kind": "layer",
+          "from": "019b2c82-0000-7000-8000-000000000001"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "7YaQxOS44QbsuwKQj7E7vIjy6GiU4QLkTJ2xN1suOggohkcRTOmQGmvIkDkDPtqCdZIN0mKY5p0Eh+fL5X9KAw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEC1Q2scCl8x8Dixr2X56bYJlG2K9MPhJZ9AFkiuDHgtyKDgWtMV8KDfFTIh9eC7Ik8IhSymt4P48UyJhJbHRJYE"
+          }
+        }
+      }
+    },
+    {
+      "position": 77,
+      "time": "2026-12-21T13:17:00.000Z",
+      "verdict": "rejected",
+      "code": "layer-cycle",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000004d",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000029",
+        "type": "layer.arrived",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "layer": "019b2c82-0000-7000-8000-000000000010",
+          "kind": "layer",
+          "from": "019b2c82-0000-7000-8000-000000000001"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "sznwRkmRpmg2oMDGR4ISh5Re0rf2W7IauwgifN1njtrCrUssnkW0Q0SjxIwCes3DnNEgpjpdJmuBDxglmFWfAg=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECra/ooKuqtgf66xcKiuipub88oHZeRpXyTO5AHJh3FeK7ZYtEcHX+FqSYNmNaEOH6PRC04DbpAyDaTr3wUNl8P"
+          }
+        }
+      }
+    },
+    {
+      "position": 78,
+      "time": "2026-12-21T13:18:00.000Z",
+      "verdict": "rejected",
+      "code": "move-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000004e",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "layer.arrived",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "layer": "019b2c82-0000-7000-8000-000000000011",
+          "kind": "layer",
+          "from": "019b2c82-0000-7000-8000-000000000001"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "o0ZJh9Qx+/O7YJB9+OxiZXKSKspx0p9sO1+k3/VGq3sBYyyZ0Sq3JInIbX+Nf/g30umwvOJkobiT4bYrK+6dBA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDCxETD/J85iB8jkU7CKV9nklOZ+dppYHR6aZ/0U8KE9EaKg83GGXvRscY6GLOc2tzzOz2O1ETT71uPyIofqDgP"
+          }
+        }
+      }
+    },
+    {
+      "position": 79,
+      "time": "2026-12-21T13:19:00.000Z",
+      "verdict": "rejected",
+      "code": "last-manager",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000004f",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "member.removed",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "account": "019b2c01-0000-7000-8000-000000000001"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "wVuAXjMncnH/5auebJjo/OYK1jpKvzI0Qz7MU0Qemoi440mZKEwpb1t11hli8Ehe3YovkGo20YaBbV3DNGV+CA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECyzJdafYGME5tT48gAJU4OYrDq7wQY59ZuKPvjdu8L1A6odGC13th/ARYbYMFB9mvF3+Ui1D/z+ZrYx0mk9ZwG"
+          }
+        }
+      }
+    },
+    {
+      "position": 80,
+      "time": "2026-12-21T13:20:00.000Z",
+      "verdict": "rejected",
+      "code": "last-manager",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000050",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "role.removed",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "role": "owner"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "iR1Uy8tvpNKIHMfWERiirWpLUIPumr3sbvSc0zpEN7ovyyVjVXqtyx5I1gU1q/t6+7aTqnJY6OKa5HJkW02EDw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAED54YWzTblSsPNcFkXam+Rgj8ZGCoo+CdDk/Y8QNHUaCr6Y645DOpOFP2czbscGdxpZDlI5Q/oOBfdpEUXR6RwM"
+          }
+        }
+      }
+    },
+    {
+      "position": 81,
+      "time": "2026-12-21T13:21:00.000Z",
+      "verdict": "rejected",
+      "code": "last-manager",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000051",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "role.unassigned",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "role": "owner",
+          "account": "019b2c01-0000-7000-8000-000000000001"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "2+aJnyb5YUz7YjSKbGHdPuY3mwj6myjgkHgOtZKV2rw9VGxV7KK4dtO4svHIG2ObJRq9OzUH2kWXAY2QefimAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAECxHq+8XUMqo/5JYyiXZRim2MpzK/UXy077wJp6GDCusAA8X7JPDErABmA9CX14bOwztaZfrsMHlBMq0fg3RWoM"
+          }
+        }
+      }
+    },
+    {
+      "position": 82,
+      "time": "2026-12-21T13:22:00.000Z",
+      "verdict": "rejected",
+      "code": "assignment-unknown",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000052",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "role.unassigned",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "role": "owner",
+          "account": "019b2c82-0000-7000-8000-000000000002"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "fgVy9ZEIGJI8RotVCOwJO19tv2zYsB/YmuQEGq+tY6WE2eIlpRV078paX6vSqyHzqrjlU7HxqfgDjizIa12pDQ=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEATt9korky5npC78QqGSeL8m0NeM1VbJnW8lYHgUREujoYTCvllXtMKOUg2lGsQBtwFnTDByy7H9wzYk3SIUCQM"
+          }
+        }
+      }
+    },
+    {
+      "position": 83,
+      "time": "2026-12-21T13:23:00.000Z",
+      "verdict": "rejected",
+      "code": "group-unknown",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000053",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "group.removed",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "group": "leads"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "Fnfb59Wk6zqlqBN4wa8HvFDVZ0jDnfcqC/xzQp77iYQQGR4nhA3wMaYEks9B5lIiLXTKGksub/7bg0WIpBysAA=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBwQhtH8QcrCaYMwF1j2wUck0NBWOEgmQjcHBQ7KArSYHgzsYNnpHCO16Q/u4DMBlU+jk4w9Yr8XVugNqy4Cg8P"
+          }
+        }
+      }
+    },
+    {
+      "position": 84,
+      "time": "2026-12-21T13:24:00.000Z",
+      "verdict": "rejected",
+      "code": "role-unknown",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000054",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000010",
+        "type": "role.removed",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "role": "lead"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "beV/6BN9jSGNa1e6BK/uraDKdn2Ft6yPo3fhulr70FD7Xy9x0K14v78m9kYRzk1RgPupKDYqOeUFRzChm0+dDw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEBKcZvYvuqcD16Npw9COvas0o9uoN4BdrGb0zFq6hTFju7imHt8kqvEwwkETGaWLYVq0ifUgXhs72rz3rROTJMC"
+          }
+        }
+      }
+    },
+    {
+      "position": 85,
+      "time": "2026-12-21T13:25:00.000Z",
+      "verdict": "rejected",
+      "code": "scope-mismatch",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000055",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000011",
+        "type": "scope.deleted",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "scope": "layer/019b2c82-0000-7000-8000-000000000042",
+          "reason": "x"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "XPjBjS+0rirf0SGZHwiQdTvxWfQPTLZaNReWiebEFKa0qFJiNmzWze5TurceVYIdEdUKbWUujOFkiSskGICLCQ=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAED2FboyVHSaOvzzIjRy71dX4ZmtP0eHsQacIlCxjSJqwmLmuEqxQp8FbWM97pss7ATlWcf1r+0Y3gE7PRSOu8QN"
+          }
+        }
+      }
+    },
+    {
+      "position": 86,
+      "time": "2026-12-21T13:26:00.000Z",
+      "verdict": "rejected",
+      "code": "object-unknown",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000056",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000001",
+        "type": "scope.deleted",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "scope": "project/019b2c82-0000-7000-8000-00000000002e",
+          "reason": "x"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "CA+lj06rlIRtzCaFX7h/hUuvXesXLoz+W5hh3Laa30TH7cy+WtvC5efzvjy8Umx7au0649jl3a87hGYYDQgoDg=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAED8wqhHdGXd8F3FA5l9dhea5C69E62U8xFKXv3DgQ6XnbYkvr0p20qN9cXeWci2AQMNFXMZshSlbXn8l4WCYncM"
+          }
+        }
+      }
+    },
+    {
+      "position": 87,
+      "time": "2026-12-21T13:27:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000057",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000011",
+        "type": "scope.deleted",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "scope": "project/019b2c82-0000-7000-8000-00000000002e",
+          "reason": "x"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "7hvjVz/LK3IyXX3kjMka8XeWvjqnqyvnZsSisbrYwPSkEGtyjdoApvOHYXxRP5h8J0PH4YqWi29MbnsMLbHNCg=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDa/Nn5lg/AZBfwt2+iFmvXP9Gxmbyvuox8WKEYJGquQ8Pq6hE84wxAkhoitPuIH8eip4cN4TlZoAbPijMoRFcF"
+          }
+        }
+      }
+    },
+    {
+      "position": 88,
+      "time": "2026-12-21T13:28:00.000Z",
+      "verdict": "accepted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000058",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000011",
+        "type": "scope.deleted",
+        "account": "019b2c82-0000-7000-8000-000000000005",
+        "device": "019b2c02-0000-7000-8000-000000000003",
+        "payload": {
+          "scope": "project/019b2c82-0000-7000-8000-00000000002e",
+          "reason": "The customer asked for it"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "3f0AIgkZC+zwOP52F4bnlyUmTokOBgLbNR7O9zts8RYNMPzpqKCQFJ2rmljteXQuRRZP4ENLnky5ku/2fXHDBQ=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg8e9pYRHUh9hBVW4U6zdwmt5D8qv/KzBzUiT5stxq/zsAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAED64mTtx9VdwsZXr9viBxchI/eAkjIwJ7ovPxjzVvvk6p8Kde8foK2JJihUTOO3Je4QJh/tNn1PpQBtILd01K4G"
+          }
+        }
+      }
+    },
+    {
+      "position": 89,
+      "time": "2026-12-21T13:29:00.000Z",
+      "verdict": "rejected",
+      "code": "scope-deleted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-000000000059",
+        "scope": "layer/019b2c82-0000-7000-8000-00000000002e",
+        "type": "project.renamed",
+        "account": "019b2c82-0000-7000-8000-000000000005",
+        "device": "019b2c02-0000-7000-8000-000000000003",
+        "payload": {
+          "name": "Again"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "zxFyI23rY8Ldj6DtyxiYf+wjE9Bl10/atZOtJ5LXipeK9J68jxgA30Swh6m7Blm8xg6u0NIHJoWdgRsHr7mmDA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 90,
+      "time": "2026-12-21T13:30:00.000Z",
+      "verdict": "rejected",
+      "code": "scope-deleted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000005a",
+        "scope": "project/019b2c82-0000-7000-8000-00000000002e",
+        "type": "x-note",
+        "account": "019b2c82-0000-7000-8000-000000000005",
+        "device": "019b2c02-0000-7000-8000-000000000003",
+        "payload": {},
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "UlR5FJyGlFKi9US8aSIkD8fo+pWVR3MFbnA3TOrDTq+MXgJKVEYpKVnQ+fDMpbiBTIOiUeL+4jaa+CJqx1oiBA=="
+          }
+        }
+      }
+    },
+    {
+      "position": 91,
+      "time": "2026-12-21T13:31:00.000Z",
+      "verdict": "rejected",
+      "code": "scope-deleted",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000005b",
+        "scope": "layer/019b2c82-0000-7000-8000-000000000011",
+        "type": "scope.deleted",
+        "account": "019b2c82-0000-7000-8000-000000000005",
+        "device": "019b2c02-0000-7000-8000-000000000003",
+        "payload": {
+          "scope": "project/019b2c82-0000-7000-8000-00000000002e",
+          "reason": "x"
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "YPHtQBSo6DLqaE/P8e3NSQNzoVqcJuF5w6s/gZpxxFFhMWsuwjUFvAqPauaDw8spFoe3O/Req7VRb+xDsc0XCQ=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg8e9pYRHUh9hBVW4U6zdwmt5D8qv/KzBzUiT5stxq/zsAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEB5MdDdBZk1ptuBYlvv7QaAyvNvHAmOCJ/HLi91CG1th+YtuAcsTr/6ZzkmEiGGRcwb2PwbNGoyf9zzKKqeRfcI"
+          }
+        }
+      }
+    },
+    {
+      "position": 92,
+      "time": "2026-12-21T13:32:00.000Z",
+      "verdict": "rejected",
+      "code": "protocol-not-raised",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000005c",
+        "scope": "tenant",
+        "type": "protocol.changed",
+        "account": "019b2c01-0000-7000-8000-000000000001",
+        "device": "019b2c02-0000-7000-8000-000000000001",
+        "payload": {
+          "protocol": 1
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "LJkBw7hPzq7UnGe8IoWOkcYRUraN7MJwQPFndIpF2JUZYM2iQshDXyoLzfaU4CYatXhQNgF7kJPYq39/uG/wDw=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgVtoNaVflK6R2Wwhud4UD2KVdgIjeFPprx6U/pgFdYUYAAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEDbLhcGEaZfbdhIBJn6/5aTRN6PtN1WuR72Ns+l3++zHryytRGs1DU57qtPYaxPIokAIn0HVMsPp9uFJ/X0A3UN"
+          }
+        }
+      }
+    },
+    {
+      "position": 93,
+      "time": "2026-12-21T13:33:00.000Z",
+      "verdict": "rejected",
+      "code": "right-missing",
+      "event": {
+        "id": "019b2c82-0000-7000-8000-00000000005d",
+        "scope": "tenant",
+        "type": "protocol.changed",
+        "account": "019b2c82-0000-7000-8000-000000000002",
+        "device": "019b2c02-0000-7000-8000-000000000002",
+        "payload": {
+          "protocol": 2
+        },
+        "signatures": {
+          "device": {
+            "algorithm": "ed25519",
+            "value": "pf1ZVQ7IkUkCuRUvIfAeKh65hqUQil/8Io8h2natMEEHU7l5tF8VvaCGB1hI9ZK1fA7S5iFDF/O6M1uLndbuCg=="
+          },
+          "account": {
+            "algorithm": "ssh-ed25519",
+            "value": "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgKlzHaJLvasqeY3ygbaz8oXmxWpz3bAllW3RkpyDrR54AAAAEaG9uZQAAAAAAAAAGc2hhNTEyAAAAUwAAAAtzc2gtZWQyNTUxOQAAAEByVMw8lsVVjCKN/SxQr5TdR/rUvxblrgs7jiKqHufNFUUVxU0a/JNvT9qkM2+c1IJ1n59wSZ9RC02kjfu7wDgA"
+          }
+        }
+      }
+    }
+  ],
+  "accounts": {
+    "019b2c01-0000-7000-8000-000000000001": {
+      "account": "019b2c01-0000-7000-8000-000000000001",
+      "kind": "person",
+      "name": "Anna",
+      "active": true,
+      "keys": [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFbaDWlX5SukdlsIbneFA9ilXYCI3hT6a8elP6YBXWFG"
+      ],
+      "devices": {
+        "019b2c02-0000-7000-8000-000000000001": {
+          "key": "wESTBPoHuiEykLRf75e2Vg0ETzmkWg0y37dnEx4NLHg=",
+          "certified": true
+        }
+      }
+    },
+    "019b2c82-0000-7000-8000-000000000002": {
+      "account": "019b2c82-0000-7000-8000-000000000002",
+      "kind": "person",
+      "name": "Bob",
+      "active": true,
+      "keys": [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICpcx2iS72rKnmN8oG2s/KF5sVqc92wJZVt0ZKcg60ee"
+      ],
+      "devices": {
+        "019b2c02-0000-7000-8000-000000000002": {
+          "key": "SZuMUL/Wk/BlQ/kG+N2Yv9p5aOa4Z4mpMDIj9vS0dY8=",
+          "certified": true
+        }
+      }
+    },
+    "019b2c82-0000-7000-8000-000000000005": {
+      "account": "019b2c82-0000-7000-8000-000000000005",
+      "kind": "person",
+      "name": "Carl",
+      "active": true,
+      "keys": [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPHvaWER1IfYQVVuFOs3cJreQ/Kr/yswc1Ik+bLcav87"
+      ],
+      "devices": {
+        "019b2c02-0000-7000-8000-000000000003": {
+          "key": "1OjgXlrX8qS49ifinbrGVQ+ucXaqhDxZHJaACCc034k=",
+          "certified": true
+        }
+      }
+    },
+    "019b2c82-0000-7000-8000-000000000008": {
+      "account": "019b2c82-0000-7000-8000-000000000008",
+      "kind": "person",
+      "name": "Mallory",
+      "active": true,
+      "keys": [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIII8MmSCLumJ+/I1xC3Apdmr7N/ick+x0MoxjccBx6jA"
+      ],
+      "devices": {
+        "019b2c02-0000-7000-8000-000000000004": {
+          "key": "QoZj685ZHGo7d4NMH5e85c97TPhjdIlZBqY/laGSBak=",
+          "certified": true
+        }
+      }
+    }
+  },
+  "layers": {
+    "019b2c82-0000-7000-8000-000000000001": {
+      "layer": "019b2c82-0000-7000-8000-000000000001",
+      "kind": "tenant",
+      "name": "Acme",
+      "configuration": {},
+      "members": ["019b2c01-0000-7000-8000-000000000001"],
+      "groups": {},
+      "roles": {
+        "owner": [
+          "account.create",
+          "account.manage",
+          "layer.read",
+          "layer.create",
+          "layer.configure",
+          "layer.manage-members",
+          "plugin.approve",
+          "exception.grant",
+          "project.create",
+          "project.read",
+          "project-key.claim",
+          "ticket.create",
+          "ticket.edit",
+          "ticket.move",
+          "ticket.extend",
+          "ticket.switch-profile",
+          "ticket.update-configuration",
+          "time.record",
+          "step.complete",
+          "step.skip",
+          "variant.approve",
+          "document.create",
+          "document.edit",
+          "document.approve",
+          "comment.write",
+          "question.ask",
+          "question.move",
+          "page.copy",
+          "session.write",
+          "change.record",
+          "code.approve",
+          "check.record",
+          "scope.delete",
+          "checkpoint.provide"
+        ],
+        "account": [],
+        "member": [
+          "layer.create",
+          "project.create",
+          "layer.configure",
+          "project.read",
+          "scope.delete"
+        ],
+        "lead": ["layer.manage-members"]
+      },
+      "restrictions": {},
+      "assignments": [
+        {
+          "role": "owner",
+          "account": "019b2c01-0000-7000-8000-000000000001"
+        }
+      ],
+      "protocol": 1,
+      "authority": "aCz3dGMnLpxuaWku+oYgv4kBMOLq58hOM92ernYOHy0=",
+      "project-keys": {
+        "shop": "019b2c82-0000-7000-8000-00000000002e"
+      }
+    },
+    "019b2c82-0000-7000-8000-000000000010": {
+      "layer": "019b2c82-0000-7000-8000-000000000010",
+      "kind": "layer",
+      "name": "Team A",
+      "parent": "019b2c82-0000-7000-8000-000000000001",
+      "configuration": {},
+      "members": ["019b2c82-0000-7000-8000-000000000002"],
+      "groups": {
+        "leads": [
+          "019b2c82-0000-7000-8000-000000000002",
+          "019b2c82-0000-7000-8000-000000000008"
+        ]
+      },
+      "roles": {},
+      "restrictions": {},
+      "assignments": [
+        {
+          "role": "lead",
+          "group": "leads"
+        }
+      ]
+    },
+    "019b2c82-0000-7000-8000-000000000011": {
+      "layer": "019b2c82-0000-7000-8000-000000000011",
+      "kind": "layer",
+      "name": "Team B",
+      "parent": "019b2c82-0000-7000-8000-000000000001",
+      "configuration": {},
+      "members": [
+        "019b2c82-0000-7000-8000-000000000005",
+        "019b2c82-0000-7000-8000-000000000008"
+      ],
+      "groups": {},
+      "roles": {},
+      "restrictions": {},
+      "assignments": []
+    },
+    "019b2c82-0000-7000-8000-000000000029": {
+      "layer": "019b2c82-0000-7000-8000-000000000029",
+      "kind": "layer",
+      "name": "Squad",
+      "parent": "019b2c82-0000-7000-8000-000000000010",
+      "configuration": {},
+      "members": [],
+      "groups": {},
+      "roles": {},
+      "restrictions": {},
+      "assignments": []
+    },
+    "019b2c82-0000-7000-8000-000000000042": {
+      "layer": "019b2c82-0000-7000-8000-000000000042",
+      "kind": "layer",
+      "name": "Trap",
+      "parent": "019b2c82-0000-7000-8000-000000000011",
+      "configuration": {},
+      "members": [],
+      "groups": {},
+      "roles": {},
+      "restrictions": {},
+      "assignments": []
+    },
+    "019b2c82-0000-7000-8000-00000000002e": {
+      "layer": "019b2c82-0000-7000-8000-00000000002e",
+      "kind": "project",
+      "key": "shop",
+      "parent": "019b2c82-0000-7000-8000-000000000011",
+      "deleted": true
+    }
+  }
+}

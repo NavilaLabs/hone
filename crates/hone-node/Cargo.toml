@@ -1,0 +1,19 @@
+[package]
+name = "hone-node"
+description = "Judges the history of a hone tenant: identity, layers, members, roles, and rights."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64.workspace = true
+ed25519-dalek.workspace = true
+hone-protocol.workspace = true
+hone-store.workspace = true
+serde_json.workspace = true
+ssh-key.workspace = true
+
+[lints]
+workspace = true
