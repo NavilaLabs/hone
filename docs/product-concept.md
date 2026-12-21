@@ -12,13 +12,21 @@ Status: draft, as of 2026-12-15. This document is **not normative**. It describe
 
 ## 2. Store and sync
 
-hone reaches its event store and sync through a port shaped after es-dcb: scopes, one order, append with a condition, own events confirmed or rejected, read and subscribe from a position. Until es-dcb is ready there are two adapters: the local store of a single person, whose own machine assigns the order, and a simple server that assigns a position to every event, without encryption (trusted mode). es-dcb becomes the third adapter. When a single person starts working with others, their whole history moves to the server.
+hone reaches its event store and sync through a port shaped after es-dcb: scopes, one order, append with a condition, own events confirmed or rejected, read and subscribe from a position. Until es-dcb is ready there are two adapters: the local store of a single person, whose own machine assigns the order, and a simple server that assigns a position to every event, without encryption (trusted mode). es-dcb becomes the third adapter. The store never interprets events: hone judges them and tells the store what to delete or move.
 
-A single person backs up through an export or the backup of their machine. There is no shared folder and no Git branch for exchanging events.
+Both adapters keep a tenant in one SQLite file, and so does the copy a device holds of a tenant on a server. Several hone processes on one machine use the file at the same time. What a deletion removes is overwritten in the file, not only marked as free. A device without a connection keeps its events in the file until the server gives them a position or refuses them.
+
+When a single person starts working with others, their whole history moves to the server with its positions and times unchanged, once, and only to a server that does not have the tenant. The server checks the order, the times, and the IDs, and judges every event itself. From then on only the server assigns positions. A copy of the file made earlier does not know that; hone cannot prevent someone from working on in it.
+
+A single person backs up through an export, one event per line (NDJSON), or the backup of their machine. There is no shared folder and no Git branch for exchanging events.
 
 ## 3. Devices and keys
 
-Per tenant, a device keeps a **context**: the server address, the account, a reference to the SSH key (or the SSH agent that holds it), and the device key. It lives in the platform's configuration directory, never in a project. A person working for several clients has one context per client. Who holds a tenant's authority key stays invisible to a single person. Company login (SSO) can be added as an extension that ends in the same keys.
+Per tenant, a device keeps a **context**: the server address, the account, a reference to the SSH key (or the SSH agent that holds it), and the device key. It lives in the platform's configuration directory, never in a project. A person working for several clients has one context per client. Who holds a tenant's authority key stays invisible to a single person.
+
+A device logs in to a server with its device key: the server sends a random challenge, and the device signs it. There are no passwords and no tokens, so there is no second secret to lose, and revoking a device shuts it out at once. A device that is not certified yet can only ask to be: it submits its request and reads only the accounts and keys of the tenant. The server's configuration lists the SSH keys that may create a tenant on it.
+
+Company login (SSO) can be added as an extension that ends in the same keys.
 
 hone keeps the SSH key unlocked for events of weight for a short time or one action, like `sudo`.
 

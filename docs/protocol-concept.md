@@ -839,8 +839,9 @@ The specification includes JSON Schemas for every format (objects, events, the r
 ### Next steps
 
 1. Done: rewrite `spec/`, `schemas/`, and `CLAUDE.md` from this concept, deleting what it no longer contains in explicit commits.
-2. Build the port to event store and sync (Section 5) with its two adapters: the local store of a single person and a simple server in trusted mode.
-3. Redesign the GUI completely: calm, clear, and accessible, starting from a design direction before code (product concept).
+2. Build the port to event store and sync (Section 5) with its two adapters: the local store of a single person and a simple server in trusted mode. It includes judging accounts, devices, layers, members, and roles (Section 4), because the server enforces the rights to read with them.
+3. Judge everything else, build the new command line on it, and delete the code, schemas, and test cases of the previous design: configuration, tickets, documents, and plugins, and checkpoints for nodes that join after a deletion (Section 5). Until then the previous implementation stays beside the new one.
+4. Redesign the GUI completely: calm, clear, and accessible, starting from a design direction before code (product concept).
 
 ## Sources
 
