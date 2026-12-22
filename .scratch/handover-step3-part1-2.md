@@ -32,6 +32,7 @@ On branch `concept/redesign` in the hone repository, build commits 4 and 5 of pa
 - All decisions of earlier handovers stand (SQLite per tenant, signed requests without tokens, the store never interprets events, refusal before a position only for what the writer may not write, fresh signature to move a history, one way to a server, design-1 stays until the new command line covers tickets and documents).
 
 ## Open questions
+- Security finding, first thing to settle: `Shape::write_defaults` (`crates/hone-configuration/src/shape.rs`) recurses without end for a parameter schema like `{"type":"object","properties":{"a":{"$ref":"#","default":{}}}}`, so every node judging an adoption crashes. Ask the user how to fix it (reject statically as `package-invalid`, stop writing defaults inside written defaults, or cap the depth), then fix it in a commit before commits 4 and 5.
 - B1 to B12 in `.scratch/comparison.md` are build-time rules the user has not confirmed; present them in the report of part 1.
 - J5 for consistency failures has a unit test (`crates/hone-configuration/tests/judge.rs`) but no `resolve` case; add one in part 3 with snapshots.
 - Until part 2, a new tenant adopts no package; `hone-next` writes no `hone/core` adoption.
