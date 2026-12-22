@@ -620,7 +620,12 @@ fn resolve_cases_are_well_formed() {
             let conflicts = conflicts.as_array().expect("conflicts");
             assert!(!conflicts.is_empty(), "{name}: conflicts");
             for conflict in conflicts {
-                assert!(pointer.is_valid(&conflict["pointer"]), "{name}: pointer");
+                // The root stands for a personal layer left out whole (configuration rule 14).
+                let root = conflict["pointer"] == "";
+                assert!(
+                    root || pointer.is_valid(&conflict["pointer"]),
+                    "{name}: pointer"
+                );
                 assert!(
                     known.contains(&conflict["layer"]),
                     "{name}: conflict names {}, not a layer of the case",

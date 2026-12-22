@@ -1,0 +1,7 @@
+{
+  "description": "A reference that leads back to itself without reading into the value.",
+  "schema": {
+    "$ref": "#"
+  },
+  "outside": true
+}

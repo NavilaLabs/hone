@@ -1,0 +1,8 @@
+{
+  "description": "A lookahead is not I-Regexp.",
+  "schema": {
+    "type": "string",
+    "pattern": "^(?!a)b"
+  },
+  "outside": true
+}

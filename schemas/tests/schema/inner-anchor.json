@@ -1,0 +1,8 @@
+{
+  "description": "An anchor inside the expression is outside the profile.",
+  "schema": {
+    "type": "string",
+    "pattern": "a|^b"
+  },
+  "outside": true
+}

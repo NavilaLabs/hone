@@ -1,0 +1,8 @@
+{
+  "description": "An anchor with an alternation outside parentheses: other tools read ^a|b$ as (^a)|(b$).",
+  "schema": {
+    "type": "string",
+    "pattern": "^a|b$"
+  },
+  "outside": true
+}

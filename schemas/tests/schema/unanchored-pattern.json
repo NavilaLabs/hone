@@ -1,0 +1,9 @@
+{
+  "description": "A pattern without anchors matches a part of the string.",
+  "schema": {
+    "type": "string",
+    "pattern": "[a-z]"
+  },
+  "valid": ["ACME x", "a"],
+  "invalid": ["ACME", "12"]
+}

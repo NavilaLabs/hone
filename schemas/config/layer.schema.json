@@ -634,7 +634,7 @@
       "additionalProperties": false
     },
     "Slots": {
-      "description": "The plugin filling each rule slot (spec/plugins.md).",
+      "description": "The plugin filling each rule slot; a lower layer fills a slot that no layer above fills (spec/plugins.md).",
       "type": "object",
       "propertyNames": {
         "enum": [
@@ -651,7 +651,8 @@
       },
       "additionalProperties": {
         "$ref": "#/$defs/PluginUse"
-      }
+      },
+      "tighten": "add"
     },
     "Capabilities": {
       "description": "Limits on the capabilities of plugins. An absent value sets no limit (spec/plugins.md).",

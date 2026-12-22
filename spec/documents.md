@@ -11,7 +11,7 @@ This chapter defines document kinds, the configuration that judges documents, dr
    - `title`: what people see; fixed.
    - `lifecycle`: `decided` or `living`; fixed.
    - `statuses`: a map from a status name to `{ title, binding }`; lower layers add statuses, a title and `binding` are fixed. Default empty.
-   - `schema`: a JSON Schema (2020-12) of the kind's own fields, the standard fields left out (rule 9); fixed. Default empty, which allows every value.
+   - `schema`: a JSON Schema (2020-12) of the kind's own fields, the standard fields left out (rule 9), following the profile of [data](data.md), rule 22 (`schema-invalid`, [configuration](configuration.md)); fixed. Default empty, which allows every value.
    - `template`: `strict`, marked `tighten: true`, default `false`; `fields`, the values of its own fields a new document starts with, fixed, default empty; and `sections`, a map from a section name to `{ title, rank, required }`, which lower layers add to: `title` and `rank` are fixed, `required` is marked `tighten: true`, default `true`.
    - `storage`: `hone` or `repository`, default `hone`, and for `repository` the REQUIRED `path`, a glob of repository paths; both fixed.
 2. A `decided` kind has at least one binding status; a resolved configuration that holds a `decided` kind without one does not match `schemas/config/resolved.schema.json` ([configuration](configuration.md), rule 14). A `living` kind has no binding status.

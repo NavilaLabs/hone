@@ -1,0 +1,7 @@
+{
+  "description": "A reference that names no schema of the same schema.",
+  "schema": {
+    "$ref": "#/$defs/missing"
+  },
+  "outside": true
+}

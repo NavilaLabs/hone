@@ -1,0 +1,8 @@
+{
+  "description": "A reference below a keyword that JSON Schema 2020-12 does not define names no schema.",
+  "schema": {
+    "definitions": { "name": { "type": "string" } },
+    "$ref": "#/definitions/name"
+  },
+  "outside": true
+}

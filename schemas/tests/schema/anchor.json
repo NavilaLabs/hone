@@ -1,0 +1,12 @@
+{
+  "description": "The keyword $anchor is outside the profile.",
+  "schema": {
+    "$defs": {
+      "a": {
+        "$anchor": "a",
+        "type": "string"
+      }
+    }
+  },
+  "outside": true
+}

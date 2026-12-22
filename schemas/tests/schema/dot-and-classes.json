@@ -1,0 +1,9 @@
+{
+  "description": "A dot matches any character but a line break; character class escapes of I-Regexp are allowed.",
+  "schema": {
+    "type": "string",
+    "pattern": "^a.c\\p{Lu}$"
+  },
+  "valid": ["abcD", "aécÄ"],
+  "invalid": ["a\ncD", "abcd"]
+}

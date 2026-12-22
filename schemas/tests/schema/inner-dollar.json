@@ -1,0 +1,5 @@
+{
+  "description": "A dollar sign inside the expression is outside the profile; the character is written [$].",
+  "schema": { "type": "string", "pattern": "a$b" },
+  "outside": true
+}

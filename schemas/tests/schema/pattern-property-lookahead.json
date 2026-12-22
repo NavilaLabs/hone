@@ -1,0 +1,10 @@
+{
+  "description": "A key of patternProperties that is not I-Regexp.",
+  "schema": {
+    "type": "object",
+    "patternProperties": {
+      "(?=x)": {}
+    }
+  },
+  "outside": true
+}

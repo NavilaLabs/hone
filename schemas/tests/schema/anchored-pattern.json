@@ -1,0 +1,9 @@
+{
+  "description": "A pattern with anchors at both ends matches the whole string.",
+  "schema": {
+    "type": "string",
+    "pattern": "^[a-z]+$"
+  },
+  "valid": ["acme", "x"],
+  "invalid": ["ACME x", "acme1", ""]
+}

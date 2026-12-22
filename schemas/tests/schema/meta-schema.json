@@ -1,0 +1,7 @@
+{
+  "description": "A schema that the meta-schema of 2020-12 rejects.",
+  "schema": {
+    "type": 5
+  },
+  "outside": true
+}

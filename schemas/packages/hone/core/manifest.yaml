@@ -1,7 +1,7 @@
 name: hone/core
 version: 0.1.0
 protocol: 1
-description: The standard plugins of every slot and the role every member holds by default.
+description: The standard plugins of every slot, the role every member holds by default, and the role of the node that provides checkpoints.
 authors:
   - hone contributors
 license: MIT OR Apache-2.0
@@ -10,8 +10,12 @@ roles:
     description: What every account may do, member or not.
     rights:
       - project-key.claim
+  checkpoint:
+    description: Providing checkpoints, for the server's bot.
+    rights:
+      - checkpoint.provide
   member:
-    description: Every right except granting exceptions and claiming project keys, which the role account gives.
+    description: Every right except granting exceptions, claiming project keys, which the role account gives, and providing checkpoints.
     rights:
       - account.create
       - account.manage
@@ -44,7 +48,6 @@ roles:
       - code.approve
       - check.record
       - scope.delete
-      - checkpoint.provide
 plugins:
   select:
     description: Chooses a ticket's profile by the selection rules of its configuration.

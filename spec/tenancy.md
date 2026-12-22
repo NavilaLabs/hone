@@ -9,7 +9,7 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 1. A **tenant** is one isolated world. No reference, configuration, or event crosses tenants.
 2. `tenant.created` is the first event of a tenant's history, in the scope `tenant`. The tenant has the event's ID. Its payload names the tenant's name, the protocol version, the authority key, the creating account with an ID of its own (otherwise as `account.created` does), and its first device (as `device.requested` does). It carries the signatures `device`, `account`, and `authority`; it is the only event that is valid without a certified device ([identity](identity.md)).
 3. The tenant is the **top layer**; its layer ID is the tenant's ID. `tenant.created` defines the role `owner` on the top layer with every right of rule 24, `exception.grant` included, assigns it to the creating account, and makes that account a member of the top layer. `owner` is afterwards an ordinary role.
-4. An event that would leave the top layer without any active account that has a valid SSH key and holds `layer.manage-members` there MUST be rejected with the code `last-manager`. That includes deactivating an account and revoking a key ([identity](identity.md)). `tenant.created` at a later position than an accepted one MUST be rejected with the code `tenant-exists`.
+4. An event that would leave the top layer without any active account that has a valid SSH key of an allowed type ([identity](identity.md), rules 8 and 9) and holds `layer.manage-members` there MUST be rejected with the code `last-manager`. That includes deactivating an account, revoking a key, and a configuration of the top layer that removes key types ([identity](identity.md)). `tenant.created` at a later position than an accepted one MUST be rejected with the code `tenant-exists`.
 
 ## Layers and projects
 
@@ -96,13 +96,13 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 25. `account.create`, `account.manage`, `project-key.claim`, and `checkpoint.provide` count only on the top layer.
 26. `exception.grant` counts only where it is assigned: an account holds it for the rules a layer L set when a role containing it is assigned to the account (directly or through a group) by L itself. An assignment at a lower layer never gives it, and the role `member` MUST NOT contain it (`member-grants-exceptions`).
 27. An event that needs a right the account does not hold at the event's position MUST be rejected with the code `right-missing`, naming the right.
-28. **Default.** The package `hone/core` suggests the role `member` with every right of rule 24 except `exception.grant` and `project-key.claim`, and the role `account` with `project-key.claim`. When a tenant is created, the top layer adopts `hone/core` and defines both with `role.defined`, in the events after `tenant.created` ([configuration](configuration.md)). The top layer MAY change or remove them; lower layers only restrict `member` (rule 20).
+28. **Default.** The package `hone/core` suggests the role `member` with every right of rule 24 except `exception.grant`, `project-key.claim`, and `checkpoint.provide`, the role `account` with `project-key.claim`, and the role `checkpoint` with `checkpoint.provide`, for the node that provides checkpoints ([history](history.md), rule 21). When a tenant is created, the top layer adopts `hone/core` and defines `member` and `account` with `role.defined`, in the events after `tenant.created` ([configuration](configuration.md)). The top layer MAY change or remove them; lower layers only restrict `member` (rule 20).
 
 ## Seeing
 
 29. `project.read` on a project allows reading its scope and every scope below it ([history](history.md)). There is no visibility below a project: work that only some may see belongs to a project of its own.
 30. Every account MAY read the scope `tenant`, the scope of the top layer, and the scope of every personal layer: judging an event needs the accounts and the rights of the tenant, and judging a ticket's snapshot the personal layer of the account that created the ticket. Every member of a layer or project MAY read the scopes of the layers of its path, because judging an event needs their members, groups, and roles. Reading the scope of any other layer needs `layer.read` there.
-31. A project MAY name other projects of the tenant whose scopes its rules read ([configuration](configuration.md)). Every member of the naming project needs `project.read` on each named project; a node that cannot read one of them cannot judge the naming project's events.
+31. A project MAY name other projects of the tenant whose scopes its rules read ([configuration](configuration.md)). Every member of the naming project SHOULD hold `project.read` on each named project; a node that cannot read one of them cannot judge the naming project's events and takes their verdicts from a checkpoint ([history](history.md), rule 21).
 32. Revoking a right to read stops new content, never content already delivered.
 
 ## Exceptions
@@ -132,7 +132,7 @@ This chapter defines the tree of layers and projects, membership, groups, roles,
 | Code                       | Meaning                                                                                                   |
 | -------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `tenant-exists`            | A second event creates the tenant                                                                         |
-| `last-manager`             | No active account with a key would hold `layer.manage-members` on the top layer                           |
+| `last-manager`             | No active account with a key of an allowed type would hold `layer.manage-members` on the top layer        |
 | `project-leaf`             | A layer or project would hang below a project                                                             |
 | `project-key-taken`        | A project key is claimed that is claimed already                                                          |
 | `project-key-unclaimed`    | A project takes a key that is not claimed for it                                                          |

@@ -1,0 +1,8 @@
+{
+  "description": "The shorthand \\\\d of other dialects is not I-Regexp.",
+  "schema": {
+    "type": "string",
+    "pattern": "^\\d+$"
+  },
+  "outside": true
+}

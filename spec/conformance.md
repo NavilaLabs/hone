@@ -15,6 +15,7 @@ An implementation proves its level ([README](README.md#conformance-levels)) with
 | `hash/`      | Reader | The content hash of documents                  |
 | `plugin/`    | Reader | The manifest and the JSON of plugins           |
 | `tree/`      | Node   | The tree hash of packages and working copies   |
+| `schema/`    | Node   | The profile of JSON Schemas ([data](data.md))  |
 | `resolve/`   | Node   | The resolved configuration and its origins     |
 | `judge/`     | Node   | The verdicts on events with real signatures    |
 | `rules/`     | Node   | The verdicts of the standard plugins           |
@@ -56,6 +57,10 @@ An implementation of a level MUST pass every suite of that level and of the leve
 ## Plugin formats
 
 `schemas/tests/plugin/values.json` maps the name of every definition in `schemas/plugin.schema.json` to an object with two non-empty lists: every value of `valid` MUST conform to the definition, every value of `invalid` MUST NOT.
+
+## Profile of JSON Schemas
+
+`schemas/tests/schema/<case>.json` holds an object with a `description`, a `schema`, and either `outside`, `true` for a schema that breaks the profile ([data](data.md), rule 22), which an implementation MUST reject, or `valid` and `invalid`, two lists of values: every value of `valid` MUST conform to the schema, every value of `invalid` MUST NOT.
 
 ## Resolving
 

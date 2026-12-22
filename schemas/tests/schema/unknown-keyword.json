@@ -1,0 +1,9 @@
+{
+  "description": "A keyword JSON Schema does not define, such as tighten, is an annotation.",
+  "schema": {
+    "type": "integer",
+    "tighten": "higher"
+  },
+  "valid": [1],
+  "invalid": ["1"]
+}

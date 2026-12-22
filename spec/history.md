@@ -81,7 +81,7 @@ Everything that happens in hone is an event. This chapter defines the envelope o
 
 19. `scope.deleted` deletes a scope at its position, with a REQUIRED reason. It names a ticket, document, question, page, session, or change scope and is written in the project's scope, or it names a project scope and is written in the scope of the project's layer. It needs `scope.delete` on the project, or on that layer for a whole project, and is an event of weight. Deleting a project's scope also deletes the scope `layer/<project>` with its configuration, members, groups, and roles; the key of the project stays taken ([tenancy](tenancy.md)).
 20. From the position of `scope.deleted` on, every node MUST remove the payloads of the events of the deleted scope and of every scope below it; their positions, IDs, and verdicts remain. A later event in a deleted scope MUST be rejected (`scope-deleted`). The deletion event itself is never deleted.
-21. A node that joins after a deletion cannot judge the events before it again. It starts from a **checkpoint**: the state of the objects and the verdicts of every position up to a position after the deletion, provided by a node whose account holds `checkpoint.provide` on the top layer. The joining node MUST check the checkpoint against the hashes the store keeps of the deleted records, and judges every later event itself. The format of a checkpoint belongs to the wire between nodes and is defined with it.
+21. A node that joins after a deletion cannot judge the events before it again. It starts from a **checkpoint**: the state of the objects and the verdicts of every position up to a position after the deletion, provided by a node whose account holds `checkpoint.provide` on the top layer. The joining node MUST check the checkpoint against the hashes the store keeps of the deleted records, and judges every later event itself. The format of a checkpoint belongs to the wire between nodes and is defined with it. A node takes from a checkpoint in the same way every verdict it cannot reach because it does not read what the rule reads: of a moved scope (rule 22), and of an event in a project that names a project to read which the node may not read ([tenancy](tenancy.md), rule 31).
 
 ## Moving scopes
 
@@ -108,9 +108,10 @@ Everything that happens in hone is an event. This chapter defines the envelope o
     9. moving the events of named scopes, and of every scope below them, to other scopes at a position, unchanged and with their positions and verdicts, and removing them at the old place (rule 22);
     10. changing at a position which scopes the readers of a moved layer or project receive (rule 22);
     11. refusing an event whose ID is positioned (rule 9);
-    12. fetching content by its hash, such as the files of a package ([configuration](configuration.md)), which events name but do not carry;
+    12. fetching content by its hash, such as the files of a package ([configuration](configuration.md)), which events name but do not carry, for a node whose account may read an event that names it;
     13. taking over a history with its positions, times, and events unchanged (rule 6);
-    14. removing what a node holds of a scope once its account loses the right to read it, as far as the node cooperates ([tenancy](tenancy.md)).
+    14. removing what a node holds of a scope once its account loses the right to read it, as far as the node cooperates ([tenancy](tenancy.md));
+    15. refusing an event that names a package whose files it does not hold ([configuration](configuration.md), rule 10).
 
 ## Codes
 

@@ -1,0 +1,23 @@
+{
+  "description": "Two definitions refer to each other through allOf, which reads nothing further into the value.",
+  "schema": {
+    "$defs": {
+      "a": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/b"
+          }
+        ]
+      },
+      "b": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/a"
+          }
+        ]
+      }
+    },
+    "$ref": "#/$defs/a"
+  },
+  "outside": true
+}

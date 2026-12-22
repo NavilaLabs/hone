@@ -1,0 +1,7 @@
+{
+  "description": "The keyword $dynamicRef is outside the profile.",
+  "schema": {
+    "$dynamicRef": "#"
+  },
+  "outside": true
+}

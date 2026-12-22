@@ -1,0 +1,26 @@
+{
+  "description": "The keys of patternProperties are patterns of the profile too.",
+  "schema": {
+    "type": "object",
+    "patternProperties": {
+      "^x-": {
+        "type": "integer"
+      }
+    },
+    "additionalProperties": false
+  },
+  "valid": [
+    {
+      "x-a": 1
+    },
+    {}
+  ],
+  "invalid": [
+    {
+      "x-a": "1"
+    },
+    {
+      "y": 1
+    }
+  ]
+}

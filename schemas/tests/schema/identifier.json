@@ -1,0 +1,8 @@
+{
+  "description": "The keyword $id is outside the profile.",
+  "schema": {
+    "$id": "https://example.invalid/x",
+    "type": "string"
+  },
+  "outside": true
+}

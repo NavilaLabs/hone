@@ -1,0 +1,8 @@
+{
+  "description": "A back-reference is not I-Regexp.",
+  "schema": {
+    "type": "string",
+    "pattern": "(a)\\1"
+  },
+  "outside": true
+}

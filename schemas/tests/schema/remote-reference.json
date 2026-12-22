@@ -1,0 +1,7 @@
+{
+  "description": "A reference to another document.",
+  "schema": {
+    "$ref": "https://example.invalid/schema.json"
+  },
+  "outside": true
+}

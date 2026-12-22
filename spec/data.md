@@ -1,8 +1,8 @@
 # Data
 
-Level: Reader. Schema: `schemas/common.schema.json`. Test cases: `schemas/tests/profile/` and `schemas/tests/canonical/` ([conformance](conformance.md)).
+Level: Reader; Node for the profile of JSON Schemas. Schema: `schemas/common.schema.json`. Test cases: `schemas/tests/profile/`, `schemas/tests/canonical/`, and `schemas/tests/schema/` ([conformance](conformance.md)).
 
-This chapter defines the building blocks every other format uses: the data model, its canonical form, the strict YAML profile, IDs, numbers, names, and times.
+This chapter defines the building blocks every other format uses: the data model, its canonical form, the strict YAML profile, IDs, numbers, names, times, and the profile of the JSON Schemas that configurations and manifests carry.
 
 ## Data model
 
@@ -56,3 +56,14 @@ This chapter defines the building blocks every other format uses: the data model
 ## Protocol version
 
 21. The protocol version is a positive integer. This specification describes version 1. Formats that state a version do so in a field `protocol`; how the version of a tenant's history is set is defined in [history](history.md).
+
+## Profile of JSON Schemas
+
+22. Every node evaluates the JSON Schemas that data of the protocol carries: the `schema` of a document kind ([documents](documents.md)) and the `params` of a plugin in a manifest ([plugins](plugins.md)). So that every implementation reaches the same result, such a schema MUST be a JSON Schema 2020-12 that follows this **profile**:
+    1. It is valid against the meta-schema of JSON Schema 2020-12. `$schema`, where present, is `https://json-schema.org/draft/2020-12/schema`.
+    2. It holds none of the keywords `$id`, `$anchor`, `$dynamicRef`, `$dynamicAnchor`, `$recursiveRef`, `$recursiveAnchor`, and `$vocabulary`.
+    3. Every `$ref` is `#` or `#` followed by a JSON Pointer (RFC 6901) that names a schema of the same schema: a place that the keywords of JSON Schema 2020-12 that hold schemas, such as `$defs`, `properties`, and `allOf`, reach from the root. A place below a keyword that 2020-12 does not define, such as `definitions`, is no schema.
+    4. No chain of `$ref` leads from a schema back to itself unless it passes a keyword that applies a schema to a member or an item of the value: `properties`, `patternProperties`, `additionalProperties`, `unevaluatedProperties`, `propertyNames`, `prefixItems`, `items`, `contains`, or `unevaluatedItems`.
+    5. Every `pattern`, and every key of `patternProperties`, is an optional `^`, an I-Regexp (RFC 9485, Section 3), and an optional `$`. As JSON Schema defines it, a string matches when the I-Regexp matches a part of it that starts at the beginning of the string where `^` stands, and ends at its end where `$` stands. Outside a character class, `^` and `$` stand only there: the I-Regexp writes the characters as `\^` and `[$]`. Where `^` or `$` stands, the I-Regexp holds no `|` outside parentheses. Both keep a pattern from meaning one thing here and another in other tools, which read `^` and `$` as anchors anywhere.
+23. Evaluating a schema of the profile, the format `date` asserts a date (rule 18) and the format `date-time` a time (rule 19); every other format is an annotation and asserts nothing. A keyword that JSON Schema 2020-12 does not define, such as `tighten` ([configuration](configuration.md)), is an annotation.
+24. Each chapter names the code for a schema that breaks the profile: `package-invalid` in a manifest ([plugins](plugins.md)), `schema-invalid` in a configuration ([configuration](configuration.md)).

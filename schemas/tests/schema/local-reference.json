@@ -1,0 +1,17 @@
+{
+  "description": "A reference to a definition of the same schema.",
+  "schema": {
+    "$defs": {
+      "name": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "type": "array",
+    "items": {
+      "$ref": "#/$defs/name"
+    }
+  },
+  "valid": [["a"], []],
+  "invalid": [[""], [1]]
+}

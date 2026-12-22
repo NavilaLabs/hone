@@ -1,0 +1,27 @@
+{
+  "description": "A reference back to the root passes properties, so it descends into the value.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "child": {
+        "$ref": "#"
+      }
+    },
+    "additionalProperties": false
+  },
+  "valid": [
+    {},
+    {
+      "child": {
+        "child": {}
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "child": {
+        "other": 1
+      }
+    }
+  ]
+}

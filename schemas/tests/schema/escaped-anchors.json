@@ -1,0 +1,6 @@
+{
+  "description": "The characters ^ and $ written as \\^ and [$] match themselves.",
+  "schema": { "type": "string", "pattern": "^\\^[$]$" },
+  "valid": ["^$"],
+  "invalid": ["$", "x^$"]
+}

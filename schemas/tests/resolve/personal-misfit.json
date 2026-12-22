@@ -1,0 +1,39 @@
+{
+  "description": "The personal layer names a plugin that no layer of this project's path adopts. Resolving fails only because of it, so the ticket is resolved without it, and the personal layer is reported as a conflict at the root.",
+  "layers": [
+    {
+      "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b",
+      "configuration": {
+        "statuses": { "open": { "title": "Open", "rank": 1 } }
+      }
+    }
+  ],
+  "personal": {
+    "layer": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12",
+    "configuration": {
+      "statuses": { "waiting": { "title": "Waiting", "rank": 2 } },
+      "slots": { "done": { "plugin": "acme/process/gate" } }
+    }
+  },
+  "expected": {
+    "resolved": {
+      "kinds": {},
+      "fields": {},
+      "statuses": { "open": { "title": "Open", "rank": 1 } },
+      "priorities": {},
+      "steps": {},
+      "profiles": {},
+      "select": [],
+      "required-steps": [],
+      "slots": {},
+      "languages": {},
+      "agents": {}
+    },
+    "origins": {
+      "/statuses": { "layer": "019b2c50-1c22-7e44-a1b2-3c4d5e6f7a8b" }
+    },
+    "conflicts": [
+      { "pointer": "", "layer": "019b2c4e-7a10-7d3e-9f21-5c8a0b6e4d12" }
+    ]
+  }
+}

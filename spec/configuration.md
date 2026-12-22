@@ -13,7 +13,7 @@ This chapter defines the configuration a layer carries, the settings that count 
    - the **settings** `weight`, `reads`, `signatures`, `capabilities`, and `sessions`;
    - the **process configuration**: every other key.
 4. Settings count as they are at an event's position, like rights, and are never frozen with a ticket. For a layer or project X at a position:
-   - the event types of weight are those of [identity](identity.md) and every entry of the `weight` lists of the layers of the path of X;
+   - the event types of weight are those of [identity](identity.md) and every entry of the `weight` lists of the layers of the path of X; for an event in the scope `tenant` or in a personal layer, the path of the top layer;
    - the allowed SSH key types are `signatures.ssh` of the top layer ([identity](identity.md));
    - the project X reads the projects its `reads` names ([tenancy](tenancy.md));
    - the limits of plugins of X are the `capabilities` of the layers of its path ([plugins](plugins.md));
@@ -38,12 +38,14 @@ This chapter defines the configuration a layer carries, the settings that count 
 
    The manifest of a plugin names the direction of a parameter in the same words ([plugins](plugins.md)).
 
+   The direction of a value is the `tighten` of the schemas that apply to it through `properties`, `patternProperties`, `additionalProperties` where neither of the two names the key, `prefixItems`, and `items`, each followed through `$ref` and `allOf`. Its **default** is a `default` found in the same way, or in `then` where the value matches `if` and in `else` where it does not. `anyOf`, `oneOf`, `not`, and `dependentSchemas` give neither. This holds for the schemas of the configuration and for the parameter schemas of plugins.
+
 8. A value without `tighten` is **fixed**: a lower layer MAY state it again unchanged, nothing else. An object without `tighten` is not a value of its own: its keys are judged one by one.
 
 ## Packages
 
 9. `packages` maps a package name ([data](data.md)) to its **adoption**: the exact version, the hash of the package, and OPTIONALLY `omit`, a list of JSON Pointers into the package's configuration. The format of a package and its hash are defined in [plugins](plugins.md).
-10. Events name a package by its hash and never carry its files. A node fetches the files by the hash from the store below ([history](history.md)) and MUST check them against the hash. A node that cannot obtain a package MUST NOT judge the event that names it or any later event, and MUST show that it waits.
+10. Events name a package by its hash and never carry its files. A node fetches the files by the hash from the store below ([history](history.md)) and MUST check them against the hash. The store gives no position to an event that names a package whose files it does not hold ([history](history.md), rule 25), so a writer stores the files first. A node that cannot obtain a package MUST NOT judge the event that names it or any later event, and MUST show that it waits.
 11. A package whose files are not a valid package makes the adopting event invalid (`package-invalid`). The configuration a package carries has the shape of an addition (`schemas/config/layer.schema.json`, `#/$defs/Addition`): process configuration only.
 12. A package suggests roles at most. Adopting it defines no role and grants no right; roles are defined by events of the layer ([tenancy](tenancy.md)). When a tenant is created, the events after `tenant.created` adopt `hone/core` in the top layer's configuration and define the roles `member` and `account`; the product writes them.
 13. The **effective configuration** of a layer is built from its packages and its own process configuration:
@@ -57,6 +59,11 @@ This chapter defines the configuration a layer carries, the settings that count 
 ## Resolving
 
 14. The **resolved configuration** of a ticket at a position is computed from the effective configurations of the layers of its project's path, from the top layer down to the project, then of the personal layer of the account that created the ticket, as the layers are at that position. Starting from the empty object, each effective configuration is merged as the **lower** value into the result so far, the **upper** value (rule 15). Then, where the slot `done` is filled, the `done` of every step is merged as the lower value into the `params` of that slot as the upper value, under that plugin's parameter schema ([plugins](plugins.md), rule 13), and replaced by the result; a conflict there is reported at the pointer of the step's `done`, with the layer of the origin that the step's `done` had before (rule 17), like any other. Where the slot is not filled, the `done` of every step stays as merged. Then every absent value for which `schemas/config/resolved.schema.json` gives a default is written out, in nested objects too, a default written out included. The result MUST match that schema.
+
+    The rules of consistency of a resolution are that it matches `schemas/config/resolved.schema.json` (`resolved-invalid`, naming the pointer of the first mismatch), and [workflow](workflow.md), rules 7 and 8, [documents](documents.md), rule 3, and [plugins](plugins.md), rule 37. They judge where [workflow](workflow.md), rule 9, says.
+
+    Where resolving with the personal layer fails, or the result breaks a rule of consistency, while resolving the same layers without it does not, the ticket's resolution is the one without the personal layer, and a conflict at the pointer `""` with the personal layer is reported (rule 15). A personal layer applies in every project, and one that does not fit a project thereby never keeps its account from starting tickets there.
+
 15. Merging a lower value into an upper value at a pointer, under the schema of that pointer:
     1. The upper value is absent. If the enclosing object is marked `add`, or is the root, the lower value is taken. Otherwise, if the lower value is an object without `tighten`, it is merged into an empty object by rule 15.2. Otherwise, if the schema marks a direction, the lower value is taken when it is allowed against the schema's default (rule 7), or when the schema gives no default. Otherwise the lower value is a conflict.
     2. Both are objects marked `add`, or objects without `tighten`: each key of the lower object is merged into the upper object by this rule; keys only above stay.
@@ -66,7 +73,10 @@ This chapter defines the configuration a layer carries, the settings that count 
 
     A **conflict** keeps the upper value and is reported with its pointer and the lower layer. Conflicts are not part of the resolved configuration.
 
-16. **Judging a configuration.** A `layer.configured` of a layer or project X MUST be rejected with the code `loosens`, naming the pointer, when merging X's new effective configuration into the resolution of the layers above X, at the event's position, reports a conflict. The configuration of a personal layer is not judged against any layer; its conflicts appear when a ticket is resolved. When a layer above later sets a value that a lower layer had set looser or differently, the resolution keeps the upper value and reports the conflict; the event of the layer above is never rejected because of a layer below.
+16. **Judging a configuration.** A `layer.configured` of a layer or project X MUST be rejected with the code `loosens`, naming the pointer, when merging X's new effective configuration into the resolution of the layers above X, at the event's position, reports a conflict. The configuration of a personal layer is not judged against any layer, and the plugins it names are resolved only with the layers of a ticket's path; its conflicts and the plugins it names that resolve to none appear when a ticket is resolved. When a layer above later sets a value that a lower layer had set looser or differently, the resolution keeps the upper value and reports the conflict; the event of the layer above is never rejected because of a layer below.
+
+    The rules of the core judge a `layer.configured` in this order, the first failure deciding the code: the settings (`setting-misplaced`, `reads-invalid`); every JSON Schema of the layer's own configuration, which MUST follow the profile of [data](data.md) (`schema-invalid`); each adopted package in the order of the packages' names by their UTF-8 bytes (`package-invalid`, `package-unapproved`, `capability-forbidden`, `dependency-missing`, `omit-without-target`; [plugins](plugins.md)); the effective configuration (`package-conflict`, then for each plugin it names in the order of the pointers by their UTF-8 bytes `plugin-unknown`, `plugin-kind`, `params-invalid`); merging (`loosens`); consistency (`resolved-invalid`, `definition-missing`, `order-cycle`, `label-taken`, `extension-taken`); and for the top layer `last-manager` ([tenancy](tenancy.md), rule 4).
+
 17. **Origins.** Resolving also yields the **origins**: a map from a JSON Pointer into the resolved configuration to the origin of the value there (`schemas/config/resolved.schema.json`, `#/$defs/Origins`). The origin of a value is the entry of the longest pointer that is a prefix of its pointer, itself included. Entries are made as follows:
     - a lower value taken where the upper value was absent, and every entry an `add` array gains, gets an entry at its pointer: the lower layer, and the package if the value's source is one (rule 13);
     - a lower value taken under a direction that differs from the upper value gets an entry at its pointer: the lower layer and its package, and `above`, the entries of `above` of the upper value's origin if that origin sits at the same pointer, followed by the upper value's layer, package, and value;
@@ -83,7 +93,7 @@ This chapter defines the configuration a layer carries, the settings that count 
 19. `ticket.configured` writes a **snapshot** of a ticket, in the ticket's scope: its resolved configuration and the origins. Both MUST equal the resolution of rule 14 at the event's position, compared as data; otherwise the event MUST be rejected with the code `snapshot-mismatch`.
 20. The first `ticket.configured` of a ticket MAY be written by the account that created the ticket; every other one needs `ticket.update-configuration` on the project. A later one switches the ticket to the configuration at its position.
 21. The **snapshot** of a ticket is the configuration of its latest accepted `ticket.configured`. A ticket without one has no configuration: an event that the ticket's configuration judges MUST then be rejected with the code `configuration-missing`. Every chapter names the events its rules judge by the configuration; all other events of the ticket, such as text and comments, are judged without it.
-22. `ticket.extended` adds to or tightens one ticket's configuration, in the ticket's scope. It needs `ticket.extend` on the project and a ticket with a snapshot (`configuration-missing`). Merging its addition as the lower value into the ticket's configuration at the event's position MUST report no conflict (`loosens`).
+22. `ticket.extended` adds to or tightens one ticket's configuration, in the ticket's scope. It needs `ticket.extend` on the project and a ticket with a snapshot (`configuration-missing`). Every JSON Schema of its addition MUST follow the profile of [data](data.md) (`schema-invalid`), and merging its addition as the lower value into the ticket's configuration at the event's position MUST report no conflict (`loosens`).
 23. The **configuration of a ticket** at a position is its snapshot, with every accepted `ticket.extended` of the ticket merged into it as a lower value in the order of their positions, those before the latest snapshot included, and then the exceptions in force ([tenancy](tenancy.md)). Values an addition sets have the ticket's project as their origin. An addition that conflicts with a later snapshot keeps the snapshot's value; the conflict is reported.
 24. Rules judge a ticket's events only by the configuration of the ticket and the settings at the event's position. Neither reads a layer's process configuration. A document has no snapshot; its events are judged by the configuration of its project ([documents](documents.md)).
 
@@ -97,5 +107,7 @@ This chapter defines the configuration a layer carries, the settings that count 
 | `omit-without-target`   | A pointer of `omit` names no value of the package's configuration       |
 | `package-conflict`      | Two packages of one layer set the same entry or value                   |
 | `loosens`               | A configuration or an addition changes a fixed value or loosens a value |
+| `resolved-invalid`      | A resolution does not match the schema of the resolved configuration    |
+| `schema-invalid`        | A JSON Schema of a configuration breaks the profile of [data](data.md)  |
 | `snapshot-mismatch`     | A snapshot differs from the resolution at its position                  |
 | `configuration-missing` | An event needs the configuration of a ticket that has no snapshot       |

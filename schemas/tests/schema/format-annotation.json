@@ -1,0 +1,9 @@
+{
+  "description": "Every other format is an annotation and asserts nothing.",
+  "schema": {
+    "type": "string",
+    "format": "email"
+  },
+  "valid": ["not an address", "a@b.example"],
+  "invalid": [7]
+}
