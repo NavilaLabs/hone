@@ -1827,6 +1827,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "hone-configuration"
+version = "0.1.0"
+dependencies = [
+ "hone-protocol",
+ "jsonschema",
+ "regex",
+ "serde_json",
+ "wasmparser 0.263.0",
+ "wat",
+]
+
+[[package]]
 name = "hone-core"
 version = "0.1.0"
 dependencies = [
@@ -4775,8 +4787,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4f5fa0a054ae153606df820eb0a84213e28cda41bbe04ba2628e71b6ba100fcb"
 dependencies = [
  "bitflags",
+ "hashbrown 0.17.1",
  "indexmap",
  "semver",
+ "serde",
 ]
 
 [[package]]

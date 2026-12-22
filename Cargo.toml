@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/hone-core", "crates/hone-cli", "crates/hone-mcp", "crates/hone-next", "crates/hone-node", "crates/hone-protocol", "crates/hone-server", "crates/hone-server-design-1", "crates/hone-store"]
+members = ["crates/hone-core", "crates/hone-cli", "crates/hone-configuration", "crates/hone-mcp", "crates/hone-next", "crates/hone-node", "crates/hone-protocol", "crates/hone-server", "crates/hone-server-design-1", "crates/hone-store"]
 
 [workspace.package]
 version = "0.1.0"
@@ -40,6 +40,8 @@ ssh-key = { version = "0.7.1", default-features = false, features = ["std", "ed2
 tokio = "1.54.1"
 tokio-stream = "0.1.19"
 unicode-normalization = "0.1.26"
+wasmparser = "0.263.0"
+wat = "1.263.0"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
