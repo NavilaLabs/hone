@@ -1,6 +1,6 @@
 # hone protocol: concept
 
-Status: draft, as of 2026-12-21. This concept replaces the design tagged `design-1`. It is the source for the normative specification in `spec/` and the schemas in `schemas/`. Where a chapter exists, it wins over this concept.
+Status: draft, as of 2026-12-22. This concept replaces the design tagged `design-1`. It is the source for the normative specification in `spec/` and the schemas in `schemas/`. Where a chapter exists, it wins over this concept.
 
 ## 1. Goal
 
@@ -125,7 +125,7 @@ A layer may add event types to this list, never remove any. Signing every event 
 
 **Agents.** An agent always acts on behalf of a person. Every event names the person and, where an agent acted, the agent: its product and, if known, its model ("Claude Code for Ben"). An agent works through the device of its person and never holds the person's SSH key. So it can write only events that need no direct SSH signature, and it may at most do what its person may. Two rules narrow that further: an agent never grants or uses an exception, and an agent completes a step alone only where the step allows it (Section 8); such a completion carries the device's signature and names the agent.
 
-**Algorithms.** Every signature names its algorithm. Version 1 allows these SSH key types: `ssh-mldsa44-ed25519` (hybrid, safe against quantum computers, recommended), `ssh-ed25519`, `sk-ssh-ed25519@openssh.com`, `ecdsa-sha2-nistp384`, and RSA with at least 3072 bits (`rsa-sha2-512`). NIST P-256 is not allowed: it is suspected to be weaker than assumed, and browsers stop trusting it in 2027. A signature of a security key (`sk-ssh-ed25519@openssh.com`) counts only when somebody touched the key, which the signature itself records; otherwise a program on the machine could sign without anybody noticing. Device keys and the authority key are Ed25519, like the node keys of es-dcb. The top layer may tighten the list by removing algorithms, for example to hybrid keys only; when an algorithm is broken, it is removed without changing the protocol. Limit: until device keys can be switched, a break of Ed25519 would make device signatures forgeable; events of weight still carry the account's SSH signature.
+**Algorithms.** Every signature names its algorithm. Version 1 allows these SSH key types: `ssh-mldsa44-ed25519` (hybrid, safe against quantum computers, recommended), `ssh-ed25519`, `sk-ssh-ed25519@openssh.com`, `ecdsa-sha2-nistp384`, and RSA with at least 3072 bits (`rsa-sha2-512`). NIST P-256 is not allowed: it is suspected to be weaker than assumed, and browsers stop trusting it in 2027. A signature of a security key (`sk-ssh-ed25519@openssh.com`) counts only when somebody touched the key, which the signature itself records; otherwise a program on the machine could sign without anybody noticing. Device keys and the authority key are Ed25519, like the node keys of es-dcb. The top layer may tighten the list by removing algorithms, for example to hybrid keys only; when an algorithm is broken, it is removed without changing the protocol. It cannot remove the last type with which an account that manages its members can still sign: otherwise nobody could sign the change that takes it back. Limit: until device keys can be switched, a break of Ed25519 would make device signatures forgeable; events of weight still carry the account's SSH signature.
 
 **Managing accounts.** An account with `account.create` creates accounts; an account with `account.manage` registers and revokes keys and devices of other accounts and deactivates accounts, for example when a key is lost or a person leaves. Every account manages its own keys and devices.
 
@@ -184,7 +184,7 @@ Custom rights live in the namespace `x-<name>` (for example `x-deploy`). The cor
 
 A **role** bundles rights (for example "architect": `project.read`, `document.edit`, `document.approve`). A layer defines roles and assigns them to accounts or groups for itself and everything below it. A lower layer may take rights away from a role defined above, never add any. It may assign roles to its own members for its own subtree, with `layer.manage-members`: if Acme says "only architects approve", team A may still decide that Ben is an architect in team A, and Acme's rule holds unchanged. `exception.grant` is the one right a lower layer can never assign: only the layer whose rule it concerns names who holds it.
 
-**Default.** The package `hone/core` (Section 6) ships the role `member` with every right except `exception.grant`, which always needs someone named for it, and `project-key.claim`, and every member holds it. That is what "loose by default" means for permissions. The top layer adopting `hone/core` may change `member` or replace it with roles of its own; below, layers may only take rights away from it. Without `member`, a member holds only the roles assigned to them.
+**Default.** The package `hone/core` (Section 6) ships the role `member` with every right except `exception.grant`, which always needs someone named for it, `project-key.claim`, and `checkpoint.provide`, which only the server's bot holds by default (Section 5), and every member holds it. That is what "loose by default" means for permissions. The top layer adopting `hone/core` may change `member` or replace it with roles of its own; below, layers may only take rights away from it. Without `member`, a member holds only the roles assigned to them.
 
 `hone/core` also ships the role `account`, which every account of the tenant holds, member of the top layer or not. It may contain only rights that count for the whole tenant (`account.create`, `account.manage`, `project-key.claim`, `checkpoint.provide`), so it never lets anyone see a project, and only the top layer defines it. It ships with `project-key.claim`: whoever may create a project in a team can also give it a key. A top layer that wants fewer people to claim keys takes the right out of it; keys claimed before stay claimed.
 
@@ -260,7 +260,7 @@ A **rule reads** the scope of the event it judges, the scopes below it, and the 
 
 Nothing is deleted automatically. Deleting is explicit: an account with `scope.delete` deletes a named scope (one ticket, document, question, page, session, or change, or a whole project with its configuration, members, and roles) with a reason. That it was deleted, by whom, when, and why stays in the history; the content is gone. This is how data protection is served ("forget this customer's ticket"). Archiving, that is not loading old data on a device, is the product's business and deletes nothing.
 
-Deleting takes away what later nodes would need to judge earlier events again: an event of a ticket may have relied on a document that is gone. A node that joins after a deletion therefore starts from a **checkpoint**: the state and the verdicts at a position, provided by a node with `checkpoint.provide`, which it checks against the hashes the store keeps of deleted records. From there on, it judges every event itself. For the time before the deletion it trusts the provider: by default the server, with end-to-end encryption a node the tenant runs. This is the same model as es-dcb's snapshots; hone says checkpoint, because a snapshot is the frozen configuration of a ticket (Section 6).
+Deleting takes away what later nodes would need to judge earlier events again: an event of a ticket may have relied on a document that is gone. A node that joins after a deletion therefore starts from a **checkpoint**: the state and the verdicts at a position, provided by a node with `checkpoint.provide`, which it checks against the hashes the store keeps of deleted records. From there on, it judges every event itself. For the time before the deletion it trusts the provider: by default the server, with end-to-end encryption a node the tenant runs. The same holds wherever a node cannot read what a verdict depends on: after a layer or a ticket moved to it, and for the events of a project that names another project to read which the node may not read (Section 7). When a history moves to a server, the server becomes a bot account of the tenant with a device of its own and a role that holds only `checkpoint.provide`; it judges every event anyway and signs, on request, the verdicts a node cannot reach itself. This is the same model as es-dcb's snapshots; hone says checkpoint, because a snapshot is the frozen configuration of a ticket (Section 6).
 
 ### Nodes and the server
 
@@ -283,7 +283,8 @@ hone does not define its own store or wire. It needs the following properties fr
 - for each rule, reading the scopes listed above,
 - refusing a second event with the ID of an earlier one,
 - taking over a whole history with its positions and times, when a server comes later,
-- fetching content by its hash, such as the files of a package (Section 6), which events name but do not carry.
+- fetching content by its hash, such as the files of a package (Section 6), which events name but do not carry, only for a node that may read an event naming it,
+- refusing an event that names a package whose files it does not hold, so that no node waits for them forever.
 
 hone's target for this layer is es-dcb, whose wire format becomes the protocol's wire once it is stable. Until then the wire between nodes and the server belongs to the reference implementation and is not normative. The reference implementation reaches its store through a port shaped after es-dcb, with two adapters before es-dcb is ready: the local store of a single person and a simple server that assigns positions in trusted mode.
 
@@ -323,7 +324,7 @@ The last five are **settings**: like rights, they count as they are at an event'
 
 A **package** is a building block, not a layer. It holds a manifest (Section 9), configuration definitions, plugins, or any mix of them; there is one package format for all. A package is a tree of files: the manifest `manifest.yaml`, optionally its configuration `config.yaml`, and one `plugins/<name>.wasm` per plugin; it holds no symbolic links. Its hash is the tree hash of these files, defined like the working-copy hash (Section 9), so the same content keeps its hash in any archive. How a package travels (an archive, a link) is the product's business.
 
-A layer **adopts** a package by name, version, and hash. It may change anything in it before the package's content takes effect, and it may leave out parts of it, for example `hone/standard` without the kind test plan; only what the layer then sets binds the layers below. Updating a package is a configuration change of the layer like any other. Events name a package by its hash and do not carry its files; every node fetches them by hash (Section 5). A layer names a plugin by its package and its name, such as `hone/core/done`; the name means the package as the layer that sets it, or the nearest layer above, adopts it, so a lower layer adopting another version changes nothing set above.
+A layer **adopts** a package by name, version, and hash. It may change anything in it before the package's content takes effect, and it may leave out parts of it, for example `hone/standard` without the kind test plan; only what the layer then sets binds the layers below. Updating a package is a configuration change of the layer like any other. Events name a package by its hash and do not carry its files; every node fetches them by hash (Section 5). The store gives no position to an event that names a package whose files it lacks, so whoever adopts or approves a package uploads its files first. A layer names a plugin by its package and its name, such as `hone/core/done`; the name means the package as the layer that sets it, or the nearest layer above, adopts it, so a lower layer adopting another version changes nothing set above.
 
 A package may suggest roles; adopting it never defines a role or grants a right. Whoever adopts it defines the roles they want as roles of the layer (Section 4).
 
@@ -340,7 +341,7 @@ This separates how hone decides from what a team works with.
 
 A lower layer may **add** and **tighten**, nothing else. Whatever a layer above set cannot be removed or changed below, not even a title, a template, or a description. Whoever needs a variant of a step from above defines a step of their own and still keeps any step that is required from above.
 
-**Adding** means a new definition of a lower layer's own: a document kind, a ticket field, a step, a profile, a role, a check on a step, a selection rule.
+**Adding** means a new definition of a lower layer's own: a document kind, a ticket field, a step, a profile, a role, a check on a step, a selection rule, a plugin for a slot that no layer above fills.
 
 **Tightening** means changing a value from above in the one direction the protocol names for it:
 
@@ -356,7 +357,7 @@ A lower layer may **add** and **tighten**, nothing else. Whatever a layer above 
 | Capabilities a plugin may get       | fewer               |
 | Events of weight                    | more                |
 
-A plugin's parameters are fixed from above unless the plugin's manifest names a direction for a parameter ("higher is stricter"); then a lower layer may change it in that direction only. Every other value set above is fixed, because hone cannot know which direction is stricter. The specification marks every value of the table in the schema of the configuration with its direction, in the same words a manifest uses, so one check of the core covers all of them.
+A plugin's parameters are fixed from above unless the plugin's manifest names a direction for a parameter ("higher is stricter"); then a lower layer may change it in that direction only. A lower layer states only the parameters it changes; the defaults of the manifest are written out where a layer first fills the plugin's place. Every other value set above is fixed, because hone cannot know which direction is stricter. The specification marks every value of the table in the schema of the configuration with its direction, in the same words a manifest uses, so one check of the core covers all of them.
 
 The core checks this rule at the position of every configuration event and rejects an event that loosens anything set above. A layer may change and remove its own definitions freely; that affects only new tickets. When a layer above later tightens a value that a layer below had set looser, the stricter value counts and hone shows the conflict. A layer removes only what it set itself, so there is no removal marker such as `null`.
 
@@ -371,7 +372,7 @@ The rules never read layers. They read the **resolved configuration**: one docum
 - **Explicit**: every default is written out, so whoever reads it needs to know no defaults.
 - The origin of every definition (which layer or package) lives beside it, never inside it, so the hash depends only on the content. Where a lower layer tightened a value, the origin also keeps the looser values above it, because an exception needs a grant from each layer it loosens past (Section 4).
 
-It is built from top to bottom: the layers from the tenant down to the project, then the personal layer of the account that starts the ticket, then the ticket's own additions. Definitions are maps keyed by name, so layers combine key by key; the notation for editing is the strict YAML profile of Section 10.
+It is built from top to bottom: the layers from the tenant down to the project, then the personal layer of the account that starts the ticket, then the ticket's own additions. A personal layer applies in every project, so it may not fit one, for example a step of it that requires a step the project does not have. Where only the personal layer makes resolving fail, the ticket is resolved without it and hone shows the conflict; the person can still start tickets there. Definitions are maps keyed by name, so layers combine key by key; the notation for editing is the strict YAML profile of Section 10.
 
 ### Frozen per ticket
 
@@ -433,7 +434,7 @@ Relations between tickets use the link mechanism of documents (Section 10): only
 
 **Across projects.** Any object may refer to an object of another project of the same tenant, never across tenants. `parent` may point into another project, so a feature ticket in one project can have its parts in others (for example `app#17` and `webshop#42` as children of `product#5`). A link stores only the target's ID, so it stays valid when the target moves; whoever may not read the target sees only that a linked object exists that they may not read, no key and no title. The reverse reference is shown only to those who may read the source. References across projects are shown, never checked, except into the projects a project names to read (see below).
 
-**Reading other projects.** A project may name other projects of the tenant whose scopes its rules read, read-only, for example a project for security work that reads the projects whose code it fixes. Its checks then see those projects' binding decisions and modules, and nothing flows back. Naming is not transitive: a project that a named project names in turn is not read. A node that cannot read a named project cannot judge the naming project's events, so every member of the naming project needs `project.read` on each named one; hone shows members who lack it.
+**Reading other projects.** A project may name other projects of the tenant whose scopes its rules read, read-only, for example a project for security work that reads the projects whose code it fixes. Its checks then see those projects' binding decisions and modules, and nothing flows back. Naming is not transitive: a project that a named project names in turn is not read. A node that cannot read a named project cannot judge the naming project's events and takes their verdicts from a checkpoint (Section 5), so every member of the naming project should hold `project.read` on each named one; hone shows members who lack it.
 
 ### Moving a ticket
 
@@ -598,6 +599,8 @@ Plugins come in packages (Section 6), shared as one file (an archive) or a link;
 - name with namespace (`acme/payments`), version, protocol version, description, authors, license, an optional link to the source,
 - dependencies on other packages, with versions: adopting a package needs each dependency adopted by the same layer or one above, in a compatible version,
 - per plugin: its requested capabilities, each with a reason; the parameters it accepts, as a JSON Schema, and for each parameter optionally the direction that is stricter (Section 6); for a rule its fuel and memory, both required; for a language plugin its file extensions.
+
+Every node evaluates the JSON Schemas of a configuration, the parameters of plugins and the fields of document kinds, so they follow a strict profile in which every implementation reaches the same result: references only within the same schema and never in a circle that reads nothing further into the value, formats asserted only for dates and times as hone defines them, and regular expressions only in the interoperable subset I-Regexp (RFC 9485). A schema outside the profile makes the package or the configuration invalid.
 
 hone derives the rest and shows it on installation, never storing it in the manifest: which files the package adds, its entry points and thereby the kind of each plugin, the hashes, and which kinds of access the `.wasm` imports. Imports beyond the requested capabilities are a warning. hone refuses a package whose files do not match its manifest. A package may suggest roles; it never grants rights to anyone.
 
@@ -840,7 +843,7 @@ The specification includes JSON Schemas for every format (objects, events, the r
 
 1. Done: rewrite `spec/`, `schemas/`, and `CLAUDE.md` from this concept, deleting what it no longer contains in explicit commits.
 2. Build the port to event store and sync (Section 5) with its two adapters: the local store of a single person and a simple server in trusted mode. It includes judging accounts, devices, layers, members, and roles (Section 4), because the server enforces the rights to read with them.
-3. Judge everything else, build the new command line on it, and delete the code, schemas, and test cases of the previous design: configuration, tickets, documents, and plugins, and checkpoints for nodes that join after a deletion (Section 5). Until then the previous implementation stays beside the new one.
+3. Judge everything else, build the new command line on it, and delete the code, schemas, and test cases of the previous design, in this order: configuration and packages; the host of rule plugins and `hone/core` built as WebAssembly; tickets, workflow, exceptions, and snapshots; documents, discussion, sources, sessions, and changes; checkpoints and moving tickets (Section 5); checks over a working copy and language plugins; the new command line; deleting the previous design with its user interface. Until then the previous implementation stays beside the new one.
 4. Redesign the GUI completely: calm, clear, and accessible, starting from a design direction before code (product concept).
 
 ## Sources
