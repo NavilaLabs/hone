@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hone V2 · Artifact editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+</style>
+</helmet>
+<div style="--bg: {{t.bg}}; --sf: {{t.sf}}; --s2: {{t.s2}}; --ln: {{t.ln}}; --fg: {{t.fg}}; --mu: {{t.mu}}; --ac: {{t.ac}}; --acfg: {{t.acfg}}; --ok: {{t.ok}}; --bad: {{t.bad}}; min-height: 960px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<dc-import name="V2Header" theme="{{theme}}" section="ticket" hint-size="100%,56px"></dc-import>
+
+<div style="display: flex; flex-wrap: wrap; flex-grow: 1">
+<div style="flex: 1 1 264px; box-sizing: border-box; border-right: 1px solid var(--ln)">
+<dc-import name="V2Explorer" theme="{{theme}}" active="dec-2h6r9t1x" hint-size="264px,876px"></dc-import>
+</div>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div role="tablist" aria-label="Open views" style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: 40px; background: var(--sf); border-bottom: 1px solid var(--ln)">
+<div style="display: flex; align-items: center; gap: 6px; padding: 0 6px 0 14px; border-top: 3px solid transparent; border-right: 1px solid var(--ln)"><a href="V2Overview.dc.html" role="tab" aria-selected="false" style="text-decoration: none; color: var(--mu); font-size: 13px">Overview</a><button type="button" aria-label="Close Overview" style="width: 24px; height: 24px; border: 0; background: transparent; color: var(--mu); cursor: pointer">×</button></div>
+<div style="display: flex; align-items: center; gap: 6px; padding: 0 6px 0 14px; background: var(--bg); border-top: 3px solid var(--fg); border-right: 1px solid var(--ln); margin-bottom: -1px"><a href="V2Editor.dc.html" role="tab" aria-selected="true" style="text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700">dec-2h6r9t1x.md <span style="color: var(--ac)" aria-label="unsaved">●</span></a><button type="button" aria-label="Close dec-2h6r9t1x.md" style="width: 24px; height: 24px; border: 0; background: transparent; color: var(--mu); cursor: pointer">×</button></div>
+<div style="display: flex; align-items: center; gap: 6px; padding: 0 6px 0 14px; border-top: 3px solid transparent; border-right: 1px solid var(--ln)"><a href="V2Check.dc.html" role="tab" aria-selected="false" style="text-decoration: none; color: var(--mu); font-size: 13px">Check run</a><button type="button" aria-label="Close Check run" style="width: 24px; height: 24px; border: 0; background: transparent; color: var(--mu); cursor: pointer">×</button></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 10px 16px; border-bottom: 1px solid var(--ln)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">design/decisions/dec-2h6r9t1x-idempotency.md</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; border: 1px solid var(--ln); padding: 1px 6px">proposed · not binding</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--bad)">✕ 2 problems</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<div role="group" aria-label="Editor mode" style="display: flex">
+<button type="button" aria-pressed="false" style="height: 32px; padding: 0 10px; border: 1px solid var(--ln); background: transparent; color: var(--mu); font: inherit; font-size: 12px; cursor: pointer">Source</button>
+<button type="button" aria-pressed="true" style="height: 32px; padding: 0 10px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Split</button>
+<button type="button" aria-pressed="false" style="height: 32px; padding: 0 10px; border: 1px solid var(--ln); background: transparent; color: var(--mu); font: inherit; font-size: 12px; cursor: pointer">Preview</button>
+</div>
+<button type="button" style="height: 32px; padding: 0 14px; border: 1px solid var(--ac); background: var(--ac); color: var(--acfg); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Request approval</button>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; flex-grow: 1; min-height: 0">
+<div style="flex: 1 1 380px; min-width: 0; overflow-x: auto; border-right: 1px solid var(--ln); background: var(--bg)">
+<pre aria-label="Source" style="margin: 0; padding: 12px 0; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 22px; white-space: pre"><span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">1</span><span style="color: var(--mu)">---</span>
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">2</span><span style="color: var(--mu)">id:</span> dec-2h6r9t1x
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">3</span><span style="color: var(--mu)">type:</span> decision
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">4</span><span style="color: var(--mu)">ticket:</span> tk-9f2x4a8m
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--bad); box-sizing: border-box; font-weight: 700">✕ 5</span><span style="color: var(--mu)">status:</span> <span style="text-decoration: underline wavy var(--bad); text-underline-offset: 4px">draft</span>
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">6</span><span style="color: var(--mu)">created:</span> 2026-11-17
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">7</span><span style="color: var(--mu)">authors:</span> [alice]
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">8</span><span style="color: var(--mu)">reach:</span> ticket
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">9</span><span style="color: var(--mu)">links:</span>
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--bad); box-sizing: border-box; font-weight: 700">✕ 10</span>  <span style="color: var(--mu)">affects:</span> [<span style="text-decoration: underline wavy var(--bad); text-underline-offset: 4px">mod-9c3d6h4</span>]
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">11</span>  <span style="color: var(--mu)">depends-on:</span> [dec-7k3m2q8p]
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">12</span><span style="color: var(--mu)">---</span>
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">13</span>
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">14</span><strong># Idempotency keys per charge</strong>
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">15</span>
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">16</span><strong>## Context</strong>
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">17</span>
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">18</span>The gateway and the client both retry
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">19</span>async charges. A retry must not charge twice.
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">20</span>
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">21</span><strong>## Decision</strong>
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">22</span>
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--mu); box-sizing: border-box">23</span>Every charge carries a key from the client.
+<span style="display: inline-block; width: 52px; padding-right: 12px; text-align: right; color: var(--fg); box-sizing: border-box; background: var(--s2)">24</span><span style="background: var(--s2)">The gateway keeps keys for 24 hours.<span style="border-left: 2px solid var(--ac)"></span>                </span></pre>
+</div>
+
+<article aria-label="Preview" style="flex: 1 1 300px; min-width: 0; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; font-size: 14.5px; line-height: 1.6">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px">
+<span style="border: 1px solid var(--ln); padding: 1px 6px">reach: ticket</span>
+<span style="border: 1px solid var(--bad); color: var(--bad); padding: 0 6px">affects: mod-9c3d6h4 ✕</span>
+<span style="border: 1px solid var(--ln); padding: 1px 6px">depends-on: dec-7k3m2q8p</span>
+</div>
+<h2 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700">Idempotency keys per charge</h2>
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">Context</h3>
+<p style="margin: 0">The gateway and the client both retry async charges. A retry must not charge twice.</p>
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">Decision</h3>
+<p style="margin: 0">Every charge carries a key from the client. The gateway keeps keys for 24 hours.</p>
+</article>
+</div>
+
+<section aria-labelledby="prob-h" style="border-top: 1px solid var(--ln)">
+<h2 id="prob-h" style="margin: 0; display: flex; align-items: center; gap: 10px; padding: 8px 16px; background: var(--sf); border-bottom: 1px solid var(--ln); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; font-weight: 500">PROBLEMS <span style="color: var(--bad)">2</span><span style="color: var(--mu); letter-spacing: 0">· live, pure gates only</span></h2>
+<ul style="margin: 0; padding: 0; list-style: none; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+<li style="display: grid; grid-template-columns: 24px 120px 70px 1fr; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--ln)"><span style="color: var(--bad)">✕</span><span>schema-valid</span><span style="color: var(--mu)">line 5</span><span style="font-family: Inter, sans-serif; font-size: 13px">status “draft” is not a status of decision</span></li>
+<li style="display: grid; grid-template-columns: 24px 120px 70px 1fr; gap: 8px; padding: 8px 16px"><span style="color: var(--bad)">✕</span><span>links-resolve</span><span style="color: var(--mu)">line 10</span><span style="font-family: Inter, sans-serif; font-size: 13px">mod-9c3d6h4 does not resolve in the checked directory</span></li>
+</ul>
+</section>
+</main>
+
+<div style="flex: 1 1 340px; box-sizing: border-box; border-left: 1px solid var(--ln)">
+<dc-import name="V2Chat" theme="{{theme}}" topic="editor" hint-size="340px,876px"></dc-import>
+</div>
+</div>
+
+<dc-import name="V2Status" theme="{{theme}}" hint-size="100%,28px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      dark: { bg: '#0B0B0C', sf: '#141416', s2: '#1D1D20', ln: '#2F2F35', fg: '#F4F4F2', mu: '#A3A3AA', ac: '#6B8CFF', acfg: '#0B0B0C', ok: '#4ADE80', bad: '#FF6B6B' },
+      light: { bg: '#FFFFFF', sf: '#F4F4F2', s2: '#E9E9E6', ln: '#D4D4D0', fg: '#0B0B0C', mu: '#55555C', ac: '#1D4ED8', acfg: '#FFFFFF', ok: '#15803D', bad: '#B91C1C' }
+    };
+    const theme = this.props.theme === 'light' ? 'light' : 'dark';
+    return { t: T[theme], theme };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!-- @dsCard group="Data" height=300 subtitle="Command, event as YAML, inline code" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>CodeBlock — preview</title></head>
+<body>
+<div id="root" class="h-root" style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+  <pre class="h-code"><span class="h-code__prompt">$</span> hone check --ticket tk-9f2x4a8m --changed src/payments/gateway.rs</pre>
+  <pre class="h-code h-code--wrap"><span class="h-code__key">id:</span> ev-0193a8f2-6c1e-7b3d-9f42-8e1a5c7d2b90
+<span class="h-code__key">device:</span> dev-3k9a5h2t
+<span class="h-code__key">seq:</span> 120
+<span class="h-code__key">type:</span> <span class="h-code__hl">approval.given</span>
+<span class="h-code__key">payload:</span> { artifact: dec-7k3m2q8p, decision: approved }</pre>
+  <p style="margin: 0; font-size: 15px; line-height: 1.65"><code class="h-code-inline">PaymentGateway</code> accepts a charge and returns at once with a pending reference.</p>
+</div>
+<script>document.getElementById('root').dataset.ready = '1';</script>
+</body>
+</html>

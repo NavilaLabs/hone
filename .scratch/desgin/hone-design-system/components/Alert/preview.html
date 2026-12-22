@@ -1,0 +1,25 @@
+<!-- @dsCard group="Status" height=230 subtitle="Decision needed, gate finding" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Alert — preview</title></head>
+<body>
+<div id="root" class="h-root" style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+  <div class="h-alert" role="alert">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <strong class="h-alert__title">license-header.wasm changed on disk</strong>
+      <span class="h-alert__detail">lock sha256:91c4…7a02 · file sha256:0d3e…b51f · gate will not run</span>
+    </div>
+    <div class="h-btn-group">
+      <button type="button" class="h-btn">Show diff</button>
+      <button type="button" class="h-btn h-btn--primary">Approve new hash</button>
+    </div>
+  </div>
+  <div class="h-finding">
+    <span class="h-finding__code">error public-api/changed-without-decision</span>
+    <span class="h-finding__message">The public API of mod-9c3d6h4v changed, but no binding decision affects it.</span>
+    <span class="h-muted">src/payments/fee.rs#FeeCalculator::quote</span>
+  </div>
+</div>
+<script>document.getElementById('root').dataset.ready = '1';</script>
+</body>
+</html>

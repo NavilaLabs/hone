@@ -1,0 +1,26 @@
+<!-- @dsCard group="Data" height=260 subtitle="Links as definition list, invalid event" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Panel — preview</title></head>
+<body>
+<div id="root" class="h-root" style="padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: start">
+  <section class="h-panel" aria-labelledby="p-links">
+    <h2 id="p-links" class="h-panel__head">Links</h2>
+    <dl class="h-dl">
+      <dt>supersedes</dt><dd>dec-3b8n1c5w</dd>
+      <dt>affects</dt><dd>mod-5w7p1r2k</dd>
+      <dt>code</dt><dd>src/payments/gateway.rs#PaymentGateway</dd>
+      <dt>verified by</dt><dd>tp-6q1z5j3e <span class="h-muted">(computed)</span></dd>
+    </dl>
+  </section>
+  <section class="h-panel h-panel--bad" aria-labelledby="p-inv">
+    <h2 id="p-inv" class="h-panel__head h-panel__head--bad">Invalid event · not read</h2>
+    <div class="h-panel__body h-mono" style="font-size: 12.5px">
+      <span>log/dev-2c8x4d1m/1.ndjson · line 10</span>
+      <span style="color: var(--bad)">seq 9 appears twice with different content</span>
+    </div>
+  </section>
+</div>
+<script>document.getElementById('root').dataset.ready = '1';</script>
+</body>
+</html>

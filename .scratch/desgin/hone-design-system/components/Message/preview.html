@@ -1,0 +1,19 @@
+<!-- @dsCard group="Collaboration" height=280 subtitle="Anchored quote and two messages" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Message — preview</title></head>
+<body>
+<div id="root" class="h-root" style="padding: 20px; display: flex; flex-direction: column; gap: 20px">
+  <blockquote class="h-quote">The order page shows a pending state until the event arrives.</blockquote>
+  <article class="h-msg">
+    <div class="h-msg__meta"><strong class="h-msg__author">bob</strong><span class="h-msg__role">human · 09:12</span></div>
+    <p class="h-msg__body">How long can pending last? Support needs a number to tell customers.</p>
+  </article>
+  <article class="h-msg">
+    <div class="h-msg__meta"><strong class="h-msg__author">alice</strong><span class="h-msg__role">architect · 09:30</span></div>
+    <p class="h-msg__body">The gateway times out after 30 seconds and emits a failed event. I'll add that bound before I approve.</p>
+  </article>
+</div>
+<script>document.getElementById('root').dataset.ready = '1';</script>
+</body>
+</html>

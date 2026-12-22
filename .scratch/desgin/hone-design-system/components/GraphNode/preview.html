@@ -1,0 +1,38 @@
+<!-- @dsCard group="Graph" height=230 width=1000 subtitle="Superseded, selected, module with edges" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>GraphNode — preview</title></head>
+<body>
+<div id="root" class="h-root" style="padding: 20px">
+  <div class="h-graph" style="padding: 32px; display: grid; grid-template-columns: minmax(180px, 1fr) 130px minmax(200px, 1fr) 130px minmax(180px, 1fr); align-items: center">
+    <div class="h-node h-node--computed">
+      <span class="h-node__kind">decision</span>
+      <span class="h-node__id">dec-3b8n1c5w</span>
+      <span>Synchronous charge</span>
+      <span class="h-mark h-mark--struck">superseded</span>
+    </div>
+    <div class="h-edge">
+      <span class="h-edge__label">supersedes</span>
+      <div class="h-edge__line"><div class="h-edge__head" style="border-left: 0; border-right: 10px solid var(--ink)"></div><div class="h-edge__bar"></div></div>
+    </div>
+    <div class="h-node h-node--selected">
+      <span class="h-node__kind">decision · selected</span>
+      <span class="h-node__id">dec-7k3m2q8p</span>
+      <span style="font-weight: 600">Payment gateway runs async</span>
+      <span class="h-mark h-mark--done">accepted · binding</span>
+    </div>
+    <div class="h-edge">
+      <span class="h-edge__label">affects</span>
+      <div class="h-edge__line"><div class="h-edge__bar"></div><div class="h-edge__head"></div></div>
+    </div>
+    <div class="h-node">
+      <span class="h-node__kind">module · living</span>
+      <span class="h-node__id">mod-5w7p1r2k</span>
+      <span>payments::gateway</span>
+      <span class="h-mark h-mark--muted">anchor symbol</span>
+    </div>
+  </div>
+</div>
+<script>document.getElementById('root').dataset.ready = '1';</script>
+</body>
+</html>

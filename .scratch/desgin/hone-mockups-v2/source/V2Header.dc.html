@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hone V2 · Header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header style="--bg: {{t.bg}}; --sf: {{t.sf}}; --s2: {{t.s2}}; --ln: {{t.ln}}; --fg: {{t.fg}}; --mu: {{t.mu}}; --ac: {{t.ac}}; --acfg: {{t.acfg}}; --ok: {{t.ok}}; --bad: {{t.bad}}; box-sizing: border-box; min-height: 56px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 20px; padding: 0 16px 0 20px; background: var(--bg); color: var(--fg); border-bottom: 1px solid var(--ln); font-family: Inter, system-ui, sans-serif; font-size: 14px">
+<a href="V2Tickets.dc.html" style="display: flex; align-items: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 18px; color: var(--fg); text-decoration: none; letter-spacing: -0.02em">hone<span style="color: var(--ac)">_</span></a>
+<button type="button" style="align-self: center; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border: 1px solid var(--ln); background: transparent; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; cursor: pointer">payments <span style="color: var(--mu)">▾</span></button>
+<nav aria-label="Project" style="display: flex; align-items: stretch">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="5">
+<a href="{{n.href}}" style="display: flex; align-items: center; padding: 0 14px; text-decoration: none; color: {{n.fg}}; font-weight: {{n.fw}}; border-bottom: 3px solid {{n.line}}; border-top: 3px solid transparent">{{n.label}}</a>
+</sc-for>
+</nav>
+<div style="flex-grow: 1"></div>
+<a href="V2Overview.dc.html" aria-current="{{chipCurrent}}" style="align-self: center; display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 6px 0 12px; text-decoration: none; background: {{chip.bg}}; color: {{chip.fg}}; border: 1px solid {{chip.line}}; max-width: 360px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{chip.id}}">tk-9f2x4a8m</span>
+<span style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Payments run asynchronously</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 1px 6px; background: var(--ac); color: var(--acfg); font-weight: 700">5/7</span>
+</a>
+<button type="button" style="align-self: center; display: flex; align-items: center; gap: 8px; height: 36px; min-width: 200px; padding: 0 10px; border: 1px solid var(--ln); background: var(--sf); color: var(--mu); font: inherit; font-size: 13px; cursor: pointer; text-align: left">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<span style="flex-grow: 1">Search or run</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; border: 1px solid var(--ln); padding: 0 4px">⌘K</span>
+</button>
+<span style="align-self: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">alice · architect</span>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"section":{"editor":"enum","options":["ticket","tickets","artifacts","profiles","plugins","sync"],"default":"ticket"},"$preview":{"width":1440,"height":56}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      dark: { bg: '#0B0B0C', sf: '#141416', s2: '#1D1D20', ln: '#2F2F35', fg: '#F4F4F2', mu: '#A3A3AA', ac: '#6B8CFF', acfg: '#0B0B0C', ok: '#4ADE80', bad: '#FF6B6B' },
+      light: { bg: '#FFFFFF', sf: '#F4F4F2', s2: '#E9E9E6', ln: '#D4D4D0', fg: '#0B0B0C', mu: '#55555C', ac: '#1D4ED8', acfg: '#FFFFFF', ok: '#15803D', bad: '#B91C1C' }
+    };
+    const t = T[this.props.theme === 'light' ? 'light' : 'dark'];
+    const section = this.props.section ?? 'ticket';
+    const items = [
+      ['tickets', 'Tickets', 'V2Tickets.dc.html'],
+      ['artifacts', 'Artifacts', 'V2Tickets.dc.html'],
+      ['profiles', 'Profiles', 'V2Profiles.dc.html'],
+      ['plugins', 'Plugins', 'V2Profiles.dc.html'],
+      ['sync', 'Sync', 'V2Profiles.dc.html']
+    ];
+    const nav = items.map(([id, label, href]) => ({
+      label, href,
+      fg: id === section ? t.fg : t.mu,
+      fw: id === section ? 600 : 400,
+      line: id === section ? t.fg : 'transparent'
+    }));
+    const inTicket = section === 'ticket';
+    const chip = inTicket
+      ? { bg: t.fg, fg: t.bg, line: t.fg, id: t.bg }
+      : { bg: 'transparent', fg: t.fg, line: t.ln, id: t.mu };
+    return { t, nav, chip, chipCurrent: inTicket ? 'page' : 'false' };
+  }
+}
+</script>
+</body>
+</html>

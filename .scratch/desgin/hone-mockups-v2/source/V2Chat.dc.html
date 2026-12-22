@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hone V2 · Assistant</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<aside aria-label="Assistant" style="--bg: {{t.bg}}; --sf: {{t.sf}}; --s2: {{t.s2}}; --ln: {{t.ln}}; --fg: {{t.fg}}; --mu: {{t.mu}}; --ac: {{t.ac}}; --acfg: {{t.acfg}}; --ok: {{t.ok}}; --bad: {{t.bad}}; box-sizing: border-box; width: 100%; min-height: 876px; height: 100%; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 13.5px; line-height: 1.5">
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 8px 0 16px; border-bottom: 1px solid var(--ln)">
+<span style="display: flex; align-items: baseline; gap: 8px"><strong style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em">ASSISTANT</strong><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu)">via hone mcp</span></span>
+<span style="display: flex; gap: 4px">
+<button type="button" style="height: 32px; padding: 0 10px; border: 1px solid var(--ln); background: transparent; color: var(--fg); font: inherit; font-size: 12px; cursor: pointer">New chat</button>
+<button type="button" aria-label="Close assistant" style="width: 32px; height: 32px; border: 1px solid var(--ln); background: transparent; color: var(--fg); font-family: 'JetBrains Mono', monospace; cursor: pointer">×</button>
+</span>
+</div>
+
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 18px; padding: 16px">
+
+<sc-if value="{{isCheck}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px; align-self: stretch; padding: 10px 12px; background: var(--s2)">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu)">alice</span>
+<span>Why is interfaces blocked?</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--ln); padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px">
+<span style="color: var(--mu)">tool · hone_check</span>
+<span>--ticket tk-9f2x4a8m --step interfaces</span>
+<span style="color: var(--bad)">✕ exit 1 · 1 finding</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0">The gate <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px; background: var(--s2); padding: 0 4px">public-api-has-decision</code> fails. <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px; background: var(--s2); padding: 0 4px">FeeCalculator::quote</code> changed its signature, and no binding decision affects mod-9c3d6h4v.</p>
+<p style="margin: 0">Two ways forward:</p>
+<ol style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px">
+<li>Draft a decision that affects mod-9c3d6h4v. An architect approves it.</li>
+<li>Revert the signature change in src/payments/fee.rs.</li>
+</ol>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="height: 32px; padding: 0 12px; border: 1px solid var(--ac); background: transparent; color: var(--ac); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Draft decision</button>
+<button type="button" style="height: 32px; padding: 0 12px; border: 1px solid var(--ln); background: transparent; color: var(--fg); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Open finding</button>
+</div>
+<p style="margin: 0; padding-top: 10px; border-top: 1px solid var(--ln); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu)">Agent code edits stay blocked until a binding decision exists (hone hook).</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isEditor}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; background: var(--s2)">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu)">alice</span>
+<span>Check dec-2h6r9t1x before I propose it.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--ln); padding: 8px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px">
+<span style="color: var(--mu)">tool · hone_check</span>
+<span>--class pure</span>
+<span style="color: var(--bad)">✕ schema-valid · ✕ links-resolve</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0">Two findings in the front matter:</p>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px">
+<li><strong>Line 5:</strong> <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">draft</code> is not a status of decision here. Allowed: proposed, accepted, rejected, deprecated.</li>
+<li><strong>Line 10:</strong> <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px">mod-9c3d6h4</code> does not resolve. You probably mean mod-9c3d6h4v.</li>
+</ul>
+</div>
+<pre style="margin: 0; padding: 10px 12px; background: var(--sf); border: 1px solid var(--ln); font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.6; white-space: pre-wrap"><span style="color: var(--bad)">- status: draft</span>
+<span style="color: var(--ok)">+ status: proposed</span>
+<span style="color: var(--bad)">-   affects: [mod-9c3d6h4]</span>
+<span style="color: var(--ok)">+   affects: [mod-9c3d6h4v]</span></pre>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="height: 32px; padding: 0 12px; border: 1px solid var(--ac); background: transparent; color: var(--ac); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Apply both fixes</button>
+<button type="button" style="height: 32px; padding: 0 12px; border: 1px solid var(--ln); background: transparent; color: var(--fg); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Explain</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+
+<form style="margin: 0; padding: 12px 16px 16px; border-top: 1px solid var(--ln); display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px">
+<span style="border: 1px solid var(--ln); padding: 1px 6px">tk-9f2x4a8m</span>
+<span style="border: 1px solid var(--ln); padding: 1px 6px">{{contextChip}}</span>
+<button type="button" style="border: 1px dashed var(--ln); background: transparent; color: var(--mu); font: inherit; padding: 1px 6px; cursor: pointer">+ context</button>
+</div>
+<label for="v2chat-input" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message the assistant</label>
+<textarea id="v2chat-input" rows="3" placeholder="Ask about this ticket, or type / for commands" style="border: 1px solid var(--ln); border-radius: 0; background: var(--sf); color: var(--fg); font: inherit; font-size: 13.5px; padding: 8px 10px; resize: vertical"></textarea>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu)">reads the ticket · writes only via gates</span>
+<button type="submit" style="height: 32px; padding: 0 14px; border: 1px solid var(--fg); background: transparent; color: var(--fg); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Send</button>
+</div>
+</form>
+
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"topic":{"editor":"enum","options":["check","editor"],"default":"check"},"$preview":{"width":360,"height":876}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      dark: { bg: '#0B0B0C', sf: '#141416', s2: '#1D1D20', ln: '#2F2F35', fg: '#F4F4F2', mu: '#A3A3AA', ac: '#6B8CFF', acfg: '#0B0B0C', ok: '#4ADE80', bad: '#FF6B6B' },
+      light: { bg: '#FFFFFF', sf: '#F4F4F2', s2: '#E9E9E6', ln: '#D4D4D0', fg: '#0B0B0C', mu: '#55555C', ac: '#1D4ED8', acfg: '#FFFFFF', ok: '#15803D', bad: '#B91C1C' }
+    };
+    const topic = this.props.topic ?? 'check';
+    return {
+      t: T[this.props.theme === 'light' ? 'light' : 'dark'],
+      isCheck: topic !== 'editor',
+      isEditor: topic === 'editor',
+      contextChip: topic === 'editor' ? 'dec-2h6r9t1x.md' : 'step interfaces'
+    };
+  }
+}
+</script>
+</body>
+</html>

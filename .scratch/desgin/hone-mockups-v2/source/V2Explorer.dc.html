@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hone V2 · Ticket explorer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+summary::-webkit-details-marker{display:none}
+</style>
+</helmet>
+<div style="--bg: {{t.bg}}; --sf: {{t.sf}}; --s2: {{t.s2}}; --ln: {{t.ln}}; --fg: {{t.fg}}; --mu: {{t.mu}}; --ac: {{t.ac}}; --acfg: {{t.acfg}}; --ok: {{t.ok}}; --bad: {{t.bad}}; box-sizing: border-box; width: 100%; min-height: 876px; height: 100%; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 13.5px; line-height: 1.4">
+
+<sc-if value="{{collapsed}}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Ticket" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0">
+<button type="button" aria-label="Expand ticket explorer" style="width: 44px; height: 44px; border: 1px solid var(--ln); background: transparent; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 14px; cursor: pointer">»</button>
+<sc-for list="{{rail}}" as="r" hint-placeholder-count="5">
+<a href="{{r.href}}" aria-label="{{r.label}}" title="{{r.label}}" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: {{r.fg}}; background: {{r.bg}}; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700">{{r.short}}</a>
+</sc-for>
+</nav>
+</sc-if>
+
+<sc-if value="{{expanded}}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Ticket" style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 14px 12px 14px 16px; border-bottom: 1px solid var(--ln)">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--mu)">TICKET · tk-9f2x4a8m</span>
+<strong style="font-size: 15px; line-height: 1.3">Payments run asynchronously</strong>
+<span style="display: flex; flex-wrap: wrap; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px">
+<span style="background: var(--fg); color: var(--bg); padding: 1px 6px">full</span>
+<span style="border: 1px solid var(--bad); color: var(--bad); padding: 0 6px">risk: high</span>
+</span>
+</div>
+<button type="button" aria-label="Collapse ticket explorer" style="flex: 0 0 auto; width: 32px; height: 32px; border: 1px solid var(--ln); background: transparent; color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 13px; cursor: pointer">«</button>
+</div>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
+<details open="{{g.open}}" style="border-bottom: 1px solid var(--ln)">
+<summary style="list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 0 12px 0 16px; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--mu)">
+<span><span aria-hidden="true">{{g.chevron}}</span> {{g.label}}</span>
+<span style="color: {{g.countColor}}">{{g.count}}</span>
+</summary>
+<div style="display: flex; flex-direction: column; padding-bottom: 6px">
+<sc-for list="{{g.items}}" as="i" hint-placeholder-count="3">
+<a href="{{i.href}}" aria-current="{{i.current}}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; padding: 0 12px 0 28px; text-decoration: none; background: {{i.bg}}; color: {{i.fg}}; font-weight: {{i.fw}}">
+<span style="display: flex; align-items: baseline; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden">
+<span style="font-family: {{i.font}}; font-size: {{i.size}}; text-decoration: {{i.deco}}">{{i.label}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{i.subColor}}; overflow: hidden; text-overflow: ellipsis">{{i.sub}}</span>
+</span>
+<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{i.markColor}}">{{i.mark}}</span>
+</a>
+</sc-for>
+</div>
+</details>
+</sc-for>
+
+<div style="display: flex; gap: 8px; padding: 12px 16px">
+<button type="button" style="flex: 1; height: 32px; border: 1px solid var(--ln); background: transparent; color: var(--fg); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">New artifact</button>
+<button type="button" style="flex: 1; height: 32px; border: 1px solid var(--ln); background: transparent; color: var(--fg); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Open thread</button>
+</div>
+</nav>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"active":{"editor":"enum","options":["overview","dec-2h6r9t1x","dec-7k3m2q8p","check","graph","thread","events"],"default":"overview"},"collapsed":{"editor":"boolean","default":false},"$preview":{"width":264,"height":876}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      dark: { bg: '#0B0B0C', sf: '#141416', s2: '#1D1D20', ln: '#2F2F35', fg: '#F4F4F2', mu: '#A3A3AA', ac: '#6B8CFF', acfg: '#0B0B0C', ok: '#4ADE80', bad: '#FF6B6B' },
+      light: { bg: '#FFFFFF', sf: '#F4F4F2', s2: '#E9E9E6', ln: '#D4D4D0', fg: '#0B0B0C', mu: '#55555C', ac: '#1D4ED8', acfg: '#FFFFFF', ok: '#15803D', bad: '#B91C1C' }
+    };
+    const t = T[this.props.theme === 'light' ? 'light' : 'dark'];
+    const active = this.props.active ?? 'overview';
+    const collapsed = this.props.collapsed === true;
+    const mono = "'JetBrains Mono', monospace";
+    const sans = 'Inter, system-ui, sans-serif';
+    const item = (id, label, sub, mark, markColor, href, opts = {}) => {
+      const on = id === active;
+      return {
+        label, sub, mark, href,
+        current: on ? 'page' : 'false',
+        bg: on ? t.fg : 'transparent',
+        fg: on ? t.bg : (opts.dim ? t.mu : t.fg),
+        subColor: on ? t.bg : t.mu,
+        markColor: on ? t.bg : markColor,
+        fw: on ? 600 : 400,
+        font: opts.mono ? mono : sans,
+        size: opts.mono ? '12px' : '13.5px',
+        deco: opts.strike ? 'line-through' : 'none'
+      };
+    };
+    const group = (label, count, countColor, open, items) => ({ label, count, countColor, open, chevron: open ? '▾' : '▸', items });
+    const groups = [
+      group('TICKET', '', t.mu, true, [
+        item('overview', 'Overview', '', '', t.mu, 'V2Overview.dc.html'),
+        item('journal', 'Journal', '', '', t.mu, 'V2Events.dc.html')
+      ]),
+      group('STEPS', '4/7', t.mu, true, [
+        item('s1', 'ticket', '', '■', t.fg, 'V2Overview.dc.html'),
+        item('s2', 'research', '', '■', t.fg, 'V2Overview.dc.html'),
+        item('s3', 'domain', 'no new terms', '⁄', t.mu, 'V2Overview.dc.html', { dim: true, strike: true }),
+        item('s4', 'decision', '', '■', t.fg, 'V2Overview.dc.html'),
+        item('s5', 'interfaces', 'current', '✕', t.bad, 'V2Check.dc.html'),
+        item('s6', 'tests', '', '□', t.mu, 'V2Overview.dc.html'),
+        item('s7', 'implementation', '', '□', t.mu, 'V2Overview.dc.html')
+      ]),
+      group('ARTIFACTS', '4', t.mu, true, [
+        item('dec-7k3m2q8p', 'dec-7k3m2q8p', 'payment-async', '■', t.ok, 'V2Thread.dc.html', { mono: true }),
+        item('dec-2h6r9t1x', 'dec-2h6r9t1x', 'idempotency', '□', t.mu, 'V2Editor.dc.html', { mono: true }),
+        item('spec', 'spec-4n8v2c6w', 'async-charge-flow', '■', t.ok, 'V2Overview.dc.html', { mono: true }),
+        item('tp', 'tp-6q1z5j3e', 'retry-timeouts', '□', t.mu, 'V2Overview.dc.html', { mono: true })
+      ]),
+      group('CONTEXT', '3 · 1 unconfirmed', t.ac, false, [
+        item('m1', 'PaymentGateway', 'mod-4t8w', '■', t.fg, 'V2Graph.dc.html'),
+        item('m2', 'FeeCalculator', 'mod-9c3d', '?', t.ac, 'V2Graph.dc.html'),
+        item('m3', 'ledger/export.rs', 'anchor', '■', t.fg, 'V2Graph.dc.html', { mono: true })
+      ]),
+      group('REVIEW', '1 blocking', t.ac, true, [
+        item('thread', 'Pending state', 'th-0193a8f0', '▲', t.ac, 'V2Thread.dc.html'),
+        item('thread2', 'Ledger replay', 'th-0193a9c2', '□', t.mu, 'V2Thread.dc.html'),
+        item('appr', 'Approvals', 'architect', '1/1', t.ok, 'V2Thread.dc.html')
+      ]),
+      group('RUNS', '', t.mu, true, [
+        item('check', 'Check run', '09:42', 'exit 1', t.bad, 'V2Check.dc.html'),
+        item('graph', 'Link graph', '', '', t.mu, 'V2Graph.dc.html'),
+        item('events', 'Event log', '121', '', t.mu, 'V2Events.dc.html')
+      ])
+    ];
+    const railItem = (ids, short, label, href) => {
+      const on = ids.includes(active);
+      return { short, label, href, bg: on ? t.fg : 'transparent', fg: on ? t.bg : t.fg };
+    };
+    const rail = [
+      railItem(['overview'], 'OV', 'Overview', 'V2Overview.dc.html'),
+      railItem(['dec-7k3m2q8p', 'dec-2h6r9t1x'], 'AR', 'Artifacts', 'V2Editor.dc.html'),
+      railItem(['thread'], 'RV', 'Review', 'V2Thread.dc.html'),
+      railItem(['check'], 'CK', 'Check run', 'V2Check.dc.html'),
+      railItem(['graph'], 'GR', 'Link graph', 'V2Graph.dc.html'),
+      railItem(['events'], 'EV', 'Event log', 'V2Events.dc.html')
+    ];
+    return { t, groups, rail, collapsed, expanded: !collapsed };
+  }
+}
+</script>
+</body>
+</html>

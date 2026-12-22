@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Akzentfarbe · Optionen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1480px; box-sizing: border-box; padding: 56px 64px 64px; display: flex; flex-direction: column; gap: 32px; background: #0b0b0c; color: #f4f4f2; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 980px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #a3a3aa">token accent · neu: token warn</span>
+<h1 style="margin: 0; font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em">Akzentfarbe: Optionen</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #d4d4d0">Orange liegt zu nah an Rot (Fehler) und an Warnungen. Vorschlag: Der Akzent wird kühl und steht nur noch für Handlung und Fokus. Warnungen bekommen ein eigenes Bernstein (<span style="font-family: 'JetBrains Mono', monospace">warn</span>), Fehler bleiben Rot. Jede Zeile zeigt den Akzent direkt neben Warnung, Fehler und Erfolg.</p>
+</div>
+
+<sc-for list="{{options}}" as="o" hint-placeholder-count="5">
+<section style="display: grid; grid-template-columns: 280px minmax(0, 1fr) minmax(0, 1fr); border: 1px solid #2f2f35">
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; border-right: 1px solid #2f2f35">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: {{o.badgeColor}}">{{o.badge}}</span>
+<strong style="font-size: 22px; line-height: 1.2">{{o.name}}</strong>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a3a3aa">dark {{o.hexDark}} · light {{o.hexLight}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a3a3aa">Kontrast {{o.contrast}}</span>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.55; color: #d4d4d0">{{o.note}}</p>
+</div>
+<sc-for list="{{o.themes}}" as="t" hint-placeholder-count="2">
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 16px; background: {{t.bg}}; color: {{t.ink}}; border-right: {{t.edge}}">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: {{t.mu}}">{{t.label}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">
+<span style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; background: {{t.ac}}; color: {{t.onac}}; font-weight: 600">Run hone check</span>
+<span style="display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 6px 14px; background: {{t.sf}}; border-top: 3px solid {{t.ac}}; min-width: 110px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{t.ac}}">05 · current</span>
+<strong style="font-size: 13px">interfaces</strong>
+</span>
+<span style="align-self: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; padding: 2px 8px; background: {{t.ac}}; color: {{t.onac}}">BLOCKING</span>
+<span style="align-self: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{t.ac}}; text-decoration: underline">dec-7k3m2q8p</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 2px solid {{t.warn}}">
+<strong style="font-size: 13.5px">license-header.wasm changed on disk</strong>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{t.warn}}">▲ warn · gate will not run</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">
+<span style="color: {{t.bad}}">✕ fail · public-api-has-decision</span>
+<span style="color: {{t.ok}}">■ pass · schema-valid</span>
+</div>
+</div>
+</sc-for>
+</section>
+</sc-for>
+
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 980px; padding-top: 8px; border-top: 1px solid #2f2f35">
+<strong style="font-size: 16px">Neue Rollen</strong>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #d4d4d0"><span style="font-family: 'JetBrains Mono', monospace">accent</span>: Hauptaktion, aktueller Schritt, Links, Fokus. <span style="font-family: 'JetBrains Mono', monospace">warn</span> (neu, dark #fbbf24, light #a16207): Entscheidung nötig, z. B. Hash-Konflikt, blockierender Thread, Exit 2, mit ▲. <span style="font-family: 'JetBrains Mono', monospace">bad</span>: Fehler mit ✕. <span style="font-family: 'JetBrains Mono', monospace">ok</span>: bestanden mit ■.</p>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1480}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const base = {
+      dark: { label: 'DARK', bg: '#0b0b0c', sf: '#141416', ink: '#f4f4f2', mu: '#a3a3aa', warn: '#fbbf24', bad: '#ff6b6b', ok: '#4ade80', edge: '1px solid #2f2f35' },
+      light: { label: 'LIGHT', bg: '#ffffff', sf: '#f4f4f2', ink: '#0b0b0c', mu: '#55555c', warn: '#a16207', bad: '#b91c1c', ok: '#15803d', edge: '0' }
+    };
+    const opt = (o, d, l) => ({
+      ...o,
+      themes: [
+        { ...base.dark, ac: d[0], onac: d[1] },
+        { ...base.light, ac: l[0], onac: l[1] }
+      ]
+    });
+    return {
+      options: [
+        opt({ name: 'Orange (heute)', badge: 'REFERENZ', badgeColor: '#a3a3aa', hexDark: '#ff7a33', hexLight: '#c2410c', contrast: '7.6 / 5.2 : 1', note: 'Zum Vergleich. Liegt neben Bernstein und Rot in derselben warmen Familie, Akzent und Warnung verschwimmen.' }, ['#ff7a33', '#0b0b0c'], ['#c2410c', '#ffffff']),
+        opt({ name: 'Kobalt', badge: 'EMPFEHLUNG', badgeColor: '#6b8cff', hexDark: '#6b8cff', hexLight: '#1d4ed8', contrast: '6.4 / 6.7 : 1', note: 'Am weitesten weg von Rot, Bernstein und Grün. Wirkt technisch und ruhig, in beiden Themes gleich stark. Blau gegen Orange ist auch für Farbfehlsichtige gut trennbar.' }, ['#6b8cff', '#0b0b0c'], ['#1d4ed8', '#ffffff']),
+        opt({ name: 'Violett', badge: 'OPTION', badgeColor: '#a3a3aa', hexDark: '#a78bfa', hexLight: '#6d28d9', contrast: '7.2 / 7.1 : 1', note: 'Eigenständiger, markanter als Blau. Klar getrennt von allen Zustandsfarben. Wirkt etwas verspielter.' }, ['#a78bfa', '#0b0b0c'], ['#6d28d9', '#ffffff']),
+        opt({ name: 'Cyan', badge: 'OPTION', badgeColor: '#a3a3aa', hexDark: '#22d3ee', hexLight: '#0e7490', contrast: '10.9 / 5.4 : 1', note: 'Sehr hell und laut im Dark-Theme. Im Dunkeln nah am Grün von pass, daher nur mit klaren Glyphen.' }, ['#22d3ee', '#0b0b0c'], ['#0e7490', '#ffffff']),
+        opt({ name: 'Monochrom', badge: 'OPTION', badgeColor: '#a3a3aa', hexDark: '#f4f4f2 (ink)', hexLight: '#0b0b0c (ink)', contrast: '17.9 / 19.7 : 1', note: 'Kein Farbakzent, nur Invertierung. Maximal streng, Farbe bleibt allein den Zuständen. Aber: aktueller Schritt und erledigte Schritte sehen gleich aus, Links fallen weniger auf.' }, ['#f4f4f2', '#0b0b0c'], ['#0b0b0c', '#ffffff'])
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

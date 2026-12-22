@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hone · Link graph (light)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0} a{color:inherit}</style>
+</head>
+<body>
+<div style="--bg: #FFFFFF; --sf: #F4F4F2; --s2: #E9E9E6; --ln: #D4D4D0; --fg: #0B0B0C; --mu: #55555C; --ac: #C2410C; --acfg: #FFFFFF; --ok: #15803D; --bad: #B91C1C; min-height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 10px 24px; min-height: 56px; box-sizing: border-box; border-bottom: 1px solid var(--ln)">
+<a href="01-ticket.html" style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 18px; color: var(--fg); text-decoration: none; letter-spacing: -0.02em">hone<span style="color: var(--ac)">_</span></a>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--mu)">prj-8m2k4d7q / payments</span>
+<div style="flex-grow: 1"></div>
+<label style="display: flex; align-items: center; gap: 8px; border: 1px solid var(--ln); background: var(--sf); padding: 0 12px; height: 36px; min-width: 260px; flex: 0 1 320px">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color: var(--mu)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" placeholder="Search IDs, paths, symbols" style="border: 0; outline: 0; background: transparent; color: var(--fg); font: inherit; font-size: 13px; width: 100%">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu); border: 1px solid var(--ln); padding: 0 4px">/</span>
+</label>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">alice · architect</span>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; flex-grow: 1">
+<nav aria-label="Main" style="flex: 1 1 232px; max-width: 100%; box-sizing: border-box; border-right: 1px solid var(--ln); padding: 16px 0; display: flex; flex-direction: column">
+<span style="padding: 0 16px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Workspace</span>
+<a href="01-ticket.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Tickets<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">12</span></a>
+<a href="02-artifacts.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Artifacts<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">148</span></a>
+<a href="05-link-graph.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; background: var(--fg); color: var(--bg); font-weight: 600">Link graph</a>
+<a href="04-check-run.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Checks<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--bad)">1 fail</span></a>
+<a href="06-review-thread.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Threads<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">3</span></a>
+<a href="07-event-log.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Event log</a>
+<span style="padding: 24px 16px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Project</span>
+<a href="08-profiles.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Profiles</a>
+<a href="09-plugins.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Plugins</a>
+<a href="10-sync.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Sync</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--mu)">centered on dec-7k3m2q8p · depth 1</span>
+<h1 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Link graph</h1>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">
+<legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Link types</legend>
+<label style="display: flex; align-items: center; gap: 6px; min-height: 44px"><input type="checkbox" checked style="accent-color: var(--ac); width: 16px; height: 16px; margin: 0">supersedes</label>
+<label style="display: flex; align-items: center; gap: 6px; min-height: 44px"><input type="checkbox" checked style="accent-color: var(--ac); width: 16px; height: 16px; margin: 0">affects</label>
+<label style="display: flex; align-items: center; gap: 6px; min-height: 44px"><input type="checkbox" checked style="accent-color: var(--ac); width: 16px; height: 16px; margin: 0">verifies</label>
+<label style="display: flex; align-items: center; gap: 6px; min-height: 44px"><input type="checkbox" checked style="accent-color: var(--ac); width: 16px; height: 16px; margin: 0">depends-on</label>
+<label style="display: flex; align-items: center; gap: 6px; min-height: 44px"><input type="checkbox" style="accent-color: var(--ac); width: 16px; height: 16px; margin: 0">code</label>
+</fieldset>
+</div>
+
+<div style="overflow-x: auto; border: 1px solid var(--ln); background-color: var(--sf); background-image: radial-gradient(var(--ln) 1px, transparent 1px); background-size: 24px 24px">
+<div style="min-width: 980px; box-sizing: border-box; padding: 40px; display: grid; grid-template-columns: minmax(200px, 1fr) 150px minmax(220px, 1fr) 150px minmax(200px, 1fr); grid-template-rows: auto 80px auto 80px auto; align-items: center">
+
+<div style="grid-column: 3; grid-row: 1; border: 1px solid var(--fg); background: var(--bg); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu); letter-spacing: 0.06em">SPEC</span>
+<strong style="font-family: 'JetBrains Mono', monospace; font-size: 13px">spec-4n8v2c6w</strong>
+<span>Async charge flow</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ok)">■ accepted</span>
+</div>
+
+<div style="grid-column: 3; grid-row: 2; align-self: stretch; display: flex; justify-content: center; position: relative">
+<div style="width: 2px; background: var(--fg)"></div>
+<span style="position: absolute; left: calc(50% + 10px); top: 50%; transform: translateY(-50%); font-family: 'JetBrains Mono', monospace; font-size: 12px; background: var(--sf); padding: 0 4px">depends-on ↑</span>
+</div>
+
+<div style="grid-column: 1; grid-row: 3; border: 1px dashed var(--mu); background: var(--bg); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; color: var(--mu)">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em">DECISION</span>
+<strong style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg)">dec-3b8n1c5w</strong>
+<span>Synchronous charge on checkout</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-decoration: line-through">superseded</span>
+</div>
+
+<div style="grid-column: 2; grid-row: 3; display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 0 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-align: center">supersedes</span>
+<div style="display: flex; align-items: center">
+<div style="width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-right: 10px solid var(--fg)"></div>
+<div style="flex-grow: 1; height: 2px; background: var(--fg)"></div>
+</div>
+</div>
+
+<div style="grid-column: 3; grid-row: 3; border: 2px solid var(--ac); background: var(--fg); color: var(--bg); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: var(--ac)">DECISION · SELECTED</span>
+<strong style="font-family: 'JetBrains Mono', monospace; font-size: 15px">dec-7k3m2q8p</strong>
+<span style="font-weight: 600">Payment gateway runs async</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">■ accepted · binding</span>
+</div>
+
+<div style="grid-column: 4; grid-row: 3; display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 0 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-align: center">affects</span>
+<div style="display: flex; align-items: center">
+<div style="flex-grow: 1; height: 2px; background: var(--fg)"></div>
+<div style="width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 10px solid var(--fg)"></div>
+</div>
+</div>
+
+<div style="grid-column: 5; grid-row: 3; border: 1px solid var(--fg); background: var(--bg); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu); letter-spacing: 0.06em">MODULE · LIVING</span>
+<strong style="font-family: 'JetBrains Mono', monospace; font-size: 13px">mod-5w7p1r2k</strong>
+<span>payments::gateway</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">anchor symbol</span>
+</div>
+
+<div style="grid-column: 3; grid-row: 4; align-self: stretch; display: flex; justify-content: center; position: relative">
+<div style="width: 2px; background: var(--fg)"></div>
+<span style="position: absolute; left: calc(50% + 10px); top: 50%; transform: translateY(-50%); font-family: 'JetBrains Mono', monospace; font-size: 12px; background: var(--sf); padding: 0 4px">verifies ↑</span>
+</div>
+
+<div style="grid-column: 3; grid-row: 5; border: 1px solid var(--fg); background: var(--bg); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu); letter-spacing: 0.06em">TEST-PLAN</span>
+<strong style="font-family: 'JetBrains Mono', monospace; font-size: 13px">tp-6q1z5j3e</strong>
+<span>Retry and timeout cases</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">□ proposed</span>
+</div>
+
+<div style="grid-column: 5; grid-row: 5; border: 1px solid var(--ln); background: var(--bg); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px">
+<strong style="font-size: 12px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.06em">LEGEND</strong>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 2px; background: var(--fg)"></span>stored forward link</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 26px; height: 12px; border: 1px dashed var(--mu)"></span>effective: superseded</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 12px; background: var(--fg); border: 2px solid var(--ac); box-sizing: border-box"></span>selected</span>
+</div>
+
+</div>
+</div>
+
+<p style="margin: 0; font-size: 13px; color: var(--mu)">Only forward links are stored. "Superseded by" and "verified by" are computed from the checked directory.</p>
+
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hone V2 · Status bar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<footer style="--bg: {{t.bg}}; --sf: {{t.sf}}; --ln: {{t.ln}}; --fg: {{t.fg}}; --mu: {{t.mu}}; --ac: {{t.ac}}; --ok: {{t.ok}}; --bad: {{t.bad}}; box-sizing: border-box; min-height: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 4px 16px; background: var(--sf); color: var(--mu); border-top: 1px solid var(--ln); font-family: 'JetBrains Mono', monospace; font-size: 11.5px">
+<span style="color: var(--fg)">tk-9f2x4a8m</span>
+<span>profile full</span>
+<span>config sha256:5be2…</span>
+<span style="color: var(--ac)">step 5/7 interfaces</span>
+<span style="color: var(--bad)">✕ 1 gate failing</span>
+<span>3 threads · 1 blocking</span>
+<div style="flex-grow: 1"></div>
+<span>sync 2 min ago</span>
+<span>dev-3k9a5h2t</span>
+<span>{{themeLabel}}</span>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":28}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      dark: { bg: '#0B0B0C', sf: '#141416', ln: '#2F2F35', fg: '#F4F4F2', mu: '#A3A3AA', ac: '#6B8CFF', ok: '#4ADE80', bad: '#FF6B6B' },
+      light: { bg: '#FFFFFF', sf: '#F4F4F2', ln: '#D4D4D0', fg: '#0B0B0C', mu: '#55555C', ac: '#1D4ED8', ok: '#15803D', bad: '#B91C1C' }
+    };
+    const light = this.props.theme === 'light';
+    return { t: T[light ? 'light' : 'dark'], themeLabel: light ? 'light' : 'dark' };
+  }
+}
+</script>
+</body>
+</html>

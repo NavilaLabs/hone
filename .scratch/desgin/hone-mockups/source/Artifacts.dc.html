@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hone · Artifacts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="--bg: {{t.bg}}; --sf: {{t.sf}}; --s2: {{t.s2}}; --ln: {{t.ln}}; --fg: {{t.fg}}; --mu: {{t.mu}}; --ac: {{t.ac}}; --acfg: {{t.acfg}}; --ok: {{t.ok}}; --bad: {{t.bad}}; min-height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 10px 24px; min-height: 56px; box-sizing: border-box; border-bottom: 1px solid var(--ln)">
+<a href="Main.dc.html" style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 18px; color: var(--fg); text-decoration: none; letter-spacing: -0.02em">hone<span style="color: var(--ac)">_</span></a>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--mu)">prj-8m2k4d7q / payments</span>
+<div style="flex-grow: 1"></div>
+<label style="display: flex; align-items: center; gap: 8px; border: 1px solid var(--ln); background: var(--sf); padding: 0 12px; height: 36px; min-width: 260px; flex: 0 1 320px">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color: var(--mu)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" placeholder="Search IDs, paths, symbols" style="border: 0; outline: 0; background: transparent; color: var(--fg); font: inherit; font-size: 13px; width: 100%">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu); border: 1px solid var(--ln); padding: 0 4px">/</span>
+</label>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">alice · architect</span>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; flex-grow: 1">
+<nav aria-label="Main" style="flex: 1 1 232px; max-width: 100%; box-sizing: border-box; border-right: 1px solid var(--ln); padding: 16px 0; display: flex; flex-direction: column">
+<span style="padding: 0 16px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Workspace</span>
+<a href="Main.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Tickets<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">12</span></a>
+<a href="Artifacts.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; background: var(--fg); color: var(--bg); font-weight: 600">Artifacts<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">148</span></a>
+<a href="Graph.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Link graph</a>
+<a href="Check.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Checks<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--bad)">1 fail</span></a>
+<a href="Thread.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Threads<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">3</span></a>
+<a href="Events.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Event log</a>
+<span style="padding: 24px 16px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Project</span>
+<a href="Config.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Profiles</a>
+<a href="Plugins.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Plugins</a>
+<a href="Sync.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Sync</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--mu)">design/ · 148 files · hone/standard@1</span>
+<h1 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Artifacts</h1>
+</div>
+<button type="button" style="height: 44px; padding: 0 20px; border: 1px solid var(--ac); background: var(--ac); color: var(--acfg); font: inherit; font-weight: 600; cursor: pointer">New artifact</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--ln)">
+<div role="tablist" aria-label="Kind" style="display: flex; flex-wrap: wrap">
+<button type="button" role="tab" aria-selected="true" style="height: 44px; padding: 0 16px; border: 0; border-bottom: 3px solid var(--fg); background: transparent; color: var(--fg); font: inherit; font-weight: 600; cursor: pointer">All <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">148</span></button>
+<button type="button" role="tab" aria-selected="false" style="height: 44px; padding: 0 16px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--mu); font: inherit; cursor: pointer">spec <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">41</span></button>
+<button type="button" role="tab" aria-selected="false" style="height: 44px; padding: 0 16px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--mu); font: inherit; cursor: pointer">decision <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">52</span></button>
+<button type="button" role="tab" aria-selected="false" style="height: 44px; padding: 0 16px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--mu); font: inherit; cursor: pointer">test-plan <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">33</span></button>
+<button type="button" role="tab" aria-selected="false" style="height: 44px; padding: 0 16px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--mu); font: inherit; cursor: pointer">module <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">22</span></button>
+</div>
+<div style="display: flex; gap: 8px; padding-bottom: 6px">
+<label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--mu)">Effective status
+<select style="height: 36px; padding: 0 8px; border: 1px solid var(--ln); background: var(--sf); color: var(--fg); font: inherit; border-radius: 0">
+<option>Any</option><option>accepted</option><option>proposed</option><option>superseded</option>
+</select>
+</label>
+</div>
+</div>
+
+<div style="overflow-x: auto; border: 1px solid var(--ln)">
+<table style="width: 100%; min-width: 860px; border-collapse: collapse; font-size: 13px">
+<thead>
+<tr style="text-align: left; color: var(--mu); background: var(--sf)">
+<th style="padding: 10px 14px; font-weight: 500; border-bottom: 1px solid var(--ln)">ID</th>
+<th style="padding: 10px 14px; font-weight: 500; border-bottom: 1px solid var(--ln)">Kind</th>
+<th style="padding: 10px 14px; font-weight: 500; border-bottom: 1px solid var(--ln)">Title</th>
+<th style="padding: 10px 14px; font-weight: 500; border-bottom: 1px solid var(--ln)">Ticket</th>
+<th style="padding: 10px 14px; font-weight: 500; border-bottom: 1px solid var(--ln)">Declared</th>
+<th style="padding: 10px 14px; font-weight: 500; border-bottom: 1px solid var(--ln)">Effective</th>
+<th style="padding: 10px 14px; font-weight: 500; border-bottom: 1px solid var(--ln); text-align: right">Created</th>
+</tr>
+</thead>
+<tbody style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px">
+<tr style="background: var(--s2)">
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)"><a href="Decision.dc.html" style="color: var(--fg); font-weight: 700">dec-7k3m2q8p</a></td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">decision</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); font-family: Inter, sans-serif; font-size: 13px; font-weight: 600">Payment gateway runs async</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">tk-9f2x4a8m</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">accepted</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); color: var(--ok)">■ accepted</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); text-align: right; color: var(--mu)">2026-11-16</td>
+</tr>
+<tr>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">dec-3b8n1c5w</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">decision</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); font-family: Inter, sans-serif; font-size: 13px">Synchronous charge on checkout</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">tk-1d5g7k2p</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">accepted</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); color: var(--mu); text-decoration: line-through">superseded</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); text-align: right; color: var(--mu)">2025-03-02</td>
+</tr>
+<tr>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">dec-2h6r9t1x</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">decision</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); font-family: Inter, sans-serif; font-size: 13px">Idempotency keys per charge</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">tk-9f2x4a8m</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">proposed</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">□ proposed</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); text-align: right; color: var(--mu)">2026-11-17</td>
+</tr>
+<tr>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">spec-4n8v2c6w</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">spec</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); font-family: Inter, sans-serif; font-size: 13px">Async charge flow</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">tk-9f2x4a8m</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">accepted</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); color: var(--ok)">■ accepted</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); text-align: right; color: var(--mu)">2026-11-14</td>
+</tr>
+<tr>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">tp-6q1z5j3e</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">test-plan</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); font-family: Inter, sans-serif; font-size: 13px">Retry and timeout cases</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">tk-9f2x4a8m</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">proposed</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">□ proposed</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); text-align: right; color: var(--mu)">2026-11-17</td>
+</tr>
+<tr>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">mod-4t8w2n6c</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">module</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); font-family: Inter, sans-serif; font-size: 13px">PaymentGateway</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">—</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">living</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">living</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); text-align: right; color: var(--mu)">2024-08-21</td>
+</tr>
+<tr>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">mod-9c3d6h4v</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln)">module</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); font-family: Inter, sans-serif; font-size: 13px">FeeCalculator</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">—</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">living</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">living</td>
+<td style="padding: 13px 14px; border-bottom: 1px solid var(--ln); text-align: right; color: var(--mu)">2024-08-21</td>
+</tr>
+<tr>
+<td style="padding: 13px 14px">spec-8r2m5x9a</td>
+<td style="padding: 13px 14px">spec</td>
+<td style="padding: 13px 14px; font-family: Inter, sans-serif; font-size: 13px">Ledger event export</td>
+<td style="padding: 13px 14px; color: var(--mu)">tk-7w3c1n4h</td>
+<td style="padding: 13px 14px">rejected</td>
+<td style="padding: 13px 14px; color: var(--bad)">✕ rejected</td>
+<td style="padding: 13px 14px; text-align: right; color: var(--mu)">2026-10-30</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--mu)">
+<span>Showing 1–8 of 148 · superseded is computed, never written</span>
+<div style="display: flex">
+<button type="button" style="height: 36px; min-width: 44px; padding: 0 12px; border: 1px solid var(--ln); background: transparent; color: var(--fg); font: inherit; cursor: pointer">Previous</button>
+<button type="button" style="height: 36px; min-width: 44px; padding: 0 12px; border: 1px solid var(--ln); border-left: 0; background: transparent; color: var(--fg); font: inherit; cursor: pointer">Next</button>
+</div>
+</div>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      dark: { bg: '#0B0B0C', sf: '#141416', s2: '#1D1D20', ln: '#2F2F35', fg: '#F4F4F2', mu: '#A3A3AA', ac: '#FF7A33', acfg: '#0B0B0C', ok: '#4ADE80', bad: '#FF6B6B' },
+      light: { bg: '#FFFFFF', sf: '#F4F4F2', s2: '#E9E9E6', ln: '#D4D4D0', fg: '#0B0B0C', mu: '#55555C', ac: '#C2410C', acfg: '#FFFFFF', ok: '#15803D', bad: '#B91C1C' }
+    };
+    return { t: T[this.props.theme === 'light' ? 'light' : 'dark'] };
+  }
+}
+</script>
+</body>
+</html>

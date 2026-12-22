@@ -1,0 +1,14 @@
+<!-- @dsCard group="Navigation" height=200 subtitle="Default, active, with count, with failure" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>NavItem — preview</title></head>
+<body>
+<div id="root" class="h-root" style="padding: 16px 0; width: 232px; display: flex; flex-direction: column">
+  <a class="h-navitem" href="#root">Tickets<span class="h-navitem__count">12</span></a>
+  <a class="h-navitem" href="#root" aria-current="page">Artifacts<span class="h-navitem__count">148</span></a>
+  <a class="h-navitem" href="#root">Checks<span class="h-navitem__count h-navitem__count--bad">1 fail</span></a>
+  <a class="h-navitem" href="#root">Event log</a>
+</div>
+<script>document.getElementById('root').dataset.ready = '1';</script>
+</body>
+</html>

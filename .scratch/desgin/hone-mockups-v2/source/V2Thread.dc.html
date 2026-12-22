@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hone V2 · Review inline</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+</style>
+</helmet>
+<div style="--bg: {{t.bg}}; --sf: {{t.sf}}; --s2: {{t.s2}}; --ln: {{t.ln}}; --fg: {{t.fg}}; --mu: {{t.mu}}; --ac: {{t.ac}}; --acfg: {{t.acfg}}; --ok: {{t.ok}}; --bad: {{t.bad}}; min-height: 960px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<dc-import name="V2Header" theme="{{theme}}" section="ticket" hint-size="100%,56px"></dc-import>
+
+<div style="display: flex; flex-wrap: wrap; flex-grow: 1">
+<div style="flex: 1 1 264px; box-sizing: border-box; border-right: 1px solid var(--ln)">
+<dc-import name="V2Explorer" theme="{{theme}}" active="thread" hint-size="264px,876px"></dc-import>
+</div>
+
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; min-height: 40px; background: var(--sf); border-bottom: 1px solid var(--ln)">
+<div role="tablist" aria-label="Open views" style="display: flex; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 6px; padding: 0 6px 0 14px; border-top: 3px solid transparent; border-right: 1px solid var(--ln)"><a href="V2Overview.dc.html" role="tab" aria-selected="false" style="text-decoration: none; color: var(--mu); font-size: 13px">Overview</a><button type="button" aria-label="Close Overview" style="width: 24px; height: 24px; border: 0; background: transparent; color: var(--mu); cursor: pointer">×</button></div>
+<div style="display: flex; align-items: center; gap: 6px; padding: 0 6px 0 14px; background: var(--bg); border-top: 3px solid var(--fg); border-right: 1px solid var(--ln); margin-bottom: -1px"><a href="V2Thread.dc.html" role="tab" aria-selected="true" style="text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700">dec-7k3m2q8p.md</a><button type="button" aria-label="Close dec-7k3m2q8p.md" style="width: 24px; height: 24px; border: 0; background: transparent; color: var(--mu); cursor: pointer">×</button></div>
+</div>
+<button type="button" style="align-self: center; margin-right: 8px; height: 28px; padding: 0 10px; border: 1px solid var(--ln); background: transparent; color: var(--fg); font: inherit; font-size: 12px; cursor: pointer">Assistant ‹</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 10px 24px; border-bottom: 1px solid var(--ln)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; background: var(--ok); color: var(--bg); padding: 2px 8px">ACCEPTED · binding</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">read-only · change it with a superseding decision</span>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" style="height: 32px; padding: 0 12px; border: 1px solid var(--fg); background: transparent; color: var(--fg); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Supersede</button>
+<button type="button" style="height: 32px; padding: 0 12px; border: 1px solid var(--ac); background: var(--ac); color: var(--acfg); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Resolve thread</button>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; flex-grow: 1">
+<article style="flex: 999 1 380px; min-width: 0; padding: 28px 32px; display: flex; flex-direction: column; gap: 18px; font-size: 15px; line-height: 1.65; max-width: 680px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">dec-7k3m2q8p · reach cross-cutting · approved by alice</span>
+<h1 style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">Payment gateway runs async</h1>
+<section style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Context</h2>
+<p style="margin: 0">Checkout waits on the card network for up to eight seconds. Timeouts during peak hours leave orders in an unknown state.</p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Decision</h2>
+<p style="margin: 0"><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--s2); padding: 1px 6px">PaymentGateway</code> accepts a charge and returns at once with a pending reference. The result arrives as an event.<sup style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--mu)"> 2</sup></p>
+</section>
+<section style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">Consequences</h2>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px">
+<li>Every charge needs an idempotency key (dec-2h6r9t1x).</li>
+<li><mark style="background: var(--s2); color: var(--fg); border-bottom: 2px solid var(--ac); padding: 1px 0">The order page shows a pending state until the event arrives.</mark><sup style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ac); font-weight: 700"> 1</sup></li>
+<li>The synchronous path of dec-3b8n1c5w is removed.</li>
+</ul>
+</section>
+</article>
+
+<aside aria-label="Threads in this artifact" style="flex: 1 1 300px; box-sizing: border-box; border-left: 1px solid var(--ln); background: var(--sf); padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<strong style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em">THREADS · 2</strong>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu)">1 resolved hidden</span>
+</div>
+
+<section aria-labelledby="th1" style="background: var(--bg); border: 2px solid var(--ac); display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--ln)">
+<h2 id="th1" style="margin: 0; font-size: 13.5px; font-weight: 700"><span style="font-family: 'JetBrains Mono', monospace; color: var(--ac)">1</span> Pending state</h2>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; background: var(--ac); color: var(--acfg); padding: 1px 6px">BLOCKING</span>
+</div>
+<div style="padding: 12px; display: flex; flex-direction: column; gap: 12px; font-size: 13.5px; line-height: 1.5">
+<div><span style="font-weight: 700">bob</span> <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu)">human · 09:12</span><p style="margin: 4px 0 0">How long can pending last? Support needs a number.</p></div>
+<div><span style="font-weight: 700">alice</span> <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu)">architect · 09:30</span><p style="margin: 4px 0 0">30 seconds, then a failed event. That goes into a superseding decision.</p></div>
+<div><span style="font-weight: 700">bob</span> <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu)">human · 09:41</span><p style="margin: 4px 0 0">Works for me.</p></div>
+</div>
+<form style="margin: 0; padding: 10px 12px 12px; border-top: 1px solid var(--ln); display: flex; flex-direction: column; gap: 8px">
+<label for="v2th-reply" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Reply to thread 1</label>
+<textarea id="v2th-reply" rows="2" placeholder="Reply" style="border: 1px solid var(--ln); border-radius: 0; background: var(--sf); color: var(--fg); font: inherit; font-size: 13px; padding: 6px 8px; resize: vertical"></textarea>
+<div style="display: flex; justify-content: flex-end; gap: 6px">
+<button type="submit" style="height: 32px; padding: 0 12px; border: 1px solid var(--fg); background: transparent; color: var(--fg); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Reply</button>
+</div>
+</form>
+</section>
+
+<section aria-labelledby="th2" style="background: var(--bg); border: 1px solid var(--ln); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+<h2 id="th2" style="margin: 0; font-size: 13.5px; font-weight: 700"><span style="font-family: 'JetBrains Mono', monospace; color: var(--mu)">2</span> Ledger replay after outage?</h2>
+<span style="font-size: 12.5px; color: var(--mu)">carol · question · 1 message</span>
+</section>
+</aside>
+</div>
+</main>
+</div>
+
+<dc-import name="V2Status" theme="{{theme}}" hint-size="100%,28px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      dark: { bg: '#0B0B0C', sf: '#141416', s2: '#1D1D20', ln: '#2F2F35', fg: '#F4F4F2', mu: '#A3A3AA', ac: '#6B8CFF', acfg: '#0B0B0C', ok: '#4ADE80', bad: '#FF6B6B' },
+      light: { bg: '#FFFFFF', sf: '#F4F4F2', s2: '#E9E9E6', ln: '#D4D4D0', fg: '#0B0B0C', mu: '#55555C', ac: '#1D4ED8', acfg: '#FFFFFF', ok: '#15803D', bad: '#B91C1C' }
+    };
+    const theme = this.props.theme === 'light' ? 'light' : 'dark';
+    return { t: T[theme], theme };
+  }
+}
+</script>
+</body>
+</html>

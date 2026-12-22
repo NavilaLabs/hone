@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hone V2 · Link graph</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+</style>
+</helmet>
+<div style="--bg: {{t.bg}}; --sf: {{t.sf}}; --s2: {{t.s2}}; --ln: {{t.ln}}; --fg: {{t.fg}}; --mu: {{t.mu}}; --ac: {{t.ac}}; --acfg: {{t.acfg}}; --ok: {{t.ok}}; --bad: {{t.bad}}; min-height: 960px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<dc-import name="V2Header" theme="{{theme}}" section="ticket" hint-size="100%,56px"></dc-import>
+
+<div style="display: flex; flex-wrap: wrap; flex-grow: 1">
+<div style="flex: 0 0 52px; box-sizing: border-box; border-right: 1px solid var(--ln)">
+<dc-import name="V2Explorer" theme="{{theme}}" active="graph" collapsed="{{yes}}" hint-size="52px,876px"></dc-import>
+</div>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between; min-height: 40px; background: var(--sf); border-bottom: 1px solid var(--ln)">
+<div role="tablist" aria-label="Open views" style="display: flex; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 6px; padding: 0 6px 0 14px; border-top: 3px solid transparent; border-right: 1px solid var(--ln)"><a href="V2Overview.dc.html" role="tab" aria-selected="false" style="text-decoration: none; color: var(--mu); font-size: 13px">Overview</a><button type="button" aria-label="Close Overview" style="width: 24px; height: 24px; border: 0; background: transparent; color: var(--mu); cursor: pointer">×</button></div>
+<div style="display: flex; align-items: center; gap: 6px; padding: 0 6px 0 14px; background: var(--bg); border-top: 3px solid var(--fg); border-right: 1px solid var(--ln); margin-bottom: -1px"><a href="V2Graph.dc.html" role="tab" aria-selected="true" style="text-decoration: none; font-weight: 600; font-size: 13px">Link graph</a><button type="button" aria-label="Close Link graph" style="width: 24px; height: 24px; border: 0; background: transparent; color: var(--mu); cursor: pointer">×</button></div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding-right: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu)">focus mode · panels collapsed</span>
+<button type="button" style="height: 28px; padding: 0 10px; border: 1px solid var(--ln); background: transparent; color: var(--fg); font: inherit; font-size: 12px; cursor: pointer">Assistant ‹</button>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; flex-grow: 1">
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 4px 20px; border-bottom: 1px solid var(--ln); font-family: 'JetBrains Mono', monospace; font-size: 12px">
+<span style="color: var(--mu)">scope</span>
+<div role="group" aria-label="Scope" style="display: flex">
+<button type="button" aria-pressed="true" style="height: 30px; padding: 0 10px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); font: inherit; cursor: pointer">this ticket</button>
+<button type="button" aria-pressed="false" style="height: 30px; padding: 0 10px; border: 1px solid var(--ln); background: transparent; color: var(--mu); font: inherit; cursor: pointer">whole project</button>
+</div>
+<label style="display: flex; align-items: center; gap: 6px; min-height: 40px"><input type="checkbox" checked style="accent-color: var(--ac); width: 15px; height: 15px; margin: 0">supersedes</label>
+<label style="display: flex; align-items: center; gap: 6px; min-height: 40px"><input type="checkbox" checked style="accent-color: var(--ac); width: 15px; height: 15px; margin: 0">affects</label>
+<label style="display: flex; align-items: center; gap: 6px; min-height: 40px"><input type="checkbox" checked style="accent-color: var(--ac); width: 15px; height: 15px; margin: 0">verifies</label>
+<label style="display: flex; align-items: center; gap: 6px; min-height: 40px"><input type="checkbox" checked style="accent-color: var(--ac); width: 15px; height: 15px; margin: 0">depends-on</label>
+</div>
+
+<div style="flex-grow: 1; overflow-x: auto; background-color: var(--sf); background-image: radial-gradient(var(--ln) 1px, transparent 1px); background-size: 24px 24px">
+<div style="min-width: 900px; box-sizing: border-box; padding: 40px; display: grid; grid-template-columns: minmax(190px, 1fr) 130px minmax(210px, 1fr) 130px minmax(190px, 1fr); grid-template-rows: auto 72px auto 72px auto; align-items: center">
+
+<div style="grid-column: 3; grid-row: 1; border: 1px solid var(--fg); background: var(--bg); padding: 12px 14px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--mu); letter-spacing: 0.06em">SPEC</span>
+<strong style="font-family: 'JetBrains Mono', monospace; font-size: 13px">spec-4n8v2c6w</strong>
+<span>Async charge flow</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ok)">■ accepted</span>
+</div>
+<div style="grid-column: 3; grid-row: 2; align-self: stretch; display: flex; justify-content: center; position: relative"><div style="width: 2px; background: var(--fg)"></div><span style="position: absolute; left: calc(50% + 10px); top: 50%; transform: translateY(-50%); font-family: 'JetBrains Mono', monospace; font-size: 12px; background: var(--sf); padding: 0 4px">depends-on ↑</span></div>
+
+<div style="grid-column: 1; grid-row: 3; border: 1px dashed var(--mu); background: var(--bg); padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; color: var(--mu)">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em">DECISION</span>
+<strong style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg)">dec-3b8n1c5w</strong>
+<span>Synchronous charge</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-decoration: line-through">superseded</span>
+</div>
+<div style="grid-column: 2; grid-row: 3; display: flex; flex-direction: column; gap: 6px; padding: 0 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-align: center">supersedes</span><div style="display: flex; align-items: center"><div style="width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-right: 10px solid var(--fg)"></div><div style="flex-grow: 1; height: 2px; background: var(--fg)"></div></div></div>
+
+<div style="grid-column: 3; grid-row: 3; border: 2px solid var(--ac); background: var(--fg); color: var(--bg); padding: 14px 16px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em; color: var(--ac)">DECISION · SELECTED</span>
+<strong style="font-family: 'JetBrains Mono', monospace; font-size: 15px">dec-7k3m2q8p</strong>
+<span style="font-weight: 600">Payment gateway runs async</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">■ accepted · binding</span>
+</div>
+<div style="grid-column: 4; grid-row: 3; display: flex; flex-direction: column; gap: 6px; padding: 0 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-align: center">affects</span><div style="display: flex; align-items: center"><div style="flex-grow: 1; height: 2px; background: var(--fg)"></div><div style="width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 10px solid var(--fg)"></div></div></div>
+
+<div style="grid-column: 5; grid-row: 3; border: 1px solid var(--fg); background: var(--bg); padding: 12px 14px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--mu); letter-spacing: 0.06em">MODULE · LIVING</span>
+<strong style="font-family: 'JetBrains Mono', monospace; font-size: 13px">mod-5w7p1r2k</strong>
+<span>payments::gateway</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">bound</span>
+</div>
+
+<div style="grid-column: 3; grid-row: 4; align-self: stretch; display: flex; justify-content: center; position: relative"><div style="width: 2px; background: var(--fg)"></div><span style="position: absolute; left: calc(50% + 10px); top: 50%; transform: translateY(-50%); font-family: 'JetBrains Mono', monospace; font-size: 12px; background: var(--sf); padding: 0 4px">verifies ↑</span></div>
+
+<div style="grid-column: 3; grid-row: 5; border: 1px solid var(--fg); background: var(--bg); padding: 12px 14px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--mu); letter-spacing: 0.06em">TEST-PLAN</span>
+<strong style="font-family: 'JetBrains Mono', monospace; font-size: 13px">tp-6q1z5j3e</strong>
+<span>Retry and timeout cases</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">□ proposed</span>
+</div>
+
+<div style="grid-column: 5; grid-row: 5; border: 2px solid var(--bad); background: var(--bg); padding: 12px 14px; display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--mu); letter-spacing: 0.06em">MODULE · CONTEXT</span>
+<strong style="font-family: 'JetBrains Mono', monospace; font-size: 13px">mod-9c3d6h4v</strong>
+<span>FeeCalculator</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--bad)">✕ API changed · not bound</span>
+</div>
+</div>
+</div>
+</div>
+
+<aside aria-labelledby="insp-h" style="flex: 1 1 280px; box-sizing: border-box; border-left: 1px solid var(--ln); display: flex; flex-direction: column">
+<h2 id="insp-h" style="margin: 0; padding: 10px 16px; background: var(--sf); border-bottom: 1px solid var(--ln); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; font-weight: 500">INSPECTOR</h2>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-family: 'JetBrains Mono', monospace">dec-7k3m2q8p</strong><span>Payment gateway runs async</span></div>
+<dl style="margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+<dt style="color: var(--mu)">declared</dt><dd style="margin: 0">accepted</dd>
+<dt style="color: var(--mu)">effective</dt><dd style="margin: 0; color: var(--ok)">■ accepted</dd>
+<dt style="color: var(--mu)">out</dt><dd style="margin: 0">3 links</dd>
+<dt style="color: var(--mu)">in</dt><dd style="margin: 0">1 <span style="color: var(--mu)">(computed)</span></dd>
+</dl>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a href="V2Thread.dc.html" style="display: flex; align-items: center; justify-content: center; height: 36px; border: 1px solid var(--fg); color: var(--fg); text-decoration: none; font-size: 13px; font-weight: 600">Open artifact</a>
+<button type="button" style="height: 36px; border: 1px solid var(--ln); background: transparent; color: var(--fg); font: inherit; font-size: 13px; cursor: pointer">Center here</button>
+</div>
+<p style="margin: 0; padding-top: 12px; border-top: 1px solid var(--ln); font-size: 12.5px; color: var(--mu)">Only forward links are stored. Incoming links are computed from the checked directory.</p>
+</div>
+</aside>
+</div>
+</main>
+</div>
+
+<dc-import name="V2Status" theme="{{theme}}" hint-size="100%,28px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      dark: { bg: '#0B0B0C', sf: '#141416', s2: '#1D1D20', ln: '#2F2F35', fg: '#F4F4F2', mu: '#A3A3AA', ac: '#6B8CFF', acfg: '#0B0B0C', ok: '#4ADE80', bad: '#FF6B6B' },
+      light: { bg: '#FFFFFF', sf: '#F4F4F2', s2: '#E9E9E6', ln: '#D4D4D0', fg: '#0B0B0C', mu: '#55555C', ac: '#1D4ED8', acfg: '#FFFFFF', ok: '#15803D', bad: '#B91C1C' }
+    };
+    const theme = this.props.theme === 'light' ? 'light' : 'dark';
+    return { t: T[theme], theme, yes: true };
+  }
+}
+</script>
+</body>
+</html>

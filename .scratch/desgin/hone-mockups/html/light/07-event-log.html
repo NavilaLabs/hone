@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hone · Event log (light)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0} a{color:inherit}</style>
+</head>
+<body>
+<div style="--bg: #FFFFFF; --sf: #F4F4F2; --s2: #E9E9E6; --ln: #D4D4D0; --fg: #0B0B0C; --mu: #55555C; --ac: #C2410C; --acfg: #FFFFFF; --ok: #15803D; --bad: #B91C1C; min-height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 10px 24px; min-height: 56px; box-sizing: border-box; border-bottom: 1px solid var(--ln)">
+<a href="01-ticket.html" style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 18px; color: var(--fg); text-decoration: none; letter-spacing: -0.02em">hone<span style="color: var(--ac)">_</span></a>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--mu)">prj-8m2k4d7q / payments</span>
+<div style="flex-grow: 1"></div>
+<label style="display: flex; align-items: center; gap: 8px; border: 1px solid var(--ln); background: var(--sf); padding: 0 12px; height: 36px; min-width: 260px; flex: 0 1 320px">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color: var(--mu)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" placeholder="Search IDs, paths, symbols" style="border: 0; outline: 0; background: transparent; color: var(--fg); font: inherit; font-size: 13px; width: 100%">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu); border: 1px solid var(--ln); padding: 0 4px">/</span>
+</label>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">alice · architect</span>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; flex-grow: 1">
+<nav aria-label="Main" style="flex: 1 1 232px; max-width: 100%; box-sizing: border-box; border-right: 1px solid var(--ln); padding: 16px 0; display: flex; flex-direction: column">
+<span style="padding: 0 16px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Workspace</span>
+<a href="01-ticket.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Tickets<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">12</span></a>
+<a href="02-artifacts.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Artifacts<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">148</span></a>
+<a href="05-link-graph.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Link graph</a>
+<a href="04-check-run.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Checks<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--bad)">1 fail</span></a>
+<a href="06-review-thread.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Threads<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mu)">3</span></a>
+<a href="07-event-log.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; background: var(--fg); color: var(--bg); font-weight: 600">Event log</a>
+<span style="padding: 24px 16px 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu)">Project</span>
+<a href="08-profiles.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Profiles</a>
+<a href="09-plugins.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Plugins</a>
+<a href="10-sync.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; color: var(--fg)">Sync</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--mu)">process store · workspace local · 3 devices · 412 events</span>
+<h1 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Event log</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--mu)">Type
+<select style="height: 40px; padding: 0 8px; border: 1px solid var(--ln); background: var(--sf); color: var(--fg); font: inherit; border-radius: 0">
+<option>All types</option><option>step.changed</option><option>thread.*</option><option>approval.given</option>
+</select>
+</label>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--mu)">Ticket
+<select style="height: 40px; padding: 0 8px; border: 1px solid var(--ln); background: var(--sf); color: var(--fg); font: inherit; border-radius: 0">
+<option>tk-9f2x4a8m</option><option>All tickets</option>
+</select>
+</label>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; overflow-x: auto; border: 1px solid var(--ln)">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">
+<thead>
+<tr style="text-align: left; color: var(--mu); background: var(--sf); font-family: Inter, sans-serif; font-size: 13px">
+<th style="padding: 10px 14px; font-weight: 500; border-bottom: 1px solid var(--ln)">Time</th>
+<th style="padding: 10px 14px; font-weight: 500; border-bottom: 1px solid var(--ln)">Device · seq</th>
+<th style="padding: 10px 14px; font-weight: 500; border-bottom: 1px solid var(--ln)">Type</th>
+<th style="padding: 10px 14px; font-weight: 500; border-bottom: 1px solid var(--ln)">Author</th>
+<th style="padding: 10px 14px; font-weight: 500; border-bottom: 1px solid var(--ln)">Payload</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">09:44:02</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">3k9a · 121</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">step.changed</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">alice</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">interfaces → open</td>
+</tr>
+<tr style="background: var(--fg); color: var(--bg)">
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">09:41:17</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">3k9a · 120</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln); font-weight: 700">approval.given</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">alice</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">dec-7k3m2q8p approved</td>
+</tr>
+<tr>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">09:41:05</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">7r2m · 54</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">thread.message</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">bob</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">th-0193a8f0 "Works for me."</td>
+</tr>
+<tr>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">09:30:48</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">3k9a · 119</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">thread.message</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">alice</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">th-0193a8f0 "The gateway…"</td>
+</tr>
+<tr>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">09:12:33</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">7r2m · 53</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">thread.opened</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">bob</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)"><span style="color: var(--ac)">blocking</span> · § Consequences</td>
+</tr>
+<tr>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">08:57:10</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">3k9a · 118</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">step.changed</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">alice</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">domain → skipped "no new terms"</td>
+</tr>
+<tr>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln); color: var(--mu)">08:55:42</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">3k9a · 117</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">step.changed</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">alice</td>
+<td style="padding: 11px 14px; border-bottom: 1px solid var(--ln)">research → done</td>
+</tr>
+<tr>
+<td style="padding: 11px 14px; color: var(--mu)">Nov 16</td>
+<td style="padding: 11px 14px">3k9a · 102</td>
+<td style="padding: 11px 14px">ticket.started</td>
+<td style="padding: 11px 14px">alice</td>
+<td style="padding: 11px 14px">profile full · sha256:5be2…</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<aside aria-labelledby="ev-h" style="flex: 1 1 340px; min-width: 0; border: 1px solid var(--ln)">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--sf); border-bottom: 1px solid var(--ln)">
+<h2 id="ev-h" style="margin: 0; font-size: 12px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em">Event</h2>
+<button type="button" style="height: 32px; padding: 0 12px; border: 1px solid var(--ln); background: transparent; color: var(--fg); font: inherit; font-size: 12px; cursor: pointer">Copy JSON</button>
+</div>
+<pre style="margin: 0; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; white-space: pre-wrap; word-break: break-all"><span style="color: var(--mu)">id:</span> ev-0193a8f2-6c1e-7b3d-9f42-8e1a5c7d2b90
+<span style="color: var(--mu)">project:</span> prj-8m2k4d7q
+<span style="color: var(--mu)">ticket:</span> tk-9f2x4a8m
+<span style="color: var(--mu)">device:</span> dev-3k9a5h2t
+<span style="color: var(--mu)">seq:</span> 120
+<span style="color: var(--mu)">type:</span> <span style="color: var(--ac)">approval.given</span>
+<span style="color: var(--mu)">author:</span> { name: alice, role: architect }
+<span style="color: var(--mu)">after:</span> [ev-0193a8f1-…]
+<span style="color: var(--mu)">payload:</span>
+  <span style="color: var(--mu)">artifact:</span> dec-7k3m2q8p
+  <span style="color: var(--mu)">hash:</span> sha256:e3b0c442…
+  <span style="color: var(--mu)">decision:</span> approved</pre>
+</aside>
+</div>
+
+</main>
+</div>
+</div>
+</body>
+</html>

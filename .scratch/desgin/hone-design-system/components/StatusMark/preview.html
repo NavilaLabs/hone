@@ -1,0 +1,18 @@
+<!-- @dsCard group="Status" height=120 subtitle="Done, open, fail, skipped, superseded" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>StatusMark — preview</title></head>
+<body>
+<div id="root" class="h-root" style="padding: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px 24px">
+  <span class="h-mark h-mark--done h-mark--ok">accepted</span>
+  <span class="h-mark h-mark--done">done · approved</span>
+  <span class="h-mark h-mark--open">proposed</span>
+  <span class="h-mark h-mark--fail h-mark--bad">fail</span>
+  <span class="h-mark h-mark--fail h-mark--accent">1 gate failing</span>
+  <span class="h-mark h-mark--skip h-mark--muted">skipped · no new terms</span>
+  <span class="h-mark h-mark--muted h-mark--struck">superseded</span>
+  <span class="h-mark h-mark--open h-mark--muted">optional</span>
+</div>
+<script>document.getElementById('root').dataset.ready = '1';</script>
+</body>
+</html>

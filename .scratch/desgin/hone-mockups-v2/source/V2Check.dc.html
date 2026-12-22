@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hone V2 · Check run</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+</style>
+</helmet>
+<div style="--bg: {{t.bg}}; --sf: {{t.sf}}; --s2: {{t.s2}}; --ln: {{t.ln}}; --fg: {{t.fg}}; --mu: {{t.mu}}; --ac: {{t.ac}}; --acfg: {{t.acfg}}; --ok: {{t.ok}}; --bad: {{t.bad}}; min-height: 960px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45">
+<dc-import name="V2Header" theme="{{theme}}" section="ticket" hint-size="100%,56px"></dc-import>
+
+<div style="display: flex; flex-wrap: wrap; flex-grow: 1">
+<div style="flex: 1 1 264px; box-sizing: border-box; border-right: 1px solid var(--ln)">
+<dc-import name="V2Explorer" theme="{{theme}}" active="check" hint-size="264px,876px"></dc-import>
+</div>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div role="tablist" aria-label="Open views" style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: 40px; background: var(--sf); border-bottom: 1px solid var(--ln)">
+<div style="display: flex; align-items: center; gap: 6px; padding: 0 6px 0 14px; border-top: 3px solid transparent; border-right: 1px solid var(--ln)"><a href="V2Overview.dc.html" role="tab" aria-selected="false" style="text-decoration: none; color: var(--mu); font-size: 13px">Overview</a><button type="button" aria-label="Close Overview" style="width: 24px; height: 24px; border: 0; background: transparent; color: var(--mu); cursor: pointer">×</button></div>
+<div style="display: flex; align-items: center; gap: 6px; padding: 0 6px 0 14px; border-top: 3px solid transparent; border-right: 1px solid var(--ln)"><a href="V2Editor.dc.html" role="tab" aria-selected="false" style="text-decoration: none; color: var(--mu); font-family: 'JetBrains Mono', monospace; font-size: 12px">dec-2h6r9t1x.md <span style="color: var(--ac)" aria-label="unsaved">●</span></a><button type="button" aria-label="Close dec-2h6r9t1x.md" style="width: 24px; height: 24px; border: 0; background: transparent; color: var(--mu); cursor: pointer">×</button></div>
+<div style="display: flex; align-items: center; gap: 6px; padding: 0 6px 0 14px; background: var(--bg); border-top: 3px solid var(--fg); border-right: 1px solid var(--ln); margin-bottom: -1px"><a href="V2Check.dc.html" role="tab" aria-selected="true" style="text-decoration: none; font-weight: 600; font-size: 13px">Check run</a><button type="button" aria-label="Close Check run" style="width: 24px; height: 24px; border: 0; background: transparent; color: var(--mu); cursor: pointer">×</button></div>
+</div>
+
+<div style="padding: 24px 32px 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--mu)">09:42 · pre-push hook · dev-3k9a5h2t</span>
+<h1 style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Check run</h1>
+</div>
+<button type="button" style="height: 44px; padding: 0 20px; border: 1px solid var(--ac); background: var(--ac); color: var(--acfg); font: inherit; font-weight: 600; cursor: pointer">Run again</button>
+</div>
+
+<div style="background: var(--sf); border: 1px solid var(--ln); padding: 12px 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; overflow-x: auto; white-space: nowrap"><span style="color: var(--ac)">$</span> hone check --ticket tk-9f2x4a8m --changed src/payments/fee.rs</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); border: 1px solid var(--ln)">
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 4px; background: var(--bad); color: var(--bg)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em">EXIT</span><strong style="font-size: 34px; line-height: 1; font-family: 'JetBrains Mono', monospace">1</strong></div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid var(--ln)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu); letter-spacing: 0.08em">PASSED</span><strong style="font-size: 34px; line-height: 1; font-family: 'JetBrains Mono', monospace">6</strong></div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid var(--ln)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu); letter-spacing: 0.08em">FAILED</span><strong style="font-size: 34px; line-height: 1; font-family: 'JetBrains Mono', monospace; color: var(--bad)">1</strong></div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--mu); letter-spacing: 0.08em">TIME</span><strong style="font-size: 34px; line-height: 1; font-family: 'JetBrains Mono', monospace">2.4<span style="font-size: 16px; color: var(--mu)">s</span></strong></div>
+</div>
+
+<div style="overflow-x: auto; border: 1px solid var(--ln)">
+<table style="width: 100%; min-width: 560px; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 12.5px">
+<thead>
+<tr style="text-align: left; color: var(--mu); background: var(--sf); font-family: Inter, sans-serif; font-size: 13px">
+<th style="padding: 9px 14px; font-weight: 500; border-bottom: 1px solid var(--ln)">Result</th>
+<th style="padding: 9px 14px; font-weight: 500; border-bottom: 1px solid var(--ln)">Gate</th>
+<th style="padding: 9px 14px; font-weight: 500; border-bottom: 1px solid var(--ln)">Class</th>
+<th style="padding: 9px 14px; font-weight: 500; border-bottom: 1px solid var(--ln); text-align: right">Time</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln); color: var(--bad); font-weight: 700">✕ FAIL</td><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln); font-weight: 700">public-api-has-decision</td><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln)">plugin · wasm</td><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln); text-align: right; color: var(--mu)">412ms</td></tr>
+<tr><td colspan="4" style="padding: 0; border-bottom: 1px solid var(--ln)">
+<div style="margin: 0 14px 12px; border: 1px solid var(--bad); padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="color: var(--bad); font-weight: 700">error public-api/changed-without-decision</span>
+<span style="font-family: Inter, sans-serif; font-size: 13.5px">The public API of mod-9c3d6h4v changed, but no binding decision affects it.</span>
+<a href="V2Editor.dc.html" style="color: var(--mu)">src/payments/fee.rs#FeeCalculator::quote</a>
+</div>
+<button type="button" style="height: 32px; padding: 0 12px; border: 1px solid var(--fg); background: transparent; color: var(--fg); font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer">Ask assistant</button>
+</div>
+</td></tr>
+<tr><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln); color: var(--ok)">■ pass</td><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln)">schema-valid</td><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln)">pure</td><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln); text-align: right; color: var(--mu)">38ms</td></tr>
+<tr><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln); color: var(--ok)">■ pass</td><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln)">ids-unique</td><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln)">pure</td><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln); text-align: right; color: var(--mu)">4ms</td></tr>
+<tr><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln); color: var(--ok)">■ pass</td><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln)">links-resolve</td><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln)">pure</td><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln); text-align: right; color: var(--mu)">11ms</td></tr>
+<tr><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln); color: var(--ok)">■ pass</td><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln)">change-needs-binding</td><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln)">pure</td><td style="padding: 10px 14px; border-bottom: 1px solid var(--ln); text-align: right; color: var(--mu)">7ms</td></tr>
+<tr><td style="padding: 10px 14px; color: var(--ok)">■ pass</td><td style="padding: 10px 14px">cargo test</td><td style="padding: 10px 14px">exec</td><td style="padding: 10px 14px; text-align: right; color: var(--mu)">1.9s</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+
+<div style="flex: 1 1 340px; box-sizing: border-box; border-left: 1px solid var(--ln)">
+<dc-import name="V2Chat" theme="{{theme}}" topic="check" hint-size="340px,876px"></dc-import>
+</div>
+</div>
+
+<dc-import name="V2Status" theme="{{theme}}" hint-size="100%,28px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      dark: { bg: '#0B0B0C', sf: '#141416', s2: '#1D1D20', ln: '#2F2F35', fg: '#F4F4F2', mu: '#A3A3AA', ac: '#6B8CFF', acfg: '#0B0B0C', ok: '#4ADE80', bad: '#FF6B6B' },
+      light: { bg: '#FFFFFF', sf: '#F4F4F2', s2: '#E9E9E6', ln: '#D4D4D0', fg: '#0B0B0C', mu: '#55555C', ac: '#1D4ED8', acfg: '#FFFFFF', ok: '#15803D', bad: '#B91C1C' }
+    };
+    const theme = this.props.theme === 'light' ? 'light' : 'dark';
+    return { t: T[theme], theme };
+  }
+}
+</script>
+</body>
+</html>

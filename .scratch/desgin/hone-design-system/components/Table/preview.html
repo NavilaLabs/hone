@@ -1,0 +1,43 @@
+<!-- @dsCard group="Data" height=260 subtitle="Artifacts with declared and effective status" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Table — preview</title></head>
+<body>
+<div id="root" class="h-root" style="padding: 20px">
+  <div class="h-table-wrap">
+    <table class="h-table h-table--data" style="min-width: 640px">
+      <thead>
+        <tr><th>ID</th><th>Kind</th><th>Title</th><th>Declared</th><th>Effective</th><th class="h-num">Created</th></tr>
+      </thead>
+      <tbody>
+        <tr aria-selected="true">
+          <td><a href="#root" style="color: var(--ink); font-weight: 700">dec-7k3m2q8p</a></td>
+          <td>decision</td>
+          <td style="font-family: var(--font-sans); font-size: 13px; font-weight: 600">Payment gateway runs async</td>
+          <td>accepted</td>
+          <td><span class="h-mark h-mark--done h-mark--ok">accepted</span></td>
+          <td class="h-num h-muted">2026-11-16</td>
+        </tr>
+        <tr>
+          <td>dec-3b8n1c5w</td>
+          <td>decision</td>
+          <td style="font-family: var(--font-sans); font-size: 13px">Synchronous charge on checkout</td>
+          <td>accepted</td>
+          <td><span class="h-mark h-mark--muted h-mark--struck">superseded</span></td>
+          <td class="h-num h-muted">2025-03-02</td>
+        </tr>
+        <tr>
+          <td>tp-6q1z5j3e</td>
+          <td>test-plan</td>
+          <td style="font-family: var(--font-sans); font-size: 13px">Retry and timeout cases</td>
+          <td>proposed</td>
+          <td><span class="h-mark h-mark--open">proposed</span></td>
+          <td class="h-num h-muted">2026-11-17</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>document.getElementById('root').dataset.ready = '1';</script>
+</body>
+</html>

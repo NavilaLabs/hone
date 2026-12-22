@@ -1,0 +1,19 @@
+<!-- @dsCard group="Data" height=150 width=1100 subtitle="Profile full, step interfaces current" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>StepTrack — preview</title></head>
+<body>
+<div id="root" class="h-root" style="padding: 20px">
+  <div class="h-steps">
+    <div class="h-step h-step--done"><span class="h-step__no">01</span><strong class="h-step__name">ticket</strong><span class="h-mark h-mark--done">done</span></div>
+    <div class="h-step h-step--done"><span class="h-step__no">02</span><strong class="h-step__name">research</strong><span class="h-mark h-mark--done">done</span></div>
+    <div class="h-step h-step--skipped"><span class="h-step__no">03</span><strong class="h-step__name">domain</strong><span class="h-mark h-mark--skip h-mark--muted">skipped · no new terms</span></div>
+    <div class="h-step h-step--done"><span class="h-step__no">04</span><strong class="h-step__name">decision</strong><span class="h-mark h-mark--done">done · approved</span></div>
+    <div class="h-step h-step--current"><span class="h-step__no">05 · current</span><strong class="h-step__name">interfaces</strong><span class="h-mark h-mark--fail h-mark--bad">1 gate failing</span></div>
+    <div class="h-step"><span class="h-step__no">06</span><strong class="h-step__name">tests</strong><span class="h-mark h-mark--open h-mark--muted">open</span></div>
+    <div class="h-step"><span class="h-step__no">07</span><strong class="h-step__name">implementation</strong><span class="h-mark h-mark--open h-mark--muted">open</span></div>
+  </div>
+</div>
+<script>document.getElementById('root').dataset.ready = '1';</script>
+</body>
+</html>

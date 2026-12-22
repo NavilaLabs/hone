@@ -1,0 +1,29 @@
+<!-- @dsCard group="Inputs" height=300 subtitle="Search, select, text, textarea, error" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Field — preview</title></head>
+<body>
+<div id="root" class="h-root" style="padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; align-items: start">
+  <label class="h-search">
+    <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    <input type="search" placeholder="Search IDs, paths, symbols">
+    <span class="h-kbd">/</span>
+  </label>
+  <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-muted)">Effective status
+    <select class="h-select"><option>Any</option><option>accepted</option><option>superseded</option></select>
+  </label>
+  <div class="h-field">
+    <label class="h-field__label" for="f-id">Supersedes</label>
+    <input id="f-id" class="h-input h-mono" value="dec-3b8n1c" aria-invalid="true" aria-describedby="f-id-err">
+    <span id="f-id-err" class="h-field__error">ID must be kind prefix + 8 characters</span>
+  </div>
+  <div class="h-field">
+    <label class="h-field__label" for="f-reply">Reply</label>
+    <textarea id="f-reply" class="h-textarea" rows="3" placeholder="Write a message"></textarea>
+    <span class="h-field__hint">Stored as thread.message</span>
+  </div>
+</div>
+<script>document.getElementById('root').dataset.ready = '1';</script>
+</body>
+</html>
